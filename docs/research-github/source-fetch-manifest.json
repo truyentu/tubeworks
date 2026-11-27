@@ -1,0 +1,527 @@
+[
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "src/ModelingAlgorithms/TKGeomBase/GeomConvert/GeomConvert_SurfToAnaSurf.hxx",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "README.md",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/README.md",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/README.md",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\README.md",
+    "bytes": 4554,
+    "sha256": "4428eba11b309f841554b620d950fb108cc4279a3aee667848aa1bc415fed09e"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "OCCT_LGPL_EXCEPTION.txt",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/OCCT_LGPL_EXCEPTION.txt",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/OCCT_LGPL_EXCEPTION.txt",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\OCCT_LGPL_EXCEPTION.txt",
+    "bytes": 663,
+    "sha256": "04580a884ea6cea294402649ff7b5cbb167d47462d1340a4ed33e550db10a81b"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "dox/license.md",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/dox/license.md",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/dox/license.md",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\dox\\license.md",
+    "bytes": 27976,
+    "sha256": "8bd471f4dc05b39ef292ce8817a2adfc7636b7ff268b96446f10d5b0f36813f4"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "src/ModelingData/TKBRep/BRepAdaptor/BRepAdaptor_Surface.hxx",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingData/TKBRep/BRepAdaptor/BRepAdaptor_Surface.hxx",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingData/TKBRep/BRepAdaptor/BRepAdaptor_Surface.hxx",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\src\\ModelingData\\TKBRep\\BRepAdaptor\\BRepAdaptor_Surface.hxx",
+    "bytes": 2934,
+    "sha256": "1d21370d77745db603f47b8c92d76821aac4db387dc9c7e68062faf18d13f866"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_Transform.hxx",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_Transform.hxx",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_Transform.hxx",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\src\\ModelingAlgorithms\\TKTopAlgo\\BRepBuilderAPI\\BRepBuilderAPI_Transform.hxx",
+    "bytes": 4265,
+    "sha256": "8da7b38ce5c48b2079ac796e2629d8c2e13fa3f9ee555472ade8c59939005c62"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "src/ModelingAlgorithms/TKBO/BRepAlgoAPI/BRepAlgoAPI_Splitter.hxx",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingAlgorithms/TKBO/BRepAlgoAPI/BRepAlgoAPI_Splitter.hxx",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingAlgorithms/TKBO/BRepAlgoAPI/BRepAlgoAPI_Splitter.hxx",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\src\\ModelingAlgorithms\\TKBO\\BRepAlgoAPI\\BRepAlgoAPI_Splitter.hxx",
+    "bytes": 3454,
+    "sha256": "e826db8cbc85960d21aa725f3649ff815a414e916319f9054dc62ae9170ab0fa"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "src/ModelingAlgorithms/TKTopAlgo/BRepCheck/BRepCheck_Analyzer.hxx",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingAlgorithms/TKTopAlgo/BRepCheck/BRepCheck_Analyzer.hxx",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingAlgorithms/TKTopAlgo/BRepCheck/BRepCheck_Analyzer.hxx",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\src\\ModelingAlgorithms\\TKTopAlgo\\BRepCheck\\BRepCheck_Analyzer.hxx",
+    "bytes": 7461,
+    "sha256": "193f4ba62d6c504836251f9253e6dedda592055da4155349a5a469424285a7a6"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "path": "dox/user_guides/step/step.md",
+    "ref": "4dbfdcc448c0b3e565488afcd626c84483172db9",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/dox/user_guides/step/step.md",
+    "permalink": "https://github.com/Open-Cascade-SAS/OCCT/blob/4dbfdcc448c0b3e565488afcd626c84483172db9/dox/user_guides/step/step.md",
+    "local": "sources\\Open-Cascade-SAS\\OCCT\\dox\\user_guides\\step\\step.md",
+    "bytes": 111488,
+    "sha256": "0288448c228d2743ad5fffb16c1d5f0bad29db8ee2c15f9c8b52053a5bcba631"
+  },
+  {
+    "repo": "CadQuery/OCP",
+    "path": "README.md",
+    "ref": "5a9d672a59ed4914d38da04c3f50d06efb082cae",
+    "url": "https://raw.githubusercontent.com/CadQuery/OCP/5a9d672a59ed4914d38da04c3f50d06efb082cae/README.md",
+    "permalink": "https://github.com/CadQuery/OCP/blob/5a9d672a59ed4914d38da04c3f50d06efb082cae/README.md",
+    "local": "sources\\CadQuery\\OCP\\README.md",
+    "bytes": 1875,
+    "sha256": "47bf51090a8bc656e42e166299930faaaa911737879f37e6715c1707973ab9f3"
+  },
+  {
+    "repo": "CadQuery/OCP",
+    "path": "LICENSE",
+    "ref": "5a9d672a59ed4914d38da04c3f50d06efb082cae",
+    "url": "https://raw.githubusercontent.com/CadQuery/OCP/5a9d672a59ed4914d38da04c3f50d06efb082cae/LICENSE",
+    "permalink": "https://github.com/CadQuery/OCP/blob/5a9d672a59ed4914d38da04c3f50d06efb082cae/LICENSE",
+    "local": "sources\\CadQuery\\OCP\\LICENSE",
+    "bytes": 11346,
+    "sha256": "a13caea71627202ad33cc4cafafdd18e667e16716488f8d9c568127121fb89fd"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "path": "README.md",
+    "ref": "b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb",
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/README.md",
+    "permalink": "https://github.com/CadQuery/cadquery/blob/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/README.md",
+    "local": "sources\\CadQuery\\cadquery\\README.md",
+    "bytes": 12217,
+    "sha256": "6b9440311a628fcbf5d52aea5c9e84097df6954e28e3f27d0c7c5c7db6a592f4"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "path": "setup.py",
+    "ref": "b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb",
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/setup.py",
+    "permalink": "https://github.com/CadQuery/cadquery/blob/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/setup.py",
+    "local": "sources\\CadQuery\\cadquery\\setup.py",
+    "bytes": 3077,
+    "sha256": "3837c7547114e8a7aaede1d190dc510455c48b9effe2e8444cc6bf1b9521bc74"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "path": "LICENSE",
+    "ref": "b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb",
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/LICENSE",
+    "permalink": "https://github.com/CadQuery/cadquery/blob/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/LICENSE",
+    "local": "sources\\CadQuery\\cadquery\\LICENSE",
+    "bytes": 11485,
+    "sha256": "7345486c76eb0160046e06c9c77797294979e15fc7cd1502d5c9cb650931bb84"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "path": "cadquery/occ_impl/importers/__init__.py",
+    "ref": "b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb",
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/cadquery/occ_impl/importers/__init__.py",
+    "permalink": "https://github.com/CadQuery/cadquery/blob/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/cadquery/occ_impl/importers/__init__.py",
+    "local": "sources\\CadQuery\\cadquery\\cadquery\\occ_impl\\importers\\__init__.py",
+    "bytes": 4257,
+    "sha256": "4006702f2b0274768d5bd4d67f4909ae8959108506ef5b579443d23371a0f007"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "path": "cadquery/occ_impl/exporters/__init__.py",
+    "ref": "b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb",
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/cadquery/occ_impl/exporters/__init__.py",
+    "permalink": "https://github.com/CadQuery/cadquery/blob/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/cadquery/occ_impl/exporters/__init__.py",
+    "local": "sources\\CadQuery\\cadquery\\cadquery\\occ_impl\\exporters\\__init__.py",
+    "bytes": 4236,
+    "sha256": "c39dcded220361a8632ab61eff6bc23a407722bb10300476d162f3c52d66af63"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "path": "cadquery/occ_impl/shapes.py",
+    "ref": "b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb",
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/cadquery/occ_impl/shapes.py",
+    "permalink": "https://github.com/CadQuery/cadquery/blob/b3f9afd4f39cbd856d0c46aa30aa37b714b8f6cb/cadquery/occ_impl/shapes.py",
+    "local": "sources\\CadQuery\\cadquery\\cadquery\\occ_impl\\shapes.py",
+    "bytes": 258307,
+    "sha256": "3ae598c8907b214591ac1680a275908dd24328d68156e579b6d8ec85b66e2da3"
+  },
+  {
+    "repo": "gumyr/build123d",
+    "path": "README.md",
+    "ref": "811152240553fd5ca4c015bb94c3aef50602fc6c",
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/811152240553fd5ca4c015bb94c3aef50602fc6c/README.md",
+    "permalink": "https://github.com/gumyr/build123d/blob/811152240553fd5ca4c015bb94c3aef50602fc6c/README.md",
+    "local": "sources\\gumyr\\build123d\\README.md",
+    "bytes": 11849,
+    "sha256": "3abc2803abe8a35a6e447e8819fdaa10d29f915273caaca9d05cdbd402e89ff0"
+  },
+  {
+    "repo": "gumyr/build123d",
+    "path": "pyproject.toml",
+    "ref": "811152240553fd5ca4c015bb94c3aef50602fc6c",
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/811152240553fd5ca4c015bb94c3aef50602fc6c/pyproject.toml",
+    "permalink": "https://github.com/gumyr/build123d/blob/811152240553fd5ca4c015bb94c3aef50602fc6c/pyproject.toml",
+    "local": "sources\\gumyr\\build123d\\pyproject.toml",
+    "bytes": 3344,
+    "sha256": "e00d3e8b9c8533499d421517f9741d7439004a3ec2471b2b6fe783af0f86507d"
+  },
+  {
+    "repo": "gumyr/build123d",
+    "path": "LICENSE",
+    "ref": "811152240553fd5ca4c015bb94c3aef50602fc6c",
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/811152240553fd5ca4c015bb94c3aef50602fc6c/LICENSE",
+    "permalink": "https://github.com/gumyr/build123d/blob/811152240553fd5ca4c015bb94c3aef50602fc6c/LICENSE",
+    "local": "sources\\gumyr\\build123d\\LICENSE",
+    "bytes": 11381,
+    "sha256": "4c9465dbe5d2965ca40c8e346a41a1110ec9ee26876a9be73e8b931391fd3832"
+  },
+  {
+    "repo": "gumyr/build123d",
+    "path": "src/build123d/importers.py",
+    "ref": "811152240553fd5ca4c015bb94c3aef50602fc6c",
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/811152240553fd5ca4c015bb94c3aef50602fc6c/src/build123d/importers.py",
+    "permalink": "https://github.com/gumyr/build123d/blob/811152240553fd5ca4c015bb94c3aef50602fc6c/src/build123d/importers.py",
+    "local": "sources\\gumyr\\build123d\\src\\build123d\\importers.py",
+    "bytes": 16798,
+    "sha256": "7a8e05ae3c8ba8c879f7b4b2284cf26742b290a06c9e33c7092be0469b612b8f"
+  },
+  {
+    "repo": "gumyr/build123d",
+    "path": "src/build123d/exporters.py",
+    "ref": "811152240553fd5ca4c015bb94c3aef50602fc6c",
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/811152240553fd5ca4c015bb94c3aef50602fc6c/src/build123d/exporters.py",
+    "permalink": "https://github.com/gumyr/build123d/blob/811152240553fd5ca4c015bb94c3aef50602fc6c/src/build123d/exporters.py",
+    "local": "sources\\gumyr\\build123d\\src\\build123d\\exporters.py",
+    "bytes": 63736,
+    "sha256": "f0f1ad338c8465c0dd276825743acd6e071ea60e35e78065ee752eb676e0412e"
+  },
+  {
+    "repo": "gumyr/build123d",
+    "path": "docs/sheet_metal/unfold.rst",
+    "ref": "811152240553fd5ca4c015bb94c3aef50602fc6c",
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/811152240553fd5ca4c015bb94c3aef50602fc6c/docs/sheet_metal/unfold.rst",
+    "permalink": "https://github.com/gumyr/build123d/blob/811152240553fd5ca4c015bb94c3aef50602fc6c/docs/sheet_metal/unfold.rst",
+    "local": "sources\\gumyr\\build123d\\docs\\sheet_metal\\unfold.rst",
+    "bytes": 5189,
+    "sha256": "dc828d724788459ae5dee83c7c17e251242728f571ba14700eba09ea63fde46f"
+  },
+  {
+    "repo": "tpaviot/pythonocc-core",
+    "path": "README.md",
+    "ref": "fad04064acc022e31c04025efc5e314c2fd1ca79",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-core/fad04064acc022e31c04025efc5e314c2fd1ca79/README.md",
+    "permalink": "https://github.com/tpaviot/pythonocc-core/blob/fad04064acc022e31c04025efc5e314c2fd1ca79/README.md",
+    "local": "sources\\tpaviot\\pythonocc-core\\README.md",
+    "bytes": 4940,
+    "sha256": "571d8df6a670786e14016fce6e5c8bd06f05fc062bb3003c4e4e970037ab9d16"
+  },
+  {
+    "repo": "tpaviot/pythonocc-demos",
+    "path": "README.md",
+    "ref": "0bbdf10e716222370ad300e4bb88994e7d9fb5cb",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/README.md",
+    "permalink": "https://github.com/tpaviot/pythonocc-demos/blob/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/README.md",
+    "local": "sources\\tpaviot\\pythonocc-demos\\README.md",
+    "bytes": 900,
+    "sha256": "27da67cd4b82c73e5004cc00110d651799176098b6bb70240bffcd20277578a2"
+  },
+  {
+    "repo": "tpaviot/pythonocc-core",
+    "path": "LICENSE",
+    "ref": "fad04064acc022e31c04025efc5e314c2fd1ca79",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-core/fad04064acc022e31c04025efc5e314c2fd1ca79/LICENSE",
+    "permalink": "https://github.com/tpaviot/pythonocc-core/blob/fad04064acc022e31c04025efc5e314c2fd1ca79/LICENSE",
+    "local": "sources\\tpaviot\\pythonocc-core\\LICENSE",
+    "bytes": 7632,
+    "sha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61"
+  },
+  {
+    "repo": "tpaviot/pythonocc-demos",
+    "path": "examples/core_geometry_recognize_feature.py",
+    "ref": "0bbdf10e716222370ad300e4bb88994e7d9fb5cb",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_geometry_recognize_feature.py",
+    "permalink": "https://github.com/tpaviot/pythonocc-demos/blob/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_geometry_recognize_feature.py",
+    "local": "sources\\tpaviot\\pythonocc-demos\\examples\\core_geometry_recognize_feature.py",
+    "bytes": 4797,
+    "sha256": "567d98dc46b47998458d6726cf5c5c604045046cbec4dbbe963f7dc7889bdbd0"
+  },
+  {
+    "repo": "tpaviot/pythonocc-demos",
+    "path": "examples/core_geometry_face_recognition_from_stepfile.py",
+    "ref": "0bbdf10e716222370ad300e4bb88994e7d9fb5cb",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_geometry_face_recognition_from_stepfile.py",
+    "permalink": "https://github.com/tpaviot/pythonocc-demos/blob/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_geometry_face_recognition_from_stepfile.py",
+    "local": "sources\\tpaviot\\pythonocc-demos\\examples\\core_geometry_face_recognition_from_stepfile.py",
+    "bytes": 5065,
+    "sha256": "ecca25743120aabeacc126430265496a3842831b6089525f6a638617bc9b2e8a"
+  },
+  {
+    "repo": "tpaviot/pythonocc-demos",
+    "path": "examples/core_topology_splitter.py",
+    "ref": "0bbdf10e716222370ad300e4bb88994e7d9fb5cb",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_topology_splitter.py",
+    "permalink": "https://github.com/tpaviot/pythonocc-demos/blob/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_topology_splitter.py",
+    "local": "sources\\tpaviot\\pythonocc-demos\\examples\\core_topology_splitter.py",
+    "bytes": 3166,
+    "sha256": "c46b61c26ebb0d40b80e79139ff11055f353017d7d75b8c8db1121a5c20b5f4a"
+  },
+  {
+    "repo": "tpaviot/pythonocc-demos",
+    "path": "examples/core_export_step_ap203.py",
+    "ref": "0bbdf10e716222370ad300e4bb88994e7d9fb5cb",
+    "url": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_export_step_ap203.py",
+    "permalink": "https://github.com/tpaviot/pythonocc-demos/blob/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/examples/core_export_step_ap203.py",
+    "local": "sources\\tpaviot\\pythonocc-demos\\examples\\core_export_step_ap203.py",
+    "bytes": 1443,
+    "sha256": "6c1f15bba302a669af4bb85ba2f9be1b3a318b002ffafcef00b304f50803f0e6"
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "path": "README.md",
+    "ref": "d956ec561639cfa83f755504b1b3358ea799428e",
+    "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/d956ec561639cfa83f755504b1b3358ea799428e/README.md",
+    "permalink": "https://github.com/FreeCAD/FreeCAD/blob/d956ec561639cfa83f755504b1b3358ea799428e/README.md",
+    "local": "sources\\FreeCAD\\FreeCAD\\README.md",
+    "bytes": 5364,
+    "sha256": "1df90ba2d5c3be2bca997e84c2f57f9855810664b1bcaf64c518f02b9b03d5e3"
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "path": "LICENSE",
+    "ref": "d956ec561639cfa83f755504b1b3358ea799428e",
+    "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/d956ec561639cfa83f755504b1b3358ea799428e/LICENSE",
+    "permalink": "https://github.com/FreeCAD/FreeCAD/blob/d956ec561639cfa83f755504b1b3358ea799428e/LICENSE",
+    "local": "sources\\FreeCAD\\FreeCAD\\LICENSE",
+    "bytes": 27030,
+    "sha256": "7ffe1954587c77dfba1cf8eb9b2ea743671fa6e63f9e7a2f258119d42e14eefe"
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "path": "src/Mod/Part/BOPTools/SplitAPI.py",
+    "ref": "d956ec561639cfa83f755504b1b3358ea799428e",
+    "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/d956ec561639cfa83f755504b1b3358ea799428e/src/Mod/Part/BOPTools/SplitAPI.py",
+    "permalink": "https://github.com/FreeCAD/FreeCAD/blob/d956ec561639cfa83f755504b1b3358ea799428e/src/Mod/Part/BOPTools/SplitAPI.py",
+    "local": "sources\\FreeCAD\\FreeCAD\\src\\Mod\\Part\\BOPTools\\SplitAPI.py",
+    "bytes": 5715,
+    "sha256": "ce1d44bf33af3f8532cbd64edd87b45a6f857fa48cefdaf4730e9d6115f009ba"
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "path": "src/Mod/Part/App/ImportStep.cpp",
+    "ref": "d956ec561639cfa83f755504b1b3358ea799428e",
+    "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/d956ec561639cfa83f755504b1b3358ea799428e/src/Mod/Part/App/ImportStep.cpp",
+    "permalink": "https://github.com/FreeCAD/FreeCAD/blob/d956ec561639cfa83f755504b1b3358ea799428e/src/Mod/Part/App/ImportStep.cpp",
+    "local": "sources\\FreeCAD\\FreeCAD\\src\\Mod\\Part\\App\\ImportStep.cpp",
+    "bytes": 8269,
+    "sha256": "d2a439d34fcce2eea9a9e8dc473e7961ca49acb754afeccba05d30d6cece8a59"
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "path": "src/Mod/Part/App/TopoShapePyImp.cpp",
+    "ref": "d956ec561639cfa83f755504b1b3358ea799428e",
+    "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/d956ec561639cfa83f755504b1b3358ea799428e/src/Mod/Part/App/TopoShapePyImp.cpp",
+    "permalink": "https://github.com/FreeCAD/FreeCAD/blob/d956ec561639cfa83f755504b1b3358ea799428e/src/Mod/Part/App/TopoShapePyImp.cpp",
+    "local": "sources\\FreeCAD\\FreeCAD\\src\\Mod\\Part\\App\\TopoShapePyImp.cpp",
+    "bytes": 93021,
+    "sha256": "96b73a572481507b2ba326bcb6ec51fbac1fbe1cbbec546a863e1484427f6287"
+  },
+  {
+    "repo": "shaise/FreeCAD_SheetMetal",
+    "path": "README.md",
+    "ref": "c505f5ea60f5e627bc3930ad846f7ba5a1edbb27",
+    "url": "https://raw.githubusercontent.com/shaise/FreeCAD_SheetMetal/c505f5ea60f5e627bc3930ad846f7ba5a1edbb27/README.md",
+    "permalink": "https://github.com/shaise/FreeCAD_SheetMetal/blob/c505f5ea60f5e627bc3930ad846f7ba5a1edbb27/README.md",
+    "local": "sources\\shaise\\FreeCAD_SheetMetal\\README.md",
+    "bytes": 25771,
+    "sha256": "bb5c876c5ed4e5164e7946c0ba66c99d60c37de56681c50a39e94e973208533e"
+  },
+  {
+    "repo": "shaise/FreeCAD_SheetMetal",
+    "path": "LICENSE",
+    "ref": "c505f5ea60f5e627bc3930ad846f7ba5a1edbb27",
+    "url": "https://raw.githubusercontent.com/shaise/FreeCAD_SheetMetal/c505f5ea60f5e627bc3930ad846f7ba5a1edbb27/LICENSE",
+    "permalink": "https://github.com/shaise/FreeCAD_SheetMetal/blob/c505f5ea60f5e627bc3930ad846f7ba5a1edbb27/LICENSE",
+    "local": "sources\\shaise\\FreeCAD_SheetMetal\\LICENSE",
+    "bytes": 27030,
+    "sha256": "510ccb0ba9b0a9bf99343901040a8ec42f92310704203d2068cea815cbbabb8f"
+  },
+  {
+    "repo": "CadQuery/AnalysisSitus",
+    "path": "README",
+    "ref": "f3b379ca9158325a21e50fefba8133cab51d9cd9",
+    "url": "https://raw.githubusercontent.com/CadQuery/AnalysisSitus/f3b379ca9158325a21e50fefba8133cab51d9cd9/README",
+    "permalink": "https://github.com/CadQuery/AnalysisSitus/blob/f3b379ca9158325a21e50fefba8133cab51d9cd9/README",
+    "local": "sources\\CadQuery\\AnalysisSitus\\README",
+    "bytes": 2362,
+    "sha256": "5eba1ed64558dc4546c53ec717a6b886fa63112f4b7807581000fef2cdbdcafb"
+  },
+  {
+    "repo": "shaise/FreeCAD_SheetMetal",
+    "path": "SheetMetalNewUnfolder.py",
+    "ref": "c505f5ea60f5e627bc3930ad846f7ba5a1edbb27",
+    "url": "https://raw.githubusercontent.com/shaise/FreeCAD_SheetMetal/c505f5ea60f5e627bc3930ad846f7ba5a1edbb27/SheetMetalNewUnfolder.py",
+    "permalink": "https://github.com/shaise/FreeCAD_SheetMetal/blob/c505f5ea60f5e627bc3930ad846f7ba5a1edbb27/SheetMetalNewUnfolder.py",
+    "local": "sources\\shaise\\FreeCAD_SheetMetal\\SheetMetalNewUnfolder.py",
+    "bytes": 68642,
+    "sha256": "9811b844634021746eb39f9e6989e6b6c611e1fb6835eb00dc1bac9c7c814df2"
+  },
+  {
+    "repo": "CadQuery/AnalysisSitus",
+    "path": "LICENSE",
+    "ref": "f3b379ca9158325a21e50fefba8133cab51d9cd9",
+    "url": "https://raw.githubusercontent.com/CadQuery/AnalysisSitus/f3b379ca9158325a21e50fefba8133cab51d9cd9/LICENSE",
+    "permalink": "https://github.com/CadQuery/AnalysisSitus/blob/f3b379ca9158325a21e50fefba8133cab51d9cd9/LICENSE",
+    "local": "sources\\CadQuery\\AnalysisSitus\\LICENSE",
+    "bytes": 1419,
+    "sha256": "18e38478a649ee40a26e20d20c138041dbe8069ec8e83e9dc5579a09234726b4"
+  },
+  {
+    "repo": "CadQuery/AnalysisSitus",
+    "path": "src/asiAlgo/features/asiAlgo_AAG.h",
+    "ref": "f3b379ca9158325a21e50fefba8133cab51d9cd9",
+    "url": "https://raw.githubusercontent.com/CadQuery/AnalysisSitus/f3b379ca9158325a21e50fefba8133cab51d9cd9/src/asiAlgo/features/asiAlgo_AAG.h",
+    "permalink": "https://github.com/CadQuery/AnalysisSitus/blob/f3b379ca9158325a21e50fefba8133cab51d9cd9/src/asiAlgo/features/asiAlgo_AAG.h",
+    "local": "sources\\CadQuery\\AnalysisSitus\\src\\asiAlgo\\features\\asiAlgo_AAG.h",
+    "bytes": 35755,
+    "sha256": "a42f4d6a053fd28359388a3e1edce974f3bccca01149f32ad9ed6179402b647f"
+  },
+  {
+    "repo": "CadQuery/AnalysisSitus",
+    "path": "src/asiAlgo/features/asiAlgo_AAG.cpp",
+    "ref": "f3b379ca9158325a21e50fefba8133cab51d9cd9",
+    "url": "https://raw.githubusercontent.com/CadQuery/AnalysisSitus/f3b379ca9158325a21e50fefba8133cab51d9cd9/src/asiAlgo/features/asiAlgo_AAG.cpp",
+    "permalink": "https://github.com/CadQuery/AnalysisSitus/blob/f3b379ca9158325a21e50fefba8133cab51d9cd9/src/asiAlgo/features/asiAlgo_AAG.cpp",
+    "local": "sources\\CadQuery\\AnalysisSitus\\src\\asiAlgo\\features\\asiAlgo_AAG.cpp",
+    "bytes": 43653,
+    "sha256": "f7f62c7186ae4ca97341b671bf20136e49277bafaa57c9201bf529f0aacce524"
+  },
+  {
+    "repo": "CadQuery/AnalysisSitus",
+    "path": "docs/www/features/features_aag.html",
+    "ref": "f3b379ca9158325a21e50fefba8133cab51d9cd9",
+    "url": "https://raw.githubusercontent.com/CadQuery/AnalysisSitus/f3b379ca9158325a21e50fefba8133cab51d9cd9/docs/www/features/features_aag.html",
+    "permalink": "https://github.com/CadQuery/AnalysisSitus/blob/f3b379ca9158325a21e50fefba8133cab51d9cd9/docs/www/features/features_aag.html",
+    "local": "sources\\CadQuery\\AnalysisSitus\\docs\\www\\features\\features_aag.html",
+    "bytes": 5252,
+    "sha256": "348afbd4c82703cee39f0f5825d96e4b73bb5afc0cc6b3047b451386fed8617b"
+  },
+  {
+    "repo": "GregStanton/proposal-rmf-engine",
+    "path": "README.md",
+    "ref": "06ce8bb118fd010a419b905474445f86ac61f651",
+    "url": "https://raw.githubusercontent.com/GregStanton/proposal-rmf-engine/06ce8bb118fd010a419b905474445f86ac61f651/README.md",
+    "permalink": "https://github.com/GregStanton/proposal-rmf-engine/blob/06ce8bb118fd010a419b905474445f86ac61f651/README.md",
+    "local": "sources\\GregStanton\\proposal-rmf-engine\\README.md",
+    "bytes": 18165,
+    "sha256": "528a788aa05edba1eabfd1e46cee4fa1c110f30d456d6f4c21fddcbcb4532fac"
+  },
+  {
+    "repo": "EdstromFabrication/AutomaticTubeUnbender",
+    "path": "README.md",
+    "ref": "7d74a94c7ea680aa87f139a67a460888db6c8038",
+    "url": "https://raw.githubusercontent.com/EdstromFabrication/AutomaticTubeUnbender/7d74a94c7ea680aa87f139a67a460888db6c8038/README.md",
+    "permalink": "https://github.com/EdstromFabrication/AutomaticTubeUnbender/blob/7d74a94c7ea680aa87f139a67a460888db6c8038/README.md",
+    "local": "sources\\EdstromFabrication\\AutomaticTubeUnbender\\README.md",
+    "bytes": 26,
+    "sha256": "c550acc2c1a8387a9bcaa3aa6b5d41b7ba6dcf82ef0624359927c4d89d9e9716"
+  },
+  {
+    "repo": "GregStanton/proposal-rmf-engine",
+    "path": "src/shapes.js",
+    "ref": "06ce8bb118fd010a419b905474445f86ac61f651",
+    "url": "https://raw.githubusercontent.com/GregStanton/proposal-rmf-engine/06ce8bb118fd010a419b905474445f86ac61f651/src/shapes.js",
+    "permalink": "https://github.com/GregStanton/proposal-rmf-engine/blob/06ce8bb118fd010a419b905474445f86ac61f651/src/shapes.js",
+    "local": "sources\\GregStanton\\proposal-rmf-engine\\src\\shapes.js",
+    "bytes": 33623,
+    "sha256": "be0e8be461f19607fa0392d6bcc7a31df386f57b21eee2eb29b39a49ed5e7f8f"
+  },
+  {
+    "repo": "skyzwrl/bezier",
+    "path": "README.md",
+    "ref": "954257d668acf951d81d63259bff58e820518eed",
+    "url": "https://raw.githubusercontent.com/skyzwrl/bezier/954257d668acf951d81d63259bff58e820518eed/README.md",
+    "permalink": "https://github.com/skyzwrl/bezier/blob/954257d668acf951d81d63259bff58e820518eed/README.md",
+    "local": "sources\\skyzwrl\\bezier\\README.md",
+    "bytes": 117,
+    "sha256": "3bac9cc487256356421abba0adb88e0f9a058bd9a1d99237a50b2ea657b753f9"
+  },
+  {
+    "repo": "skyzwrl/bezier",
+    "path": "LICENSE",
+    "ref": "954257d668acf951d81d63259bff58e820518eed",
+    "url": "https://raw.githubusercontent.com/skyzwrl/bezier/954257d668acf951d81d63259bff58e820518eed/LICENSE",
+    "permalink": "https://github.com/skyzwrl/bezier/blob/954257d668acf951d81d63259bff58e820518eed/LICENSE",
+    "local": "sources\\skyzwrl\\bezier\\LICENSE",
+    "bytes": 1064,
+    "sha256": "fb306c96ce6ed7b4ce915f515f18bd725e849874ce4b1f5f9e0acbf26c6d71f2"
+  },
+  {
+    "repo": "skyzwrl/bezier",
+    "path": "src/frame-table.ts",
+    "ref": "954257d668acf951d81d63259bff58e820518eed",
+    "url": "https://raw.githubusercontent.com/skyzwrl/bezier/954257d668acf951d81d63259bff58e820518eed/src/frame-table.ts",
+    "permalink": "https://github.com/skyzwrl/bezier/blob/954257d668acf951d81d63259bff58e820518eed/src/frame-table.ts",
+    "local": "sources\\skyzwrl\\bezier\\src\\frame-table.ts",
+    "bytes": 3641,
+    "sha256": "d76298099c9126cb4a1836a15eb7ed08bd11eac1d415fd51e373cd3ab9da8120"
+  },
+  {
+    "repo": "AutodeskAILab/BRepNet",
+    "path": "README.md",
+    "ref": "2f41a9f63b0ba9669cdb0302d7c667ead747246a",
+    "url": "https://raw.githubusercontent.com/AutodeskAILab/BRepNet/2f41a9f63b0ba9669cdb0302d7c667ead747246a/README.md",
+    "permalink": "https://github.com/AutodeskAILab/BRepNet/blob/2f41a9f63b0ba9669cdb0302d7c667ead747246a/README.md",
+    "local": "sources\\AutodeskAILab\\BRepNet\\README.md",
+    "bytes": 9864,
+    "sha256": "e77beeb58223277c054f34a25440833c0f9d54601c395b475ec6e748d9dfadfc"
+  },
+  {
+    "repo": "AutodeskAILab/BRepNet",
+    "path": "LICENSE",
+    "ref": "2f41a9f63b0ba9669cdb0302d7c667ead747246a",
+    "url": "https://raw.githubusercontent.com/AutodeskAILab/BRepNet/2f41a9f63b0ba9669cdb0302d7c667ead747246a/LICENSE",
+    "permalink": "https://github.com/AutodeskAILab/BRepNet/blob/2f41a9f63b0ba9669cdb0302d7c667ead747246a/LICENSE",
+    "local": "sources\\AutodeskAILab\\BRepNet\\LICENSE",
+    "bytes": 20849,
+    "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+  },
+  {
+    "repo": "AutodeskAILab/UV-Net",
+    "path": "README.md",
+    "ref": "91cc97042ad56b5462fb36f21959c1963147d54d",
+    "url": "https://raw.githubusercontent.com/AutodeskAILab/UV-Net/91cc97042ad56b5462fb36f21959c1963147d54d/README.md",
+    "permalink": "https://github.com/AutodeskAILab/UV-Net/blob/91cc97042ad56b5462fb36f21959c1963147d54d/README.md",
+    "local": "sources\\AutodeskAILab\\UV-Net\\README.md",
+    "bytes": 6920,
+    "sha256": "cec030b8bf599e19f781efe5aee5c31b35032e67c2ef09397422eb66f8655a1b"
+  },
+  {
+    "repo": "AutodeskAILab/UV-Net",
+    "path": "LICENSE",
+    "ref": "91cc97042ad56b5462fb36f21959c1963147d54d",
+    "url": "https://raw.githubusercontent.com/AutodeskAILab/UV-Net/91cc97042ad56b5462fb36f21959c1963147d54d/LICENSE",
+    "permalink": "https://github.com/AutodeskAILab/UV-Net/blob/91cc97042ad56b5462fb36f21959c1963147d54d/LICENSE",
+    "local": "sources\\AutodeskAILab\\UV-Net\\LICENSE",
+    "bytes": 1070,
+    "sha256": "a910f2cf161a97ca4f59aa313afdeb516073bbd840d38478e381b96bf2907121"
+  }
+]

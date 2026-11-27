@@ -1,0 +1,158 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:14 •  W.Wangetal.                                                       
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+              (a) Doublereflection method. (b) Rotation method. (c) Framescomputedbydoublereflection.
+                                                                                    
+                                                                                    
+                                                                                    
+                                      (d) Errorcodingbar                            
+                                                                                    
+          Fig.12. ThecolorcodedsweepsurfacesshowingtheerrorsofthedoublereflectionmethodandtherotationmethodforthePHcurveinExample2,with256
+          segments.                                                                 
+          variationsyields                    onminimizingthetotalangularspeed.Thismeansofcomputingthe
+                                              additionalrotationasproportionaltoarc-lengthhasbeensuggested
+                    d        κ                                                      
+              0 = Fα −                                                              
+                    ds                                                              
+                      Fα(cid:2) =−                                                  
+                         (cid:16) (κ2 (cid:17) +α(cid:2)2)3/2                       
+                                (κα(cid:2)(cid:2)−α(cid:2)κ(cid:2)) i               
+                                              w                                     
+                                               n                                    
+                                               e                                    
+                                               th                                   
+                                                h                                   
+                                                e                                   
+                                                 av                                 
+                                                 li                                 
+                                                  e                                 
+                                                  te                                
+                                                   p                                
+                                                   r                                
+                                                   r                                
+                                                   a                                
+                                                    o                               
+                                                    tu                              
+                                                    v                               
+                                                     r                              
+                                                     i                              
+                                                     e                              
+                                                     de                             
+                                                      [                             
+                                                      d                             
+                                                      Bl                            
+                                                       a                            
+                                                        oo                          
+                                                        th                          
+                                                         m                          
+                                                         eo                         
+                                                          en                        
+                                                          re                        
+                                                           th                       
+                                                           ti                       
+                                                            a                       
+                                                            c                       
+                                                             l                      
+                                                             a                      
+                                                             1                      
+                                                             l                      
+                                                              9                     
+                                                              ju                    
+                                                              9                     
+                                                               s                    
+                                                               0                    
+                                                               t                    
+                                                                ;                   
+                                                                ifi                 
+                                                                W                   
+                                                                 ca                 
+                                                                 a                  
+                                                                  t                 
+                                                                  n                 
+                                                                  io                
+                                                                   g                
+                                                                   n                
+                                                                    an              
+                                                                    fr              
+                                                                     d              
+                                                                     om             
+                                                                      Joe           
+                                                                       th           
+                                                                        1           
+                                                                        e           
+                                                                        9           
+                                                                         v          
+                                                                         9          
+                                                                         i          
+                                                                         7          
+                                                                          e         
+                                                                          ]         
+                                                                          w         
+                                                                           ,b       
+                                                                           p        
+                                                                            u       
+                                                                            o       
+                                                                            t       
+                                                                            in      
+                                                                             h      
+                                                                             t      
+                                                                              e     
+                                                                              o     
+                                                                              re    
+                                                                               f    
+                     κ3   α(cid:2) (cid:2)    thevariationalprinciple.              
+               = − (κ2+α(cid:2)2)3/2 κ , (22)  Efficientimplementationoftheabovemethodsofcomputinga
+                                              movingframewithboundaryconditionsisbasedonangleadjust-
+          assumingκ (cid:6)=0.Itfollowsthat   menttotheRMF,eitheraccordingtocurvatureorarclength.When
+                                              theRMFiscomputedapproximately,theresultingsolutionisonly
+                       α(cid:2)(s)=Cκ(s) (23)                                       
+                                              anapproximateone.Inthisregard,thehigheraccuracyofthedouble
+          forsomeconstantC,whichcanbedeterminedfromtheboundary reflectionmethodmakesthissolutionmoreaccuratethanusingthe
+          conditionsandthetotalcurvature.Hence,theangularspeedofthe projectionmethodortherotationmethod.
+          additionalrotationaroundthetangentisproportionaltothecurvature One maychoose theinteger k in (19)to minimizetherotation
+          ofthecurve.Hence,minimizing(21)makestheadditionalrotation iftheleastdeviationtotheRMFisdesired,orchoosek todesign
+          moreconcentratedwherethecurvatureishigher. a moving frame with a specified amount of total twist along the
+           The preceding analysis is valid only for curved segments with spinecurve.Figure13showscomparisonofthetwomethodsabove
+          κ(s) (cid:6)≡ 0.Forstraightlinesegments,thevariationalproblem(21) for computing frames meeting certain boundary conditions. The
+          doesnothaveauniquesolution.Infact,theintegrandinthiscase method based on total angular speed minimization (i.e., rotation
+          simplifiesto|α(cid:2)|,andanymonotonicfunctionα(s)whichsatisfies proportional to curvature) and the method based in total squared
+          theboundaryconditionsisasolution.Becauseofthisnonunique- angularspeedminimization(i.e.,rotationproportionaltoarclength)
+          ness,optimizationmethodsasusedbyHanson[1998]forminimiz- areshowninthefirstrowandthesecondrow,respectively.Ineach
+          ing(21)willexperiencenumericalproblemswithaspinecurvethat row,thefourfiguresareforthecaseofusingRMFcomputedbythe
+          isclosetoastraightline.Basedonouranalysis,amoreefficient doublereflectionmethodwithnotwistadjustment,thecaseofusing
+          methodistocomputethecurvaturesatsampledpointsofthespine                   
+                                              theminimaltwisttoclosetheframe,thecaseofatwistof2π,and
+          curve,andthendistributetheadditionalrotationproportionaltothe             
+                                              thecaseofatwistof4π.Weseethatthetwistismoreconcentrated
+          curvaturesalongthecurve,withrespecttotheRMF. inhighcurvaturepartsofthespinecurveinthefirstrow,whileitis
+                                              distributedmoreevenlyalongthecurveinthesecondrow.
+           MinimalTotalSquaredAngularSpeed. Onemayalsochoose InFigure14,thesupportstructureofaglasstable,asaclosed
+          α(s)thatminimizes                                                         
+                                              sweepsurface,ismodeledwithamovingframemeetingsixcon-
+           (cid:2)    (cid:2)                                                       
+                                              ditionstomakethestructurehavepropercontact(i.e.,alongaline
+            L          L                                                            
+             ||ω modified ||2ds = (κ(s)2+α(cid:2)(s)2)ds → Min (24) segment) with the table at four locations and with the ground at
+            0          0                      theotherfourlocations.Theseconditionsaremetbyadjustingan
+          andsatisfiestheboundaryconditions(19).Now,withF =κ2+α(cid:2)2, RMF by a twist linearly proportional to arclength between every
+          Euler’sequationgivesα(cid:2)(cid:2) = 0,orα(s) = as forsomeconstanta; twoconsecutivecontactlocations.
+          thatis,therotationof M islinearlyproportionaltothearclength               
+          parameters.                                                               
+                                              7. CONCLUSION                         
+           Thischoiceoftheadditionalrotationisnotonlyeasytoimple-                   
+          ment,butalsofreeofthenumericalproblemwiththemethodbased Wehavepresentedanewdiscreteapproximationmethodforcom-
+          onminimizing(21);soitisrecommendedoverthefirstonebased putingtherotationminimizingframeofaspacecurve.Themethod
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

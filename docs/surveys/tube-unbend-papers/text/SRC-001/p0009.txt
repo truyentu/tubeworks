@@ -1,0 +1,185 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:9
+                                                                                    
+         Due to its stability, the double reflection method is free Since both exact RMF and approximate RMF computed with
+       of the threshold problem which plagues the rotation method thedoublereflectionmethodarepreservedbyconformalmappings,
+       (cf.Section2.1).Hence,thedoublereflectionmethodproducesthe andtheconformalmappingisanglepreserving,weconcludethat
+       RMFexactly(oraccurately)inanumericallystablemannereven theapproximationerrorofthedoublereflectionmethodisinvariant
+       forasequenceofpointsonaspinecurvewhichisastraightline(or underconformalmappings.
+       nearlyastraightline),usingthesameunifiedprocedure.Hence,it BecausetheexactRMFofasmoothcurveispreservedbyconfor-
+       doesnotneedthresholdtesting.         malmappings,wenaturallyexpectthatagoodmethodthatusesa
+         Finally,wenotethatthedoublereflectionmethodissymmetric discretizationofthecurvetocomputeitsapproximateRMFshould
+       inthefollowingsense.Givenasequenceofsampledpointsx,i = also be invariant under the same group of transformations. It can
+                                      i                                             
+       0,1,...,n,onaspinecurvex(u),supposethattheU aretheframes beshownthatthedoublereflectionmethodsatisfiesthisproperty,
+                                 i                                                  
+       computedbythedoublereflectionmethodappliedtox(u)withU as whiletheprojectionmethod,therotationmethodandtheRunge-
+                                       0                                            
+       theinitialframe.Thenthesamesequenceofframesinthereversed Kuttamethoddonot.Hence,thedoublereflectionmethodisadis-
+       order,i.e.,U n−i ,i =0,1,...,n,willbegeneratedbyapplyingthe tinctandidealmethodfromtheviewpointofdiscretedifferential
+       double reflection method starting from x , usingU as the initial geometry.   
+                            n    n                                                  
+       frame. This symmetry property can be proved by examining the                 
+       basic steps of the double reflection method, but we will skip the 4.7 OrderofApproximation
+       proof.Theprojectionmethodandtherotationmethodalsopossess                     
+                                            First consider an analytic curve segment with the arc length pa-
+       thissymmetryproperty,whiletheRunge–Kuttamethoddoesnot.                       
+                                            rameterizationx(s),s ∈[0,h],oflengthh.Supposethattheinitial
+                                            frameU(0)=U ≡(r ,s ,y )ofanRMFU(s)ofx(s)isgiven.We
+       4.5 Axis-AngleRepresentation         approximatethe 0 frame 0 U(h 0 )a 0 tx =x(h)bytheframeU computed
+                                                           1           1            
+       Itisinstructivetoderivetheaxis-anglerepresentationoftherigid withthethedoublereflectionmethod.
+       m                                                                            
+       pr                                                                           
+        o                                                                           
+        o                                                                           
+         t                                                                          
+         d                                                                          
+         i                                                                          
+          u                                                                         
+          o                                                                         
+          c                                                                         
+          n                                                                         
+           ed                                                                       
+           R                                                                        
+            b                                                                       
+             t                                                                      
+             y                                                                      
+             ha                                                                     
+              th                                                                    
+               t                                                                    
+               e                                                                    
+               re                                                                   
+                d                                                                   
+                l                                                                   
+                 o                                                                  
+                 at                                                                 
+                 u                                                                  
+                  e                                                                 
+                  b                                                                 
+                  s                                                                 
+                   le                                                               
+                   an                                                               
+                    re                                                              
+                    y                                                               
+                     fle                                                            
+                      tw                                                            
+                      ct                                                            
+                       o                                                            
+                       ion                                                          
+                        co                                                          
+                         m                                                          
+                         ns                                                         
+                          e                                                         
+                          e                                                         
+                           t                                                        
+                           c                                                        
+                           h                                                        
+                           u                                                        
+                            o                                                       
+                            t                                                       
+                            d                                                       
+                            iv                                                      
+                             .                                                      
+                             e                                                      
+                              U                                                     
+                              o                                                     
+                              si                                                    
+                               r                                                    
+                               n                                                    
+                               th                                                   
+                                g                                                   
+                                o                                                   
+                                 t                                                  
+                                 n                                                  
+                                 h                                                  
+                                  o                                                 
+                                  e                                                 
+                                  rm                                                
+                                   no                                               
+                                    al                                              
+                                    ta                                              
+                                     f                                              
+                                     ti                                             
+                                     r                                              
+                                      o                                             
+                                      a                                             
+                                      n                                             
+                                      me                                            
+                                       in                                           
+                                        s    THEOREM 4.4. Theone-steperrorU(h)−U    
+                                                                    1               
+                                                                     inRMFcompu-    
+                                            tationintroducedbythedoublereflectionmethodhastheorderof
+       Section4.3,thetworeflectionvectorsusedinthedoublereflection O(h5).Specifically,
+       methodarev =x −x andv =t −tL.Denotetheirnormalized                           
+       vectorsbyv¯ 1 =v 1 /(cid:3)v (cid:3) 0 andv¯ 2 =v 1 /(cid:3)v 0 (cid:3).Withsomeelementary (cid:3)r(h)−r (cid:3)= 1 Kh5+O(h6). (15)
+             1  1 1   2  2  2                            1  720                     
+       geometricargument,itiseasytoseethattherotationaxisvectorof                   
+       R Eq S i u s u a v t b i s o = t n itu v ( ¯ 1 t 1 i 3 n × ) g , v i ¯ i t n 2 i a s th n s e d tra e th x ig e p h r r t e o f s o t s a r i t w o io n a n r t d a 0 L n to = gl d e e R i r s 1 iv t α 0 e , = t w he h 2 e a a r x r e i c s s R i v n 1 e ( c i (cid:3) s t v o ¯ g (cid:3) r i ) v . enby ( H c d o e / n r d s e s ta ) K i n τ t (s f = o )| r s= a 2 0 κ s a 1 m 2 r o τ e 0 ot t + h he c κ u c 0 r u 2 v τ r e 0 v , 3 a w t + u h re e κ , r 1 e κ to 0 κ r τ i s 1 i = o − n ( κ a d 2 n / κ d d 0 s τ ) 0 t i h κ e is ( i s r ) a | r s e = b s 0 o p , u e τ n c i t d i e v = d e
+                                            derivativesats =0.                      
+                 v=γ(x −x )×(t −t ),                                                
+                     1  0  1 0               TheproofofTheorem4.4isgiveninAppendixI.TheconstantK
+       whereγ−1=(cid:3)x −x (cid:3)2(cid:3)t −t (cid:3)2+4[(x −x )Tt ][(x −x )Tt ]. inEquation(15)hasaninterestinggeometricinterpretation.Aspher-
+                1 0  1 0    1 0 0  1 0 1                                            
+       Clearly,vapproachestozeroifthevectorsx −x ,t andt be- icalcurvex(s)ischaracterizedbythedifferentialequation[Kreyszig
+                              1  0 0  1                                             
+       comenearlycollinear.Therefore,regardlessofitsefficiency,ifthis 1991]         
+                                                           (cid:10) (cid:3)         
+       axis-angle representation is used to compute the RMF for nearly τ d κ(cid:2) 
+       collineardata,itwillexperiencenumericalinstabilityandthusneed κ              
+                                                        −                           
+                                                          ds κ2τ                    
+                                                               =0.                  
+       threshold testing, as in the case of the rotation method (see Sec-           
+       tion2.1).Incontrast,thedoublereflectionmethodavoidsthisin- Itiseasytoverifythatthenumeratorofthisequationis
+       stabilityelegantlybycomputingthesamerigidmotionusingtwo                      
+                                                 K(s) = 2κ (s)2τ (s)+κ (s)2τ (s)3   
+       reflectionsinaplane.Hence,weconcludethatthestabilityissuein 1 0 0 0          
+       thepresenceofcollineardataisnotinherenttotheproblemofRMF                     
+                                                      +κ                            
+                                                       1                            
+                                                        (s)κ                        
+                                                          0                         
+                                                          (s)τ                      
+                                                            1                       
+                                                             (s)−κ                  
+                                                                2                   
+                                                                 (s)κ               
+                                                                   0                
+                                                                   (s)τ             
+                                                                     0              
+                                                                      (s).          
+       computation;rather,itisduetoaparticularalgorithmforsolving Therefore,K(s)=0ifandonlyifx(s)isasphericalcurve.Hence,
+       theproblem.                          intuitively speaking, K = K(0) measures how close x(s) is to a
+                                            sphericalcurveats =0.                   
+       4.6 InvarianceunderConformalMappings                                         
+                                             AsanobviouscorollaryofTheorem4.4,wehavethenexttheorem
+                                            thattheRMFcomputationbythedoublereflectionmethodapplied
+       We have seen that conformal mappings in 3D preserve the RMF                  
+                                            toageneralregularlyparameterizedspinecurvehasthefourthorder
+       ofaspacecurve(cf.Section3.2).Itturnsoutthattheapproximate                    
+                                            globalapproximationerror.               
+       RMFcomputedwiththedoublereflectionmethodisalsopreserved                      
+       by conformal mappings, in the following sense. Suppose that the THEOREM 4.5. Given a regularly parametrized spine curve
+       sampled points x i of a spine curve x(u) are used to compute the x(u),u∈[0,M],letx i =x(u i ),i =0,1,...,n,bepointssampled
+       f a o p r p m ro a x l i m m a a p t p e i R ng M C F a U re i th o e f s x a ( m u) e . a T s h t e h n e t a h p e pr im ox a i g m e a s te of R U M i F u o n f d t e h r e a c c u o rv n e - o h n = x(u M ) / w n i . th Th e e q n ua th ll e y g sp lo a b c a e l d e p r a ro ra r m o e f t t e h r e v a a p lu p e ro s, x i i . m e. a , t u e i R = MF i∗ o h fx a ( n u d )
+       C(x(u))thatarecomputedbythedoublereflectionmethodapplied                     
+                                            computedbythedoublereflectionmethodappliedtothesequence
+       tothesampledpointsC(x                                                        
+                    i                                                               
+                    ).                      {x                                      
+                                             i                                      
+                                             }hastheorderO(h4).                     
+         Thispropertyfollowseasilyfromthefactthatthebasicstepofthe                  
+       doublereflectionmethodisperformedonthesphereS touchingthe                    
+                                  i         5. COMPARISONANDEXPERIMENTS             
+       twoendsofthedata(x i ,t i ;x i+1 ,t i+1 )andthissphereispreservedby          
+       anyconformalmappingC(whichisthecompositionofasequence Wefirstgivethenumbersofoperationsusedinthethreemethods
+       ofsphereinversions);thatis,theimageC(S)isthespheretouching (i.e.,doublereflection,projection,androtation)forcomputingRMF
+                             i                                                      
+       thetransformeddata(C(x i ),C(t i );C(x i+1 ),C(t i+1 )). inordertocomparetheefficiencyofthesemethods.Tosavespace,
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

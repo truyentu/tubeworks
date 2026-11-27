@@ -1,0 +1,4 @@
+Computation of Rotation Minimizing Frames • 2:11
+Fig. 8. Timings of the double reﬂection method, the projection method and the rotation method.
+Fig. 9. Timings of Runge-Kutta method and the double reﬂection method.
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

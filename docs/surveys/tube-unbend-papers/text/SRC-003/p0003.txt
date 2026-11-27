@@ -1,0 +1,65 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                          information for further classification can be obtained from
+                                          the geometric information. The degree of detailed classifi-
+                                          cation desired controls the depth of the hierarchy tree
+                                          (Figure 3). A major advantage of the hierarchical organiza-
+                                     /                                            
+                                          tion is the reduction in time required to recognise a feature.
+                                          Another advantage arises from the notion of inheritance.
+                                          As the instance of a particular subclass is also an instance
+                                          of its superclass, the properties of the superclass can be
+                                          inherited by the subclass without explicitly being repeated.
+       F 1 adjacent to F 2 F 1 adjacent to F 2 F 1 adjacent to F 2                
+                                          This provides a more compact representation.
+       F 2 adjacent to F 3 F 2 adjacent to F 3 F 2 adjacent to F 3                
+                                            This paper deals with the problem of recognition of
+       Angle between F 1 Angle between F 1 Angle between F 1                      
+       & F 2 =90 ° & F2< 90°  & F2> 90°   features based at the generic level, and the feature rules
+       Angle between F 3 Angle between F 3 Angle between F 3 are based on recognising the most general instance of a
+       & F 2 =90 ° & F2 <90°  & F 2 >90 ° feature type. Specific subclasses can be obtained through
+       a           b         c            more specialized rules. The recognition rules are based on
+                                          the properties of the AAG unique to each feature. Figure 4
+      Figure 2. Different Slot types and their recognition rules                  
+                                          shows some specific instances of generic feature types and
+                    Features              their AAGs.                             
+                                            The properties of the AAG used to define a pocket are
+                                          as follows:                             
+             S l  ~ k e  t s      I                                               
+      I=  =1    I si=,'e I s'=,'e I Ico=,'e l                                     
+                                          a                                       
+             Right- ". ........ Dovetail I                                        
+             angled        I                                                      
+                                          b                                       
+      Figure 3. Hierarchical organization of features                             
+      Each node stores the pointer to the corresponding face                      
+      information, thus providing a link to the B-rep if desired.                 
+      Currently, the use of AAGs for extracting features is                       
+      limited to polyhedral parts with polyhedral features. C                     
+      Cylindrical holes are recognised separately.                                
+      FEATURE DEFINITIONS                                                         
+      For the features to be recognised, they need to be precisely                
+      defined. Each instance of the feature must be identified,                   
+      and incorrect instances should not be recognised. The defi-                 
+      nition of features involves determining the minimal set of                  
+      necessary conditions that classify a feature uniquely.                      
+        Consider, for example, the different types of Slots                       
+      shown in Figure 2. The slots can be defined based on the                    
+      topological and geometric relationships of the faces that                   
+      comprise the slot. The difference between the definitions 0 0 0             
+      of the three slots is the value of the angle formed by the                  
+      faces with the base of the slot. The topological information                
+      is identical. A generic definition for the class of slots could             
+      be based on the following properties:                                       
+      • F1 is adjacent to F2                                                      
+      • F2 is adjacent to F3                                                      
+      • F1 forms a concave angle with F2    0        0                            
+                                                                    "             
+      • F3 forms a concave angle with F2                            ),,           
+      This approach of defining features based on the concept of                  
+                                          f                                       
+      generalized classification provides a framework for repre-                  
+      senting the features in an hierarchical manner. The specific Figure 4. AA G of feature instances
+       60                                                      computer-aided design

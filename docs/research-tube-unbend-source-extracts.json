@@ -1,0 +1,143 @@
+{
+  "scope": "Round tube, cuts wholly within straight segments or ends; public-source evidence cards",
+  "sources": [
+    {
+      "url": "https://www.tubeworkssoftware.com/",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "TubeWorks Pro can import files in step or igs formats. (TubeWorks for SOLIDWORKS will process many additional file formats).\nMEASUREMENT TOOLS\nWith a simpl",
+        "TubeWorks intelligently unbends tubes for laser cutting and automatically applies stretch compensation to the bend regions so the flattened tube is ready to cut. TubeWorks Add-In also unbends single bends and marks bend locations for alignment in post bending operations.\nVERTICAL CUT PREPARATION FOR LASER\nWit",
+        "TubeWorks normalizes your cuts, notches, and holes for laser cutting applications without a 6th axis (head tilt). TubeWorks can also regener"
+      ]
+    },
+    {
+      "url": "https://www.tubeworkssoftware.com/faq/",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "TubeWorks Pro is a stand-alone desktop application whereas TubeWorks for SOLIDWORKS is an add-in for SOLIDWORKS so you must have an active copy of SOLIDWORKS in addition to TubeWorks.\nThe CMM and Simulation modules are only available in TubeWorks Pro.\nThere ar",
+        "Supravision, STEP, IGS, or OBS file.\nAlternatively, you can generate a PDF report with LRA and XYZ values for manual entry into the machine.\nCan TubeW"
+      ]
+    },
+    {
+      "url": "https://www.blmgroup.com/software/artube",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "Bent tube analysis: the key element of the All-In-One function\nThe bending of a tube inevitably involves geometric distortions, but the All-In-One technology automatically adds the corrections in the working process, drastically reducing cycle times and consumptions from the very first part.\nWeld search\nArTube allows you to define the pos",
+        "Export the project to a 3D file\nAt any time, you can export your ArTube project to 3D files.\nAcademy:\nActivate your potential\nOur training programs in"
+      ]
+    },
+    {
+      "url": "https://www.scribd.com/document/835722590/ArTube-EN",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "If the imported object was a bent tube, it will be straightened when the part is\nregenerated (see \"BENT TUBE ANALYSIS\"). This operation does not\nnecessarily imply loss of information: by analysing the bent tube ArTube\ncalculates and autonomously defines the straight segments and the bent\nsegments (see \"Tube segments\") on the straightened tube and repositions\nthe laser jobs correctly on the straight segments. Only the cuts present on\nbent segments are eliminated.\nThe imported tube is not generated in the automatic whole part generation.\nThis means that th"
+      ]
+    },
+    {
+      "url": "https://almacam.com/software/3d-cam/almacam-tube/",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "Import of 3D parts and assemblies from Parasolid, STEP, IGES, SAT/ACIS formats, Catia V4/V5, PTC Creo/ProENGINEER, Inventor, Solid Edge, SOLIDWORKS, IFC, DSTV\nAutomatic recognition of pipe sections during CAD i",
+        "Possibility to\nunfold or unbend an imported CAD part\nAutomated cutting preparation\nAutomat"
+      ]
+    },
+    {
+      "url": "https://portal.fis.tum.de/de/publications/generating-parametric-models-of-tubes-from-laser-scans/",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "We present an automatic method for computing an accurate parametric model of a piecewise defined pipe surface, consisting of cylinder and torus segments, from an unorganized point set. Our main contributions are reconstruction of the spine curve of a pipe surface from surface samples, and approximation of the spine curve by G\n1\ncontinuous circular arcs and line segments. Our algorithm accurately outputs the parametric data required for bending machines to create the reconstructed tube.\nOriginalsprache\nEnglisch\nSeiten (von - bis)\n719-729\nSeitenumfang\n11\nF"
+      ],
+      "subsequent_local_fulltext_review": {
+        "checked_on": "2026-11-15",
+        "source_id": "SRC-002",
+        "report": "research-paper-review-tube-unbending.md",
+        "evidence_package": "surveys/tube-unbend-papers",
+        "scope": "Thematic text and page-image survey; no proof audit or experiment replication"
+      }
+    },
+    {
+      "url": "https://dev.opencascade.org/doc/overview/html/occt_user_guides__step.html",
+      "checked_on": "2026-11-15",
+      "method": "Direct public webpage retrieval; short extracts only",
+      "extracts": [
+        "The STEP interface reads STEP files produced in accordance with STEP Application Protocol 214 (Conformance Class 2 both CD and DIS versions of schema) and translates them to Open CASCADE Technology models. STEP Application Protocol 203 and some parts of AP242 are also supported.\nThe STEP interface also translates OCCT models to STEP files. STEP files that are produced by this interface conform to STEP AP 203 or AP 214 (Conformance Class 2, either CD or DIS version of the schema) depending on the user's option.\nBasic interface reads and writes geometrical, topological STEP data and assembly structures.\nThe interface is able to translate one entity, a group of entities or a"
+      ]
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1145/1330511.1330513",
+      "checked_on": "2026-11-15",
+      "method": "Crossref bibliographic metadata and publisher-deposited abstract",
+      "title": "Computation of rotation minimizing frames",
+      "authors": [
+        "Wenping Wang",
+        "Bert Juttler",
+        "Dayue Zheng",
+        "Yang Liu"
+      ],
+      "doi": "10.1145/1330511.1330513",
+      "year": 2008,
+      "subsequent_local_fulltext_review": {
+        "checked_on": "2026-11-15",
+        "source_id": "SRC-001",
+        "report": "research-paper-review-tube-unbending.md",
+        "evidence_package": "surveys/tube-unbend-papers",
+        "scope": "Thematic text and page-image survey; no proof audit or experiment replication"
+      }
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1016/0010-4485(88)90050-4",
+      "checked_on": "2026-11-15",
+      "method": "Crossref bibliographic metadata; full text not reviewed",
+      "title": "Graph-based heuristics for recognition of machined features from a 3D solid model",
+      "authors": [
+        "S. Joshi",
+        "T. C. Chang"
+      ],
+      "doi": "10.1016/0010-4485(88)90050-4",
+      "year": 1988,
+      "subsequent_local_fulltext_review": {
+        "checked_on": "2026-11-15",
+        "source_id": "SRC-003",
+        "report": "research-paper-review-tube-unbending.md",
+        "evidence_package": "surveys/tube-unbend-papers",
+        "scope": "Thematic text and page-image survey; no proof audit or experiment replication"
+      }
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1080/00029890.1975.11993807",
+      "checked_on": "2026-11-15",
+      "method": "Crossref bibliographic metadata; full text not reviewed",
+      "title": "There is More than One Way to Frame a Curve",
+      "authors": [
+        "Richard L. Bishop"
+      ],
+      "doi": "10.1080/00029890.1975.11993807",
+      "year": 1975
+    },
+    {
+      "url": "https://www.dpstoday.pl/tubeworks-by-3dcompound/",
+      "checked_on": "2026-11-15",
+      "publication_year": 2018,
+      "method": "Direct public webpage retrieval; bent/straight screenshots supplied by user",
+      "source_type": "DPS Software technical article",
+      "claims_verified": [
+        "Works with native SOLIDWORKS files and neutral STEP, IGES, Parasolid.",
+        "Creates straightened configurations for tube laser cutting.",
+        "Supports percentage-based shortening in straightened configuration."
+      ],
+      "visual_observation": "User-supplied bent/straight images show a side opening and an end cutout still present on the straightened example.",
+      "not_verified": [
+        "Whether the illustrated example originated as imported STEP.",
+        "AP203/AP214 straight solid export.",
+        "Exact dimensions and hidden through-wall cut geometry.",
+        "Internal algorithm or native feature history preservation."
+      ]
+    }
+  ]
+}

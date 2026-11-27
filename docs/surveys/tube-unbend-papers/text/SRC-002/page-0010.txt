@@ -1,0 +1,24 @@
+728 U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729
+r = 16 mm
+de
+r = 3 mm
+fg
+0
+median = 0.073 mm
+0.2 0.4 0.6 0.8 mm r = 4 mm
+h
+r = 4 mm
+r = 9 mm
+Fig. 9. (continued)
+Fig.9(g)and(h)visualizethedistancesoftheinputsamplesto
+thereconstructedsurface.Themeasurementisaccurateenough
+tomakethedeformationofthetubecausedbythebendingvis-
+ible. It is clearly recognizable that the most significant devia-
+tion of the samples from the model surface is caused by this
+deformation.
+Runningtimeofthealgorithmpipelineisclearlydominatedby
+thespinecurvereconstructionandtheleastsquaresminimization.
+Foratypicalscanofatubewith4mmpiperadiusand268mm
+length, consisting of 6005 samples, shown inFigs. 3and9(g),
+reconstructionofthespinecurvetookabout16sona2GHz
+PC,whileleast-squaresfittingtook34s.Allotherstepsofthe

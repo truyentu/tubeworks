@@ -1,0 +1,137 @@
+{
+  "status": "completed",
+  "query_id": "b37b8f8391bf",
+  "result": {
+    "answer": "### 1. Does OCCT Define a Unique Exact Material Domain for a Toleranced B-Rep Face with Non-Closing pcurves?\n\n**Direct Answer:** **NO.** [1-3]\n\n#### Explicit Statements from Primary Sources:\n*   **Topological Incompleteness on Open Boundaries:**\n    *   *modata.pdf* (Section 5.2.3, p. 28) and *opencascade 7.2 manual.pdf* (p. 83) state regarding the topological classification enumeration:\n        > *\"The UNKNOWN term has been introduced because this enumeration is often used to express the result of a calculation, which can fail. This term can be used when it is impossible to know if a point is inside or outside, which is the case with an open wire or face.\"* [1, 4]\n    *   *modata.pdf* (Section 5.3.1, p. 24) notes that a `TopoDS_Wire` *\"can be an open or closed contour depending on whether the edges are linked or not.\"* [2, 5]\n*   **Procedural Tolerance Gaps & Undefined Trajectories:**\n    *   *opencascade 7.2 manual.pdf* (Section *Using tolerances of vertices to fix gaps*, p. 194) examines the exact case of edges with endpoint gaps whose vertex tolerances envelope the gap, and concludes:\n        > *\"The values of tolerances Tol(V1) and Tol(V2) are big enough to fix the gaps between the ends of the edges, but the vertices V1 and V2 do not contain any information about the trajectories connecting the corresponding ends of the edges. Thus, the trajectories are undefined.\"* [3]\n*   **Point-in-Face Classification Behavior:**\n    *   OCCT point-in-face classifiers (`BRepClass_FaceClassifier`, `IntTools_Tools::ClassifyPointByFace`) do not define a point set via global winding integration [6]. They fire 2D rays in the UV parameter space across the stored pcurves [7].\n    *   If a test ray passes through a gap \\\\(\\|p_{\\text{end}} - p_{\\text{start}}\\| > 0\\\\) between pcurves, the classifier either returns `TopAbs_UNKNOWN` or returns an arbitrary `TopAbs_IN`/`TopAbs_OUT` parity depending on the ray direction [1, 7].\n\n**Conclusion:** OCCT does not define a unique, exact material domain point-set for a face with open pcurves [1, 3]. It defines an empirical, ray-direction-dependent procedural check whose material classification is mathematically ill-posed within the tolerance gap [3, 7].\n\n---\n\n### 2. Is There Any Cited Theorem Bounding the Hausdorff Distance by Edge/Vertex Tolerances?\n\n**Direct Answer:** **NO.** \n\n**Absence in Sources:**\n*   **Freire (*WINDING NUMBER AND APPLICATIONS*):**\n    *   Establishes winding numbers \\\\(n(c) = \\frac{1}{2\\pi}\\int_c \\omega_0 \\in \\mathbb{Z}\\\\) strictly for continuous, **closed** curves (\\\\(c(0) = c(2\\pi)\\\\)) [8, 9].\n    *   Proves homotopy invariance \\\\(n(c_0) = n(c_1)\\\\) when the homotopy avoids the reference point [9].\n    *   **Does not contain** any theorem on toleranced gaps, metric Hausdorff distance bounds, or B-rep data structures [8, 9].\n*   **OCCT Documentation (*opencascade 7.2 manual.pdf*, *modata.pdf*, *Geometry.pdf*):**\n    *   Tolerances (`Precision::Confusion() = 1.0e-7`, `BRep_Tool::Tolerance`) are documented strictly as **numerical thresholds and healing search radii**, not error bounds [10-12].\n    *   *opencascade 7.2 manual.pdf* (Section *Shape Healing / ShapeFix_Edge*, p. 221, 250) demonstrates that when a pcurve deviates from a 3D curve or an endpoint does not match, OCCT's healing algorithms simply **increase the tolerance** (`sfe.FixSameParameter()`) to envelope the deviation [13, 14].\n    *   Nowhere in the 29 sources is there a theorem proving:\n        \\\\[d_H(\\text{ClassifierMaterial}, \\text{ClosedWindingReference}) \\le C \\cdot \\max(\\text{Tol}(V), \\text{Tol}(E))\\\\]\n\n---\n\n### 3. Comparison: Sourced Facts vs. Project Deductions\n\n| Category | Primary Sourced Facts | Project Mathematical Deductions |\n| :--- | :--- | :--- |\n| **B-Rep Wire Semantics** | A wire is a sequence of edges whose pcurves may fail to meet in UV space (*modata.pdf*, p. 24) [5]. Open wires cause `TopAbs_UNKNOWN` states (*modata.pdf*, p. 28) [1]. | Constructing explicit straight/virtual connectors across stored pcurve endpoints produces an exact, closed 1-cycle \\\\(C\\\\) in \\\\(\\mathbb{Q}^2\\\\). |\n| **Material Point-Set Definition** | OCCT assigns orientation (`TopAbs_FORWARD`, `REVERSED`) to denote the left/right material side (*modata.pdf*, p. 26; *opencascade 7.2 manual.pdf*, p. 149) [15, 16]. | Defining material as \\\\(\\overline{\\{x \\notin \\text{trace}(C) \\mid n(C, x) \\neq 0\\}}\\\\), where \\\\(n\\\\) is the winding number from Freire [9]. |\n| **Tolerance Function** | Vertex/edge tolerance is a 3D sphere/pipe used to absorb gaps and intersection errors without specifying connecting trajectories (*opencascade 7.2 manual.pdf*, pp. 175, 194) [3, 17]. | Assuming or attempting to prove that the difference between the classifier's ray-cast material and the closed winding reference is bounded by \\\\(\\mathcal{O}(\\text{Tol})\\\\). |\n| **Homotopy Invariance** | Winding numbers are invariant under homotopies that avoid the test point (Freire, Properties 1 & 2) [9, 18]. | Deducing that the symmetric difference \\\\(\\Omega_0 \\Delta \\Omega_1\\\\) of two closed loops is covered by the homotopy trace \\\\(\\text{image}(H)\\\\) or vertical slab cells \\\\(K\\\\). |\n\n---\n\n### 4. Technical Decision: Can Native-Reference Cost Safely Be Set to Finite or Zero?\n\n**Decision: NO.** \n\nSetting the native-reference cost (the distance between native B-rep classifier material and the virtual closed-cycle reference) to **zero or a small finite constant without repairing geometry or changing the input contract is mathematically unsafe and unprovable under the sources** [1, 3].\n\n#### Why Setting Cost = 0 Fails:\n1.  **Arbitrary Classifier Parity at Gaps:** Because native pcurve endpoints do not meet, there is an open metric interval \\\\(\\Delta u > 0\\\\) [3, 19]. Rays fired by OCCT classifiers through this gap will miss the boundary, causing macroscopic areas behind the gap to toggle between `IN` and `OUT` [1, 7]. The virtual reference (which has an explicit connector) will evaluate to a definitive nonzero winding number across those same areas.\n2.  **Topological Inversion on Thin Features:** If the gap \\\\(\\epsilon_{\\text{gap}}\\\\) is adjacent to a narrow wall, notch corner, or hole boundary where feature clearance is on the order of the vertex tolerance, the absence of a defined trajectory in OCCT [3] allows the classifier to invert the interior/exterior classification of the entire feature.\n3.  **No Native Recognition of Virtual Connectors:** OCCT's kernel operates on raw `TopoDS_Wire` entities [5]. It has no mechanism to accept or query the virtual connectors added during external rational analysis.\n\n#### Safe Engineering Architecture:\nIf the input contract cannot be modified and geometry cannot be healed in the input file:\n*   **Acknowledge Non-Zero Native Divergence:** The native B-rep does not have a mathematically closed material domain [1, 3]. The verified unbent geometry is certified **strictly with respect to the virtual closed-cycle reference**, not the raw, toleranced native classifier.\n*   **Explicit Contract Requirement:** Formally state in the tool contract that downstream verification guarantees exactness against the *virtual closed cycle derived from STEP carrier data*, and that the native OCCT classifier contains unquantifiable semantic ambiguities of order \\\\(\\text{Tol}(V)\\\\) on unhealed open boundary chains [3].",
+    "question": "Using the indexed OCCT modeling-data and winding-number sources only: does OCCT define a unique exact material domain for a toleranced BREP face whose stored pcurves do not close exactly? Is there any cited theorem bounding Hausdorff distance between its classifier material and explicit endpoint-connected nonzero-winding reference by edge/vertex tolerances? Distinguish source statements from deductions. We must decide if native-reference cost can safely be set to finite/zero without repairing geometry or changing the input contract.",
+    "conversation_id": "10dc5f93-70e6-43b2-bb61-03156fe9ae0a",
+    "sources_used": [
+      "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "92f26c71-38b9-4728-96f8-421d494fae69",
+      "9f1513ed-f22f-46e6-b88a-e57e4bd6d1be",
+      "6ec08f6d-bd01-4eb5-8c5c-e21fba3c9229",
+      "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "0d7d0dff-8ca8-4222-890e-683ca1cb74ef",
+      "17af93fb-c82f-4e50-a93c-0d1d498231ef"
+    ],
+    "citations": {
+      "1": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "2": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "3": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "4": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "5": "9f1513ed-f22f-46e6-b88a-e57e4bd6d1be",
+      "6": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "7": "6ec08f6d-bd01-4eb5-8c5c-e21fba3c9229",
+      "8": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "9": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "10": "0d7d0dff-8ca8-4222-890e-683ca1cb74ef",
+      "11": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "12": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "13": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "14": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "15": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "16": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "17": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "18": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "19": "17af93fb-c82f-4e50-a93c-0d1d498231ef"
+    },
+    "references": [
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 1,
+        "cited_text": "ON  The point is on the boundary (within tolerance). UNKNOWN The state of the point is indeterminate. The UNKNOWN term has been introduced because this enumeration is often used to express the result of a calculation, which can fail. This term can be used when it is impossible to know if a point is inside or outside, which is the case with an open wire or face. Figure 7. The four states  The State enumeration can also be used to specify the various parts of an object. The following figure shows the parts of an edge intersecting a face."
+      },
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 2,
+        "cited_text": "Figure 8. State specifies the parts of an edge intersecting a face 5. Topology       29 5. Topology       30 5. 3 Manipulating shapes and subshapes The TopoDS package describes the topological data structure with the following characteristics: reference to an abstract shape with neither orientation nor location. Access to the data structure through the tool classes. 5. 3. 1 The TopoDS_Shape class As stated above, OCCT Topology describes data structures of objects in parametric space. These descriptions use localization in and restriction of parts of this space. The types of shapes, which can be described in these terms, are the vertex, the face and the shape. The vertex is defined in terms of localization in parametric space, and the face and shape, in terms of restriction of this space.   OCCT topological descriptions also allow the simple shapes defined in these terms to be combined into sets. For example, a set of edges forms a wire; a set of faces forms a shell, and a set of solids forms a composite solid (CompSolid in Open CASCADE Technology). You can also combine shapes of either sort into compounds. Finally, you can give a shape an orientation and a location.   Listing shapes in order of complexity from vertex to composite solid leads us to the notion of the data structure as knowledge of how to break a shape down into a set of simpler shapes. This is in fact, the purpose of the TopoDS package. The model of a shape is a shareable data structure because it can be used by other shapes. (An edge can be used by more than one face of a solid). A shareable data structure is handled by reference. When a simple reference is insufficient, two pieces of information are added - an orientation and a local coordinate reference."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 3,
+        "cited_text": "The\tvalues\tof\ttolerances\tTol(V1)\tand\tTol(V2)\tare\tbig\tenough\tto\tfix\tthe gaps\tbetween\tthe\tends\tof\tthe\tedges,\tbut\tthe\tvertices\tV1\tand\tV2\tdo\tnot contain\tany\tinformation\tabout\tthe\ttrajectories\tconnecting\tthe corresponding\tends\tof\tthe\tedges.\tThus,\tthe\ttrajectories\tare\tundefined. This\twill\tcause\tfailure\tof\tsome\tsub-algorithms\tof\tBP.\tFor\texample,\tthe sub-algorithms\tfor\tbuilding\tfaces\tfrom\ta\tset\tof\tedges\tuse\tthe\tinformation about\tall\tedges\tconnected\tin\ta\tvertex.\tThe\tsituation\twhen\ta\tvertex\thas several\tpairs\tof\tedges\tsuch\tas\tabove\twill\tnot\tbe\tsolved\tin\ta\tright\tway."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 4,
+        "cited_text": "Orientation Association FORWARD Entering REVERSED Exiting INTERNAL Touching\tfrom\tinside EXTERNAL Touching\tfrom\toutside Four\torientations\tof\tintersection\tvertices Along\twith\tthe\tOrientation\tenumeration\tthe\tTopAbs\tpackage\tdefines\tfour methods: State The\tTopAbs_State\tenumeration\tdescribed\tthe\tposition\tof\ta\tvertex\tor\ta set\tof\tvertices\twith\trespect\tto\ta\tregion.\tThere\tare\tfour\tterms: Position Description IN The\tpoint\tis\tinterior. OUT The\tpoint\tis\texterior. ON The\tpoint\tis\ton\tthe\tboundary(within\ttolerance). UNKNOWN The\tstate\tof\tthe\tpoint\tis\tindeterminate."
+      },
+      {
+        "source_id": "9f1513ed-f22f-46e6-b88a-e57e4bd6d1be",
+        "citation_number": 5,
+        "cited_text": "Topological types TopAbs contains the TopAbs_ShapeEnum enumeration, which lists the different topological types: COMPOUND – a group of any type of topological objects. COMPSOLID – a composite solid is a set of solids connected by their faces. It expands the notions of WIRE and SHELL to solids. SOLID – a part of space limited by shells. It is three dimensional. SHELL – a set of faces connected by their edges. A shell can be open or closed. FACE – in 2D it is a part of a plane; in 3D it is a part of a surface. Its geometry is constrained (trimmed) by contours. It is two dimensional. WIRE – a set of edges connected by their vertices. It can be an open or closed contour depending on whether the edges are linked or not. EDGE – a topological element corresponding to a restrained curve. An edge is generally limited by vertices. It has one dimension. VERTEX – a topological element corresponding to a point. It has zero dimension. SHAPE – a generic term covering all of the above."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 6,
+        "cited_text": "Wireframe\tmodel Two\tfaces\t(red\tface\thas\ta\thole) Classification\tof\tthe\tshapes The\tfollowing\tmethods\tallow\tclassifying\tthe\tdifferent\tshapes\trelatively other\tshapes: The\tvariety\tof\tthe\tBOPTools_AlgoTools::ComputState\tmethods classify\tthe\tvertex/edge/face\trelatively\tsolid; BOPTools_AlgoTools::IsHole\tclassifies\twire\trelatively\tface; IntTools_Tools::ClassifyPointByFace\tclassifies\tpoint\trelatively\tface. Orientation\tof\tthe\tshapes\tin\tthe\tcontainer The\tfollowing\tmethods\tallow\treorienting\tshapes\tin\tthe\tcontainers:"
+      },
+      {
+        "source_id": "6ec08f6d-bd01-4eb5-8c5c-e21fba3c9229",
+        "citation_number": 7,
+        "cited_text": "inside = not inside; } } return inside; } A slight variation on the code is to compute x-P.x, combine the terms into a single fraction, and compare to zero: dx = ((P.y - U0.y) * (U1.x - U0.x) - (P.x - U0.x) * (U1.y - U0.y)) /(U1.y - U0.y); if (dx > 0) inside = not inside; The numerator could be expanded to P.y * (U1.x - U0.x) -P.x * (U1.y - U0.y) + (U0.x * U1.y - U1.x * U0.y), but this requires 4 multiplications and 5 additions. The previous numerator requires only 2 multiplications and 5 additions. More important is that the floating-point division is an expensive operation. The division can be avoided by using"
+      },
+      {
+        "source_id": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+        "citation_number": 8,
+        "cited_text": "WINDING NUMBER AND APPLICATIONS We denote by S 1 ⊂ R2 the unit circle in the plane (or in the complex\nplane C). Let c : [ 0, 2π] → S 1 be a continuous closed curve in the unit circle, c( 0) = c( 2π) (the parametrizing interval chosen is not important.) We want\nto measure the “net number of turns around the origin” made by c as t varies in [0, 2π]. The angle function. Let c(t) = (a(t),b(t)) be a smooth parametrized curve in the plane, t ∈\nI, 0 ∈ I, with values in the unit circle: a 2 + b 2 ≡ 1. Let ϕ ∈ [ 0, 2π) be such"
+      },
+      {
+        "source_id": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+        "citation_number": 9,
+        "cited_text": "1 n(c) = ω0. 2π c Hint. Use the definition of line integral and the fact c(t) = (r(t) cos ϕ(t),r(t) sin ϕ(t)) and the corresponding expression for c ′ (t). Properties of the winding number. Recall two closed plane curves c0,c1 not meeting the origin (parametrized over [0, 2π]) are said to befreely homotopic if there exists a continuous map H : [ 0, 1] × [0, 2π] → R2 \\ {0} so that: For each fixed s ∈ [ 0, 1] : H(s, 0) = H(s, 2π); F ( 0, t) = c0( t),F ( 1, t) = c1( t). Thus the closed curves cs(t) = F (s,t) deform c0 to c1, without hitting the origin. If c ,c are freely homotopic closed curves in R2 \\ {0}, then n(c ) ="
+      },
+      {
+        "source_id": "0d7d0dff-8ca8-4222-890e-683ca1cb74ef",
+        "citation_number": 10
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 11,
+        "cited_text": "Precision::Confusion This\tmethod\tis\tused\tto\ttest\t3D\tdistances.\tThe\tcurrent\tvalue\tis\t1.e-7,\tin other\twords,\t1/10\tmicron\tif\tthe\tunit\tused\tis\tthe\tmillimeter. It\tcan\tbe\tused\tto\tcheck\tconfusion\tof\ttwo\tpoints\t(Pnt\tfrom\tgp)\tas\tfollows: P1.IsEqual(P2,Precision::Confusion()) It\tis\talso\tpossible\tto\tfind\ta\tvector\tof\tnull\tlength\t(Vec\tfrom\tgp)\t: V.Magnitude()\t<\tPrecision::Confusion() Precision::Intersection This\tis\treasonable\tprecision\tto\tpass\tto\tan\tIntersection\tprocess\tas\ta\tlimit of\trefinement\tof\tIntersection\tPoints.\tIntersection\tis\thigh\tenough\tfor\tthe process\tto\tconverge\tquickly.\tIntersection\tis\tlower\tthan\tConfusion\tso\tthat you\tstill\tget\ta\tpoint\ton\tthe\tintersected\tgeometries.\tThe\tcurrent\tvalue\tis Confusion()\t/\t100."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 12,
+        "cited_text": "sfs->SetMaxTolerance\t(\tmaxTol\t); sfs->SetMinTolerance\t(\tmintol\t); where: Prec\t–\tbasic\tprecision. maxTol\t–\tmaximum\tallowed\ttolerance.\tAll\tproblems\twill\tbe detected\tfor\tcases\twhen\ta\tdimension\tof\tinvalidity\tis\tlarger\tthan the\tbasic\tprecision\tor\ta\ttolerance\tof\tsub-shape\ton\tthat\tproblem is\tdetected.\tThe\tmaximum\ttolerance\tvalue\tlimits\tthe\tincreasing tolerance\tfor\tfixing\ta\tproblem\tsuch\tas\tfix\tof\tnot\tconnected\tand self-intersected\twires.\tIf\ta\tvalue\tlarger\tthan\tthe\tmaximum allowed\ttolerance\tis\tnecessary\tfor\tcorrecting\ta\tdetected problem\tthe\tproblem\tcan\tnot\tbe\tfixed.\tThe\tmaximal\ttolerance\tis not\ttaking\tinto\taccount\tduring\tcomputation\tof\ttolerance\tof\tedges in\tShapeFix_SameParameter()\tmethod\tand ShapeFix_Edge::FixVertexTolerance()\tmethod.\tSee\tRepairing tool\tfor\tedges\tfor\tdetails. minTol\t–\tminimal\tallowed\ttolerance.\tIt\tdefines\tthe\tminimal allowed\tlength\tof\tedges.\tDetected\tedges\thaving\tlength\tless than\tthe\tspecified\tminimal\ttolerance\twill\tbe\tremoved\tif ModifyTopologyMode\tin\tRepairing\ttool\tfor\twires\tis\tset\tto\ttrue. See\tRepairing\ttool\tfor\twires\tfor\tdetails."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 13,
+        "cited_text": "cout<<“Maximum\tdeviation\t“<<maxdev<<\t“,\ttolerance\t“ <<BRep_Tool::Tolerance(edge)<<endl; sfe.FixSameParameter(); cout<<“New\ttolerance\t“<<BRep_Tool::Tolerance(edge) <<endl; } Resulting\tshape As\tthe\tresult,\tthe\tedge\ttolerance\thas\tbeen\tincreased. Repairing\ttool\tfor\tthe\twireframe\tof\ta\tshape Class\tShapeFix_Wireframe\tprovides\tmethods\tfor\tgeometrical\tfixing\tof gaps\tand\tmerging\tsmall\tedges\tin\ta\tshape.\tThis\tclass\tperforms\tthe following\toperations: fills\tgaps\tin\tthe\t2D\tand\t3D\twireframe\tof\ta\tshape. merges\tand\tremoves\tsmall\tedges."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 14,
+        "cited_text": "For\teach\tedge\tcoded\tas\tsame\tparameter,\tdeviation\tof\tcurve representation\tis\tcomputed\tand\tif\tthe\tedge\ttolerance\tis\tless\tthan that\tdeviation,\tthe\ttolerance\tis\tincreased\tso\tthat\tit\tsatisfies\tthe deviation.\tNo\tgeometry\tmodification,\tonly\tan\tincrease\tof\ttolerance\tis possible. For\teach\tedge\tcoded\tas\tnot\tsame\tparameter\tthe\tdeviation\tis computed\tas\tin\tthe\tfirst\tcase.\tThen\tan\tattempt\tis\tmade\tto\tachieve the\tedge\tequality\tto\tsame\tparameter\tby\tmeans\tof\tmodification\tof\t2d curves.\tIf\tthe\tdeviation\tof\tthis\tmodified\tedge\tis\tless\tthan\tthe\toriginal deviation\tthen\tthis\tedge\tis\treturned,\totherwise\tthe\toriginal\tedge\t(with non-modified\t2d\tcurves)\tis\treturned\twith\tan\tincreased\t(if\tnecessary) tolerance.\tComputation\tis\tdone\tby\tcall\tto\tthe\tstandard\talgorithm BRepLib::SameParameter."
+      },
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 15,
+        "cited_text": "Complement Reverses the interior/exterior status of each side. To take the complement of an object means to carry out this operation on its boundary. Forward and Reversed are exchanged. Interior and Exterior are exchanged. Print The name of the orientation is sent to an output stream. 5. 2. 3 State 5. Topology       28 The TopAbs_State enumeration described the position of a vertex or a set of vertices with respect to a region. There are four terms: IN  The point is interior. OUT  The point is exterior."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 16,
+        "cited_text": "This\tdiagram\tclearly\tshows\tthat\tthere\tare\t8\tpossible\tsolutions. In\torder\tto\tlimit\tthe\tnumber\tof\tsolutions,\twe\tcan\ttry\tto\texpress\tthe\trelative position\tof\tthe\trequired\tsolution\tin\trelation\tto\tthe\tcircles\tto\twhich\tit\tis tangential.\tFor\texample,\tif\twe\tspecify\tthat\tthe\tsolution\tis\tinside\tthe\tcircle C1\tand\toutside\tthe\tcircle\tC2,\tonly\ttwo\tsolutions\treferenced\t3\tand\t4\ton the\tdiagram\trespond\tto\tthe\tproblem\tposed. These\tdefinitions\tare\tvery\teasy\tto\tinterpret\ton\ta\tcircle,\twhere\tit\tis\teasy\tto identify\tthe\tinterior\tand\texterior\tsides.\tIn\tfact,\tfor\tany\tkind\tof\tcurve\tthe interior\tis\tdefined\tas\tthe\tleft-hand\tside\tof\tthe\tcurve\tin\trelation\tto\tits orientation."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 17,
+        "cited_text": "Tol(Vi)\tTol(Vj) Vj\t Vi T\ts D Tol(Vn) Vn\t Pn Vertex/vertex\tinterference The\tresult\tis\ta\tnew\tvertex\tVn\twith\t3D\tpoint\tPn\tand\ttolerance\tvalue Tol(Vn). The\tcoordinates\tof\tPn\tand\tthe\tvalue\tTol(Vn)\tare\tcomputed\tas\tthe\tcenter and\tthe\tradius\tof\tthe\tsphere\tenclosing\tthe\ttolerance\tspheres\tof\tthe source\tvertices\t(V1,\tV2). Vertex/Edge\tinterference For\ta\tvertex\tVi\tand\tan\tedge\tEj,\tthe\tdistance\tD\tbetween\t3D\tpoint\tof\tthe vertex\tand\tits\tprojection\ton\tthe\t3D\tcurve\tof\tedge\tEj\tis\tless\tor\tequal\tthan sum\tof\ttolerances\tof\tvertex\tTol(Vi)\tand\tedge\tTol(Ej)."
+      },
+      {
+        "source_id": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+        "citation_number": 18,
+        "cited_text": "ϕ(s, 2π)− ϕ(s, 0) = (1− s)2πn( c0)+ s2πn( c1) = 2πn, since n( c0) = n( c1) := n. Thus the curves cs(t) = H(s,t) on the unit circle are closed (with same\nwinding number n), and deform c0 to c1. 2 For the general case, just note that a closed curve c(t) on the plane minus\nthe origin and its normalization cˆ( t) = c(t) , with values in the unit circle, |c(t)| are freely homotopic via a line segment homotopy avoiding the origin (and\nby definition c, cˆ have the same winding number). Some applications of the winding number."
+      },
+      {
+        "source_id": "17af93fb-c82f-4e50-a93c-0d1d498231ef",
+        "citation_number": 19,
+        "cited_text": "B-Reps The output B-Rep encodes both geometry (parametric curves and surfaces, often NURBS) ( Piegl and Tiller, 1997 ) and topology (how faces, edges, and vertices are connected) ( Requicha, 1980 ; Mäntylä, 1988 ) . A key detail is that B-Reps faces are rarely entire parametric surfaces: instead, each face is a trimmed patch , i.e., a parametric surface restricted to a bounded subset of its ( u , v ) (u,v) domain by one or more trimming curves (loops) defined in parameter space. Geometry and Topology Inconsistencies Crucially, by construction, the geometry and topology of a B-Rep are not exactly consistent except in trivial cases. Many kernel operations require computing surface–surface intersections and projecting curves between 3D space and multiple parameter domains; the exact intersection curves can have extremely high algebraic complexity even for low-degree surfaces ( Katz and Sederberg, 1988a ) . Practical kernels, therefore, rely on approximation, subdivision, and tolerances. As a result, the same “logical” entity (e.g., a shared edge) may have multiple representations, a 3D curve plus separate trimming curves on each adjacent face, that cannot be made to coincide everywhere, leading to small gaps, overlaps, or mismatched endpoints Figure 3 ."
+      }
+    ]
+  },
+  "error": null,
+  "error_details": null
+}

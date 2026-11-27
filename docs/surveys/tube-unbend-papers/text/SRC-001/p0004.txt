@@ -1,0 +1,101 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:4 •  W.Wangetal.                                                        
+                                                                                    
+          method[Bloomenthal1990]andtheprojectionmethod[Klok1986]. inthecomputedRMF,becausethespinecurvewillbetreatedasa
+          Theaccuracyofthedoublereflectionmethodmatchesthatofusing straightlineandalltheframesU willbesettobeidenticaltothe
+                                                               i                    
+          thestandard4-thorderRunge-Kuttamethodtointegratethedefining initialframeU .Weremarkthatthisnumericalproblemfornearly
+                                                     0                              
+          differentialequationofRMF,butismuchsimplerandfasterthan collineardatadoesnotexistwiththedoublereflectionmethodwe
+          thelatter.                          aregoingtopropose.                    
+           In the following we shall first review related works in                  
+          Section 2 and present necessary preliminaries in 3. The double            
+                                              2.2 MethodsBasedonSpineCurveApproximation
+          reflectionmethodispresentedandanalyzedinSection4.Thenwe                   
+          presentexperimentalverificationsinSection5,discussextensionsin Ifaspinecurveisfirstapproximatedbysomesimplecurveswhose
+          Section6,andconcludethepaperinSection7. RMFcanbecomputedexactlyormoreaccurately,thentheRMF
+           ReadersinterestedonlyinimplementationmayskiptoSection4.1 ofthissimpleapproximatingcurvecanbetakenasanapproxima-
+          forasimpledescriptionofthedoublereflectionmethod;thepseudo tiontotheRMFoftheoriginalspinecurve.Anintuitiveargument
+          codeisgiveninTableIinSection4.      forthisapproachisthatiftwospinecurvesareclosetoeachother,
+                                              thentheirRMFsshouldalsobe.Thistypeofintuitionlacksrigor-
+                                              ousjustificationandcouldbeerroneousformovingframesdefined
+          2. RELATEDWORK                      bydifferentialproperties;recallthattheFrenetframesoftwospine
+                                              curvesclosetoeachothercanberadicallydifferent.However,for
+          2.1 DiscreteApproximation                                                 
+                                              RMFitisprovedbyPostonetal.[1995]thattheRMFofaspine
+          IndiscreteapproximationanRMFisapproximatedbyasequence curvex˜(u)approachestheRMFofanotherspinex(u)ifandonly
+          oforthogonalframeslocatedatsampledpointsx onthespinecurve iftheunittangentvector˜t(u)ofx˜(u)approachestheunittangent
+                                 i                                                  
+          x(u).Theprojectionmethod,asoriginallyproposedinKlok[1986], vectort(u)ofx(u).
+          computes an approximate RMF for modeling a sweep surface. Discreteapproximationmethods,suchastheprojectionmethod
+          Suppose that the the sampled points x and the unit tangent vec- or the rotation method, can be regarded as the simplest methods
+                             i                                                      
+          torst ofx(u)atthesampledpointsx areprovidedasinput.For basedonspinecurveapproximation,usingapolygontoapproximate
+             i               i                                                      
+          RMFcomputation,theprojectionmethodprojects,alongthedirec- the spine curve. A G1 spline curve composed of circular arcs is
+          tionx −x ,aninitialreferencevectorr inthenormalplaneof usedtoapproximateaninputspinecurveinWangandJoe[1997]
+             1  0              0                                                    
+          thespinecurveatx tothenextreferencevectorr onthenormal tocomputeanapproximateRMFformodelingsweepsurfacesin
+                    0              1                                                
+          planeatx .Thenthisstepisrepeatedtogenerateonthesubsequent NURBSform.ThespinecurveisapproximatedbyPHcurvesusing
+               1                                                                    
+          normalplanesasequenceofreferencevectorsr,which,together HermiteinterpolationbyJu¨ttlerandMa¨urer[1999]forgenerating
+                                  i                                                 
+          withthetangentvectorst,defineasequenceoforthonormalframes sweepsurfacesinrationalrepresentation.Exactdescriptionofthe
+                      i                                                             
+          thatapproximatesanexactRMF.Theprojectionmethodisempir- RMF of a PH curve and its rational approximation are provided
+          icallydemonstratedtohavethesecondorderofapproximationer- by Ju¨ttler [1999], Farouki [2002], Farouki and Han [2003], and
+          ror[ChungandWang1996].Notethattheaboveprojectionbetween Choietal.[2004].Acloselyrelatedtechniqueistoapproximatethe
+          normalplanesisnotlengthpreserving.Thereforethereferencevec- rotationminimizingmotions(RMM)byaffinemotions[Pottmann
+          torsr needtobenormalizedtoyieldunitvectors. andWagner1998]andrationalmotionsfromthepointofviewof
+             i                                                                      
+           Anotherpopulardiscreteapproximationmethodistherotation sphericalkinematics[Ju¨ttler1998].
+          method[Bloomenthal1990;SiltanenandWoodward1992;Poston                     
+          etal.1995].Therotationmethodalsoneedsasinputthesampled                    
+                                              2.3 NumericalIntegration              
+          pointsx onthespinecurveandtheunittangentvectorst ofthe                    
+              i                        i                                            
+          spinecurveatx.Considerthefirsttwosampledpointsx andx . Since the RMF is defined by a vector-valued ODE of the type
+                  i                   0   1                                         
+          GiventheinitialframeU atx ,supposethatweneedtocompute y(cid:2) = f(x,y) [Bishop 1975; Shani and Ballard 1984; Klok 1986;
+                      0  0                                                          
+          thenextframeU atx fromtheboundarydata(x ,t ;x ,t ).To Pottmann and Wagner 1998], naturally one may consider com-
+                  1  1             0 0 1 1                                          
+          minimize the rotation about the tangent of the spine curve, this puting the RMF using a numerical method to directly solve this
+          method rotates U into U about an axis vector b perpendicular ODE.Supposethattheclassicalfourth-orderRunge-Kuttamethod
+                   0   1           0                                                
+          tot andt ,thatis,b = t ×t ;therotationangleθ issuchthat isused.ThentheRMFthuscomputedhasthefourth-orderglobal
+            0  1     0 0  1                                                         
+          theframevectort ofU isbroughtintoalignmentwiththeframe approximationerror,whichisthesameasthatofthedoublereflec-
+                   0  0                                                             
+          vectort ofU ,i.e.,θ =arccos(t ·t ).Here,forframecomputation, tion method that we are going to propose. However, this general
+              1 1         0 1                                                       
+          weignorethetranslationaldifferencebetweentheoriginsofU and approachtosolvingtheODEdoesnottakeintoaccountthespecial
+                                        0                                           
+          U .Therotationmethodhasthesecondorderglobalapproximation geometricpropertyoftheproblemofRMFcomputationandthere-
+           1                                                                        
+          error[Postonetal.1995].             forehasseveredrawbacks.               
+           Amajorproblemwiththerotationmethodisitslackofrobust- Firstly,theRunge-Kuttamethodrequiresthespinecurvex(u)to
+          ness for nearly collinear data. When the two consecutive tangent beC2,sincetherighthandsidefoftheODEisafunctionofthe
+          vectorst andt arecollinear,therotationaxisbecomesundefined, second derivative of x(u) (cf. Equation. (6) in Section 3). This
+              0  1                                                                  
+          sinceb =t ×t =0;but,sincenorotationisneededinthiscase, requirement is unnecessarily restrictive, since the RMF is con-
+             0  0 1                                                                 
+          wejustneedtosetU := U .However,numericalproblemswill tinuously defined for anyC1 spine curve. Secondly, deriving and
+                     1  0                                                           
+          beexperiencedwhent andt approacheachother,thatis,becom- evaluatingthesecondderivativeofx(u)canbetediousandcostly,
+                     0  1                                                           
+          ingcloserandclosertobeingcollinear;thishappens,forexample, renderingthemethodinefficient.IntheRMFcomputationproblem
+          whenthespinecurveisdenselysampledforhighaccuracyRMF underconsideration,onlythesampledpointsx andthetangentvec-
+                                                                     i              
+          computation. In this case some threshold value has to be used to torst areavailableasinput.Butbothfirstandsecondderivativesof
+                                                 i                                  
+          avoid the degeneracy of the rotation vector b by treating nearly thespinex(u)arerequiredbytheRunge-Kuttamethod.Thismis-
+                                 0                                                  
+          collineardataascollineardata.Butifaspinecurveissodensely matchbetweentheinputdataoftheRMFcomputationproblemand
+          sampledthatallconsecutivedatasegmentsaredeemedascollinear thedataitrequiresmakestheRunge-Kuttamethodnotwellsuited
+          due to thresholding, then there will be a large accumulated error forRMFcomputation.
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

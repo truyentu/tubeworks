@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-11-15T11:57:06.809820+00:00",
+  "scope": "Evidence and internal consistency only. No CAD kernel validation, ISO certification or unbend/export verification.",
+  "checks": {
+    "3dtube_ori.STEP_source_unchanged": true,
+    "3dtube_ori.STEP_references_resolve": true,
+    "3dtube_ori.STEP_edge_two_incidents": true,
+    "3dtube_ori.STEP_loops_close_by_vertex_id": true,
+    "3dtube_ori.STEP_one_face_component": true,
+    "3dtube_cut.STEP_source_unchanged": true,
+    "3dtube_cut.STEP_references_resolve": true,
+    "3dtube_cut.STEP_edge_two_incidents": true,
+    "3dtube_cut.STEP_loops_close_by_vertex_id": true,
+    "3dtube_cut.STEP_one_face_component": true,
+    "four_lines_three_arcs": true,
+    "station_sum_consistent": true,
+    "chain_position_continuous": true,
+    "arc_tangency_both_ends": true,
+    "twelve_matching_torus_faces": true,
+    "all_noncarrier_patches_attach_one_straight": true,
+    "sampled_edges_match_vertex_endpoints": true,
+    "all_local_report_links_resolve": true
+  },
+  "artifacts": [
+    {
+      "path": "docs\\sample-step-inspection\\carrier-analysis.json",
+      "bytes": 44097,
+      "sha256": "0f4d3ad7ab8f1548da228a4627bf82d0c4cb85744d9b7556f063a59ac334a154"
+    },
+    {
+      "path": "docs\\sample-step-inspection\\carrier-groups.json",
+      "bytes": 13405,
+      "sha256": "b478729f65e1257a3f8c67ef874539872feffcf3d832ce7d9bf402be1861ed8a"
+    },
+    {
+      "path": "docs\\sample-step-inspection\\inspection.json",
+      "bytes": 133393,
+      "sha256": "eaa6ee2f44a7795108724a974c8b41360961c078a641f672c69dd6725e92b2b4"
+    },
+    {
+      "path": "docs\\sample-step-inspection\\original-vs-cut-wireframe.png",
+      "bytes": 77767,
+      "sha256": "8accb0011a6d6b43d5ef281ed414131d0c67f517aee8c6b4efc60977921b23a9"
+    },
+    {
+      "path": "docs\\sample-step-inspection\\render-checks.json",
+      "bytes": 254,
+      "sha256": "3d16b4c22f677be13ca9787402a6e10bf862a42fc3a28518fe42944af5063f5d"
+    }
+  ]
+}

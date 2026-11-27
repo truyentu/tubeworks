@@ -1,0 +1,92 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+     726                   U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+              Fig.7. Atubeanditscontrolpolygon.                                   
+      A geometric explanation for this problem can be given as                    
+                                          Fig.8. LRArepresentationofarc-linesplineswithvariableandconstantarcradius.
+     follows: since the line connecting the two endpoints has the                 
+     samedirectionasthetwoendtangents(modulosign),thecurve                        
+                                          representedbythequaternionisgivenbyq    
+                                                                 v                
+                                                                  q               
+                                                                   −1,where v     
+                                                                         isthe    
+     betweentheconstraintsgainsanadditionaldegreeoffreedomby                      
+                                          vectortoberotated,consideredasaquaternionwithzerorealpart.
+     rotationaroundthisaxis.Thisshowsthatnoparametrizationofan                    
+                                          Sincethewholeconfigurationspaceofarc-linesplinesiscovered
+     arc-linesplinecanexistwhichachieveslocalcontrolofparameters.                 
+                                          bytheLRArepresentation,itisfreeofthedrawbacksofthecontrol
+      Itisworthnotingthatthesametypeofproblemalsoarisesfor                        
+     circulararcsplinesinR2.Inthegeneralcase,abiarcwithfixedend polygonrepresentation.
+     pointsandtangentshasonlyonedegreeoffreedomforchoosing                        
+     thejunctionpoint.Nowconsiderabiarcwithcoincidingstartand 6. Least-squaresdistancefitting
+     endpointsandtangents.Inthiscase,everypointinR2 isavalid                      
+     junctionpoint.                        Aftercomputinganarc-linesplineapproximationofourspine
+                                          curve polygon as explained in Section 4, we have determined
+                                          thecombinatorialstructureofthespinecurve.Usinganonlinear
+     5.2. Controlpolygonrepresentation                                            
+                                          optimization algorithm (Levenberg–Marquardt), we now modify
+                                          theparametersofthespinecurvetominimizetheleastsquares
+      CAD engineers most commonly represent tube geometries                       
+                                          orthogonal distance from the tube surface to the samples of the
+     usingcontrolpolygons,whoseverticesaretheintersectionpoints                   
+                                          inputpointcloud.TheJacobianofthedistanceenergyfunctionis
+     ofthelinesdefinedbythestraightlinesegmentsofthespinecurve                    
+                                          approximatedusingfinitedifferences.     
+     (see Fig. 7). For curves with constant arc radius, one additional            
+                                           ForreasonsexplainedinSection5,weusetheLRArepresenta-
+     parameterdefinesthearcradius.Forgeneralarc-linesplines,there                 
+                                          tionofthetubeasparametersfortheoptimization.Ananalogous
+     isonearcradiusparameterforeveryvertexofthecontrolpolygon                     
+                                          techniquewasproposedbyHoschek[15]forleast-squaresfitting
+     exceptthefirstandthelast.                                                    
+                                          ofanR2arcspline.                        
+      This representation, however, has serious drawbacks: first, it              
+     can not express all possible spine curves; in particular, bends              
+     withanapexangleof π ormorecannotberepresentedthisway. 7. Outlierclassification
+     Another problem is that not every control polygon describes a                
+     proper tube: if two vertices are too close together, the two arcs During the various processing stages of our pipe surface
+     correspondingtotheseverticesmayintersect. reconstruction framework, outliers can occur due to several
+                                          reasons. The raw scan data often contains a number of outlier
+                                          samples that do not belong to the surface and are caused
+     5.3. LRA(length,rotation,angle)representation                                
+                                          by technical deficiencies or human errors during the scanning
+      Apopularformatfordescribingbendingdatafortubesisthe process. Moreover, the scanning data is noisy and can show
+     LRArepresentation(Fig.8,seealso[26]).Thisistherepresentation distortions significantly above the expected noise level, caused
+     usedbybendingmachines,sinceitnaturallydescribesthemotion by unfavorable circumstances such as bad surface reflectance
+     sequenceofthebendingmachine.Foranarc-linesplinewithnarcs, properties or steep angle of incidence of the laser line. Irregular
+     itconsistsofasequenceofn+1triples ( l , r , a ) denotingthelength andnoisysamplingcangiverisetobadestimatesofnormalsand
+     lofastraightsegment,theapexangleaofacirculararc,andthe shapeoperators.Asaresult,errorsintheinputdatacanalsoaffect
+     rotationrofthenormal(intheFrenetframe)ofanarcsegmentto convergenceofthecylinderfittingstepduetobadinitialguesses.
+     itspredecessor.Fortwoconsecutivearcsegments(orarcsatthe Byimposingasetofconstraintstothedataineachprocessing
+     beginningorendofthecurve),alinesegmentwithlengthl=0is step, determined by thresholds for several locally evaluated
+     used.                                quantities, we can classify outliers and significantly improve
+      Byconvention,thefirsttriplehasr = 0,becauseforthefirst robustnessofourgeometryprocessingpipeline.
+     arcnorotationoftheplanenormaltothepreviousarcsisdefined. Estimationofnormalsandshapeoperatorsisdonebypolyno-
+     Moreover,thelasttripleusuallyhasa=0andr =0,meaningthat mialfittingasdescribedinSection2.1.Toobtainrobustestimates
+     itonlydefinesalinesegmentbutnoarcsegment.Thismeansthat forthesequantities,asufficientlylargenumberofsamplesisre-
+     theLRArepresentationdefinesarc-linesplineswithalternatingarc quired.Weuseaballwithradius 2 3 r P astheneighborhoodandre-
+     and line segments and starting and ending with a line segment. quirethesamplecountintheneighborhoodtobeatleast10.
+                                                         κ                        
+     Thisisanaturalassumptioninthecontextofbendingtubes. The maximum curvature max obtained by polynomial fitting
+      Again, for constant arc radii one additional parameter is re- should be close to the inverse of the pipe radius 1. If the value
+     quired,whereasforgeneralarc-linesplines,quadruples ( l , r , a , R ) deviatesbyafactorofmorethan0 . 1fromtheexpec
+                                                                    rP            
+                                                                     tedcurvature,
+     withbendradiusRareusedinstead.       weconsiderthepointtobeanoutlier.Thestandarddeviationof
+      This information describes any arc-line spline up to rigid thesamplesfromthefittingpolynomialalsoprovidesacriterion
+     transformationsinR3.Thestartingpointandorientationofthefirst foroutlierclassification.
+     linesegmentofthecurveisgivenbyapointp=( x , y , z )∈R3and AfterMLSprojectionofthesamplesontothespinecurve,we
+     aunitquaternionq = ( q +iq +jq +kq ) ∈ H.Therotation have yet another criterion to check for outliers in the data. The
+                  a  b   c  d                                                     

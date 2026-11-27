@@ -1,0 +1,118 @@
+{
+    "schemaVersion": 1,
+    "checkpoint": "2026-11-16",
+    "runtime": "Macad4.4.2193/OCCT7.9.1",
+    "geometryStatus": "Unverified",
+    "straightOutputExists": false,
+    "verification": {
+        "summary": "debug_output/checks/20261116T060028512-60200fcf81ca49539750833c3499684a/summary.json",
+        "passedExecutions": 113,
+        "failures": 0,
+        "partitionCases": 13,
+        "allExit": 2,
+        "remaining": [
+            "Unbend",
+            "Validation",
+            "RoundTrip",
+            "Recovery"
+        ]
+    },
+    "cut": {
+        "artifact": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_cut.STEP.partition.json",
+        "volumeArtifact": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_cut.STEP.volume-diagnostic.json",
+        "regions": 7,
+        "interfaces": 6,
+        "sourceFaces": 49,
+        "payloadFaces": 21,
+        "splinePayloadFaces": 5,
+        "sourceWireCount": 54,
+        "sourceEdgeOccurrenceCount": 276,
+        "cachedPlanarPcurveOccurrences": 0,
+        "observedExteriorMaximumMm": 1.9583413207398757e-11,
+        "sourceRegionFaceCounts": [
+            10,
+            4,
+            8,
+            4,
+            14,
+            4,
+            5
+        ],
+        "defaultVolumeDiagnosticDifferenceMm3": -0.6143390137294773,
+        "commonPlaneGk": {
+            "Method": "CommonPlaneGaussKronrod",
+            "Epsilon": 1e-08,
+            "SourceMm3": 142572.33234103836,
+            "SumMm3": 142572.33234103833,
+            "DifferenceMm3": -2.9103830456733704e-11,
+            "SourceEstimatedRelativeError": 1.7779359605750404e-07,
+            "RegionEstimatedRelativeErrors": [
+                1.3327555549892793e-09,
+                1.4594603220574752e-07,
+                6.901309464760648e-07,
+                1.4634690530881726e-07,
+                5.0660706331502175e-09,
+                2.2076162897303757e-07,
+                2.494487828404402e-08
+            ]
+        },
+        "sourceBrepSha256": "45e49bb1f8d7473e16057ed0d9f7ab9fc42786e8cbc84a94d3651c4b83e524f7",
+        "maximumErrorUpperBoundMm": null
+    },
+    "original": {
+        "artifact": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_ori.STEP.partition.json",
+        "volumeArtifact": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_ori.STEP.volume-diagnostic.json",
+        "regions": 7,
+        "interfaces": 6,
+        "sourceFaces": 30,
+        "payloadFaces": 2,
+        "splinePayloadFaces": 0,
+        "sourceWireCount": 32,
+        "sourceEdgeOccurrenceCount": 144,
+        "cachedPlanarPcurveOccurrences": 8,
+        "observedExteriorMaximumMm": 4.721768995590352e-13,
+        "sourceRegionFaceCounts": [
+            5,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5
+        ],
+        "defaultVolumeDiagnosticDifferenceMm3": -6.83940015733242e-09,
+        "commonPlaneGk": {
+            "Method": "CommonPlaneGaussKronrod",
+            "Epsilon": 1e-08,
+            "SourceMm3": 156059.2954180704,
+            "SumMm3": 156059.2954180703,
+            "DifferenceMm3": -8.731149137020111e-11,
+            "SourceEstimatedRelativeError": 6.702081394401098e-08,
+            "RegionEstimatedRelativeErrors": [
+                4.409270320252232e-15,
+                1.4594603220574752e-07,
+                3.936350183842204e-15,
+                1.4634690530881726e-07,
+                4.861872038608209e-15,
+                2.2076162897303757e-07,
+                6.67677898973612e-08
+            ]
+        },
+        "sourceBrepSha256": "3811ee6f365f5f5bf4df79e90a3b9a9194e92496c52cbf8ccdc1afe3c3001cef",
+        "maximumErrorUpperBoundMm": null
+    },
+    "additionalArtifacts": [
+        "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/bend180.partition.json",
+        "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/bend225.partition.json",
+        "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/close-legs.partition.json",
+        "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/nonplanar.partition.json",
+        "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/same-axis.partition.json"
+    ],
+    "remainingLimits": [
+        "Scope requires complete existing native interface-ring topology; no general Boolean splitter fallback",
+        "Source geometry is shared read-only through independent copied topology; use copy-producing transforms downstream",
+        "Native volume methods disagree and requested integration errors are not achieved; common-plane flux cancellation is not absolute-volume proof",
+        "Finite comparator probes have no continuous maximum-error bound",
+        "Full master P07 fixture breadth partial; no unbend/assembly/straight STEP/0.05mm certificate or worker integration"
+    ]
+}

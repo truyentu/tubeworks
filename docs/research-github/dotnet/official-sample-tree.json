@@ -1,0 +1,1348 @@
+{
+  "sha": "6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+  "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+  "tree": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee61c69bafe812d6ae66389dd42d8ac08ee58b2d",
+      "size": 1612,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/ee61c69bafe812d6ae66389dd42d8ac08ee58b2d"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a51cae14e6b2e9e4da4276a56bb46755c5aa7a46",
+      "size": 145,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a51cae14e6b2e9e4da4276a56bb46755c5aa7a46"
+    },
+    {
+      "path": "CSharp.sln",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adaa862dc57b72816a579496e8536853952d820d",
+      "size": 3486,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/adaa862dc57b72816a579496e8536853952d820d"
+    },
+    {
+      "path": "CSharp_D3D.sln",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0fedddcac12a147770971d34e0962c26e47e372",
+      "size": 1977,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a0fedddcac12a147770971d34e0962c26e47e372"
+    },
+    {
+      "path": "LICENSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16c16e46658ce093518f2dee149b45a5d118d783",
+      "size": 1176,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/16c16e46658ce093518f2dee149b45a5d118d783"
+    },
+    {
+      "path": "OCCTProxy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4a6f8bd0e0396289911472886d2ae2c593c54f0a",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/4a6f8bd0e0396289911472886d2ae2c593c54f0a"
+    },
+    {
+      "path": "OCCTProxy/OCCTProxy.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c41958627b5612d775936e57afc693e97b963a7e",
+      "size": 25539,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c41958627b5612d775936e57afc693e97b963a7e"
+    },
+    {
+      "path": "OCCTProxy/OCCTProxy.vcproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5eb62a5e014632b156b70eea953293f61a1aec71",
+      "size": 7743,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/5eb62a5e014632b156b70eea953293f61a1aec71"
+    },
+    {
+      "path": "OCCTProxy/OCCTProxy.vcxproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26b8d1e7a6d86d829e0f5877af0c92d2213fb7df",
+      "size": 10612,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/26b8d1e7a6d86d829e0f5877af0c92d2213fb7df"
+    },
+    {
+      "path": "OCCTProxy_D3D",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "34c8d51619ef29e2fc0cb3815a9dddc3ed46b54b",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/34c8d51619ef29e2fc0cb3815a9dddc3ed46b54b"
+    },
+    {
+      "path": "OCCTProxy_D3D/OCCTProxyD3D.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b934db72631d3428778c8b357c17175c87d6edb5",
+      "size": 24972,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b934db72631d3428778c8b357c17175c87d6edb5"
+    },
+    {
+      "path": "OCCTProxy_D3D/OCCTProxy_D3D.vcproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab2689cd62f2854f1d8cafdebe2aa66a60b62db",
+      "size": 7996,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7ab2689cd62f2854f1d8cafdebe2aa66a60b62db"
+    },
+    {
+      "path": "OCCTProxy_D3D/OCCTProxy_D3D.vcxproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78bac3cdefa2673d055e37c6e87898acffbd9563",
+      "size": 10921,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/78bac3cdefa2673d055e37c6e87898acffbd9563"
+    },
+    {
+      "path": "ReadMe.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9c340c3b0ae22f1c53efe614893981265e0ce44",
+      "size": 3578,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a9c340c3b0ae22f1c53efe614893981265e0ce44"
+    },
+    {
+      "path": "WPF_D3D",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7e76c27872083e797ba2a50fdd6220d76cea66e1",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/7e76c27872083e797ba2a50fdd6220d76cea66e1"
+    },
+    {
+      "path": "WPF_D3D/About.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9f4fb29fe217d4c7e691e7eedb89adca1e95030",
+      "size": 829,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c9f4fb29fe217d4c7e691e7eedb89adca1e95030"
+    },
+    {
+      "path": "WPF_D3D/About.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f39e66d83705ddef2657964408f22c3460df092d",
+      "size": 1022,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f39e66d83705ddef2657964408f22c3460df092d"
+    },
+    {
+      "path": "WPF_D3D/App.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1eaf2b5c3109067506b866019e0ddd6dc337c13",
+      "size": 499,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f1eaf2b5c3109067506b866019e0ddd6dc337c13"
+    },
+    {
+      "path": "WPF_D3D/App.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4df5b1f2774641d6a5de60e8d680d5a78534ecc0",
+      "size": 296,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/4df5b1f2774641d6a5de60e8d680d5a78534ecc0"
+    },
+    {
+      "path": "WPF_D3D/D3DViewer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e528d89a2936ede584b8450d0bc962f24d924760",
+      "size": 5191,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e528d89a2936ede584b8450d0bc962f24d924760"
+    },
+    {
+      "path": "WPF_D3D/IECommands.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0e4d3ed2008457aeeb200d88a77a877c06334e2",
+      "size": 2973,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e0e4d3ed2008457aeeb200d88a77a877c06334e2"
+    },
+    {
+      "path": "WPF_D3D/IE_WPF_D3D.csproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91cc3260ed318a28eb8a0297e8a6ea02750cae28",
+      "size": 10820,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/91cc3260ed318a28eb8a0297e8a6ea02750cae28"
+    },
+    {
+      "path": "WPF_D3D/MainWindow.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed0481683da7340757c7b07a38f71ea821416e14",
+      "size": 11148,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/ed0481683da7340757c7b07a38f71ea821416e14"
+    },
+    {
+      "path": "WPF_D3D/MainWindow.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fab4967e0d178bcf4db0ea26711994e175cfcd56",
+      "size": 15970,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/fab4967e0d178bcf4db0ea26711994e175cfcd56"
+    },
+    {
+      "path": "WPF_D3D/MaterialDlg.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dafa734a314d2d8dcc84e6c17e3a813c64ba1cae",
+      "size": 1154,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/dafa734a314d2d8dcc84e6c17e3a813c64ba1cae"
+    },
+    {
+      "path": "WPF_D3D/MaterialDlg.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4751ed837634f9158b10559ab58e4ef84280656d",
+      "size": 2573,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/4751ed837634f9158b10559ab58e4ef84280656d"
+    },
+    {
+      "path": "WPF_D3D/OCCViewer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94dda6f27c8ad322cfe42b684edc70015bf0ec48",
+      "size": 18914,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/94dda6f27c8ad322cfe42b684edc70015bf0ec48"
+    },
+    {
+      "path": "WPF_D3D/Properties",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "497c2771f7b41c0ff320733be988b9efa0c9f964",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/497c2771f7b41c0ff320733be988b9efa0c9f964"
+    },
+    {
+      "path": "WPF_D3D/Properties/AssemblyInfo.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02445ca672ea3f605c128544933164d4dad995da",
+      "size": 2213,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/02445ca672ea3f605c128544933164d4dad995da"
+    },
+    {
+      "path": "WPF_D3D/Properties/Resources.Designer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1388afa068e140dbf605d48efc695193683e478e",
+      "size": 2785,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1388afa068e140dbf605d48efc695193683e478e"
+    },
+    {
+      "path": "WPF_D3D/Properties/Resources.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af7dbebbacef595e3089c01c05671016c21a8304",
+      "size": 5496,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/af7dbebbacef595e3089c01c05671016c21a8304"
+    },
+    {
+      "path": "WPF_D3D/Properties/Settings.Designer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34d904b27f3116cc8ea5a5e00258e3c3a25826a9",
+      "size": 1067,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/34d904b27f3116cc8ea5a5e00258e3c3a25826a9"
+    },
+    {
+      "path": "WPF_D3D/Properties/Settings.settings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "033d7a5e9e2266753180f4e3a9299f575046701e",
+      "size": 195,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/033d7a5e9e2266753180f4e3a9299f575046701e"
+    },
+    {
+      "path": "WPF_D3D/Simple Styles.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3be3f557c06201e453cdb33ce7d02465b01f9b99",
+      "size": 61456,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/3be3f557c06201e453cdb33ce7d02465b01f9b99"
+    },
+    {
+      "path": "WPF_D3D/TransparencyDialog.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "100da633180f711c1b15719102ab05c60ef64038",
+      "size": 4390,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/100da633180f711c1b15719102ab05c60ef64038"
+    },
+    {
+      "path": "WPF_D3D/TransparencyDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "688fd72e804eabf1548ba0e9249bdde982e8a7ec",
+      "size": 12721,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/688fd72e804eabf1548ba0e9249bdde982e8a7ec"
+    },
+    {
+      "path": "WPF_D3D/app.config",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e365603337787871e60524bd3a2ac7b2c1b0afb5",
+      "size": 141,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e365603337787871e60524bd3a2ac7b2c1b0afb5"
+    },
+    {
+      "path": "WPF_D3D/res",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0f490185a876f125fe133f0d4b0bc553617f4061",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/0f490185a876f125fe133f0d4b0bc553617f4061"
+    },
+    {
+      "path": "WPF_D3D/res/MainFrame.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99dbceb637ed9b2f5faa709d3ec109868688f6dc",
+      "size": 3774,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/99dbceb637ed9b2f5faa709d3ec109868688f6dc"
+    },
+    {
+      "path": "WPF_D3D/res/document.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba28fff33f14e913f8c3fd3f8b84c81b2ac73ed",
+      "size": 241,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1ba28fff33f14e913f8c3fd3f8b84c81b2ac73ed"
+    },
+    {
+      "path": "WPF_D3D/res/help.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e57336285ea67f393322fd6f19a64d9d1de42e53",
+      "size": 214,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e57336285ea67f393322fd6f19a64d9d1de42e53"
+    },
+    {
+      "path": "WPF_D3D/res/lamp.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5a6775c33f5655a31ef8152b0fa94fcaa73abf3",
+      "size": 1355,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a5a6775c33f5655a31ef8152b0fa94fcaa73abf3"
+    },
+    {
+      "path": "WPF_D3D/res/new.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953757a62f594c7591c7cdcfe8e51cdde41bfa45",
+      "size": 177,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/953757a62f594c7591c7cdcfe8e51cdde41bfa45"
+    },
+    {
+      "path": "WPF_D3D/res/occ_logo.bmp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443a7de612f859ebaf3530285e81851b7d8db3a7",
+      "size": 58456,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/443a7de612f859ebaf3530285e81851b7d8db3a7"
+    },
+    {
+      "path": "WPF_D3D/res/tool_color.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b37ad7d4803fb6d71ae6e7cbcf260f776c4453a0",
+      "size": 283,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b37ad7d4803fb6d71ae6e7cbcf260f776c4453a0"
+    },
+    {
+      "path": "WPF_D3D/res/tool_delete.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aaab07fc9f50343e56c4641bc2832565cb1b9462",
+      "size": 1216,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/aaab07fc9f50343e56c4641bc2832565cb1b9462"
+    },
+    {
+      "path": "WPF_D3D/res/tool_material.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41e936855e5f14827152e8aebc95719e259dcbce",
+      "size": 283,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/41e936855e5f14827152e8aebc95719e259dcbce"
+    },
+    {
+      "path": "WPF_D3D/res/tool_shading.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bb9dc46ded842e9b335a4a9ca8138e6e46b801b",
+      "size": 256,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/6bb9dc46ded842e9b335a4a9ca8138e6e46b801b"
+    },
+    {
+      "path": "WPF_D3D/res/tool_transparency.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b42536eae88dde9b795c9e0e13dfc42dcf6fe9c",
+      "size": 234,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/6b42536eae88dde9b795c9e0e13dfc42dcf6fe9c"
+    },
+    {
+      "path": "WPF_D3D/res/tool_wireframe.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57c560f15aaa2d2ae5e5221f60fb64e941dcddc3",
+      "size": 186,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/57c560f15aaa2d2ae5e5221f60fb64e941dcddc3"
+    },
+    {
+      "path": "WPF_D3D/res/view_axo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9a922618074d064b82a385eec3fd1fc0e95f05b",
+      "size": 262,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c9a922618074d064b82a385eec3fd1fc0e95f05b"
+    },
+    {
+      "path": "WPF_D3D/res/view_back.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0798f529387b5f54b8399c6cbd644b77125687a1",
+      "size": 233,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0798f529387b5f54b8399c6cbd644b77125687a1"
+    },
+    {
+      "path": "WPF_D3D/res/view_bottom.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7cfdc208aa04cd5f0109df2d262083e1b71de62",
+      "size": 233,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c7cfdc208aa04cd5f0109df2d262083e1b71de62"
+    },
+    {
+      "path": "WPF_D3D/res/view_comp_off.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c900b196f07462181a3c04c1ea71b5d254dcfa4b",
+      "size": 199,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c900b196f07462181a3c04c1ea71b5d254dcfa4b"
+    },
+    {
+      "path": "WPF_D3D/res/view_comp_on.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73ca4c83d01b04e42efd71f8ed52151c9d6faab0",
+      "size": 180,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/73ca4c83d01b04e42efd71f8ed52151c9d6faab0"
+    },
+    {
+      "path": "WPF_D3D/res/view_fitall.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21d2f423ef4acbf4380ff497084e7fb206037100",
+      "size": 231,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/21d2f423ef4acbf4380ff497084e7fb206037100"
+    },
+    {
+      "path": "WPF_D3D/res/view_fitarea.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f20f5c0554ffdad417e9c95fccd492044ace89bc",
+      "size": 224,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f20f5c0554ffdad417e9c95fccd492044ace89bc"
+    },
+    {
+      "path": "WPF_D3D/res/view_front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9e99c59b697ddef7e013bb5c5957b9a6c45be01",
+      "size": 238,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a9e99c59b697ddef7e013bb5c5957b9a6c45be01"
+    },
+    {
+      "path": "WPF_D3D/res/view_glpan.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02a9c1cb8de8322db45bfbef3204c0ae32a84d92",
+      "size": 205,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/02a9c1cb8de8322db45bfbef3204c0ae32a84d92"
+    },
+    {
+      "path": "WPF_D3D/res/view_left.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d25b6ab2f8b8f778ac779da4db96d5a8d9f5756",
+      "size": 231,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7d25b6ab2f8b8f778ac779da4db96d5a8d9f5756"
+    },
+    {
+      "path": "WPF_D3D/res/view_pan.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e9a6a5a031b3c58333b87a671d931fd64332f60",
+      "size": 178,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0e9a6a5a031b3c58333b87a671d931fd64332f60"
+    },
+    {
+      "path": "WPF_D3D/res/view_reset.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38849fd6948c748bab149dbac12e7069cec4bce0",
+      "size": 204,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/38849fd6948c748bab149dbac12e7069cec4bce0"
+    },
+    {
+      "path": "WPF_D3D/res/view_right.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5540220cfa7e1f7a8b5258efe3bef0d1a70b2263",
+      "size": 230,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/5540220cfa7e1f7a8b5258efe3bef0d1a70b2263"
+    },
+    {
+      "path": "WPF_D3D/res/view_rotate.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e5d013b9f5a84d5ac7d0379496e2588f6a5f059",
+      "size": 224,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7e5d013b9f5a84d5ac7d0379496e2588f6a5f059"
+    },
+    {
+      "path": "WPF_D3D/res/view_top.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b788de36fb11bef11761670ac5ceda6892d5e7d0",
+      "size": 235,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b788de36fb11bef11761670ac5ceda6892d5e7d0"
+    },
+    {
+      "path": "WPF_D3D/res/view_zoom.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b50a37bc83699313dca347cfdcbecf32336f425",
+      "size": 222,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1b50a37bc83699313dca347cfdcbecf32336f425"
+    },
+    {
+      "path": "WPF_WinForms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "29addb2912c8918a8c5156f5e5fe07a9487865b6",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/29addb2912c8918a8c5156f5e5fe07a9487865b6"
+    },
+    {
+      "path": "WPF_WinForms/About.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "950405f605bb6ad47ba4f8c2e86177506a2ee940",
+      "size": 839,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/950405f605bb6ad47ba4f8c2e86177506a2ee940"
+    },
+    {
+      "path": "WPF_WinForms/About.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc06e3a8a3d20233c3a63680d444a574c953a9ee",
+      "size": 1027,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/cc06e3a8a3d20233c3a63680d444a574c953a9ee"
+    },
+    {
+      "path": "WPF_WinForms/App.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4faa615f2a2adc65849a496698cb0a10bd092bf",
+      "size": 504,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/d4faa615f2a2adc65849a496698cb0a10bd092bf"
+    },
+    {
+      "path": "WPF_WinForms/App.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2da10a4c4012c834548e9c71f20f5f2c0196283d",
+      "size": 301,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/2da10a4c4012c834548e9c71f20f5f2c0196283d"
+    },
+    {
+      "path": "WPF_WinForms/IECommands.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e215d7af270286322885ff978d6865a327b618a",
+      "size": 2978,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/8e215d7af270286322885ff978d6865a327b618a"
+    },
+    {
+      "path": "WPF_WinForms/IE_WPF_WinForms.csproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4996b0755b72bf0dc6d96ae890832d8ef5fd2ea7",
+      "size": 10579,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/4996b0755b72bf0dc6d96ae890832d8ef5fd2ea7"
+    },
+    {
+      "path": "WPF_WinForms/MainWindow.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d80d3391a673dfe7472c1500c39a89a2e00ec95",
+      "size": 10219,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7d80d3391a673dfe7472c1500c39a89a2e00ec95"
+    },
+    {
+      "path": "WPF_WinForms/MainWindow.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4a40742af434d56655f8e962cd5959c84d26e82",
+      "size": 16979,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c4a40742af434d56655f8e962cd5959c84d26e82"
+    },
+    {
+      "path": "WPF_WinForms/MaterialDlg.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b2249dfc913dc99b68be9ad5af1e7b188845e79",
+      "size": 1159,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/8b2249dfc913dc99b68be9ad5af1e7b188845e79"
+    },
+    {
+      "path": "WPF_WinForms/MaterialDlg.xaml.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e89ace7d592b9a1359bb69dc433e01ae928888c9",
+      "size": 2572,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e89ace7d592b9a1359bb69dc433e01ae928888c9"
+    },
+    {
+      "path": "WPF_WinForms/OCCViewer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "533226a711bc02cee93f606dc6b41c1da37f3ad5",
+      "size": 29803,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/533226a711bc02cee93f606dc6b41c1da37f3ad5"
+    },
+    {
+      "path": "WPF_WinForms/Properties",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a6c53f6a174e1bce30f5f864286c99018bf1be88",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/a6c53f6a174e1bce30f5f864286c99018bf1be88"
+    },
+    {
+      "path": "WPF_WinForms/Properties/AssemblyInfo.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02445ca672ea3f605c128544933164d4dad995da",
+      "size": 2213,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/02445ca672ea3f605c128544933164d4dad995da"
+    },
+    {
+      "path": "WPF_WinForms/Properties/Resources.Designer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6c1eac67966e36644dcbedffc3226b3508acc0e",
+      "size": 2795,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e6c1eac67966e36644dcbedffc3226b3508acc0e"
+    },
+    {
+      "path": "WPF_WinForms/Properties/Resources.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af7dbebbacef595e3089c01c05671016c21a8304",
+      "size": 5496,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/af7dbebbacef595e3089c01c05671016c21a8304"
+    },
+    {
+      "path": "WPF_WinForms/Properties/Settings.Designer.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "117456a5c0ce8606f7bf9eb1acd3a8a733d59b06",
+      "size": 1072,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/117456a5c0ce8606f7bf9eb1acd3a8a733d59b06"
+    },
+    {
+      "path": "WPF_WinForms/Properties/Settings.settings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "033d7a5e9e2266753180f4e3a9299f575046701e",
+      "size": 195,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/033d7a5e9e2266753180f4e3a9299f575046701e"
+    },
+    {
+      "path": "WPF_WinForms/Simple Styles.xaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3be3f557c06201e453cdb33ce7d02465b01f9b99",
+      "size": 61456,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/3be3f557c06201e453cdb33ce7d02465b01f9b99"
+    },
+    {
+      "path": "WPF_WinForms/TransparencyDialog.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "347fdaf5937cb38449cf4efe6ae24bba78cada79",
+      "size": 4389,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/347fdaf5937cb38449cf4efe6ae24bba78cada79"
+    },
+    {
+      "path": "WPF_WinForms/TransparencyDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "688fd72e804eabf1548ba0e9249bdde982e8a7ec",
+      "size": 12721,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/688fd72e804eabf1548ba0e9249bdde982e8a7ec"
+    },
+    {
+      "path": "WPF_WinForms/app.config",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e365603337787871e60524bd3a2ac7b2c1b0afb5",
+      "size": 141,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e365603337787871e60524bd3a2ac7b2c1b0afb5"
+    },
+    {
+      "path": "WPF_WinForms/res",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0f490185a876f125fe133f0d4b0bc553617f4061",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/0f490185a876f125fe133f0d4b0bc553617f4061"
+    },
+    {
+      "path": "WPF_WinForms/res/MainFrame.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99dbceb637ed9b2f5faa709d3ec109868688f6dc",
+      "size": 3774,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/99dbceb637ed9b2f5faa709d3ec109868688f6dc"
+    },
+    {
+      "path": "WPF_WinForms/res/document.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba28fff33f14e913f8c3fd3f8b84c81b2ac73ed",
+      "size": 241,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1ba28fff33f14e913f8c3fd3f8b84c81b2ac73ed"
+    },
+    {
+      "path": "WPF_WinForms/res/help.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e57336285ea67f393322fd6f19a64d9d1de42e53",
+      "size": 214,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e57336285ea67f393322fd6f19a64d9d1de42e53"
+    },
+    {
+      "path": "WPF_WinForms/res/lamp.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5a6775c33f5655a31ef8152b0fa94fcaa73abf3",
+      "size": 1355,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a5a6775c33f5655a31ef8152b0fa94fcaa73abf3"
+    },
+    {
+      "path": "WPF_WinForms/res/new.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953757a62f594c7591c7cdcfe8e51cdde41bfa45",
+      "size": 177,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/953757a62f594c7591c7cdcfe8e51cdde41bfa45"
+    },
+    {
+      "path": "WPF_WinForms/res/occ_logo.bmp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443a7de612f859ebaf3530285e81851b7d8db3a7",
+      "size": 58456,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/443a7de612f859ebaf3530285e81851b7d8db3a7"
+    },
+    {
+      "path": "WPF_WinForms/res/tool_color.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b37ad7d4803fb6d71ae6e7cbcf260f776c4453a0",
+      "size": 283,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b37ad7d4803fb6d71ae6e7cbcf260f776c4453a0"
+    },
+    {
+      "path": "WPF_WinForms/res/tool_delete.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aaab07fc9f50343e56c4641bc2832565cb1b9462",
+      "size": 1216,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/aaab07fc9f50343e56c4641bc2832565cb1b9462"
+    },
+    {
+      "path": "WPF_WinForms/res/tool_material.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41e936855e5f14827152e8aebc95719e259dcbce",
+      "size": 283,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/41e936855e5f14827152e8aebc95719e259dcbce"
+    },
+    {
+      "path": "WPF_WinForms/res/tool_shading.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bb9dc46ded842e9b335a4a9ca8138e6e46b801b",
+      "size": 256,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/6bb9dc46ded842e9b335a4a9ca8138e6e46b801b"
+    },
+    {
+      "path": "WPF_WinForms/res/tool_transparency.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b42536eae88dde9b795c9e0e13dfc42dcf6fe9c",
+      "size": 234,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/6b42536eae88dde9b795c9e0e13dfc42dcf6fe9c"
+    },
+    {
+      "path": "WPF_WinForms/res/tool_wireframe.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57c560f15aaa2d2ae5e5221f60fb64e941dcddc3",
+      "size": 186,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/57c560f15aaa2d2ae5e5221f60fb64e941dcddc3"
+    },
+    {
+      "path": "WPF_WinForms/res/view_axo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9a922618074d064b82a385eec3fd1fc0e95f05b",
+      "size": 262,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c9a922618074d064b82a385eec3fd1fc0e95f05b"
+    },
+    {
+      "path": "WPF_WinForms/res/view_back.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0798f529387b5f54b8399c6cbd644b77125687a1",
+      "size": 233,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0798f529387b5f54b8399c6cbd644b77125687a1"
+    },
+    {
+      "path": "WPF_WinForms/res/view_bottom.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7cfdc208aa04cd5f0109df2d262083e1b71de62",
+      "size": 233,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c7cfdc208aa04cd5f0109df2d262083e1b71de62"
+    },
+    {
+      "path": "WPF_WinForms/res/view_comp_off.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c900b196f07462181a3c04c1ea71b5d254dcfa4b",
+      "size": 199,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c900b196f07462181a3c04c1ea71b5d254dcfa4b"
+    },
+    {
+      "path": "WPF_WinForms/res/view_comp_on.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73ca4c83d01b04e42efd71f8ed52151c9d6faab0",
+      "size": 180,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/73ca4c83d01b04e42efd71f8ed52151c9d6faab0"
+    },
+    {
+      "path": "WPF_WinForms/res/view_fitall.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21d2f423ef4acbf4380ff497084e7fb206037100",
+      "size": 231,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/21d2f423ef4acbf4380ff497084e7fb206037100"
+    },
+    {
+      "path": "WPF_WinForms/res/view_fitarea.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f20f5c0554ffdad417e9c95fccd492044ace89bc",
+      "size": 224,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f20f5c0554ffdad417e9c95fccd492044ace89bc"
+    },
+    {
+      "path": "WPF_WinForms/res/view_front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9e99c59b697ddef7e013bb5c5957b9a6c45be01",
+      "size": 238,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a9e99c59b697ddef7e013bb5c5957b9a6c45be01"
+    },
+    {
+      "path": "WPF_WinForms/res/view_glpan.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02a9c1cb8de8322db45bfbef3204c0ae32a84d92",
+      "size": 205,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/02a9c1cb8de8322db45bfbef3204c0ae32a84d92"
+    },
+    {
+      "path": "WPF_WinForms/res/view_left.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d25b6ab2f8b8f778ac779da4db96d5a8d9f5756",
+      "size": 231,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7d25b6ab2f8b8f778ac779da4db96d5a8d9f5756"
+    },
+    {
+      "path": "WPF_WinForms/res/view_pan.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e9a6a5a031b3c58333b87a671d931fd64332f60",
+      "size": 178,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0e9a6a5a031b3c58333b87a671d931fd64332f60"
+    },
+    {
+      "path": "WPF_WinForms/res/view_reset.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38849fd6948c748bab149dbac12e7069cec4bce0",
+      "size": 204,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/38849fd6948c748bab149dbac12e7069cec4bce0"
+    },
+    {
+      "path": "WPF_WinForms/res/view_right.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5540220cfa7e1f7a8b5258efe3bef0d1a70b2263",
+      "size": 230,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/5540220cfa7e1f7a8b5258efe3bef0d1a70b2263"
+    },
+    {
+      "path": "WPF_WinForms/res/view_rotate.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e5d013b9f5a84d5ac7d0379496e2588f6a5f059",
+      "size": 224,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7e5d013b9f5a84d5ac7d0379496e2588f6a5f059"
+    },
+    {
+      "path": "WPF_WinForms/res/view_top.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b788de36fb11bef11761670ac5ceda6892d5e7d0",
+      "size": 235,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b788de36fb11bef11761670ac5ceda6892d5e7d0"
+    },
+    {
+      "path": "WPF_WinForms/res/view_zoom.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b50a37bc83699313dca347cfdcbecf32336f425",
+      "size": 222,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1b50a37bc83699313dca347cfdcbecf32336f425"
+    },
+    {
+      "path": "WinForms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9dc6cb8790f895d7ece848f2a229358e82ed92d9",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/9dc6cb8790f895d7ece848f2a229358e82ed92d9"
+    },
+    {
+      "path": "WinForms/AboutDialog.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baf66dfd96772db060202b415885126a765708b0",
+      "size": 6809,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/baf66dfd96772db060202b415885126a765708b0"
+    },
+    {
+      "path": "WinForms/AboutDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0406147f1f10eaf0a2cfbbdc2c1712ef0f0e8d82",
+      "size": 98473,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0406147f1f10eaf0a2cfbbdc2c1712ef0f0e8d82"
+    },
+    {
+      "path": "WinForms/App.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a5525fd794f7a7c5c8e6187f470ea3af38cd2b6",
+      "size": 1078,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/3a5525fd794f7a7c5c8e6187f470ea3af38cd2b6"
+    },
+    {
+      "path": "WinForms/AssemblyInfo.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49655af9282067efcb64c7aa471f578a434869a4",
+      "size": 3601,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/49655af9282067efcb64c7aa471f578a434869a4"
+    },
+    {
+      "path": "WinForms/Form1.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "332159ee44281d58f2a6a897659c083664252d3f",
+      "size": 36941,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/332159ee44281d58f2a6a897659c083664252d3f"
+    },
+    {
+      "path": "WinForms/Form1.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a7e017a691ee72565a9289a9038e23dc1f67fa6",
+      "size": 44272,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/4a7e017a691ee72565a9289a9038e23dc1f67fa6"
+    },
+    {
+      "path": "WinForms/Form2.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b60b7f078054f2d3160ec817da3fb9d0008cfbfc",
+      "size": 31435,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b60b7f078054f2d3160ec817da3fb9d0008cfbfc"
+    },
+    {
+      "path": "WinForms/Form2.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f93955ce4341ad40d80bf68990f77436dc3c89fc",
+      "size": 23375,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f93955ce4341ad40d80bf68990f77436dc3c89fc"
+    },
+    {
+      "path": "WinForms/IE_WinForms.csproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54b7b2aa39493aa54fe3e881f4ec57bc8246652a",
+      "size": 9038,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/54b7b2aa39493aa54fe3e881f4ec57bc8246652a"
+    },
+    {
+      "path": "WinForms/MaterialDialog.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7f59055be39fe67fcfc67a992d8167bb8a9fc22",
+      "size": 8678,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b7f59055be39fe67fcfc67a992d8167bb8a9fc22"
+    },
+    {
+      "path": "WinForms/MaterialDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a9f5cf8f766c886290dabd766b2bf222a92468e",
+      "size": 16622,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/8a9f5cf8f766c886290dabd766b2bf222a92468e"
+    },
+    {
+      "path": "WinForms/TransparencyDialog.cs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c329a9d2c23e310d6b8ff07bbdf3322fae47a867",
+      "size": 4385,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/c329a9d2c23e310d6b8ff07bbdf3322fae47a867"
+    },
+    {
+      "path": "WinForms/TransparencyDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "688fd72e804eabf1548ba0e9249bdde982e8a7ec",
+      "size": 12721,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/688fd72e804eabf1548ba0e9249bdde982e8a7ec"
+    },
+    {
+      "path": "WinForms/app.config",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb021ce515447eae87ca8292dfa51f6b20ef5a31",
+      "size": 1992,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/cb021ce515447eae87ca8292dfa51f6b20ef5a31"
+    },
+    {
+      "path": "WinFormsVB",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "37d9dcfdc16159eb395f7e07c9cd52ae562906ca",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/37d9dcfdc16159eb395f7e07c9cd52ae562906ca"
+    },
+    {
+      "path": "WinFormsVB/AboutDialog.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b7bbae8f9d02cc9a06c6620bf679e6597b0d2af",
+      "size": 4811,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/3b7bbae8f9d02cc9a06c6620bf679e6597b0d2af"
+    },
+    {
+      "path": "WinFormsVB/AboutDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a5475721766600b5216a78522f628d722421728",
+      "size": 92713,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/5a5475721766600b5216a78522f628d722421728"
+    },
+    {
+      "path": "WinFormsVB/AboutDialog.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea73112d4504a8941a40261e5def052bc1cec914",
+      "size": 38,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/ea73112d4504a8941a40261e5def052bc1cec914"
+    },
+    {
+      "path": "WinFormsVB/App.config",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e73d820b315081841c124efdbf165c6e41d02c4",
+      "size": 1245,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7e73d820b315081841c124efdbf165c6e41d02c4"
+    },
+    {
+      "path": "WinFormsVB/Form1.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f329c3bc3395660d7382adb1a348d3159adc85ad",
+      "size": 573,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f329c3bc3395660d7382adb1a348d3159adc85ad"
+    },
+    {
+      "path": "WinFormsVB/Form1.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8f55c1be34584f33224f6365983d8d0647a8602",
+      "size": 15783,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b8f55c1be34584f33224f6365983d8d0647a8602"
+    },
+    {
+      "path": "WinFormsVB/Form1.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f058f2c5dfda0038d60a54db0fa28012a0e978c7",
+      "size": 37285,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f058f2c5dfda0038d60a54db0fa28012a0e978c7"
+    },
+    {
+      "path": "WinFormsVB/Form2.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abb700b215b2ba5e701a4014b09a810f11328a8c",
+      "size": 197,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/abb700b215b2ba5e701a4014b09a810f11328a8c"
+    },
+    {
+      "path": "WinFormsVB/Form2.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af7de150c99c12dd67a509fe57c10d63e4eeb04",
+      "size": 5698,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1af7de150c99c12dd67a509fe57c10d63e4eeb04"
+    },
+    {
+      "path": "WinFormsVB/Form2.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91103855fad538c642f5f0e0f2e9687f788b7ac6",
+      "size": 36546,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/91103855fad538c642f5f0e0f2e9687f788b7ac6"
+    },
+    {
+      "path": "WinFormsVB/IE_WinFormsVB.vbproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e94c31703be03b5a390f27a07b21839f39544878",
+      "size": 7887,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/e94c31703be03b5a390f27a07b21839f39544878"
+    },
+    {
+      "path": "WinFormsVB/MaterialDialog.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d12bf761d0e19ec1820aaca4b97aa8faa8c145b0",
+      "size": 152,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/d12bf761d0e19ec1820aaca4b97aa8faa8c145b0"
+    },
+    {
+      "path": "WinFormsVB/MaterialDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af7de150c99c12dd67a509fe57c10d63e4eeb04",
+      "size": 5698,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1af7de150c99c12dd67a509fe57c10d63e4eeb04"
+    },
+    {
+      "path": "WinFormsVB/MaterialDialog.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e7c7b3554ff9b08b77cd077ce5a8d6ec7d5b29f",
+      "size": 8326,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/3e7c7b3554ff9b08b77cd077ce5a8d6ec7d5b29f"
+    },
+    {
+      "path": "WinFormsVB/My Project",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "06755e8d0d8272d29695d2b95a2681a4bce0edea",
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/trees/06755e8d0d8272d29695d2b95a2681a4bce0edea"
+    },
+    {
+      "path": "WinFormsVB/My Project/Application.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f5338a2d8b23ec6e8322eaa05b88a400981dc73",
+      "size": 1477,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0f5338a2d8b23ec6e8322eaa05b88a400981dc73"
+    },
+    {
+      "path": "WinFormsVB/My Project/Application.myapp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b37bc8c6121c97dc1128f1d3cacbcc19775c2074",
+      "size": 471,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/b37bc8c6121c97dc1128f1d3cacbcc19775c2074"
+    },
+    {
+      "path": "WinFormsVB/My Project/AssemblyInfo.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ec8125bb2fd76fbe3958ebf30eeba151d5fa1a4",
+      "size": 1159,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/8ec8125bb2fd76fbe3958ebf30eeba151d5fa1a4"
+    },
+    {
+      "path": "WinFormsVB/My Project/Resources.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aadd4e8740e05c034ef6c56b5c345b6a4ab56468",
+      "size": 2717,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/aadd4e8740e05c034ef6c56b5c345b6a4ab56468"
+    },
+    {
+      "path": "WinFormsVB/My Project/Resources.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af7dbebbacef595e3089c01c05671016c21a8304",
+      "size": 5496,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/af7dbebbacef595e3089c01c05671016c21a8304"
+    },
+    {
+      "path": "WinFormsVB/My Project/Settings.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a684a4b1cf55d8e23f930f159d9eee8401d75f7",
+      "size": 2912,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0a684a4b1cf55d8e23f930f159d9eee8401d75f7"
+    },
+    {
+      "path": "WinFormsVB/My Project/Settings.settings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85b890b3c66b9beee248abaddd2ec71f8b1df2b2",
+      "size": 272,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/85b890b3c66b9beee248abaddd2ec71f8b1df2b2"
+    },
+    {
+      "path": "WinFormsVB/My Project/app.manifest",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5ca617412c1c74aea9b1c8d49f831d24e30b0c6",
+      "size": 2211,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/f5ca617412c1c74aea9b1c8d49f831d24e30b0c6"
+    },
+    {
+      "path": "WinFormsVB/TransparencyDialog.Designer.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f94b8ba40d0f0a3f3c43a43c01ac8bc6ca4dfea",
+      "size": 156,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/0f94b8ba40d0f0a3f3c43a43c01ac8bc6ca4dfea"
+    },
+    {
+      "path": "WinFormsVB/TransparencyDialog.resx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af7de150c99c12dd67a509fe57c10d63e4eeb04",
+      "size": 5698,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/1af7de150c99c12dd67a509fe57c10d63e4eeb04"
+    },
+    {
+      "path": "WinFormsVB/TransparencyDialog.vb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a435e2ac81ef167c600f121db5ebc39f466bb3c",
+      "size": 3493,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/3a435e2ac81ef167c600f121db5ebc39f466bb3c"
+    },
+    {
+      "path": "custom.bat.template",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef7d03ceaf45fb9f46d466e0f5cd4e06b28f8c8f",
+      "size": 117,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/ef7d03ceaf45fb9f46d466e0f5cd4e06b28f8c8f"
+    },
+    {
+      "path": "env.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fc10674c07998e3b0525a2fd1a3fbe4cd011ead",
+      "size": 361,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/5fc10674c07998e3b0525a2fd1a3fbe4cd011ead"
+    },
+    {
+      "path": "msvc.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "290a98109e9bace6ced6eb5bdf8bb78dd732a2f2",
+      "size": 601,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/290a98109e9bace6ced6eb5bdf8bb78dd732a2f2"
+    },
+    {
+      "path": "msvc_D3D.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9384467d67dfea4d0ad7e05ab7334c92ec080cf3",
+      "size": 1012,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/9384467d67dfea4d0ad7e05ab7334c92ec080cf3"
+    },
+    {
+      "path": "occt_csharp_sample.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39c5412dcf0da04dbb0cef5b69706658e8537297",
+      "size": 23890,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/39c5412dcf0da04dbb0cef5b69706658e8537297"
+    },
+    {
+      "path": "run.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25c48faa699d530702a766c126abb4705325cd8c",
+      "size": 873,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/25c48faa699d530702a766c126abb4705325cd8c"
+    },
+    {
+      "path": "run_winforms.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ea30924b76e42972e43919f83a70f8f08153391",
+      "size": 40,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/9ea30924b76e42972e43919f83a70f8f08153391"
+    },
+    {
+      "path": "run_winformsvb.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a09e634e3a10a94bf0eb74f680e5dfc125c06fb9",
+      "size": 42,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/a09e634e3a10a94bf0eb74f680e5dfc125c06fb9"
+    },
+    {
+      "path": "run_wpf.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a09f13843563a723807c9463565e8d462675144",
+      "size": 44,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/7a09f13843563a723807c9463565e8d462675144"
+    },
+    {
+      "path": "run_wpf_D3D.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a4d882e0fd8fe9750914ebbceb223f3dcda15ed",
+      "size": 39,
+      "url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT-samples-csharp/git/blobs/9a4d882e0fd8fe9750914ebbceb223f3dcda15ed"
+    }
+  ],
+  "truncated": false
+}

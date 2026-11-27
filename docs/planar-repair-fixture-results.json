@@ -1,0 +1,244 @@
+{
+  "stage": "P11I-planar-AcceptedRepair",
+  "scopeStatus": "Verified",
+  "wholeP11Status": "Partial",
+  "productionComparatorMethod": "p11-representation-10",
+  "tests": {
+    "executions": 28,
+    "passed": 28,
+    "failed": 0,
+    "newRepairCases": 9,
+    "fullAllRerun": false,
+    "ipcRerun": false
+  },
+  "build": {
+    "solutionErrors": 0,
+    "solutionKnownWarnings": 6,
+    "net481x86Errors": 0,
+    "net481x64Errors": 0
+  },
+  "supplied": [
+    {
+      "name": "3dtube_cut.STEP",
+      "processing": false,
+      "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+      "sourceFingerprint": "b37075f97d79807e3524d623538f9b3dcbc542df33c5ffc4f372e20a0fd5b4a7",
+      "faces": 49,
+      "finiteFaces": [
+        36,
+        38
+      ],
+      "finiteUppersMm": [
+        1.302930799404028e-13,
+        6.674942990534286e-14
+      ],
+      "unavailable": {
+        "Initial bounded repair supports identity-placed planar polygon faces only.": 41,
+        "Exact UV endpoint supports line/positive clamped rational spline only.": 2,
+        "Initial planar construction requires complete affine line pcurves; nonlinear repair unavailable.": 4
+      }
+    },
+    {
+      "name": "3dtube_cut.STEP",
+      "processing": true,
+      "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+      "sourceFingerprint": "45e49bb1f8d7473e16057ed0d9f7ab9fc42786e8cbc84a94d3651c4b83e524f7",
+      "faces": 49,
+      "finiteFaces": [
+        36,
+        38
+      ],
+      "finiteUppersMm": [
+        1.302930799404028e-13,
+        6.674942990534286e-14
+      ],
+      "unavailable": {
+        "Initial bounded repair supports identity-placed planar polygon faces only.": 41,
+        "Exact UV endpoint supports line/positive clamped rational spline only.": 2,
+        "Initial planar construction requires complete affine line pcurves; nonlinear repair unavailable.": 4
+      }
+    },
+    {
+      "name": "3dtube_ori.STEP",
+      "processing": false,
+      "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+      "sourceFingerprint": "3811ee6f365f5f5bf4df79e90a3b9a9194e92496c52cbf8ccdc1afe3c3001cef",
+      "faces": 30,
+      "finiteFaces": [],
+      "finiteUppersMm": [],
+      "unavailable": {
+        "Initial bounded repair supports identity-placed planar polygon faces only.": 28,
+        "Exact UV endpoint supports line/positive clamped rational spline only.": 2
+      }
+    },
+    {
+      "name": "3dtube_ori.STEP",
+      "processing": true,
+      "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+      "sourceFingerprint": "3811ee6f365f5f5bf4df79e90a3b9a9194e92496c52cbf8ccdc1afe3c3001cef",
+      "faces": 30,
+      "finiteFaces": [],
+      "finiteUppersMm": [],
+      "unavailable": {
+        "Initial bounded repair supports identity-placed planar polygon faces only.": 28,
+        "Exact UV endpoint supports line/positive clamped rational spline only.": 2
+      }
+    }
+  ],
+  "independentRationalChecks": 1378,
+  "sourceBinaryAuditChecks": 561,
+  "collectorChecks": 374,
+  "legacy": {
+    "completeCutPipelineEqual": true,
+    "completeOriginalReportEqual": true,
+    "normalizationMetricsEqual": true,
+    "normalizationReferenceCount": 33,
+    "normalizationMaxUpperMm": 0.03998685061907319,
+    "historicalDiagnosticUnchanged": true
+  },
+  "geometryCertified": false,
+  "actualPreExportUpperMm": null,
+  "actualWholeJobUpperMm": null,
+  "originalNativeAdoptionUpperMm": null,
+  "remaining": [
+    "Nonlinear/periodic native construction and shared interfaces",
+    "Complete tube material/feature coverage",
+    "Raw STEP entity transfer",
+    "Source section/carrier/datum sensitivity and assembly-domain evidence",
+    "Actual P12 AP203 translator and roundtrip evidence"
+  ],
+  "artifacts": [
+    {
+      "path": "debug_output/environment/p11i-binding-audit.json",
+      "sha256": "e4df15e78322b6fee977df29611f607e3058a59ec6c1adcb014c9f09ce0273a8"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-build-exit.json",
+      "sha256": "5a05677ae6e255b8cfee5614f17eeefc62ece77150be523e03e2965696017dee"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-build.txt",
+      "sha256": "47c1299f60c0233aacb0937e4318158000769de147ceeea44a366592baf1bb7c"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-rational-readback.json",
+      "sha256": "e3bd963ad820ab0379d4f7ca6e8e1f78f3058ae0bade966c4706962a89e08235"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-tested-binaries.json",
+      "sha256": "4a7c7ccf81bb71e851cb8451b560922a98e127e1f46cb3c9ae769ca6e82d7e3e"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-tested-source.json",
+      "sha256": "e3f25f5fb197a6ec2d27af77100107609c7a50b93373d7df02572672d00c5709"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-tests-exit.json",
+      "sha256": "5a05677ae6e255b8cfee5614f17eeefc62ece77150be523e03e2965696017dee"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-tests.txt",
+      "sha256": "8c9908e96315fe3512e844527a412e3dffecb108e256634dc09ece800d00a7cb"
+    },
+    {
+      "path": "debug_output/environment/p11i-binding-verification.json",
+      "sha256": "612d82f7e76e1d99af65cd13be028e709c895f5fdd925c096b8dcb085f802ff0"
+    },
+    {
+      "path": "debug_output/environment/p11i-checkpoint.py",
+      "sha256": "e3721070054e4152bbc55905e481a865d8f564f98dc5aa4fc9bd3f1d5687ccd1"
+    },
+    {
+      "path": "debug_output/environment/p11i-collect-results.py",
+      "sha256": "9b3a790140b4fe851b7b494c03c2511e344ed4c038387da3fbaa636c9b15b0fa"
+    },
+    {
+      "path": "debug_output/environment/p11i-rational-readback.py",
+      "sha256": "c36e4ec7eb8bd5245030fb54d1d3bac504f129c18a0ea7fa956045ba92c48753"
+    },
+    {
+      "path": "debug_output/environment/p11i-verify.ps1",
+      "sha256": "13dad7daac804097c78d8e6bc409726bb7c296efae2f89bddfda512194c5cf89"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091903608-94610dbf238c48c982feffb3e0bdff86/native-repair-polygon.json",
+      "sha256": "70a28092bdd50b79393b7615f0e99e5d3ffdba710918618944efcf1acd2f3e0c"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091904791-9b86113b37854cf48b42af9657524a88/native-repair-candidate.brep",
+      "sha256": "d453172fe41ff103b66dbe1200ea83f9ad9e57ee2ab832eab0a4172dea7f3e8e"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091904791-9b86113b37854cf48b42af9657524a88/native-repair-planar.json",
+      "sha256": "f8a6af968c0bc20c5f721bf81b89b987a346a43cc44a3356cb861d58f39deb7e"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091904791-9b86113b37854cf48b42af9657524a88/native-repair-source.brep",
+      "sha256": "557a8ddbb6ea7d30843fc92606da938e8d10c0268639b606cbd2019c16f0c21d"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091907900-d0d13d30b51d481caa583efc49c13d67/native-repair-holes-candidate.brep",
+      "sha256": "3bc7405556973d62f317a5ca03d9d15fe67eee914dc65f718876fdc502ad3d57"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091907900-d0d13d30b51d481caa583efc49c13d67/native-repair-holes-source.brep",
+      "sha256": "9a6d1204277eee157f6d45991689adc69464287357172579fb760c0596e05d7e"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091907900-d0d13d30b51d481caa583efc49c13d67/native-repair-holes.json",
+      "sha256": "54a5889beffb5825d267268fc8bfbdce0a008f5b5a083f80d75779a2dbdb4d7e"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091910148-558136b0a88842db931f1eeaad52a027/native-repair-budget.json",
+      "sha256": "95f0fe95a63ac68245b1c5763e33ce413dec36decea4f5a83537bad34b5da13a"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-processing-face36-candidate.brep",
+      "sha256": "db6b0ab9acc554d21fc65534443c349e159bac928c3f30c9eb37dbe141c864c2"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-processing-face36-source.brep",
+      "sha256": "2dd053942b9c1a57671a3dc2b3aa61d68ff2b61de4a3d316ac42d78da9be00ec"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-processing-face38-candidate.brep",
+      "sha256": "f3dd5f4b4242d063f78f9abd69a750bfe8555f6e35f101146a08ce3a05f5b240"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-processing-face38-source.brep",
+      "sha256": "88fc2db0d7cdc8e899789a0e3e5fb37f8f52e5f65551bbfaf960374236c6ad9b"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-raw-face36-candidate.brep",
+      "sha256": "db6b0ab9acc554d21fc65534443c349e159bac928c3f30c9eb37dbe141c864c2"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-raw-face36-source.brep",
+      "sha256": "abe4ce095ca43f41373bc4a65cea2003cae10293acc120e8a12afde2f691c291"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-raw-face38-candidate.brep",
+      "sha256": "f3dd5f4b4242d063f78f9abd69a750bfe8555f6e35f101146a08ce3a05f5b240"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/3dtube_cut.STEP-raw-face38-source.brep",
+      "sha256": "03289f03dde6f8300ccd6b63166dea5ebc1c3dcabef992495278861d87b2c399"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091911395-47ddd6f719d845bf9441abd550f67290/native-repair-supplied.json",
+      "sha256": "2d3ee8b8966e9619b7a74831225ac3fa8ab5ca2b8a02ca152aa719e88d2da3e4"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T091932890-21eaca0fda9d451a90d6fcf5bc19920d/3dtube_ori.STEP.bounded.json",
+      "sha256": "b13f6db525813fb65fe310a4695e1215532b3278100bf8ba5c4b2d1b32bce375"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T092106914-2a09e344f68f4fecbe398817fe4ce009/cut.p11d.json",
+      "sha256": "c89772210820009bcd2aec73e028f38240e833602486772078056cddf0bfb593"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261118T092238860-bee6ed487fd44ed28215aa419bff0e01/normalization-homotopy.json",
+      "sha256": "f4e6aebd504201db31cc544ce0a283d5549b743b96824e266019e0a8b907138b"
+    }
+  ]
+}

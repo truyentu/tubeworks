@@ -1,0 +1,107 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:5
+                                                                                    
+         AnotherproblemisthattheRunge-Kuttamethoddoesnotstrictly Arotationminimizingframe(RMF)isdeterminedbyarotation
+       enforcetheorthogonalitybetweenthesolvedreferencevectorsr minimizingvector.Specifically,wehave
+                                        i                                           
+       andthetangentvectorst,eventhoughintheinitialconditionsr =                    
+       r(0)isorthogonaltot = i t(0).Thereforeeachr hastobeprojec 0 ted Definition 1. [RotationMinimizingFrame]GivenaC1 curve
+                  0            i            x(u) ⊂ E3, u ∈ [0,L], a moving orthonormal frame U(u) =
+       ontothenormalplaneofthespinecurvetomakeitperpendicular                       
+                                            (r(u),s(u),t(u)), where r(u)×s(u) = t(u), is called a rotation
+       tot;thisaddsfurthertothecostofthemethod.                                     
+         i                                  minimizingframe(RMF)ofx(u)ift(u)=x(cid:2)(u)/||x(cid:2)(u)||andr(u)is
+         Guggenheimer[1989]proposesthefollowingmethodbasedon                        
+                                            asolutionofEquation.(5)(orEquation.(4)ifx(u)isC2)forsome
+       theobservationthatanRMFandtheFrenetframedifferbyarotation                    
+                                            initialconditionU(0)=U .Herer(u)iscalledthereferencevector
+       determinedbythetorsioninthenormalplaneofthespinecurve. 0                     
+       Letθ(u)betheangleofthisrotation.Letτ(u)bethetorsionofthe oftheRMFU(u).       
+       spinecurvex(u).Thenθ(u)isgivenby                                             
+                                             Sincetheframevectort(u)ofU(u)isalwaysconstrainedtobe
+                      (cid:2)                                                       
+                       u                    theunittangentvectorofx(u),U(u)isuniquelydeterminedbyits
+                 θ(u)=− τ(v)(cid:3)x(cid:2)(v)(cid:3)dv. (3) reference vector r(u), which is a rotation minimizing vector. The
+                      u0                    thirdframevectorisgivenbys(u)=t(u)×r(u).
+       With this formula, θ(u) may be computed with some quadrature TheevolutiondefinedbyDAE(4)preservestheinnerproductof
+       rule and used to compute the RMF by compensating the rotation twovectors.Indeed,ifvectorsf(u)andg(u)bothsatisfyEquation(4)
+       oftheFrenetframe.However,atinflectionpointsofaspinecurve,                    
+                                            withassociatedfunctionsφ(u)andψ(u),then 
+       theFrenetframeitselfbecomesdiscontinuousandexhibitsabrupt                    
+                                                d                                   
+       change,andthetorsionτ(u)becomesill-defined(i.e.,unbounded), (f·g)=f(cid:2)·g+f·g(cid:2)=(φt)·g+f·(ψt)=0 (8)
+                                                dt                                  
+       making it difficult to evaluate the integration (3) accurately;              
+       thereforeinthiscasethemethodbecomesunstable. Hence,theinnerproduct(f·g)isaconstant.Fromthiswehavethe
+                                            followingobservations:                  
+       3. PRELIMINARIES                                                             
+                                             COROLLARY 3.1. If two vectors f        
+                                                               1                    
+                                                               (u)andf              
+                                                                    2               
+                                                                    (u)satisfyEqua- 
+       3.1 DefinitionbyDifferentialEquations tion. (4) and the three vectors f 1 (0), f 2 (0) and t(0) form a right–
+                                            handedorthonormalframe,thenf (u),f (u)andt(u)defineanRMF
+                                                            1  2                    
+       First we introduce the rotation minimizing frame under weak ofthespinecurvex(u).
+       assumptionsonaspinecurve,usingdifferentialequations.These                    
+       resultswilllaterbeconnectedtotheclassicalresultsfromdiffer- COROLLARY 3.2. Suppose that r(u) is a rotation minimizing
+       entialgeometry.Generally,weassumethespinecurvex(u)tobe vectorofaspinecurvex(u).Thenanothernormalvectorr˜(u)of
+       aC1 regular curve, that is, x(cid:2)(u) (cid:6)= 0 in its domain of definition, x(u)isarotationminimizingvectorofx(u)ifandonlyifr˜(u)keeps
+       buthigherdifferentiabilityisneededforanalysisofapproximation aconstantanglewithr(u).
+       orders.Againweuset(u)=x(cid:2)(u)/||x(cid:2)(u)||todenotetheunittangent      
+                                             Or,equivalently,                       
+       vector.                                                                      
+         Consider a one-parameter family of unit vectors f(u) perpen- COROLLARY 3.3. SupposethatU(u) = (r(u),s(u),t(u))isan
+       dicular to the tangent vector t(u). Such a vector function f(u) is RMFofaspinecurvex(u).Thenanotherright-handedorthonormal
+       saidtoexhibittheminimalrotation,andthereforecalledarotation movingframeU˜(u) = (r˜(u),s˜(u),t(u))ofx(u)isalsoanRMFof
+       minimizing vector, if it is a solution to the following system of x(u)ifandonlyifU˜(u)keepsaconstantanglewithU(u).
+       differential–algebraicequations(DAE)                                         
+                             (cid:3)         Finally,wenotethattheRMFisdeterminedonlybythegeometry
+                  f(cid:2)(u)−φ(u)t(u) = 0  ofaspinecurveandindependentofanyparticularparameterization
+                                       (4)                                          
+                     f(u)·t(u) = 0          x(u)ofthecurve.                         
+       forthefunctionsf(u) = (f 1 (u), f 2 (u), f 3 (u))(cid:7) andsomefunction 3.2 SomeDifferentialGeometry
+       φ(u).Herethefirstequation(invectorform)constrainsthedirection                
+       ofchangeoff(u)(i.e.,f(cid:2)(u))tobeparalleltothetangent,andthe Inthissubsectionweshallusethearc-lengthparameterizationx(s)
+       secondequationservestopreserveorthogonality. ofthespinecurve.UsingtheFrenetformulasonemayexpress(6)
+         Arotationminimizingvectorf(u)isnotnecessarilydifferentiable as             
+       foraC1 spinecurvex(u);forexample,considerthecaseofaC1 f(cid:2)(s)=κ(s)b(s)×f(s), (9)
+       curvecomposedofacirculararcandastraightlinesegment.Inview                    
+       ofthis,onemayadoptthefollowingweakformoftheDAE(4) whereκ(s)andb(s)arethecurvatureandthebinormalvectorof
+                    (cid:2)    ⎫            x(s).Thevector                          
+                     u         ⎬                                                    
+                f(u)−                                                               
+                    0                                                               
+                      φ(v                                                           
+                       f(                                                           
+                       )                                                            
+                        u                                                           
+                        t                                                           
+                        )                                                           
+                        (v                                                          
+                         ·                                                          
+                          )                                                         
+                          t(                                                        
+                          d                                                         
+                          u                                                         
+                           v                                                        
+                           )                                                        
+                            =                                                       
+                            =                                                       
+                              0                                                     
+                              0 ⎭                                                   
+                                       (5)             ω RMF(s)=κ(s)b(s)   (10)     
+                                            istheangularvelocityoftheRMF.           
+       whichdoesnotinvolveanyderivativeoff(u). TheangularvelocityoftheFrenetframeistheso–calledDarboux
+         If the spine curve is of the C2 class, then the above DAE is vector[Kreyszig1991]
+       equivalenttotheODE                           ω Frenet(s)=κ(s)b(s)+τ(s)t(s) (11)
+                 f(cid:2)(u)=[t(u)×t(cid:2)(u)]×f(u) (6)                            
+                                            Thisshowsthat,comparedtotheRMF,theFrenetframeinvolves
+       since                                anadditionalrotationaroundthetangent,whosespeedequalsthe
+                                            torsion τ. This observation explains the integral formula (3) for
+            φt=(f(cid:2)·t)t=(−f·t(cid:2))t=[t(u)×t(cid:2)(u)]×f(u) (7) computing the RMF by correcting the unwanted rotation of the
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

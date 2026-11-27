@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <Import Project="../../build/CadDependencies.props" />
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tube.Cad/Tube.Cad.csproj" />
+    <ProjectReference Include="../../src/Tube.Client/Tube.Client.csproj" />
+    <ProjectReference Include="../../src/Tube.Wpf/Tube.Wpf.csproj" />
+    <ProjectReference Include="../../src/Tube.Transport/Tube.Transport.csproj" />
+    <ProjectReference Include="../../src/Tube.Contracts/Tube.Contracts.csproj" />
+  </ItemGroup>
+</Project>

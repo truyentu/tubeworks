@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "stage": "P11F-closure-reference-audit",
+  "status": "Partial",
+  "scopeImplementationStatus": "Verified",
+  "methodVersion": "p11-representation-7",
+  "build": {
+    "startedUtc": "2026-11-17T03:34:04.9853422Z",
+    "finishedUtc": "2026-11-17T03:34:18.9194163Z",
+    "exit": 0
+  },
+  "all": {
+    "startedUtc": "2026-11-17T03:34:20.1975040Z",
+    "finishedUtc": "2026-11-17T03:57:17.5611017Z",
+    "exit": 2
+  },
+  "summary": {
+    "path": "debug_output/checks/20261117T033420819-fc11918b3b3e47738626ffd4543ebc8b/summary.json",
+    "sha256": "c055c08da217b90dc373fd8f41105c54d46daf8e49ad3d819377ea332fd1937e"
+  },
+  "passedExecutions": 204,
+  "failures": 0,
+  "validationCases": 65,
+  "newCases": [
+    "Validation.TrimClosureExactProducts",
+    "Validation.TrimClosureBoundsAndGuards",
+    "Validation.TrimClosureTopologyGuards",
+    "Validation.TrimClosureSeparateFromMaterial"
+  ],
+  "unopenedSuites": [
+    "RoundTrip",
+    "Recovery"
+  ],
+  "testedSource": {
+    "path": "debug_output/environment/p11f-closure-final-tested-source.json",
+    "sha256": "df2bbd2576969602dd5380e000f726fb44dd70e7d218c61332f7aeb361d9e629"
+  },
+  "sourceFiles": 126,
+  "binaries": 25,
+  "preservedHistoricalFiles": 64,
+  "processingAndFinalGeometryUnchanged": true,
+  "nativeDirectory": "debug_output/kernel-checks/20261117T034937634-776e5818595c4d58b5021ac8643274a6",
+  "jobs": [
+    {
+      "input": "3dtube_cut.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T034937634-776e5818595c4d58b5021ac8643274a6/cut.p11e.json",
+        "sha256": "38dee4bf345bc341eb9608633fa28cc63a025f04a1e69bb8830b02e8405da104"
+      },
+      "geometryUnchanged": true,
+      "mandatoryMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "addedClosureMetrics": 104,
+      "closureStatuses": {
+        "Verified": 104
+      },
+      "metrics": {
+        "Verified": 469,
+        "Unverified": 127
+      }
+    },
+    {
+      "input": "3dtube_ori.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T034937634-776e5818595c4d58b5021ac8643274a6/3dtube_ori.STEP.bounded.json",
+        "sha256": "afceda3262094cc8c3dfbe567ae8c3f664c750fccc11c779b171d76e8e8fd7c4"
+      },
+      "geometryUnchanged": true,
+      "mandatoryMetricsUnchanged": true,
+      "trimPairs": 42,
+      "verifiedTrimPairs": 14,
+      "unverifiedTrimPairs": 28,
+      "addedClosureMetrics": 112,
+      "closureStatuses": {
+        "Unverified": 4,
+        "Verified": 108
+      },
+      "metrics": {
+        "Verified": 246,
+        "Unverified": 103
+      }
+    }
+  ],
+  "nativeB90": {
+    "geometryUnchanged": true,
+    "mandatoryMetricsUnchanged": true,
+    "trimPairs": 80,
+    "verifiedTrimPairs": 54,
+    "unverifiedTrimPairs": 26,
+    "addedClosureMetrics": 104,
+    "closureStatuses": {
+      "Verified": 104
+    },
+    "metrics": {
+      "Verified": 354,
+      "Unverified": 93
+    },
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T034937634-776e5818595c4d58b5021ac8643274a6/cut.phase-b90.json",
+      "sha256": "22ab1bc15d14e0cdfccfb6485f5180fae84818b9f8b61603478fa1dcfc6d1835"
+    }
+  },
+  "ipc": [
+    {
+      "runtime": "net10",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-7629da21a2b749598b8990470ecdd813/960d17e3eac441a3b0dd85cbd54e40bd/diagnostic-manifest.json",
+        "sha256": "1cf7c637b26653bd430f9182972b5c158d2cdfdb82c383e3b61a292601c3e3ac"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-7629da21a2b749598b8990470ecdd813/960d17e3eac441a3b0dd85cbd54e40bd/geometry-verification.json",
+        "sha256": "f7acf723bf36bbe160c6211a34c1050c013aa5299a4ed9fafb26a7f7a0aa9be8"
+      },
+      "jobId": "960d17e3eac441a3b0dd85cbd54e40bd",
+      "geometryUnchanged": true,
+      "mandatoryMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "addedClosureMetrics": 104,
+      "closureStatuses": {
+        "Verified": 104
+      },
+      "metrics": {
+        "Verified": 469,
+        "Unverified": 127
+      }
+    },
+    {
+      "runtime": "net481-x86",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-3c879f1eac774e11937ad6102f939b6c/0eaac4260b1645e8b8d15ebd6d24477e/diagnostic-manifest.json",
+        "sha256": "292933de017e941e33d0609b25893d5d1135f1923e8a6ebcfeec3a99006ddf45"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-3c879f1eac774e11937ad6102f939b6c/0eaac4260b1645e8b8d15ebd6d24477e/geometry-verification.json",
+        "sha256": "f7acf723bf36bbe160c6211a34c1050c013aa5299a4ed9fafb26a7f7a0aa9be8"
+      },
+      "jobId": "0eaac4260b1645e8b8d15ebd6d24477e",
+      "geometryUnchanged": true,
+      "mandatoryMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "addedClosureMetrics": 104,
+      "closureStatuses": {
+        "Verified": 104
+      },
+      "metrics": {
+        "Verified": 469,
+        "Unverified": 127
+      }
+    },
+    {
+      "runtime": "net481-x64",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-5469f08ce6db409d924354dff7dd363f/1ce1f8212a6e48eca0a802767ad12360/diagnostic-manifest.json",
+        "sha256": "5d9fce37163cbcd44b0fd9d8df57e7f34dc117750ed2ca70e9b0fcaf53365e62"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-5469f08ce6db409d924354dff7dd363f/1ce1f8212a6e48eca0a802767ad12360/geometry-verification.json",
+        "sha256": "f7acf723bf36bbe160c6211a34c1050c013aa5299a4ed9fafb26a7f7a0aa9be8"
+      },
+      "jobId": "1ce1f8212a6e48eca0a802767ad12360",
+      "geometryUnchanged": true,
+      "mandatoryMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "addedClosureMetrics": 104,
+      "closureStatuses": {
+        "Verified": 104
+      },
+      "metrics": {
+        "Verified": 469,
+        "Unverified": 127
+      }
+    }
+  ],
+  "all16PlanarPairsVerified": true,
+  "normalization": {
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T034937634-776e5818595c4d58b5021ac8643274a6/cut.normalization-reference.json",
+      "sha256": "273acee747325d2db79d43a34785a0c2e7c6c208d19cf446da8ec4dfbc0f22c8"
+    },
+    "pcurveRebuilds": 45,
+    "verifiedTrimDomains": 16,
+    "unverifiedTrimDomains": 33,
+    "materialUpperMm": null
+  },
+  "survey": {
+    "report": {
+      "path": "debug_output/p11f-closure-probe/actual-closure-survey.json",
+      "sha256": "0a26b2ab4e872b6c3908ef89f8336e09e23f06bd3ca911c1fcee378d0976ae7b"
+    },
+    "cut": {
+      "audits": 52,
+      "complete": 52,
+      "unavailableReasons": {},
+      "maxConnectorUpperMm": 3.9228953419013e-11,
+      "maxVertexResidualUpperMm": 2.3810428345894925e-11
+    },
+    "normalization": {
+      "audits": 66,
+      "complete": 52,
+      "unavailableReasons": {
+        "Closure audit supports identity-placed plane/cylinder/torus representations only.": 8,
+        "Closure audit requires a stored finite positive pcurve range.": 6
+      },
+      "maxConnectorUpperMm": 3.927880243281867e-11,
+      "maxVertexResidualUpperMm": 3.390658017201313e-11
+    }
+  },
+  "diagnosticSidecar": {
+    "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+    "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+  },
+  "diagnosticStep": {
+    "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+  },
+  "diagnosticStandardValid": true,
+  "diagnosticExactValid": false,
+  "diagnosticExactInvalidFaces": 20,
+  "probeBinary": {
+    "path": "debug_output/p11f-closure-probe/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+    "sha256": "6b166dd525e3381d2cd416138e23c5cf18cdc4111bbe9319e2e37df422dda940"
+  },
+  "red": {
+    "path": "debug_output/checks/20261117T031932131-b0a916b209d846a3a1cdb56db8b48b3d/summary.json",
+    "sha256": "0c9354aca4db9a323a7edb7ee53642380284352ad758bbafd6609c347513bb33"
+  },
+  "productStepPublished": false,
+  "geometryCertified": false,
+  "independentTorusOracle": {
+    "report": {
+      "path": "debug_output/p11f-closure-torus-oracle/result-v2.json",
+      "sha256": "85082e10c1f299e97d4d79040fa750c9728b34cd7d0a2b7d71208ccf1aa0d06d"
+    },
+    "source": {
+      "path": "debug_output/p11f-closure-torus-oracle/Program.cs",
+      "sha256": "184ab18af57ee9d6c9655c05aee887eb1f4f6e5ed01dcbc182377b669beb74af"
+    },
+    "project": {
+      "path": "debug_output/p11f-closure-torus-oracle/Probe.csproj",
+      "sha256": "a9172cf4bdd415b3c9729a646555546d25b551d6fbd2083ffc6ca7448cdcce6a"
+    },
+    "binary": {
+      "path": "debug_output/p11f-closure-torus-oracle/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+      "sha256": "5640d8fb4daa875eead4996ed27b28193f5218cfe8ceb9107ea81f336a7bd1bf"
+    },
+    "assertions": 9
+  },
+  "rawExactDiagnostics": {
+    "report": {
+      "path": "debug_output/p11f-closure-raw-diagnostics/result.json",
+      "sha256": "93d245ccaac2eaf2f856db69f61376d76e5f23a5f7cb97eb5512d9af6f5e6290"
+    },
+    "source": {
+      "path": "debug_output/p11f-closure-raw-diagnostics/Program.cs",
+      "sha256": "fe7d7df07a9bd1cbc35d31f636828bde00a99f53b04274773ac678ef1af51c26"
+    },
+    "project": {
+      "path": "debug_output/p11f-closure-raw-diagnostics/Probe.csproj",
+      "sha256": "a9172cf4bdd415b3c9729a646555546d25b551d6fbd2083ffc6ca7448cdcce6a"
+    },
+    "binary": {
+      "path": "debug_output/p11f-closure-raw-diagnostics/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+      "sha256": "39b1ddbe68d89ceaece215c1143d1041220e69d1e137e9ec0eb1fa472e569320"
+    },
+    "invalidFaces": 20,
+    "edgeFaceOccurrences": 30,
+    "uniqueEdges": 28,
+    "edgeStatusCodes": {
+      "InvalidCurveOnSurface": 30,
+      "InvalidSameParameterFlag": 30
+    }
+  },
+  "maximumErrorUpperBoundMm": null,
+  "evidenceChecks": 9029
+}

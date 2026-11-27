@@ -1,0 +1,32 @@
+U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 727
+r = 16 mm
+a
+r = 2 mm
+b
+0
+median = 0.127 mm
+0.2 0.4 0.6 0.8 mm
+r = 16 mm c
+Fig. 9. Resultsofouralgorithmondifficultreal-worlddata.Ourmethodcanreconstructthicktubes(a)justaswellaswiththinwires(b).Itcanhandlefairlycomplicated
+tubes(d),(e)andspecialcasessuchasmultipleconsecutivebendsjoinedbyveryshortstraightsegments(a),bendswithanglesgreaterthan π(f),andverysmallangles(g).
+Coloringthedistancesbetweenthesamplesandthereconstructedsurfaceclearlyshowsthatdeviationsaremainlycausedbydeformationofthetubesatthebends(c),(h).
+distancebetweentheprojectedsampleanditsoriginalposition
+shouldbeclosetothepiperadius.Ifthisisnotthecase,thesample
+isdiscardedasanoutlier.Thiserrorcanstemsfrombothdisplace-
+mentofanindividualsample pfromthesurfaceandfromthedevi-
+ationofthebestfittingcylinder’saxistotheactualspinecurve.We
+setourthresholdforoutlierclassificationusingthiserrorto0 .1rP.
+8. Results
+We have tested our algorithm on a benchmark data set
+consistingofscansof30differenttubes,withradiirangingfrom
+2to50mm.Ouralgorithmwasabletodeterminethecorrect
+segmentationofthetubesin28of30cases.Inthetwocases
+wherethealgorithmfailed,itproducedoneandtwoadditional
+arcsegments,respectively,whilestillproperlyapproximatingthe
+spinecurve. Fig.9 showstheresultsofafewinterestingexamples
+fromourtestdataset.
+Afteroptimizationbyleast-squaresdistancefitting,theme-
+diandistanceofinputsurfacesamplestothereconstructedsur-
+face was between 50 and 150µm, which is within the or-
+der of magnitude of the accuracy of the used laser scanners
+(FARO Platinum Laser ScanArm and KonicaMinolta VIVID 9i).

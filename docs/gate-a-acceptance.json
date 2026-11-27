@@ -1,0 +1,40 @@
+﻿{
+    "schemaVersion":  1,
+    "status":  "Passed",
+    "scope":  "Native import/export + input-profile acceptance + actual net481 x86/x64 IPC",
+    "remaining":  [
+
+                  ],
+    "completed":  [
+                      {
+                          "id":  "Net481RuntimeMatrix",
+                          "cases":  8,
+                          "architectures":  [
+                                                "x86",
+                                                "x64"
+                                            ],
+                          "release":  533325,
+                          "summary":  "debug_output/checks/20261115T145114169-44d79d59141f4a4d8962f261f9d9f93e/summary.json",
+                          "status":  "Passed"
+                      },
+                      {
+                          "id":  "CutStrictRoundTrip",
+                          "scope":  "Explicit processing import/export/re-import only; raw finding retained, geometry remains Unverified",
+                          "report":  "docs/pcurve-normalization-verification.md",
+                          "summary":  "debug_output/checks/20261115T163244677-e0a6b245a5c8487aa579c84024821884/summary.json",
+                          "status":  "PassedWithExplicitNormalization",
+                          "cases":  4
+                      },
+                      {
+                          "id":  "ExternalReferenceFixture",
+                          "status":  "Passed",
+                          "cases":  1,
+                          "fixture":  "tests/fixtures/external-reference/external-root.step",
+                          "provenance":  "tests/fixtures/external-reference/provenance.json",
+                          "summary":  "debug_output/checks/20261115T165240041-bc591143334e4a948e5abeee246c37b2/summary.json",
+                          "scope":  "Genuine native XDE multifile AP203 associated-document graph; rejection before native reader with linked file absent"
+                      }
+                  ],
+    "fullSummary":  "debug_output/checks/20261115T165318577-f7474868d40547d09c4db90193a81138/summary.json",
+    "testExecutions":  37
+}

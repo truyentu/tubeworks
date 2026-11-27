@@ -1,0 +1,104 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:15
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                 (a)             (b)             (c)             (d)                
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                 (e)             (f)             (g)             (h)                
+       Fig.13. Comparisonincomputingaclosedmovingframe.Minimizationoftotalangularspeedisshowninrowone.Minimizationoftotalsquaredminimization
+       isshowninrowtwo.Ineachrow,fromlefttoright,thefourfiguresareforthecaseofRMFcomputedbythedoublereflectionmethod,thecaseofusingthe
+       minimaltwisttoclosetheframe,thecaseofanadditionaltwistof2π,andthecaseofanadditionaltwistof4π.
+                                                                                    
+       usestworeflectionsinaplanetocomputeanewframefromitspre- for all quantities needed for computing the variables listed in the
+       cedingframe,andisthereforecalledthedoublereflectionmethod. procedureofthedoublereflectionmethod(TableI).Duetospace
+       Thismethodissimple,fast,andmoreaccuratethantheprojection limitation,onlyanoutlineofthederivationwillbegiven.
+       method and the rotation method, which are currently often used Considerasegmentofx(s)oflengthhstartingattheorigin;that
+       inpractice.Wehaveshownthattheglobalapproximationerrorof is,                  
+       the double reflection method is O(h4), while the global errors of            
+       theothertwomethodsareO(h2),whereh isthestepsizeusedto                        
+       samplepointsonaspinecurveoffixedlength. (0,0,0)(cid:7)=x 0 =x(0), x 1 =x(h), (1,0,0)(cid:7)=t 0 =x˙(0), t 1 =x˙(h).
+         Thedoublereflectionmethodisalsomuchsuperiortothedirect            (26)     
+       applicationofthestandardfourth-orderRunge-Kuttamethod.Al-                    
+       thoughthetwomethodshavethesameorderofapproximationerror,                     
+       thedoublereflectionmethodissimplerandfaster,andrequiresonly Letr =(0,C,S),whereC2+S2 =1,bethereferencevectorof
+                                              0                                     
+       C1 information of a spine curve, while the Runge-Kutta method U atx .Wecomputethenewreferencevectorr usingstepsfrom
+                                             0 0                    1               
+       needsC2 information.Wehavealsodiscussedtheapplicationsof (1)to(7)ofthealgorithmDoubleReflection(seeTableI):
+       RMFinmodelingmovingframesmeetingboundaryconditions.                          
+         WeconjecturethatO(h4)isthemaximumaccuracythatcanbe                         
+       achievedinRMFcomputationusingonlythesampledpositionand v 1 = (h+O(h3), 1 2 κ 0 h2+O(h3), O(h3))(cid:7),
+       tangentdata(x 0 ,t 0 ;x 1 ,t 1 )ofacurvesegment. c 1 = h2− 1 1 2 κ 0 2h4+O(h5),
+       APPENDIX                               r 0 L = (−Cκ 0 h− 1 3 (Cκ 1 +κ 0 τ 0 S)h2+O(h3),
+                                                    1                               
+       fi P r R s O t O p F ar O t F w T e H d E e O r R iv E e M an 4.4 ex . p T r h e e s r s e io a n re of tw th o e p o a r r d ts er in O th (h is 5) pr te o r o m f. o In f t t h h e e C− 2 κ 0 2Ch2+O(h3),S+O(h3))(cid:7),
+       one-steperror.Inthesecondpartweshowthatcoefficientofthis t 0 L = (−1+ 1 2 κ 0 2h2+O(h3),−κ 0 h− 1 3 κ 1 h2+O(h3),
+       errortermisboundedforaregularcurve,thusyieldingtheclaimed 1                  
+       orderofmagnitude.                                                            
+                                                  −                                 
+                                                   3                                
+                                                    κ                               
+                                                    0                               
+                                                     τ                              
+                                                     0                              
+                                                      h2+O(h3))(cid:7),             
+         We will obtain the error expression using the canonical Taylor             
+                                              v = (2−κ 2h2+O(h3),2κ h+ 5κ h2+O(h3), 
+       expansionofthecurvex(s)atx(0),whichcanbederivedfromthe 2 0 0 6 1             
+       Frenetformulas[Kreyszig1991].Inaneighborhoodofx(0),x(s)is 5 κ τ h2+O(h3))(cid:7),
+       approximatedbytheseries                    6 0 0                             
+           ⎛                          ⎞                                             
+           ⎜ s    −1 6 κ 0 2s3 −1 8 κ 0 κ 1 s4 +··· ⎟ c 2 = 4− 3 1 6 (τ 0 2κ 0 2+κ 1 2)h4+O(h5),
+        x(s)=⎝ 1                                                                    
+              2                                                                     
+               κ                                                                    
+               0                                                                    
+                s2 +1                                                               
+                    6                                                               
+                    κ                                                               
+                     1                                                              
+                     s3 +                                                           
+                        2                                                           
+                        1                                                           
+                         4                                                          
+                         (κ                                                         
+                          2                                                         
+                           −κ                                                       
+                             0                                                      
+                             3−τ                                                    
+                               0                                                    
+                                2κ                                                  
+                                 0                                                  
+                                 )s4 +···⎠,   r                                     
+                                               1                                    
+                                                = (−Cκ                              
+                                                     0                              
+                                                     h− 1                           
+                                                       2                            
+                                                        (Cκ                         
+                                                          1                         
+                                                           +κ                       
+                                                             0                      
+                                                             τ                      
+                                                              0                     
+                                                              S)h2+O(h3),C          
+                 +1 6 κ 0 τ 0 s3 + 2 1 4 (κ 0 τ 1 +2κ 1 τ 0 )s4 +··· − 1 κ 2Ch2+O(h3),S+O(h3))(cid:7).
+                                      (25)         2 0                              
+       wheretheFrenetframeats =0isalignedwiththeaxesoftheCarte-                     
+       sian coordinates, and κ i = (d/ds)iκ(s)| s=0 , τ i = (d/ds)iτ(s)| s=0 . Ontheotherhand,usingtheangularvelocityoftheRMF(Equation
+       Withthehelpofcomputeralgebratools,wegenerateTaylorseries (10))wegeneratetheTaylorexpansionofthereferencevectorr(h)
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

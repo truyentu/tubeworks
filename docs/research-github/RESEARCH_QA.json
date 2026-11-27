@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-15",
+  "status": "PASS",
+  "source_snapshots_hash_verified": 61,
+  "broken_local_report_links": [],
+  "stable_version_dependency_checks": "PASS",
+  "release_only_repository_tree_check": "PASS",
+  "aag_paper_reference_check": "PASS",
+  "runtime_tests": "NOT_RUN: no third-party code installed or executed",
+  "known_fetch_error": "One initial canonical-header URL returned 404; corrected path fetched and hash-verified in followup-manifest.json"
+}

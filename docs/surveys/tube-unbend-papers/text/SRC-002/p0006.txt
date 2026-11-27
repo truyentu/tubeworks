@@ -1,0 +1,169 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+     724                   U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 
+     Algorithm1Computinganapproximatingarc-linespline For any vertex p , let p (cid:48) be its projection onto the plane P. If
+     Require: ApolygonalchainC = [p , p ,..., p ]andatolerance (cid:13) (cid:13)p −p (cid:48)(cid:13) (cid:13) > (cid:15) ,then k thec k haincannotbeapproximated.Else,let
+                                                                                  
+     En v s a u l r u e e : (cid:15) AG1 arc-linespline{l 1 , a 1 , 1 l 2 , a 2 2 ,..., l n m }approximating (cid:15) k (cid:48) k = (cid:113) (cid:15) k 2− (cid:13) (cid:13)p k −p (cid:48) k (cid:13) (cid:13) 2 .Thisisthemaximumalloweddistancefor
+      Pwithdistanceatmost (cid:15) toeachvertexp i ∈P thevertexp k tothecurveintheplane,since (cid:15) k (cid:48)2+ (cid:13) (cid:13)p k −p (cid:48) k (cid:13) (cid:13) 2 =(cid:15)2.
+      forall1≤i <( n−1 ) do                Next, we calculate for each p k the set of approximating arcs.
+       forallj > ido                      Weassumethatthefirstlinesegmentstartsatp i andthesecond
+        l f e o t r P al b l e (cid:48) p t k h ∈ ep {p la i , n p e i+ s 1 p , a . n . n . e , d p j b + y 1 } {p d i o , p i+1 , p j+1 } l s i e n g e T m h s e e e n g l t m o s c e m u n s u t o s e t f n l t i d h e s e o a c n e t t n h p t e j e + r b 1 s i . s o T e f h c v t e o a r c li e o d n f c t l 1 i e r r a c n l o e d f s l t c 2 h o s e n e s p a i r a s c r ts a j t o o i i n f n g z i e n p r g i o a , t n h o d e n p e l j , i + n o 1 e r .
+         letp bethevertexp projectedontoP                                         
+           k(cid:113) k                   two linesegments. The endpoints ofthese linesegments can be
+         (cid:15)(cid:48) = (cid:15)2− (cid:13) (cid:13)p −p (cid:48)(cid:13) (cid:13) 2 obtained by constructing the classical Apollonius line-line-circle
+          k      k  k                                                             
+        endfor                            (LLC) problem (Fig. 5, green and yellow). This problem asks for
+        l =p (cid:48) p (cid:48) ;l =p (cid:48) p (cid:48) ;L=l ∩l thecirclestouchingtwolinesandonecircle,inourcaseacircle
+        1  i i+1 2 j j+1 1 2                    (cid:15)(cid:48) (cid:48)         
+        forallp (cid:48) k ∈{p (cid:48) i+1 , p (cid:48) i+2 ,..., p (cid:48) j }do w to i u th ch r i a n d g iu t s he k tw ar o ou li n n d es th a e n v d er h t a e v x in p g k . d It is is ta e n a c s e y l t e o s s s e t e h t a h n at (cid:15)(cid:48) al f l r c o i m rcl p es (cid:48)
+         computeallcirclestangentialto:                                k    k     
+                         (cid:48) (cid:15)(cid:48) havetheircentersbetweenapairofcentersofApolloniuscircles.
+          l ,l ,andthecirclearoundp withradius                                    
+           1 2           k       k        Notethatweareonlyinterestedinoneofthepossiblytwopairs
+         iftherearefoursolutionsthen                                              
+             ,                            ofsolutions:thetwocirclecentersthatarefurthestawayfromthe
+          l V e k t = C 1 C C 1 C 2 2 bethecirclecentersfarthestfromL i d n is te k rs a e ro ct u io n n d o p f (cid:48) t i h n e te t r w se o ct l s in o e n s e l 1 of an th d e l 2 tw (g o re li e n n es i , n s F a i y g. l 5 , ) t . h I e f n th t e he (cid:15) r k (cid:48) e -
+         elseiftherearetwosolutionsthen          k                   1            
+                                          isonlyonepairofsolutionstotheLLCproblem.Inthiscase,only
+          letC bethecirclecenterfarthestfromL                                     
+          V k = 1 C 1 L                   t t h h e e l u o p w p e e r r s s o o l l u u t t i i o o n n is is o v f a in li t d e , r s e i s n t c f e or p u (cid:48) s h : a a s n d y i a s r ta c n w c i e th le c s e s n t t h e a r n be (cid:15) y t o o nd a
+         else                                               k                     
+          V k =∅                          l a i l n l e p (cid:48) se ∈ gm {p e (cid:48) n , t p o (cid:48) n , l 1 . . . I . n , te p r (cid:48), se p c (cid:48) tin } g g t iv h e e s r t a h n e ge ra s n o g f e v o al f id va a li r d cc c e e n n t t e e r r s sf f o o r r
+         e V n = di V f ∩V                thew k hole i cha i+ in 1 [p i , p i+ j 1 ,.j+ ..1, p j , p j+1 ].Ifthisintersectionisnon-
+               k                          empty,thenweknowthereexistsacurveoftwolinesegmentsand
+        endfor                                                                    
+        ifV (cid:54)=∅andd > d +1then     acirculararcapproximatingthechain.      
+                j i                                                               
+         d =d +1                                                                  
+          j i                                                                     
+         prev                                                                     
+           (                                                                      
+            j                                                                     
+            )=i                           4.3. Constructions                      
+         chooseanyC ∈V                                                            
+                j                                                                 
+                                           The Apollonius circles for the line-line-circle (LLC) problem
+         letB andE beprojectionsofC ontol andl                                    
+           j   j         j   1  2                                                 
+         p =p (cid:48)                    (Fig.5)areconstructedasfollows.Thesolutioncircles(tangential
+          j j                             totwolinesl , l andacirclec centeredatP withradiusr)have
+        endif                                    1 2                              
+                                          thesamecentersasthesolutioncirclesofaderivedline-line-point
+       endfor                                                                     
+                                          (LLP)problem(thecirclesgoingthroughP andtangentialtotwo
+      endfor                                                                      
+                                             (cid:48), (cid:48)   ,               
+      {i , i ,..., i }={1 ,..., prev ( prev ( n−1 )), prev ( n−1 ), n−1} linesl 1 l 2 atdistancerfromtheoriginallinesl 1 l 2 ,shiftedtowards
+      fo 1 ra 2 ll1≤k m < mdo             P).Therefore,theLLCproblemcanbereducedtotheLLPproblem
+                                          (Fig.6).Theotherpairofsolutionsisobtainedbyshiftingthelines
+       letl bethelinesegmentE B                                                   
+        (w k ithE i0 =p 1 andB im = ik p − n 1 ) ik int T h o eo so th lv e e rd th ir e ec L t L io P n. problem for two lines l , l and a point P,
+       leta bethearcstartingatB andendingatE                      1 2             
+         k            ik       ik         constructanycirclectangentialtol andl ,withcenterM.Theline
+        withcenterC                                         1  2                  
+               ik                         OPjoiningO,theintersectionofl andl ,andthepointP,intersects
+      endfor                                               1  2                   
+      return{l , a , l , a ,..., l }      c intwopointsI andJ.ThelinesthroughP paralleltoIM andJM
+          1 1 2 2  m                      intersectthebisectorbofl andl inC andC ,thecentersofthe
+                                                        1  2  1   2               
+                                          solutioncircles.                        
+     vertices from the input curve. An approximating polygon with Thecentersofthesetwocirclescanbecalculatedbysolvingone
+     fewerverticesmayexistiftheverticesarenotrestrictedtothisset. singlequadraticequation.LetLbethepointwhereasolutioncircle
+      In the case of polygon simplification, the set of allowed withcenterC i toucheslinel 1 .Nowwehave
+     solutionsisrestrictedtoacanonicalsubsetofallpossiblesolutions. r =(cid:107)C −L(cid:107)=(cid:107)C −P(cid:107).
+                                             i     i                              
+     Because of the G1 continuity constraints in our problem, such a              
+                                            ,   ,v                                
+                                          Lets tandu bepointsandtangentvectorsofl andthebisector
+     canonical subset does not exist: the tangent directions can, in 1            
+                                          b of l and l , respectively. With C = s + λ t and L = u +
+     general,notbechosenfromthepolygonalinputcurve. 1 2      i                    
+                                          (cid:104)C −u ,v(cid:105)v ,weget       
+                                           i                                      
+                                          (cid:107)λ( t−(cid:104)t ,v(cid:105)v)+( s−u−(cid:104)s−u ,v(cid:105)v)(cid:107)=(cid:107)λ t+s−P(cid:107).
+     4.2. Buildingthegraph                                                        
+                                          Setting w := ( t − (cid:104)t ,v(cid:105)v) , y := ( s − u − (cid:104)s−u ,v(cid:105)v) , and
+      We will now describe how to compute the edges e ij of the z :=( s−P ) ,weobtain
+     s                                                                            
+     h                                                                            
+     h                                                                            
+     a                                                                            
+      o                                                                           
+      v                                                                           
+      r                                                                           
+      e                                                                           
+       tc                                                                         
+       t                                                                          
+        u                                                                         
+        o                                                                         
+        t                                                                         
+         de                                                                       
+          g                                                                       
+          c                                                                       
+          ra                                                                      
+           id                                                                     
+           p                                                                      
+            e                                                                     
+            h.                                                                    
+             if                                                                   
+              G                                                                   
+              a                                                                   
+              iv                                                                  
+               p                                                                  
+               e                                                                  
+                o                                                                 
+                n                                                                 
+                lyg                                                               
+                 t                                                                
+                  o                                                               
+                  w                                                               
+                   n                                                              
+                   o                                                              
+                   al                                                             
+                    l                                                             
+                     c                                                            
+                     in                                                           
+                     h                                                            
+                      e                                                           
+                      a                                                           
+                      s                                                           
+                      in                                                          
+                       o                                                          
+                        [                                                         
+                        n                                                         
+                        p i ,                                                     
+                          a                                                       
+                          p i+                                                    
+                           co                                                     
+                           1 ,                                                    
+                            m                                                     
+                             .                                                    
+                             m                                                    
+                             ..                                                   
+                              o                                                   
+                              ,                                                   
+                               n                                                  
+                               p j ,                                              
+                                p                                                 
+                                 p                                                
+                                 la                                               
+                                 j+                                               
+                                  n                                               
+                                  1                                               
+                                   e                                              
+                                   ] c                                            
+                                    P                                             
+                                    a                                             
+                                     ,                                            
+                                     n                                            
+                                      w                                           
+                                      be                                          
+                                       e  (cid:107)λw+y(cid:107)=(cid:107)λ t+z(cid:107)
+     approximatedbytwolinesegmentsontheselines,andacircular whichcanbewrittenas   
+     arctouchingbothlinesandsmoothlyjoiningthelinesegments(see ((cid:107)w(cid:107)2−(cid:107)t(cid:107)2)λ2+2 ((cid:104)w, y(cid:105)−(cid:104)t , z(cid:105))λ+((cid:107)y(cid:107)2−(cid:107)z(cid:107)2)=0 .
+     Fig.4).Theerrorcriterionisthatallverticesofthechainmusthave                  
+     distancelessthanorequalto (cid:15) tooneofthelinesegmentsortothe Solvingthisequationgivesusthetwopossiblecentersofthecircles
+     arc.Thiscanbedecidedasfollows:       solvingtheLLPproblem.                   

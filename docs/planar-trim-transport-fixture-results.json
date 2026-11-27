@@ -1,0 +1,228 @@
+﻿{
+    "schemaVersion":  1,
+    "stage":  "P11E-planar-transport",
+    "status":  "Partial",
+    "methodVersion":  "p11-representation-4",
+    "scope":  "Preserve independent exact planar UV trims through rigid transformation;15real cut trim pairs resolved;26cylindrical/33normalization domains remain unresolved",
+    "allSummary":  "debug_output/checks/20261116T164605274-ae32ce1a64ab4444baf58cbad56b5a46/summary.json",
+    "allSummarySha256":  "4228955bf5353eb9d2cb2c818355f6f7451b06420b112d819a6e09ceaa1ba70c",
+    "allStatus":  "Incomplete",
+    "passedExecutions":  193,
+    "validationCases":  54,
+    "newCases":  [
+                     "Validation.PlanarTrimTransportGuards",
+                     "Validation.PlanarRigidTrimIdentity",
+                     "Validation.SuppliedPlanarCorrespondence"
+                 ],
+    "failures":  0,
+    "unopenedSuites":  [
+                           "RoundTrip",
+                           "Recovery"
+                       ],
+    "build":  {
+                  "startedUtc":  "2026-11-16T16:45:39.3196048Z",
+                  "finishedUtc":  "2026-11-16T16:46:04.3429794Z",
+                  "exit":  0
+              },
+    "exitCapture":  {
+                        "startedUtc":  "2026-11-16T16:46:04.4065028Z",
+                        "finishedUtc":  "2026-11-16T17:05:58.5866485Z",
+                        "outerProcessExit":  2
+                    },
+    "sourceSnapshot":  "debug_output/environment/p11e-tested-source.json",
+    "sourceSnapshotSha256":  "968e6b74d6acab95e9661f62c0c4b9a9f09e985353ad59f8fe6117916527f2ab",
+    "jobs":  [
+                 {
+                     "input":  "3dtube_cut.STEP",
+                     "report":  "debug_output/kernel-checks/20261116T170017238-1454f969009f436f9bd9bbf38c771845/cut.p11e.json",
+                     "sha256":  "ad44ae466d59f0967c8e75ed6a2031ac18e680aa6c244344641ccfa6cadd7c02",
+                     "normalizationEvidenceIncluded":  true,
+                     "status":  "Unverified",
+                     "geometryCertified":  false,
+                     "maximumErrorUpperBoundMm":  null,
+                     "metricCount":  492,
+                     "verifiedMetrics":  365,
+                     "unverifiedMetrics":  127,
+                     "failedMetrics":  0,
+                     "trimPairs":  80,
+                     "verifiedTrimPairs":  54,
+                     "unverifiedTrimPairs":  26,
+                     "unverifiedTrimRegions":  [
+                                                   "piece-1/final-17/assembly/trim",
+                                                   "piece-1/final-18/assembly/trim",
+                                                   "piece-2/final-19/assembly/trim",
+                                                   "piece-2/final-19/source-18/trim",
+                                                   "piece-2/final-20/assembly/trim",
+                                                   "piece-2/final-20/source-19/trim",
+                                                   "piece-2/final-21/assembly/trim",
+                                                   "piece-2/final-21/source-20/trim",
+                                                   "piece-3/final-24/assembly/trim",
+                                                   "piece-3/final-25/assembly/trim",
+                                                   "piece-4/final-3/assembly/trim",
+                                                   "piece-4/final-3/source-11/trim",
+                                                   "piece-4/final-1/assembly/trim",
+                                                   "piece-4/final-1/source-12/trim",
+                                                   "piece-4/final-26/assembly/trim",
+                                                   "piece-4/final-26/source-26/trim",
+                                                   "piece-4/final-27/assembly/trim",
+                                                   "piece-4/final-27/source-30/trim",
+                                                   "piece-5/final-36/assembly/trim",
+                                                   "piece-5/final-37/assembly/trim",
+                                                   "piece-6/final-38/assembly/trim",
+                                                   "piece-6/final-38/source-13/trim",
+                                                   "piece-6/final-39/assembly/trim",
+                                                   "piece-6/final-39/source-14/trim",
+                                                   "piece-6/final-40/assembly/trim",
+                                                   "piece-6/final-40/source-23/trim"
+                                               ],
+                     "sourceSupportCount":  28,
+                     "sourceSupportUpperMm":  1.1027710245094659E-12,
+                     "terminalMetrics":  [
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/A",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  0.0027763768613340294,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[236.6938557736787,236.69663289786172]mm; nominal=236.69385652100038mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             },
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/B",
+                                                 "LowerBoundMm":  1.6188826634788709E-06,
+                                                 "UpperBoundMm":  0.0010013316442609723,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[139.57676111402552,139.5777608267871]mm; nominal=139.57675949514285mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             }
+                                         ]
+                 },
+                 {
+                     "input":  "3dtube_ori.STEP",
+                     "report":  "debug_output/kernel-checks/20261116T170017238-1454f969009f436f9bd9bbf38c771845/3dtube_ori.STEP.p11c.json",
+                     "sha256":  "220846f129a844d4f08aeaa7117ef57a2b51d2d4603e7a244a7e9f7b8d725a11",
+                     "normalizationEvidenceIncluded":  false,
+                     "status":  "Unverified",
+                     "geometryCertified":  false,
+                     "maximumErrorUpperBoundMm":  null,
+                     "metricCount":  237,
+                     "verifiedMetrics":  138,
+                     "unverifiedMetrics":  99,
+                     "failedMetrics":  0,
+                     "trimPairs":  42,
+                     "verifiedTrimPairs":  14,
+                     "unverifiedTrimPairs":  28,
+                     "unverifiedTrimRegions":  [
+                                                   "piece-0/final-1/source-22/trim",
+                                                   "piece-1/final-5/assembly/trim",
+                                                   "piece-1/final-6/assembly/trim",
+                                                   "piece-2/final-8/assembly/trim",
+                                                   "piece-2/final-8/source-12/trim",
+                                                   "piece-2/final-9/assembly/trim",
+                                                   "piece-2/final-9/source-18/trim",
+                                                   "piece-2/final-10/assembly/trim",
+                                                   "piece-2/final-10/source-27/trim",
+                                                   "piece-3/final-11/assembly/trim",
+                                                   "piece-3/final-12/assembly/trim",
+                                                   "piece-4/final-13/assembly/trim",
+                                                   "piece-4/final-13/source-7/trim",
+                                                   "piece-4/final-14/assembly/trim",
+                                                   "piece-4/final-14/source-11/trim",
+                                                   "piece-4/final-15/assembly/trim",
+                                                   "piece-4/final-15/source-16/trim",
+                                                   "piece-4/final-16/assembly/trim",
+                                                   "piece-4/final-16/source-25/trim",
+                                                   "piece-5/final-17/assembly/trim",
+                                                   "piece-5/final-18/assembly/trim",
+                                                   "piece-6/final-19/assembly/trim",
+                                                   "piece-6/final-19/source-6/trim",
+                                                   "piece-6/final-20/assembly/trim",
+                                                   "piece-6/final-20/source-10/trim",
+                                                   "piece-6/final-21/assembly/trim",
+                                                   "piece-6/final-21/source-14/trim",
+                                                   "piece-6/final-22/source-21/trim"
+                                               ],
+                     "sourceSupportCount":  28,
+                     "sourceSupportUpperMm":  1.1027710245094659E-12,
+                     "terminalMetrics":  [
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/A",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  1.9895196601282808E-13,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[255.02415930563518,255.02415930563546]mm; nominal=255.02415930563527mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             },
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/B",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  4.2632564145606016E-13,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[151.9263375798095,151.92633757981005]mm; nominal=151.92633757980963mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             }
+                                         ]
+                 }
+             ],
+    "planarIdentity":  {
+                           "path":  "debug_output/kernel-checks/20261116T170017238-1454f969009f436f9bd9bbf38c771845/cut.planar-transport.json",
+                           "sha256":  "3c31368a61df0724a45bc235fbf23f7e70c1e3e821b8ac6a843fd51eae63ee26",
+                           "checkedEdges":  36,
+                           "mismatches":  0
+                       },
+    "planarPairs":  {
+                        "path":  "debug_output/kernel-checks/20261116T170017238-1454f969009f436f9bd9bbf38c771845/cut.planar-pairs.json",
+                        "sha256":  "20803e5b0507a89f4bf585cce8efd54e93f5d719829ee1e8f204d5ea2ca20f73",
+                        "checkedPairs":  16,
+                        "unresolved":  0
+                    },
+    "normalization":  {
+                          "path":  "debug_output/kernel-checks/20261116T170017238-1454f969009f436f9bd9bbf38c771845/cut.normalization-reference.json",
+                          "sha256":  "273acee747325d2db79d43a34785a0c2e7c6c208d19cf446da8ec4dfbc0f22c8",
+                          "pcurveRebuilds":  45,
+                          "materialUpperMm":  null
+                      },
+    "manifests":  [
+                      {
+                          "path":  "debug_output/client-checks/kiểm tra-8799285ccbc841088265083fe5e4dfe2/6272cb290b0e49a8b6707882ed186bb8/diagnostic-manifest.json",
+                          "sha256":  "f7deb279ff428889e99ef07a1aefdf2cc5a654a05d5c4d103493eb907106fcc2",
+                          "jobId":  "6272cb290b0e49a8b6707882ed186bb8",
+                          "artifactCount":  7,
+                          "startEndId":  "B",
+                          "angularOffsetRad":  1.5707963267948966,
+                          "trimPairs":  80,
+                          "verifiedTrimPairs":  50,
+                          "unverifiedTrimPairs":  30,
+                          "verifiedPlanarPairs":  16
+                      },
+                      {
+                          "path":  "debug_output/client-checks/kiểm tra-9b7d183e34fe43a28cddbf66de7f68c4/1a98ab01636c4c17b05eb87cb731b36b/diagnostic-manifest.json",
+                          "sha256":  "4865fd94c56703eab7e5b5a76adc5aebb1402dd0bc2f19bf94648dbcb3a054dc",
+                          "jobId":  "1a98ab01636c4c17b05eb87cb731b36b",
+                          "artifactCount":  7,
+                          "startEndId":  "B",
+                          "angularOffsetRad":  1.5707963267948966,
+                          "trimPairs":  80,
+                          "verifiedTrimPairs":  50,
+                          "unverifiedTrimPairs":  30,
+                          "verifiedPlanarPairs":  16
+                      },
+                      {
+                          "path":  "debug_output/client-checks/kiểm tra-e9720485bd4b429488794136838e23b4/a626f2c9133a495ea5637101136ca126/diagnostic-manifest.json",
+                          "sha256":  "09f1961e6b4975685642588a18b2a12bb3aa53e0ab283d8d4fd169ee81faddf8",
+                          "jobId":  "a626f2c9133a495ea5637101136ca126",
+                          "artifactCount":  7,
+                          "startEndId":  "B",
+                          "angularOffsetRad":  1.5707963267948966,
+                          "trimPairs":  80,
+                          "verifiedTrimPairs":  50,
+                          "unverifiedTrimPairs":  30,
+                          "verifiedPlanarPairs":  16
+                      }
+                  ],
+    "noStraightStepPublication":  true,
+    "endToEndCertified":  false
+}

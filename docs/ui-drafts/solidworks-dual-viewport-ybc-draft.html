@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeWorks — SOLIDWORKS Light UI + Dual Viewport + YBC Draft</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #E8ECEF;
+      color: #1E293B;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      overflow: hidden;
+    }
+    /* SOLIDWORKS Sky Gradient for 3D Viewports */
+    .sw-viewport-bg {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EBF2FA 48%, #BFD0E4 100%);
+    }
+    .sw-prop-card {
+      background: #FFFFFF;
+      border: 1px solid #C6CED6;
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .sw-prop-header {
+      background: linear-gradient(180deg, #EDF1F6 0%, #E1E7EF 100%);
+      border-bottom: 1px solid #C6CED6;
+      color: #1E293B;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      padding: 5px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sw-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F6 100%);
+      border: 1px solid #ADB6C2;
+      color: #1E293B;
+      border-radius: 2px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .sw-btn:hover:not(:disabled) {
+      background: #E3F0FC;
+      border-color: #0067B8;
+      color: #004E8C;
+    }
+    .sw-btn:active:not(:disabled) {
+      background: #CCE4F7;
+    }
+    .sw-btn:disabled {
+      background: #E9ECEF;
+      border-color: #CBD2D9;
+      color: #8A94A0;
+      cursor: not-allowed;
+    }
+    .sw-btn-primary {
+      background: linear-gradient(180deg, #0078D4 0%, #005FA8 100%);
+      border: 1px solid #004E8C;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .sw-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1084E0 0%, #0067B8 100%);
+      color: #FFFFFF;
+    }
+    .sw-btn-green {
+      background: linear-gradient(180deg, #15803D 0%, #166534 100%);
+      border: 1px solid #14532D;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .sw-btn-green:hover:not(:disabled) {
+      background: linear-gradient(180deg, #16A34A 0%, #15803D 100%);
+      color: #FFFFFF;
+    }
+    .sw-hud-pill {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #B8C4D0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(4px);
+    }
+    /* SOLIDWORKS Light DataGrid */
+    table.sw-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.sw-grid thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, #ECEFF3 0%, #DCE2EA 100%);
+      color: #1E293B;
+      font-weight: 600;
+      border-bottom: 1px solid #B0BAC5;
+      border-right: 1px solid #CBD2D9;
+      padding: 5px 8px;
+      text-align: right;
+    }
+    table.sw-grid thead th:first-child,
+    table.sw-grid thead th:last-child {
+      text-align: left;
+    }
+    table.sw-grid tbody tr {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    table.sw-grid tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+    table.sw-grid tbody tr:hover {
+      background: #E8F3FC;
+    }
+    table.sw-grid tbody tr.selected-row {
+      background: #CCE4F7 !important;
+      color: #003966;
+      font-weight: 600;
+    }
+    table.sw-grid tbody td {
+      padding: 5px 8px;
+      border-right: 1px solid #EDF2F7;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    table.sw-grid tbody td:first-child,
+    table.sw-grid tbody td:last-child {
+      text-align: left;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen">
+
+  <!-- TOP COMMAND HEADER BAR (SOLIDWORKS Light CommandManager Feel) -->
+  <header class="flex items-center justify-between px-3 py-1.5 bg-[#E6E9ED] border-b border-[#BFC7D1] shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5">
+        <div class="w-5 h-5 rounded-sm bg-[#0067B8] flex items-center justify-center text-white font-bold text-[11px] shadow-sm">TW</div>
+        <span class="font-bold text-[13px] text-[#1E293B] tracking-tight">TUBE WORKS</span>
+      </div>
+      <span class="text-[#64748B] text-[11px] border-l border-[#C4CBD4] pl-3">
+        STEP AP203 Unbend &amp; YBC Workstation  •  .NET 4.8.1 HMI + Isolated OCCT 7.9.1 Worker
+      </span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="text-[11px] text-[#475569] mr-1">Interactive Draft Demo:</span>
+      <button id="btnSampleCut" class="sw-btn bg-[#E3F0FC] border-[#0067B8] text-[#004E8C] font-semibold" onclick="loadSample('cut')">3dtube_cut.STEP (With Laser Cuts)</button>
+      <button id="btnSampleOri" class="sw-btn" onclick="loadSample('ori')">3dtube_ori.STEP (Plain Reference)</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE AREA -->
+  <div class="flex flex-1 min-h-0 overflow-hidden">
+
+    <!-- LEFT SIDEBAR: SOLIDWORKS PROPERTYMANAGER STYLE -->
+    <aside class="w-[348px] shrink-0 bg-[#F2F4F7] border-r border-[#BFC7D1] flex flex-col overflow-y-auto p-2.5 space-y-2.5">
+
+      <!-- 1. INPUT STEP -->
+      <section class="sw-prop-card">
+        <div class="sw-prop-header">
+          <span>1. INPUT BENT TUBE (AP203 CLASSIC)</span>
+          <span class="text-[#0067B8] font-bold">✓ Loaded</span>
+        </div>
+        <div class="p-2.5 space-y-2">
+          <div class="flex gap-1.5">
+            <input id="inputPathBox" type="text" readonly value="C:\Jobs\3dtube_cut.STEP"
+                   class="flex-1 bg-[#F8FAFC] border border-[#BDC6D0] rounded-sm px-2 py-1 text-[11.5px] text-[#1E293B] font-mono" />
+            <button class="sw-btn sw-btn-primary">Browse...</button>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#475569] bg-[#F8FAFC] px-2 py-1 rounded-sm border border-[#E2E8F0]">
+            <span>OD <b class="text-[#0F172A]">34.00</b> / ID <b class="text-[#0F172A]">32.00</b> mm</span>
+            <span>Wall <b class="text-[#0F172A]">1.00</b> mm</span>
+            <span id="cutBadge" class="text-[#0369A1] font-semibold">5 B-Spline Cuts</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DATUM & CLOCKING -->
+      <section class="sw-prop-card">
+        <div class="sw-prop-header">
+          <span>2. DATUM &amp; CLOCKING (CUT ENVELOPE → +Z)</span>
+        </div>
+        <div class="p-2.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer font-semibold text-[#047857]">
+                <input type="radio" name="startEnd" id="radioA" checked onchange="setStartEnd('A')" class="accent-[#059669]" />
+                Start End A
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-semibold text-[#BE185D]">
+                <input type="radio" name="startEnd" id="radioB" onchange="setStartEnd('B')" class="accent-[#DB2777]" />
+                Start End B
+              </label>
+            </div>
+            <button class="sw-btn" onclick="swapStartEnd()" title="Reverses both Straight Unbend and YBC Table">Swap A ↔ B</button>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#475569] mb-1">Clocking Offset (° around +T):</div>
+            <div class="flex items-center gap-1">
+              <input id="offsetBox" type="text" value="0" onchange="setOffset(this.value)"
+                     class="w-[68px] bg-white border border-[#BDC6D0] rounded-sm px-2 py-1 text-[11.5px] text-[#0F172A] font-mono text-right" />
+              <div class="flex gap-1 ml-auto">
+                <button class="sw-btn px-2" onclick="setOffset(0)">0°</button>
+                <button class="sw-btn px-2" onclick="setOffset(90)">+90°</button>
+                <button class="sw-btn px-2" onclick="setOffset(180)">180°</button>
+                <button class="sw-btn px-2" onclick="setOffset(-90)">-90°</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-1.5 text-[11px] text-[#334155] cursor-pointer">
+            <input type="checkbox" id="chkAudit" onchange="updateStatusText()" class="accent-[#0067B8]" />
+            Include P11H Closed-Reference Homotopy Audit
+          </label>
+
+          <button class="sw-btn w-full text-[#005A9E] border-[#7FB3DC] bg-[#F0F7FF] font-semibold" onclick="refreshDatum()">
+            ↻ Refresh Bent Datum &amp; YBC Preview
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. PROCESS & EXPORT -->
+      <section class="sw-prop-card">
+        <div class="sw-prop-header">
+          <span>3. PROCESS &amp; EXPORT DELIVERABLES</span>
+        </div>
+        <div class="p-2.5 space-y-2">
+          <div class="flex gap-1.5">
+            <button class="sw-btn sw-btn-green flex-1 py-1.5" onclick="runUnbendDemo()">▶ Unbend &amp; Verify AP203</button>
+            <!-- Demonstrates crisp readable Disabled button in Light Theme! -->
+            <button id="btnCancel" class="sw-btn w-[72px]" disabled>Cancel</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnSaveStep" class="sw-btn sw-btn-primary py-1.5" onclick="showExportModal('step')">Save Straight STEP...</button>
+            <button class="sw-btn border-[#0067B8] text-[#005A9E] font-semibold py-1.5" onclick="showExportModal('ybc')">Export YBC (.json/.csv)</button>
+          </div>
+
+          <div id="statusMsg" class="text-[11px] text-[#0369A1] bg-[#F0F9FF] border border-[#BAE6FD] rounded-sm px-2 py-1">
+            Straight AP203 STEP &amp; YBC Table verified and aligned with Start End A @ 0°.
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. VERIFICATION & 5-STAGE ERROR BUDGET -->
+      <section class="sw-prop-card">
+        <div class="sw-prop-header">
+          <span>4. ANALYTICAL 5-STAGE ERROR BUDGET</span>
+          <span class="text-[#15803D] font-bold">≤ 0.05 mm</span>
+        </div>
+        <div class="p-2.5 space-y-2">
+          <div class="bg-[#FFFBEB] border border-[#F59E0B] text-[#92400E] rounded-sm px-2 py-1 font-semibold text-[11px]">
+            ANALYTICAL BUDGET: 0.043841 mm ≤ 0.05 mm (43/43 Faces)
+          </div>
+          <div class="space-y-1 text-[11px]">
+            <div class="flex justify-between px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-sm">
+              <span class="text-[#334155]">1. raw-step-transfer</span>
+              <span class="font-mono font-semibold text-[#047857]">0.000056 mm</span>
+            </div>
+            <div class="flex justify-between px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-sm">
+              <span class="text-[#334155]">2. normalization-material</span>
+              <span class="font-mono font-semibold text-[#047857]">0.039987 mm</span>
+            </div>
+            <div class="flex justify-between px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-sm">
+              <span class="text-[#334155]">3. source-carrier-datum</span>
+              <span class="font-mono font-semibold text-[#047857]">0.002776 mm</span>
+            </div>
+            <div class="flex justify-between px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-sm">
+              <span class="text-[#334155]">4. unbend-assembly-material</span>
+              <span class="font-mono font-semibold text-[#047857]">0.000000 mm</span>
+            </div>
+            <div class="flex justify-between px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-sm">
+              <span class="text-[#334155]">5. p12-step-transfer</span>
+              <span class="font-mono font-semibold text-[#047857]">0.001023 mm</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT WORKSPACE: DUAL VERTICAL VIEWPORTS + SINGLE YBC BENDING TABLE -->
+    <main class="flex-1 flex flex-col min-w-0 bg-[#E8ECEF]">
+
+      <!-- SHARED VIEWPORT HEADS-UP TOOLBAR -->
+      <div class="flex items-center justify-between px-3 py-1.5 bg-[#F3F5F8] border-b border-[#BFC7D1] shrink-0">
+        <div class="flex items-center gap-2">
+          <button class="sw-btn font-semibold text-[#005A9E]" onclick="fitBoth()">⤢ Fit Both (F)</button>
+          <span class="text-[#CBD5E1]">|</span>
+          <label class="flex items-center gap-1 text-[11.5px] text-[#334155] cursor-pointer">
+            <input type="checkbox" id="chkWireframe" onchange="redrawAll()" class="accent-[#0067B8]" />
+            Wireframe
+          </label>
+          <label class="flex items-center gap-1 text-[11.5px] text-[#334155] cursor-pointer ml-1">
+            <input type="checkbox" id="chkBendTags" checked onchange="redrawAll()" class="accent-[#0067B8]" />
+            Bend Labels (B1..B3)
+          </label>
+          <label class="flex items-center gap-1 text-[11.5px] text-[#334155] cursor-pointer ml-1" title="Reverse SOLIDWORKS Mouse Wheel Zoom Direction">
+            <input type="checkbox" id="chkRevWheel" class="accent-[#0067B8]" />
+            Rev Wheel
+          </label>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] text-[#475569]">
+          <span><b class="text-[#059669]">●</b> End A</span>
+          <span><b class="text-[#DB2777]">●</b> End B</span>
+          <span><b class="text-[#0284C7]">■</b> Selected Feed (Y)</span>
+          <span><b class="text-[#EA580C]">■</b> Selected Bend (B)</span>
+        </div>
+      </div>
+
+      <!-- DUAL VERTICAL 3D VIEWPORTS (LEFT: ORIGINAL BENT | RIGHT: UNBENT STRAIGHT) -->
+      <div class="flex-1 flex min-h-0 relative">
+
+        <!-- LEFT VIEWPORT: ORIGINAL BENT TUBE -->
+        <div class="flex-1 flex flex-col min-w-0 relative sw-viewport-bg">
+          <!-- Floating SOLIDWORKS Heads-Up Bar Left -->
+          <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
+            <div class="sw-hud-pill px-2.5 py-1 rounded-sm flex items-center gap-2 pointer-events-auto">
+              <span class="w-2 h-2 rounded-full bg-[#0067B8]"></span>
+              <span class="font-bold text-[11px] text-[#0F172A]">ORIGINAL BENT TUBE (STEP INPUT)</span>
+            </div>
+            <div class="sw-hud-pill px-1.5 py-0.5 rounded-sm flex items-center gap-1 pointer-events-auto">
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('left','iso')">Iso</button>
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('left','front')">Front</button>
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('left','top')">Top</button>
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('left','right')">Right</button>
+            </div>
+          </div>
+
+          <canvas id="canvasBent" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Highlight Callout Badge Left -->
+          <div id="badgeLeft" class="hidden absolute bottom-8 left-2.5 sw-hud-pill px-2.5 py-1 rounded-sm text-[11px] text-[#0F172A] font-medium pointer-events-none"></div>
+          <div class="absolute bottom-1.5 left-2.5 text-[10.5px] text-[#334155]/80 pointer-events-none">
+            MMB / Drag: Rotate  •  Ctrl+MMB: Pan  •  Wheel: Zoom-to-Cursor  •  LMB Marker A/B: Select Start End
+          </div>
+        </div>
+
+        <!-- VERTICAL SPLITTER -->
+        <div class="w-[5px] bg-[#C6CED6] hover:bg-[#0067B8] cursor-col-resize shrink-0 transition-colors" title="Vertical Viewport Splitter"></div>
+
+        <!-- RIGHT VIEWPORT: UNBENT STRAIGHT TUBE (+Z) -->
+        <div class="flex-1 flex flex-col min-w-0 relative sw-viewport-bg">
+          <!-- Floating SOLIDWORKS Heads-Up Bar Right -->
+          <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
+            <div class="sw-hud-pill px-2.5 py-1 rounded-sm flex items-center gap-2 pointer-events-auto">
+              <span class="w-2 h-2 rounded-full bg-[#15803D]"></span>
+              <span class="font-bold text-[11px] text-[#0F172A]">UNBENT STRAIGHT TUBE (+Z OUTPUT)</span>
+            </div>
+            <div class="sw-hud-pill px-1.5 py-0.5 rounded-sm flex items-center gap-1 pointer-events-auto">
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('right','iso')">Iso</button>
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('right','front')">Front</button>
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('right','top')">Top</button>
+              <button class="px-1.5 py-0.5 text-[10.5px] hover:bg-[#E3F0FC] rounded-sm font-medium" onclick="setView('right','right')">Side</button>
+            </div>
+          </div>
+
+          <canvas id="canvasStraight" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Highlight Callout Badge Right -->
+          <div id="badgeRight" class="hidden absolute bottom-8 left-2.5 sw-hud-pill px-2.5 py-1 rounded-sm text-[11px] text-[#0F172A] font-medium pointer-events-none"></div>
+          <div class="absolute bottom-1.5 right-2.5 text-[10.5px] text-[#334155]/80 pointer-events-none">
+            Developed Axis: +Z  •  Preserves All Straight &amp; End Laser Cuts
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HORIZONTAL SPLITTER -->
+      <div class="h-[5px] bg-[#C6CED6] hover:bg-[#0067B8] cursor-row-resize shrink-0 transition-colors"></div>
+
+      <!-- BOTTOM PANEL: SINGLE DEDICATED YBC BENDING TABLE -->
+      <section class="h-[215px] bg-[#F3F5F8] flex flex-col shrink-0">
+        <!-- YBC Summary & Action Header -->
+        <div class="flex items-center justify-between px-3 py-1.5 bg-[#E6EBF1] border-b border-[#BFC7D1]">
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-[11.5px] text-[#0F172A] tracking-wide">YBC BENDING TABLE</span>
+            <span id="ybcSummaryPill" class="bg-white border border-[#C6CED6] px-2 py-0.5 rounded-sm text-[11px] text-[#334155]">
+              Start End: <b class="text-[#047857]">A</b>  |  Bends: <b>3</b>  |  Total Developed Length (Lsum): <b class="text-[#005A9E]">1474.63 mm</b>
+            </span>
+            <span class="text-[11px] text-[#0369A1] italic">
+              👆 Click any YBC row below to highlight its Straight Feed (Y) &amp; Bend (B) on BOTH 3D viewports
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btnClearSel" class="sw-btn text-[11px] py-0.5" onclick="selectYbcRow(null)">Clear Highlight</button>
+            <button class="sw-btn sw-btn-primary text-[11px] py-0.5" onclick="showExportModal('ybc')">⤓ Export CalYBC.json / .CSV...</button>
+          </div>
+        </div>
+
+        <!-- YBC DataGrid -->
+        <div class="flex-1 overflow-auto bg-white">
+          <table class="sw-grid">
+            <thead>
+              <tr>
+                <th style="width: 68px;">Step #</th>
+                <th style="width: 120px;">Y — Feed (mm)</th>
+                <th style="width: 120px;">B — Bend (°)</th>
+                <th style="width: 135px;">C — Rotate (°)</th>
+                <th style="width: 125px;">Larc (mm)</th>
+                <th style="width: 120px;">CLR / R (mm)</th>
+                <th style="width: 185px;">Developed Station (mm)</th>
+                <th>Segment / Laser Cut Notes</th>
+              </tr>
+            </thead>
+            <tbody id="ybcTableBody">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL FOR PREVIEWING EXPORTED CalYBC.json / CSV -->
+  <div id="exportModal" class="hidden fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-6">
+    <div class="bg-white border border-[#94A3B8] rounded shadow-xl w-[640px] max-w-full flex flex-col overflow-hidden">
+      <div class="sw-prop-header px-3 py-2 text-[12px]">
+        <span id="modalTitle">Export Preview — CalYBC.json &amp; .CSV</span>
+        <button class="text-[#475569] hover:text-black font-bold px-1" onclick="closeExportModal()">✕</button>
+      </div>
+      <div class="p-3 space-y-2 bg-[#F8FAFC]">
+        <div class="flex gap-2">
+          <button id="tabJson" class="sw-btn bg-[#E3F0FC] border-[#0067B8] text-[#004E8C] font-semibold" onclick="switchExportTab('json')">CalYBC.json (G60BMT Schema)</button>
+          <button id="tabCsv" class="sw-btn" onclick="switchExportTab('csv')">YBC_Schedule.csv</button>
+        </div>
+        <pre id="exportCodeBox" class="bg-white border border-[#CBD5E1] rounded-sm p-2.5 text-[11.5px] font-mono text-[#0F172A] h-[280px] overflow-auto select-text"></pre>
+      </div>
+      <div class="px-3 py-2 bg-[#EEF2F6] border-t border-[#CBD5E1] flex justify-end gap-2">
+        <button class="sw-btn" onclick="closeExportModal()">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // REAL GEOMETRY & YBC DATASET FROM 3dtube_cut.STEP & 3dtube_ori.STEP
+    // =========================================================================
+    const SAMPLES = {
+      cut: {
+        name: "C:\\Jobs\\3dtube_cut.STEP",
+        hasCuts: true,
+        totalLength: 1474.63,
+        // Ordered segments from A -> B: [Line0, Arc1, Line2, Arc3, Line4, Arc5, Line6]
+        segmentsA: [
+          { kind: "Line", len: 236.694, note: "End A CutEnvelope (Bevel / Notch)" },
+          { kind: "Arc",  len: 84.531,  clr: 100.00, bendDeg: 48.43, cNextDeg: -90.00, axis: [0, 0, 1], note: "Bend 1 (CLR 100)" },
+          { kind: "Line", len: 249.993, hasSlot: true, note: "Through-wall Laser Slot (B-spline walls)" },
+          { kind: "Arc",  len: 183.260, clr: 150.00, bendDeg: 70.00, cNextDeg: 180.00, axis: [0, 1, 0], note: "Bend 2 (CLR 150, 3D plane rotation)" },
+          { kind: "Line", len: 346.895, note: "Straight Cylindrical Carrier" },
+          { kind: "Arc",  len: 233.681, clr: 150.00, bendDeg: 89.26, cNextDeg: 0.00,   axis: [0, -1, 0], note: "Bend 3 (CLR 150)" },
+          { kind: "Line", len: 139.577, hasSlot: true, note: "Terminal Straight + Laser Slot + End B Cut" }
+        ]
+      },
+      ori: {
+        name: "C:\\Jobs\\3dtube_ori.STEP",
+        hasCuts: false,
+        totalLength: 1505.31,
+        segmentsA: [
+          { kind: "Line", len: 250.000, note: "Uncut Planar Stock End A" },
+          { kind: "Arc",  len: 84.531,  clr: 100.00, bendDeg: 48.43, cNextDeg: -90.00, axis: [0, 0, 1], note: "Bend 1 (CLR 100)" },
+          { kind: "Line", len: 249.993, note: "Uncut Straight Segment" },
+          { kind: "Arc",  len: 183.260, clr: 150.00, bendDeg: 70.00, cNextDeg: 180.00, axis: [0, 1, 0], note: "Bend 2 (CLR 150)" },
+          { kind: "Line", len: 346.895, note: "Uncut Straight Segment" },
+          { kind: "Arc",  len: 233.681, clr: 150.00, bendDeg: 89.26, cNextDeg: 0.00,   axis: [0, -1, 0], note: "Bend 3 (CLR 150)" },
+          { kind: "Line", len: 156.950, note: "Uncut Planar Stock End B" }
+        ]
+      }
+    };
+
+    let state = {
+      sampleKey: 'cut',
+      startEnd: 'A',
+      offsetDeg: 0,
+      selectedRowIndex: 1, // Preselect Row #2 so user immediately sees dual-viewport highlight!
+      exportTab: 'json',
+      camLeft:  { yaw: -0.68, pitch: 0.42, zoom: 1.0, panX: 0, panY: 0 },
+      camRight: { yaw: -0.55, pitch: 0.30, zoom: 1.0, panX: 0, panY: 0 }
+    };
+
+    function getOrderedSegments() {
+      const base = SAMPLES[state.sampleKey].segmentsA;
+      if (state.startEnd === 'A') {
+        return base.map((s, idx) => ({ ...s, posIndex: idx }));
+      }
+      // Reversed from End B -> End A
+      const rev = [...base].reverse();
+      // Recompute shifted C angles in reverse order
+      const bendIndices = [];
+      rev.forEach((s, i) => { if (s.kind === 'Arc') bendIndices.push(i); });
+      const cRev = [180.00, 90.00, 0.00];
+      let bCounter = 0;
+      return rev.map((s, idx) => {
+        if (s.kind === 'Arc') {
+          const cVal = cRev[bCounter] ?? 0;
+          bCounter++;
+          return { ...s, cNextDeg: cVal, axis: [-s.axis[0], -s.axis[1], -s.axis[2]], posIndex: idx };
+        }
+        return { ...s, posIndex: idx };
+      });
+    }
+
+    function buildYbcRows() {
+      const segs = getOrderedSegments();
+      const rows = [];
+      let station = 0;
+      let pendingLine = null;
+      let lastClr = 0;
+      let stepNum = 1;
+
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        const sStart = station;
+        const sEnd = station + s.len;
+        s.startStation = sStart;
+        s.endStation = sEnd;
+        station = sEnd;
+
+        if (s.kind === 'Line') {
+          pendingLine = s;
+        } else if (s.kind === 'Arc') {
+          lastClr = s.clr;
+          const yVal = pendingLine ? pendingLine.len : 0;
+          const rowStart = pendingLine ? pendingLine.startStation : s.startStation;
+          rows.push({
+            step: stepNum++,
+            Y: yVal,
+            B: s.bendDeg,
+            C: s.cNextDeg,
+            Larc: s.len,
+            CLR: s.clr,
+            startStation: rowStart,
+            endStation: s.endStation,
+            linePosIndex: pendingLine ? pendingLine.posIndex : -1,
+            arcPosIndex: s.posIndex,
+            isTrailing: false,
+            note: (pendingLine && pendingLine.hasSlot ? "Laser Slot on Y + " : "") + s.note
+          });
+          pendingLine = null;
+        }
+      }
+
+      if (pendingLine) {
+        rows.push({
+          step: stepNum++,
+          Y: pendingLine.len,
+          B: 0.00,
+          C: 0.00,
+          Larc: 0.00,
+          CLR: lastClr,
+          startStation: pendingLine.startStation,
+          endStation: pendingLine.endStation,
+          linePosIndex: pendingLine.posIndex,
+          arcPosIndex: -1,
+          isTrailing: true,
+          note: pendingLine.note + " (Final Straight)"
+        });
+      }
+      return { segs, rows, totalLen: station };
+    }
+
+    function renderTable() {
+      const { rows, totalLen } = buildYbcRows();
+      const tbody = document.getElementById('ybcTableBody');
+      tbody.innerHTML = '';
+
+      rows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        if (state.selectedRowIndex === idx) tr.className = 'selected-row';
+        tr.onclick = () => selectYbcRow(state.selectedRowIndex === idx ? null : idx);
+
+        const stepLabel = r.isTrailing ? `${r.step} (End)` : `Bend ${r.step}`;
+        tr.innerHTML = `
+          <td><span class="inline-block w-2 h-2 rounded-full mr-1.5 ${r.isTrailing ? 'bg-[#0284C7]' : 'bg-[#EA580C]'}"></span>${stepLabel}</td>
+          <td class="font-semibold text-[#0369A1]">${r.Y.toFixed(2)}</td>
+          <td class="${r.B > 0 ? 'font-semibold text-[#C2410C]' : 'text-[#94A3B8]'}">${r.B.toFixed(2)}°</td>
+          <td class="${Math.abs(r.C) > 0.001 ? 'font-semibold text-[#6D28D9]' : 'text-[#64748B]'}">${r.C.toFixed(2)}°</td>
+          <td>${r.Larc > 0 ? r.Larc.toFixed(2) : '—'}</td>
+          <td>${r.CLR > 0 ? r.CLR.toFixed(2) : '—'}</td>
+          <td class="text-[#475569]">${r.startStation.toFixed(1)} → ${r.endStation.toFixed(1)}</td>
+          <td class="text-[#334155]">${r.note}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const endColor = state.startEnd === 'A' ? 'text-[#047857]' : 'text-[#BE185D]';
+      document.getElementById('ybcSummaryPill').innerHTML =
+        `Start End: <b class="${endColor}">${state.startEnd}</b> @ <b>${state.offsetDeg}°</b>  |  Bends: <b>3</b>  |  Total Developed Length (Lsum): <b class="text-[#005A9E]">${totalLen.toFixed(2)} mm</b>`;
+    }
+
+    function selectYbcRow(idx) {
+      state.selectedRowIndex = idx;
+      renderTable();
+      redrawAll();
+    }
+
+    function loadSample(key) {
+      state.sampleKey = key;
+      document.getElementById('inputPathBox').value = SAMPLES[key].name;
+      document.getElementById('cutBadge').textContent = SAMPLES[key].hasCuts ? '5 B-Spline Cuts' : 'Uncut Reference';
+      document.getElementById('btnSampleCut').className = key === 'cut' ? 'sw-btn bg-[#E3F0FC] border-[#0067B8] text-[#004E8C] font-semibold' : 'sw-btn';
+      document.getElementById('btnSampleOri').className = key === 'ori' ? 'sw-btn bg-[#E3F0FC] border-[#0067B8] text-[#004E8C] font-semibold' : 'sw-btn';
+      updateStatusText();
+      renderTable();
+      redrawAll();
+    }
+
+    function setStartEnd(endId) {
+      state.startEnd = endId;
+      document.getElementById('radioA').checked = endId === 'A';
+      document.getElementById('radioB').checked = endId === 'B';
+      updateStatusText();
+      renderTable();
+      redrawAll();
+    }
+
+    function swapStartEnd() {
+      setStartEnd(state.startEnd === 'A' ? 'B' : 'A');
+    }
+
+    function setOffset(val) {
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed)) {
+        state.offsetDeg = parsed;
+        document.getElementById('offsetBox').value = parsed;
+        updateStatusText();
+        renderTable();
+        redrawAll();
+      }
+    }
+
+    function refreshDatum() {
+      updateStatusText("Datum & YBC Table refreshed from carrier centerline + CutEnvelope.");
+      renderTable();
+      redrawAll();
+    }
+
+    function runUnbendDemo() {
+      updateStatusText(`Straight AP203 STEP & YBC Table verified and aligned with Start End ${state.startEnd} @ ${state.offsetDeg}°.`);
+      redrawAll();
+    }
+
+    function updateStatusText(prefix) {
+      const base = prefix || `Straight AP203 STEP & YBC Table aligned with Start End ${state.startEnd} @ ${state.offsetDeg}°.`;
+      document.getElementById('statusMsg').textContent = base;
+    }
+
+    // =========================================================================
+    // 3D CENTERLINE BUILDER & INTERACTIVE CANVAS RENDERER (SOLIDWORKS LIGHT)
+    // =========================================================================
+    function buildBent3DPolylines(segs) {
+      // Forward kinematics matching TubeBuilder.cpp
+      let pos = [0, 0, 0];
+      let fwd = [1, 0, 0];
+      let up  = [0, 0, 1];
+
+      const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+      const norm = (v) => { const l = Math.hypot(v[0],v[1],v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
+      const rotAxis = (v, k, rad) => {
+        const u = norm(k);
+        const c = Math.cos(rad), s = Math.sin(rad);
+        const kv = cross(u, v);
+        const dot = u[0]*v[0] + u[1]*v[1] + u[2]*v[2];
+        return [
+          v[0]*c + kv[0]*s + u[0]*dot*(1-c),
+          v[1]*c + kv[1]*s + u[1]*dot*(1-c),
+          v[2]*c + kv[2]*s + u[2]*dot*(1-c)
+        ];
+      };
+
+      const polySegments = [];
+      let bendNum = 1;
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        if (s.kind === 'Line') {
+          const steps = 10;
+          const pts = [];
+          for (let k = 0; k <= steps; k++) {
+            const d = (s.len * k) / steps;
+            pts.push([pos[0] + fwd[0]*d, pos[1] + fwd[1]*d, pos[2] + fwd[2]*d]);
+          }
+          pos = pts[pts.length - 1];
+          polySegments.push({ posIndex: s.posIndex, kind: 'Line', pts, hasSlot: !!s.hasSlot });
+        } else {
+          const rad = (s.bendDeg * Math.PI) / 180.0;
+          const perp = norm(cross(fwd, up));
+          const center = [pos[0] - perp[0]*s.clr, pos[1] - perp[1]*s.clr, pos[2] - perp[2]*s.clr];
+          const r0 = [pos[0] - center[0], pos[1] - center[1], pos[2] - center[2]];
+          const steps = 18;
+          const pts = [];
+          for (let k = 0; k <= steps; k++) {
+            const rk = rotAxis(r0, up, (rad * k) / steps);
+            pts.push([center[0] + rk[0], center[1] + rk[1], center[2] + rk[2]]);
+          }
+          pos = pts[pts.length - 1];
+          fwd = norm(rotAxis(fwd, up, rad));
+          const midPt = pts[Math.floor(steps / 2)];
+          polySegments.push({ posIndex: s.posIndex, kind: 'Arc', pts, bendLabel: `B${bendNum++} (${s.bendDeg.toFixed(1)}°)`, midPt });
+
+          if (Math.abs(s.cNextDeg || 0) > 1e-4) {
+            const cRad = (s.cNextDeg * Math.PI) / 180.0;
+            up = norm(rotAxis(up, fwd, cRad));
+          }
+        }
+      }
+      return polySegments;
+    }
+
+    function buildStraight3DPolylines(segs) {
+      const polySegments = [];
+      let z = 0;
+      let bendNum = 1;
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        const steps = 8;
+        const pts = [];
+        for (let k = 0; k <= steps; k++) {
+          pts.push([(z + (s.len * k) / steps), 0, 0]); // Horizontal display along screen for wide readability (+Z labeled)
+        }
+        const midPt = [z + s.len * 0.5, 0, 0];
+        z += s.len;
+        polySegments.push({
+          posIndex: s.posIndex,
+          kind: s.kind,
+          pts,
+          hasSlot: !!s.hasSlot,
+          bendLabel: s.kind === 'Arc' ? `Unbent B${bendNum++}` : null,
+          midPt
+        });
+      }
+      return polySegments;
+    }
+
+    function projectPoint(pt, center, cam, w, h, baseScale) {
+      let x = pt[0] - center[0];
+      let y = pt[1] - center[1];
+      let z = pt[2] - center[2];
+
+      // Yaw around Z
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      let x1 = x * cy - y * sy;
+      let y1 = x * sy + y * cy;
+      let z1 = z;
+
+      // Pitch around X
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      let y2 = y1 * cp - z1 * sp;
+      let z2 = y1 * sp + z1 * cp;
+
+      const scale = baseScale * cam.zoom;
+      return {
+        sx: w * 0.5 + cam.panX + x1 * scale,
+        sy: h * 0.5 + cam.panY - z2 * scale,
+        depth: y2,
+        rPx: Math.max(5.5, 17.0 * scale * 2.1)
+      };
+    }
+
+    function drawTubeCanvas(canvasId, polySegments, cam, activeRow, isStraightView) {
+      const canvas = document.getElementById(canvasId);
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Compute bounding box
+      let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      polySegments.forEach(seg => seg.pts.forEach(p => {
+        for (let a = 0; a < 3; a++) {
+          if (p[a] < min[a]) min[a] = p[a];
+          if (p[a] > max[a]) max[a] = p[a];
+        }
+      }));
+      const center = [(min[0]+max[0])*0.5, (min[1]+max[1])*0.5, (min[2]+max[2])*0.5];
+      const diag = Math.hypot(max[0]-min[0], max[1]-min[1], max[2]-min[2]) || 500;
+      const baseScale = (Math.min(w, h) * 0.72) / diag;
+
+      const wireframe = document.getElementById('chkWireframe').checked;
+      const showBendTags = document.getElementById('chkBendTags').checked;
+
+      // Collect capsules for depth-sorted painterly SOLIDWORKS metallic tube shading
+      const capsules = [];
+      polySegments.forEach(seg => {
+        const isHiLine = activeRow && seg.posIndex === activeRow.linePosIndex;
+        const isHiArc  = activeRow && seg.posIndex === activeRow.arcPosIndex;
+        for (let i = 0; i < seg.pts.length - 1; i++) {
+          const p0 = projectPoint(seg.pts[i], center, cam, w, h, baseScale);
+          const p1 = projectPoint(seg.pts[i+1], center, cam, w, h, baseScale);
+          capsules.push({
+            p0, p1,
+            depth: (p0.depth + p1.depth) * 0.5,
+            kind: seg.kind,
+            isHiLine,
+            isHiArc,
+            hasSlot: seg.hasSlot && i >= 3 && i <= 6 && SAMPLES[state.sampleKey].hasCuts
+          });
+        }
+      });
+
+      // Back-to-front sort
+      capsules.sort((a, b) => b.depth - a.depth);
+
+      // Draw shaded tube body
+      capsules.forEach(c => {
+        const r = c.p0.rPx;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Outer dark silhouette edge (classic SOLIDWORKS Shaded With Edges!)
+        ctx.beginPath();
+        ctx.moveTo(c.p0.sx, c.p0.sy);
+        ctx.lineTo(c.p1.sx, c.p1.sy);
+        ctx.lineWidth = r * 2 + (c.isHiLine || c.isHiArc ? 4 : 1.6);
+        ctx.strokeStyle = c.isHiArc ? '#9A3412' : c.isHiLine ? '#075985' : '#334E68';
+        ctx.stroke();
+
+        // Main Satin Metallic Fill
+        ctx.beginPath();
+        ctx.moveTo(c.p0.sx, c.p0.sy);
+        ctx.lineTo(c.p1.sx, c.p1.sy);
+        ctx.lineWidth = r * 2;
+        if (c.isHiArc) {
+          ctx.strokeStyle = '#F97316'; // Highlighted Bend (B)
+        } else if (c.isHiLine) {
+          ctx.strokeStyle = '#0EA5E9'; // Highlighted Straight Feed (Y)
+        } else {
+          ctx.strokeStyle = c.kind === 'Arc' ? '#7AA5D2' : '#8FB6DC'; // SOLIDWORKS Satin Steel Blue-Silver
+        }
+        ctx.stroke();
+
+        // Specular studio highlight along top-left of cylinder
+        ctx.beginPath();
+        ctx.moveTo(c.p0.sx - r*0.22, c.p0.sy - r*0.28);
+        ctx.lineTo(c.p1.sx - r*0.22, c.p1.sy - r*0.28);
+        ctx.lineWidth = Math.max(2, r * 0.55);
+        ctx.strokeStyle = c.isHiArc ? 'rgba(255,237,213,0.65)' : c.isHiLine ? 'rgba(224,242,254,0.7)' : 'rgba(248,250,252,0.62)';
+        ctx.stroke();
+
+        // Laser slot cutout visual on cut sample
+        if (c.hasSlot) {
+          ctx.beginPath();
+          ctx.moveTo(c.p0.sx, c.p0.sy);
+          ctx.lineTo(c.p1.sx, c.p1.sy);
+          ctx.lineWidth = Math.max(3, r * 0.62);
+          ctx.strokeStyle = '#1E293B';
+          ctx.stroke();
+        }
+
+        if (wireframe) {
+          ctx.beginPath();
+          ctx.arc(c.p1.sx, c.p1.sy, r * 0.96, 0, Math.PI * 2);
+          ctx.lineWidth = 0.75;
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+          ctx.stroke();
+        }
+      });
+
+      // Centerline overlay (dashed dark amber/navy)
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#B45309';
+      ctx.beginPath();
+      polySegments.forEach((seg, sIdx) => {
+        seg.pts.forEach((pt, pIdx) => {
+          const pr = projectPoint(pt, center, cam, w, h, baseScale);
+          if (sIdx === 0 && pIdx === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        });
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      // Start & End Terminal Markers (A Emerald, B Magenta) + RGB Triad at Start End
+      const firstPt = polySegments[0].pts[0];
+      const lastSeg = polySegments[polySegments.length - 1];
+      const lastPt  = lastSeg.pts[lastSeg.pts.length - 1];
+
+      const pStart = projectPoint(firstPt, center, cam, w, h, baseScale);
+      const pEnd   = projectPoint(lastPt,  center, cam, w, h, baseScale);
+
+      const startId = state.startEnd;
+      const endId   = state.startEnd === 'A' ? 'B' : 'A';
+
+      drawTerminalMarker(ctx, pStart.sx, pStart.sy, startId, true);
+      drawTerminalMarker(ctx, pEnd.sx, pEnd.sy, endId, false);
+
+      // Bend Labels (B1, B2, B3)
+      if (showBendTags) {
+        polySegments.forEach(seg => {
+          if (seg.bendLabel && seg.midPt) {
+            const pm = projectPoint(seg.midPt, center, cam, w, h, baseScale);
+            const isHi = activeRow && seg.posIndex === activeRow.arcPosIndex;
+            ctx.font = isHi ? 'bold 11px Segoe UI' : '600 10.5px Segoe UI';
+            const tw = ctx.measureText(seg.bendLabel).width + 10;
+            ctx.fillStyle = isHi ? '#EA580C' : 'rgba(255,255,255,0.9)';
+            ctx.strokeStyle = isHi ? '#9A3412' : '#94A3B8';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(pm.sx - tw*0.5, pm.sy - 26, tw, 18, 3);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = isHi ? '#FFFFFF' : '#1E293B';
+            ctx.fillText(seg.bendLabel, pm.sx - tw*0.5 + 5, pm.sy - 13.5);
+          }
+        });
+      }
+
+      // Corner SOLIDWORKS Reference Triad
+      drawCornerTriad(ctx, w - 42, h - 42, cam, isStraightView);
+
+      ctx.restore();
+    }
+
+    function drawTerminalMarker(ctx, x, y, id, isStart) {
+      const color = id === 'A' ? '#059669' : '#DB2777';
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, isStart ? 7.5 : 6, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+
+      ctx.font = 'bold 11px Segoe UI';
+      const label = isStart ? `${id} (Start)` : id;
+      const tw = ctx.measureText(label).width + 8;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x + 10, y - 10, tw, 18, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.fillText(label, x + 14, y + 3);
+      ctx.restore();
+    }
+
+    function drawCornerTriad(ctx, cx, cy, cam, isStraight) {
+      const axes = [
+        { name: isStraight ? '+Z' : 'X', v: [1,0,0], col: isStraight ? '#2563EB' : '#DC2626' },
+        { name: isStraight ? 'R'  : 'Y', v: [0,1,0], col: '#16A34A' },
+        { name: isStraight ? 'S'  : 'Z', v: [0,0,1], col: isStraight ? '#DC2626' : '#2563EB' }
+      ];
+      const cyaw = Math.cos(cam.yaw), syaw = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      axes.forEach(a => {
+        const x1 = a.v[0]*cyaw - a.v[1]*syaw;
+        const y1 = a.v[0]*syaw + a.v[1]*cyaw;
+        const z2 = y1*sp + a.v[2]*cp;
+        const ex = cx + x1 * 22;
+        const ey = cy - z2 * 22;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(ex, ey);
+        ctx.strokeStyle = a.col;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = 'bold 10px Segoe UI';
+        ctx.fillStyle = a.col;
+        ctx.fillText(a.name, ex + 3, ey + 3);
+      });
+    }
+
+    function redrawAll() {
+      const { segs, rows } = buildYbcRows();
+      const activeRow = state.selectedRowIndex !== null ? rows[state.selectedRowIndex] : null;
+
+      const bentPolys = buildBent3DPolylines(segs);
+      const straightPolys = buildStraight3DPolylines(segs);
+
+      drawTubeCanvas('canvasBent', bentPolys, state.camLeft, activeRow, false);
+      drawTubeCanvas('canvasStraight', straightPolys, state.camRight, activeRow, true);
+
+      const bL = document.getElementById('badgeLeft');
+      const bR = document.getElementById('badgeRight');
+      if (activeRow) {
+        const desc = activeRow.isTrailing
+          ? `Selected Step #${activeRow.step}: Final Straight Y = ${activeRow.Y.toFixed(2)} mm`
+          : `Selected Bend #${activeRow.step}: Feed Y = ${activeRow.Y.toFixed(2)} mm  •  Bend B = ${activeRow.B.toFixed(2)}° (CLR ${activeRow.CLR.toFixed(0)})  •  Next Rotate C = ${activeRow.C.toFixed(2)}°`;
+        bL.textContent = desc;
+        bR.textContent = `Developed Station: ${activeRow.startStation.toFixed(2)} → ${activeRow.endStation.toFixed(2)} mm`;
+        bL.classList.remove('hidden');
+        bR.classList.remove('hidden');
+      } else {
+        bL.classList.add('hidden');
+        bR.classList.add('hidden');
+      }
+    }
+
+    function setView(side, preset) {
+      const cam = side === 'left' ? state.camLeft : state.camRight;
+      cam.panX = 0; cam.panY = 0; cam.zoom = 1.0;
+      if (preset === 'iso')   { cam.yaw = -0.65; cam.pitch = 0.38; }
+      if (preset === 'front') { cam.yaw = 0.0;   cam.pitch = 0.0; }
+      if (preset === 'top')   { cam.yaw = 0.0;   cam.pitch = 1.52; }
+      if (preset === 'right') { cam.yaw = -1.57; cam.pitch = 0.0; }
+      redrawAll();
+    }
+
+    function fitBoth() {
+      setView('left', 'iso');
+      state.camRight = { yaw: -0.45, pitch: 0.28, zoom: 1.0, panX: 0, panY: 0 };
+      redrawAll();
+    }
+
+    // Attach interactive drag/wheel to both canvases
+    function attachCanvasControls(canvasId, cam) {
+      const el = document.getElementById(canvasId);
+      let dragging = false, panning = false, lastX = 0, lastY = 0;
+      el.addEventListener('mousedown', e => {
+        dragging = true;
+        panning = e.ctrlKey || e.button === 2;
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        if (panning || e.ctrlKey) {
+          cam.panX += dx;
+          cam.panY += dy;
+        } else {
+          cam.yaw += dx * 0.008;
+          cam.pitch = Math.max(-1.55, Math.min(1.55, cam.pitch + dy * 0.008));
+        }
+        redrawAll();
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      el.addEventListener('dblclick', () => { cam.zoom = 1.0; cam.panX = 0; cam.panY = 0; redrawAll(); });
+      el.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rev = document.getElementById('chkRevWheel').checked;
+        // SOLIDWORKS Default: push wheel up (deltaY < 0 in DOM wheel event) = Zoom Out!
+        const pushAway = e.deltaY < 0;
+        const zoomOut = rev ? !pushAway : pushAway;
+        cam.zoom = Math.max(0.35, Math.min(4.0, cam.zoom * (zoomOut ? 0.90 : 1.11)));
+        redrawAll();
+      }, { passive: false });
+    }
+
+    // Export Modal Preview
+    function showExportModal(kind) {
+      state.exportTab = kind === 'step' ? 'json' : 'json';
+      document.getElementById('exportModal').classList.remove('hidden');
+      switchExportTab('json');
+    }
+    function closeExportModal() {
+      document.getElementById('exportModal').classList.add('hidden');
+    }
+    function switchExportTab(tab) {
+      state.exportTab = tab;
+      document.getElementById('tabJson').className = tab === 'json' ? 'sw-btn bg-[#E3F0FC] border-[#0067B8] text-[#004E8C] font-semibold' : 'sw-btn';
+      document.getElementById('tabCsv').className  = tab === 'csv'  ? 'sw-btn bg-[#E3F0FC] border-[#0067B8] text-[#004E8C] font-semibold' : 'sw-btn';
+      const { rows, totalLen } = buildYbcRows();
+      const box = document.getElementById('exportCodeBox');
+      if (tab === 'json') {
+        const obj = {
+          mode: "discrete",
+          sourceFile: SAMPLES[state.sampleKey].name,
+          startEnd: state.startEnd,
+          angularOffsetDeg: state.offsetDeg,
+          Diameter: 34.0,
+          InnerDiameter: 32.0,
+          Lsum: Number(totalLen.toFixed(2)),
+          YBC: rows.map(r => ({
+            Y: Number(r.Y.toFixed(2)),
+            B: Number(r.B.toFixed(2)),
+            C: Number(r.C.toFixed(2)),
+            Larc: Number(r.Larc.toFixed(2)),
+            Radius: Number(r.CLR.toFixed(2)),
+            ToolID: 0
+          }))
+        };
+        box.textContent = JSON.stringify(obj, null, 2);
+      } else {
+        const lines = ["Step,Y_mm,B_deg,C_deg,Larc_mm,CLR_mm,StartStation_mm,EndStation_mm"];
+        rows.forEach(r => {
+          lines.push(`${r.step},${r.Y.toFixed(2)},${r.B.toFixed(2)},${r.C.toFixed(2)},${r.Larc.toFixed(2)},${r.CLR.toFixed(2)},${r.startStation.toFixed(2)},${r.endStation.toFixed(2)}`);
+        });
+        box.textContent = lines.join("\n");
+      }
+    }
+
+    window.addEventListener('resize', redrawAll);
+    attachCanvasControls('canvasBent', state.camLeft);
+    attachCanvasControls('canvasStraight', state.camRight);
+    renderTable();
+    setTimeout(redrawAll, 40);
+  </script>
+</body>
+</html>

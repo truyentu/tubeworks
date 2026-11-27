@@ -1,0 +1,75 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:2 •  W.Wangetal.                                                        
+                                                                                    
+                                              visualizedassweepsurfaces,throughasequenceofsnapshotsofa
+                                              deformingspinecurve.Herebycontinuousdeformationwemean
+                                              thattherateofchangeinbothposition(i.e.,∂x(u;t)/∂t)andunit
+                          r                   tangent(i.e.,∂t(u;t)/∂t)areboundedforany(u,t)intheirfinite
+                                              intervalsofdefinition.Notethat,thisassumptionisreasonablein
+                                              practicalapplicationbutdoesnotimplythatthenormalvectorr(u;t)
+                                              ofx(u;t)(seeEquation.(1))changescontinuouslywithrespectto
+                                              timet,thusexplainingthepotentialinstabilityoftheFrenetframe.
+                              t                                                     
+                                               ComputationoftheRMFismoredifficultthanthatoftheFrenet
+                      s                       frame.TheRMFisfirstproposedandformulatedasthesolutionof
+                                              anordinarydifferentialequationbyBishop[1975]andlaterbyShani
+                                              andBallard[1984]andKlok[1986].Exact(i.e.,closedform)RMF
+                             x(u)             computationiseitherimpossibleorveryinvolvedforageneralspine
+                                              curve.Hence,anumberofapproximationmethodshavebeenpro-
+                                              posedforRMFcomputation.Thesemethodsfallunderthreecat-
+                                              egories:1)discreteapproximation;2)spinecurveapproximation;
+          Fig.1. AnorthonormalframeU(u)=(r(u),s(u),t(u))attachedtoaspine            
+                                              and3)numericalintegration.Thediscreteapproximationapproach
+          curvex(u).                                                                
+                                              isversatileforvariousapplicationsincomputergraphicsandcom-
+                                              puter animation, even when only a sequence of points on a path
+          frame of x(u), or RMF, for short. It can be shown that the RMF (i.e.,spinecurve)isavailable,whiletheapproachbasedonspine
+          is defined continuously for any C1 regular spine curve. Because curveapproximationisusefulforsurfacemodelinginCAGDappli-
+          of its minimal-twist property and stable behavior in the presence cations.Wewillseethatdirectnumericalintegrationofthedefining
+          of inflection points, the RMF is preferred to the Frenet frame in ODEofRMFisrelativelyinefficientandthereforenotwellsuited
+          manyapplicationsincomputergraphics,includingfree-formdefor- forRMFcomputation.Thenewmethodwearegoingtoproposeis
+          mationwithcurveconstraints[BechmannandGerber2003;Peng basedondiscreteapproximation.
+          etal.1997;Lazarusetal.1993;LazarusandJancene1994;Lazarus                  
+          and Verroust 1994; Llamas et al. 2005], sweep surface modeling 1.2 ProblemFormulation
+          [Bloomenthal and Riesenfeld 1991; Pottmann and Wagner 1998;               
+          Siltanen and Woodward 1992; Wang and Joe 1997], modeling The RMF computation problem as solved by the discrete
+          of generalized cylinders and tree branches [Shani and Ballard approximationapproachisformulatedasfollows.LetU(u)denote
+          1984;Bloomenthal1985;BronsvoortandFlok1985;Semwaland anexactRMFofaC1 regularspinecurvex(u)in3D,u ∈ [0,L],
+          Hallauer1994],visualizationofstreamlinesandtubes[Banksand withtheinitialconditionU(0)=U 0 ,whichissomefixedorthonor-
+          Singer 1995; Hanson and Ma 1995; Hanson 1998], simulation malframeattheinitialpointx(0).Supposethatasequenceofpoints
+          of ropes and strings [Barzel 1997], and motion design and con- x i = x(u i )andtheunittangentvectorst i atx i aresampledonthe
+          trol[Ju¨ttler1999].TheRMFisalsocloselyrelatedtotheproblem curve x(u), with u i = i ∗h,i = 0,1,...,n, where h = L/n is
+          ofdesigningstablemotionofamovingcameratrackingamoving calledthestepsize.Thegoalofdiscreteapproximationistocom-
+          target[GoemansandOvermars2004],wheretherotationaboutthe puteasequenceoforthonormalframesU i atx i thatapproximates
+          vectorconnectingthecameraandthetargetshouldbeminimized theexactRMFframeU(u)atthesampledpoints;thatis,eachU i is
+          duringcameramotion,subjecttopossibleboundaryconditions. anapproximationtoU(u i ),i =0,1,2...,n.
+           DiscussionsoftheRMFanditsapplicationscanbefoundinthe Errormeasurementisneededtoevaluateandcomparedifferent
+          recentbookbyHanson[2005],wheretheRMFistreatedusinga approximationschemes.SupposethattheexactRMFU(u)hasthe
+          paralleltransportapproach.          sameinitialframeastheapproximatingframesequenceatx(u 0 ),
+           A typical application of RMF in shape modeling is shown in thatis,U(0)=U 0 .ThentheapproximationerrorbetweenU 1 and
+          Figure2.Hereacanonicalsnakesurfacemodelisfirstdefinedalong U(h)iscalledtheone-steperror.Theapproximationerrorsatin-
+          astraightlineaxispossessinganRMFgeneratedbytranslationalong termediatesampledpointsarenormallyaccumulatedtogivealarge
+          theline.Thenanewaxiscurve(i.e.,aspinecurve)isdesignedto errorattheendofthespinecurve.However,duetoerrorfluctua-
+          produceanewposeofthesnake.Forcomparison,bothFrenetframe tion,themaximumerrormaynotalwaysoccurattheendpointx(L).
+          and RMF of this same new axis curve are shown in Figures 2(a) Therefore,wedefinetheglobalerror E g tobethemaximumerror
+          and2(b).NotethattheFrenetframeinthiscaseexhibitsexcessive offrameapproximationoverallthesampledpointsx(u i ),i.e.,
+          rotationcomparedwiththeRMF.ThenweusetheRMFtodetermine                     
+          amappingfromthespaceofthecanonicalmodelofthesnaketo E g =m i= n a 0 x{|∠(U i ,U(u i ))|}, (2)
+          thespacearoundthenewaxiscurveinFigure2(b);thismapping                     
+          producesthesnakeinFigure2(c).       where|∠(U,U(u ))|measuresthemagnitudeoftheanglebetween
+                                                    i  i                            
+           Nextconsidermovingframesofadeformingspinecurvex(u;t), thereferencevectorsr andr(u )offramesU andU(u ).
+                                                         i    i      i    i         
+          as frequently encountered in computer animation (see Figure 3). Weshallpresentanewdiscreteapproximationmethod,calledthe
+          While the Frenet frame does not always experience abrupt twist doublereflectionmethod,forRMFcomputation.Themainideais
+          for a given static spine curve, the Frenet frame of the deforming basedontheobservationthattherigidtransformationbetweentwo
+          spine curve often suddenly exhibits a radical twist at an instant consecutiveframesforRMFapproximationcanberealizedbytwo
+          duringdeformation,especiallywhenthespinecurvehasanearly reflections,eachbeingareflectioninaplane.Theresultingmethod
+          curvaturevanishingpoint(i.e.,aninflectionpoint).Incontrast,the issimple,fast,andhighlyaccurate—itsglobalapproximationerror
+          RMFofthedeformingspinecurvex(u;t)alwaysvariessmoothly isoforderO(h4),whereh = L/n isthestepsize.Thiscompares
+          andstablyovertimeaswellasalongthespinecurve.Thedifferent favorablywiththesecondorder(i.e.,O(h2))approximationerrorof
+          behaviorsofthesetwomovingframesareillustratedinFigure3, twoprevailingdiscreteapproximationmethods,thatis,therotation
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

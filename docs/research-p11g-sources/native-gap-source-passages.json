@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "error": "Native source search is experimental and disabled",
+  "hint": "Set NOTEBOOKLM_ENABLE_NATIVE_SOURCE_SEARCH=1 in the MCP server environment."
+}

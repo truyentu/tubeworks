@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net481</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tube.Contracts/Tube.Contracts.csproj" />
+    <ProjectReference Include="../../src/Tube.Transport/Tube.Transport.csproj" />
+    <ProjectReference Include="../../src/Tube.Client/Tube.Client.csproj" />
+    <ProjectReference Include="../../src/Tube.Wpf/Tube.Wpf.csproj" />
+  </ItemGroup>
+</Project>

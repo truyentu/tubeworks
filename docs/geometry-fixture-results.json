@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "2026-11-16",
+  "runtime": "Macad4.4.2193/OCCT7.9.1",
+  "geometryStatus": "Unverified",
+  "straightOutputExists": false,
+  "verification": {
+    "summary": "debug_output/environment/p11-final-summary.json",
+    "passedExecutions": 171,
+    "distinctExecutions": 154,
+    "baselineExecutions": 153,
+    "supplementalExecutions": 18,
+    "validationCases": 15,
+    "failures": 0,
+    "allExit": 2,
+    "remaining": [
+      "RoundTrip",
+      "Recovery"
+    ]
+  },
+  "sourceScope": {
+    "artifact": "debug_output/kernel-checks/20261116T050912731-79d1116a2d8d4b36b4a51b7f471e907f/3dtube_cut.STEP.scope.json",
+    "scopeValidated": true,
+    "faces": 49,
+    "lineCount": 4,
+    "bendCount": 3,
+    "splinePayloadFaces": 5
+  },
+  "cutDatum": {
+    "artifact": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/3dtube_cut.STEP.datum.json",
+    "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+    "totalLengthMm": 1474.6297119322462,
+    "endA": {
+      "X": 18.33030278463471,
+      "Y": 4.0363464084009657e-13,
+      "Z": 0,
+      "Length": 18.33030278463471
+    },
+    "endB": {
+      "X": 1157.341230214923,
+      "Y": 154.48567492494817,
+      "Z": 275.4059188066924,
+      "Length": 1199.6470176790197
+    },
+    "firstLineMm": 236.69385652100038,
+    "lastLineMm": 139.57675949514282,
+    "maximumErrorBoundMm": null
+  },
+  "originalDatum": {
+    "artifact": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/3dtube_ori.STEP.datum.json",
+    "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+    "totalLengthMm": 1505.309592801548,
+    "roundedReferenceMm": 1505.309593
+  },
+  "ap203BentRoundTrip": {
+    "artifact": "debug_output/kernel-checks/20261116T050946687-5fbd4190caba45b4b38e4a65e137be1d/bent-cut-ap203.comparison.json",
+    "status": "Unverified",
+    "observedMaximumMm": 4.995954015189354e-10,
+    "forwardFaces": 49,
+    "forwardSampledFaces": 49,
+    "reverseFaces": 49,
+    "reverseSampledFaces": 49,
+    "forwardProbes": 1721,
+    "reverseProbes": 1721,
+    "maximumErrorUpperBoundMm": null
+  },
+  "localizedError": {
+    "artifact": "debug_output/kernel-checks/20261116T050946687-5fbd4190caba45b4b38e4a65e137be1d/localized-spline.comparison.json",
+    "analyticalMaximumMm": 0.06,
+    "observedMaximumMm": 0.027730403367193138,
+    "status": "Unverified",
+    "maximumErrorUpperBoundMm": null
+  },
+  "additionalArtifacts": [
+    "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/quarter.datum.json",
+    "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/rounded-terminal.datum.json",
+    "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/bezier-extrema-diagnostic.json",
+    "debug_output/kernel-checks/20261116T050808451-90d6fc7d487743d5b6981bcd92e7ce9d/same-axis-ends.carrier-fixture.json"
+  ],
+  "remainingLimits": [
+    "Full job stays Unverified; no whole-job continuous upper bound",
+    "Station/recognition, section/axis, CutEnvelope, transported clocking and InputReference remain unresolved",
+    "Some sewing trim reparameterizations, generated projections and native placements are unsupported",
+    "Reference is processing-imported pre-export geometry; raw normalization and P12 end-to-end STEP remain open",
+    "No product STEP, controller deployment or machine operation; P07 full breadth and B004 remain open"
+  ],
+  "joinedDiagnosticSolidExists": true,
+  "straightStepExists": false,
+  "partitionResults": "docs/partition-fixture-results.json",
+  "unbendResults": "docs/unbend-fixture-results.json",
+  "joinResults": "docs/join-fixture-results.json",
+  "boundedResults": "docs/bounded-fixture-results.json",
+  "maximumErrorUpperBoundMm": null
+}

@@ -1,0 +1,61 @@
+CAD database and used it to generate group technology 
+codes for classification of parts. 
+Henderson 11 and Kung m used expert system rules and 
+techniques to extract features from a 3D solid model using 
+the internal boundary representation of the part. The 
+features recognised are based on a table of existing features 
+that need to be searched for in the part description. Lee 
+and Fu la used a CSG to extract manufacturing features 
+from a CSG representation automatically by unification 
+of the CSG scheme. The features considered are fillet, 
+round, chamfer, neck, and bore (features created by adding 
+or subtracting cylindrical primitive solids). 
+This paper presents another approach to solving the 
+feature recognition problem. The approach used is explain- 
+ed with respect to the representation scheme used, feature 
+definitions based on the representation scheme, and the 
+inference procedures used. Finally, some examples are 
+shown to demonstrate the application of the technique. 
+3 
+PART REPRESENTATION SCHEME 
+Several part representation schemes exist for representing 
+3D solids internally in the computer 14. A boundary repre- 
+'I 
+sentation (B-rep) scheme is used in our research, and the 
+recognition algorithms are based on it. The topology of a 
+part described by a boundary model can be represented 
+in the form of a relational model, in which the primitive 
+topological entities such as faces, edges, and vertices are 
+represented. Associated with the faces, edges, and vertices 
+are the corresponding geometrical definitions. A boundary 
+model of an object can be defined as a triple B = (V, E, F) 
+in which V = (set of vertices}, E = {set of edges}, and 
+F = (set of faces}. The B-rep in its raw form provides the 
+low level information that is not directly usable for feature 
+recognition. Additional information regarding the type of 
+face adjacencies and relationships between sets of faces 
+needs to be explicitly available to assist in feature recog- 
+nition. To facilitate the recognition process, the concept 
+of an attributed adjacency graph built on the underlying 
+B-rep is proposed. The low level B-rep is converted into 
+features that form a higher level structural entity whose 
+primitives are the elements of a B-rep. 
+ATTRIBUTED ADJACENCY GRAPH 
+The atrributed adjacency graph (AAG) can be defined as 
+a graph G = (N, A, T) where N is the set of nodes, A is the 
+set of arcs, and T is the set of attributes to arcs in A, such 
+that 
+• for every face f in F, there exists a unique node n in N 
+• for every edge e in E, there exists a unique arc a in ~,, 
+connecting the nodes n i and nj, corresponding to face fi 
+and face fj, which share the common edge e 
+• every arc a in A, is assigned an attribute t, where t = 0, if 
+the faces sharing the edge form a concave angle and t = I, 
+if the faces sharing the edge form a convex angle 
+Figure I shows an example of the AAG for a part. The 
+AAG is represented in the computer in the form of a matrix. 
+1 7_ Y 0 
+y 
+1 
+Figure 1. Example of AA G for a part 
+volume 20 number 2 march 1988 59 

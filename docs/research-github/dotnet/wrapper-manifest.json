@@ -1,0 +1,78 @@
+[
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Occt/Generated/BRepAlgoAPI.h",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Occt/Generated/BRepAlgoAPI.h",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Occt\\Generated\\BRepAlgoAPI.h",
+    "sha256": "6f1d7a2f4bde69cca5a083daf52fb4c4d9b38f76048df339b4ff0053c5bd97f6"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Occt/Generated/BRepBuilderAPI.h",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Occt/Generated/BRepBuilderAPI.h",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Occt\\Generated\\BRepBuilderAPI.h",
+    "sha256": "1cbefa007672da304b7a1571b3727dbd28ff6843035eff5ac260815088dc2b53"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Occt/Generated/BRepAdaptor.h",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Occt/Generated/BRepAdaptor.h",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Occt\\Generated\\BRepAdaptor.h",
+    "sha256": "4a0f15781eed405d5dbf2663e2c96c3f28cc62dc428aad081af085399e8767d2"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Build/MSBuild/Macad.Managed.props",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Build/MSBuild/Macad.Managed.props",
+    "local": "sources\\Macad3D\\Macad3D\\Build\\MSBuild\\Macad.Managed.props",
+    "sha256": "5e948380687a98ffabb33a05b997c959cd63b4ea48d84cc4cfbd8c00154d9db2"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Build/MSBuild/Macad.Native.props",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Build/MSBuild/Macad.Native.props",
+    "local": "sources\\Macad3D\\Macad3D\\Build\\MSBuild\\Macad.Native.props",
+    "sha256": "4945e051a69bd1069a2e0c24effd6393512029c65e362060ba8466eeff7f7fdc"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Build/MSBuild/Macad.CSharp.props",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Build/MSBuild/Macad.CSharp.props",
+    "local": "sources\\Macad3D\\Macad3D\\Build\\MSBuild\\Macad.CSharp.props",
+    "sha256": "05bbabb92c5c75734a4edbcdd5360a3f010f6c1df09405e44e317fbf45ebbf4e"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Build/MSBuild/Macad.ThirdParty.props",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Build/MSBuild/Macad.ThirdParty.props",
+    "local": "sources\\Macad3D\\Macad3D\\Build\\MSBuild\\Macad.ThirdParty.props",
+    "sha256": "2a0183ccf1ae780309679097470ff86fe1352c3f1418003b99d9a9c1dc6d7921"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Build/Occt.csx",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Build/Occt.csx",
+    "local": "sources\\Macad3D\\Macad3D\\Build\\Occt.csx",
+    "sha256": "392cb0f6c1df6a128d1ffeb6432db4e0e807363c524758f55b6a4ba2fd367076"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Interaction/Panels/Viewport/ViewportPanel.xaml",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Interaction/Panels/Viewport/ViewportPanel.xaml",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Interaction\\Panels\\Viewport\\ViewportPanel.xaml",
+    "sha256": "61419679450792dddbb642ab2cc81c94a2632963223264b426146303d0ce5e50"
+  },
+  {
+    "path": "Source/Macad.Occt/Macad.Occt.h",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

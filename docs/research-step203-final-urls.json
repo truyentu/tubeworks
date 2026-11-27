@@ -1,0 +1,9 @@
+[
+  {"key":"occt-793-protocol", "url":"https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/StepAP214/StepAP214_Protocol.cxx"},
+  {"key":"occt-793-ap203-context", "url":"https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/STEPConstruct/STEPConstruct_AP203Context.cxx"},
+  {"key":"occt-793-step-reader-header", "url":"https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/STEPControl/STEPControl_Reader.hxx"},
+  {"key":"occt-793-step-writer-header", "url":"https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/STEPControl/STEPControl_Writer.hxx"},
+  {"key":"steptools-iso-docs", "url":"https://www.steptools.com/stds/step/isodocs.html"},
+  {"key":"steptools-sample-index", "url":"https://www.steptools.com/docs/stpfiles/"},
+  {"key":"bsigroup-ap203", "url":"https://knowledge.bsigroup.com/products/industrial-automation-systems-and-integration-product-data-representation-and-exchange-application-protocol-configuration-controlled-3d-design-of-mechanical-parts-and-assemblies"}
+]

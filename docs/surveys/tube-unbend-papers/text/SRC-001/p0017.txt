@@ -1,0 +1,98 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:17
+                                                                                    
+       curvesegmentwithcurvatureboundedfromzero.Firsttaketheos- and Surfaces in Computer Vision and Graphics II. Vol. 1610. 132–
+       culatingplaneofx(s)ats =0.Witharigidmotionwetakethisplane 154.               
+       tobethex-yplaneandhavethepointx(0)positionedattheorigin BRONSVOORT,W.F.ANDFLOK,F. 1985. Raytracinggeneralizedcylin-
+       (0,0,0).LetC s denotetheinversionwithrespecttothesphereS 1 of ders.ACMTrans.Graph.4,4,291–302.
+       radius1andcenteredat(0,0,1).Thentheplanex-yismappedby                        
+       C tothesphereS ofradius1/2andcenteredat(0,0,1/2).Clearly, CHOI, H. I., KWON, S.-H., AND WEE, N.-S. 2004. Almost rotation-
+        s       2                            minimizingrationalparametrizationofcanalsurfaces.Comput.Aid.Ge-
+       C isconformal,andthepointx(0)=(0,0,0)isfixedbyC .                            
+        s                           s        omet.Des.21,9,859–881.                 
+         Let κ be the curvature of x(s) at s = 0. Let x (s) denote the              
+       transform 0 ed curve C (x(s)). With a bit abuse of no c tation, we use CHUNG,T.L.ANDWANG,W. 1996. Discretemovingframesforsweep
+       x (t),t ∈ [0,h ],to s denotearclengthparameterizationoftheseg- surfacemodeling.InProceedingsofPacificGraphics.159–173.
+        c      c                                                                    
+       mentx (s).Att =0,thecurvex (t)hasthenormalcurvatureequal FAROUKI, R. 2002. Exact rotation-minimizing frames for spatial
+           c           c                                                            
+       to2,whichisthereciprocaloftheradiusof S ,andthegeodesic Pythagorean-hodographcurves.Graphic.Models64,382–395.
+                               2                                                    
+       curvatureequaltoκ                                                            
+                 0                                                                  
+                  ,whichisthecurvatureofx(s)ats =0.(The FAROUKI,R.ANDHAN,C.Y. 2003. Rationalapproximationschemesfor
+       curvex (s)hasthesamenormalcurvatureandgeodesiccurvatureat rotation-minimizingframesonPythagorean-hodographcurves.Comput.
+           c                                                                        
+       x (0)asanysphericalcurveonS thathasthesecondordercontact Aid.Geomet.Des.20,7,435–454.
+        c               2                                                           
+       withx c (s)atx c (0).)Itfollowsthatthecurvatureofx c (u)atx c (0)is GOEMANS,O.ANDOVERMARS,M. 2004. Automaticgenerationofcam-
+       κ                                                                            
+        c                                                                           
+         =(κ                                                                        
+           0                                                                        
+           2+4)1/2.                                                                 
+                                             eramotiontotrackamovingguide. InProceedingsofWorkshoponthe
+         Clearly,κ c isboundedawayfromzero.Hence,ifweapplythe AlgorithmicFoundationsofRobotics.(WAFR)201–216.
+       doublereflectionmethodtothetransformedcurvesegmentx (t),                     
+                                      c     GUGGENHEIMER, H. W. 1989. Computing frames along a trajectory.
+       t ∈[0,h ],accordingtotheprecedinganalysis,thefifthorderterm                  
+            c                                Comput.Aid.Geomet.Des.6,77–78.         
+       oftheapproximationerrortakestheform 1 K h5;hereK isfinite,                   
+       sinceκ isboundedawayfromzero.Onth 7 e 20 oth c er c hand,be c causethe HANSON,A. 1998. Constrainedoptimalframingofcurvesandsurfaces
+           c                                 usingquaterniongaussmap.InProceedingsofVisulization.375–382.
+       approximation error produced by the double reflection method is              
+       invariantunderaconformalmapping(cf.Section4.6),inthelimit                    
+                                            HANSON,A. 2005. VisualizingQuaternions.MorganKaufmann.
+       wehave                               HANSON,A.J.ANDMA,H. 1995. Aquaternionapproachtostreamline
+                                             visualization.IEEETrans.Visualiz.Comput.Graph.1,2,164–174.
+                    K    K                                                          
+                      h5= c h5.             JU¨TTLER,B. 1998. Rotationalminimizingsphericalmotions.InAdvac-
+                    720  720 c               nesinRobotics:AnalysisandControl.Kluwer,413–422.
+       Whenhissufficientlysmall,duetotheregularnatureofthemapping JU¨TTLER, B. 1999. Rational approximation of rotation minimizing
+       C intheneighborhoodofx(0),thereexistsaconstantd >0such framesusingPythagorean-hodographcubics. J.Geom.Graph.3,141–
+        s                                                                           
+       thath <dh.Itfollowsthat               159.                                   
+          c                                                                         
+                                            JU¨TTLER, B. AND MA¨URER, C. 1999. Cubic Pythagorean hodograph
+                   K =                                                              
+                      h5                                                            
+                      cK <d5K .              splinecurvesandapplicationstosweepsurfacemodeling. Comput.-Aid.
+                      h5 c  c                Des.31,73–83.                          
+       Hence, K is also finite. This completes the proof that the local             
+                                            KLOK,F. 1986. Twomovingframesforsweepingalonga3Dtrajectory.
+                                             Comput.Aid.Geomet.Des.3,1,217–229.     
+       one-step error of the double reflection method is of the order of            
+       O(h5).                          (cid:3) KREYSZIG,E. 1991. DifferentialGeometry.Dover.
+                                            LAZARUS,F.,COQUILLART,S.,ANDJANCE`NE,P. 1993. Interactiveaxial
+                                             deformations.InModelinginComputerGraphics.SpringerVerlag,241–
+       ACKNOWLEDGMENTS                                                              
+                                             254.                                   
+       Theauthorswouldliketothankthereviewersfortheirconstructive                   
+                                            LAZARUS,F.ANDVERROUST,A. 1994. Feature-basedshapetransfor-
+       commentsandalsoProfessorRidaFaroukifordiscussionswhich                       
+                                             mationforpolyhedralobjects. InProceedingsofthe5thEurographics
+       helpedtoimprovethearticle.                                                   
+                                             WorkshoponAnimationandSimulation.1–14. 
+                                            LAZARUS,S.C.ANDJANCENE,P. 1994. Axialdeformation:anintuitive
+       REFERENCES                                                                   
+                                             technique.Comput.-Aid.Des.26,8,607–613.
+       BANKS, D. C. AND SINGER, B. A. 1995. A predictor-corrector tech- LLAMAS,I.,POWELL,A.,ROSSIGNAC,J.,ANDSHAW,C. 2005. Bender:
+        niqueforvisualizingunsteadyflows. IEEETrans.onVisualiz.Comput. avirtualribbonfordeforming3dshapesinbiomedicalandstylingappli-
+        Graph.1,2,151–163.                   cations. InProceedingsofSymposiumonSolidandPhysicalModeling.
+       BARZEL,R. 1997. Fakingdynamicsofropesandsprings.IEEEComput. 89–99.           
+        Graph.Appl.17,3,31–39.              PENG,Q.,JIN,X.,ANDFENG,J. 1997. Arc-length-basedaxialdefor-
+       BECHMANN,D.ANDGERBER,D. 2003. Arbitraryshapeddeformation mationandlengthpreservingdeformation. InProceedingsofComputer
+        withdogme.VisualComput.19,2–3,175–186. Animation.86–92.                     
+       BISHOP,R.L. 1975. Thereismorethanonewaytoframeacurve.Amer. POSTON, T., FANG, S., AND LAWTON, W. 1995. Computing and ap-
+        Math.Monthly82,3,246–251.            proximatingsweepingsurfacesbasedonrotationminimizingframes. In
+       BLOOMENTHAL,J. 1985. Modelingthemightymaple. InProceedings Proceedingsofthe4thInternationalConferenceonCAD/CG.Wuhan,
+        ofSIGGRAPH.305–311.                  China.                                 
+       BLOOMENTHAL,J. 1990. Calculationofreferenceframesalongaspace POTTMANN,H.ANDWAGNER,M. 1998. Contributionstomotionbased
+        curve.InA.GlassnerEd.GraphicsGems,AcademicPress.NewYork, surfacedesign.Int.J.ShapeModel.4,3&4,183–196.
+        NY.                                 SEMWAL,S.K.ANDHALLAUER,J. 1994. Biomedicalmodeling:im-
+       BLOOMENTHAL,M.ANDRIESENFELD,R.F. 1991. Approximationof plementingline-of-actionalgorithmforhumanmusclesandbonesusing
+        sweepsurfacesbytensorproductNURBS. InSPIEProceedingsCurves generalizedcylinders.Comput.Graph.18,1,105–112.
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

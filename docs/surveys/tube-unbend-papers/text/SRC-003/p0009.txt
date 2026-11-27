@@ -1,0 +1,64 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+      where the feature information can be used to determine trial and Operations Engineering, University of Michi-
+      tool approach directions for machining, develop machining gan, Ann Arbor, MI, USA (1983)
+      sequences based on feature relationships Is, and generation 6 Jakubowski, R 'Syntactic characterization of machine-
+      of tool paths for machining. Other applications of feature parts shapes' Cybernetics and Systems Int. . Vol 13
+      extraction include use in design for manufacturability (1982) pp 1-24       
+      analysis, parts classification, and general machine under-                  
+                                          7 Choi, B K 'CAD/CAM compatible tool oriented process
+      standing of designed parts.                                                 
+                                             planning for machining centers' PhD Thesis Purdue
+                                             University, West Lafayette, IN, USA (1982)
+      ACKNOWLEDGEMENT                                                             
+                                          8 Choi, B K, Barash, M M and Anderson, D C 'Auto-
+      The work was partially supported by the NSF Engineering                     
+                                            matic recognition of machined surfaces from a 3-D
+      Research Center for Intelligent Manufacturing Systems                       
+                                            solid model' Comput.-Aided Des. Vol 16 No 2 (March
+      at Purdue University and a NSF Presidential Young Inves-                    
+                                            1984) pp 81-86                        
+      tigator award to Dr Chang with matching funds from                          
+      Rockwell International and Xerox Corp. 9 Staley, S M, Henderson, M R and Anderson, D C
+                                             'Using syntactic pattern recognition to extract feature
+                                             information from a solid geometric data base' CompuL
+       REFERENCES                                                                 
+                                            Mech. Eng. Vol 2 No 2 (1983) pp 61-66 
+      1  Joshi, S and Chang, T C 'CAD interface for automated                     
+                                          10 Kyprianou, L K 'Shape classification in computer
+         process planning' in Proc. 19th Int. CIRP Seminar on                     
+                                            aided design' PhD Thesis Christ College, University of
+         Manufacturing Systems Pennsylvania State University                      
+                                            Cambridge, Cambridge, UK (1983)       
+         (1987) pp 39-45                                                          
+                                          11 Henderson, M R 'Extraction of feature information
+      2  Hirschtick, J K and Gossard, D C 'Geometric reasoning                    
+                                             from three dimensional CAD data' PhD Thesis Purdue
+         for design advisory systems' in Proc. ASME Interna-                      
+                                             University, West Lafayette, IN, USA (I 984)
+         tional Computers in Engineering Conference (Chicago,                     
+         July 20-24, 1986) Vol I (1986) pp 263-70 12 Kung, H 'An investigation into development of process
+                                             plans from solid geometric modeling representation'
+      3  Orayer, A R 'The automatic production of machined                        
+                                            PhD Thesis Oklahoma State University, OK, USA
+         components starting from a stored geometric descrip-                     
+                                             (1984)                               
+         tion' in McPherson, D (ed)Advances in computer-aided                     
+         manufacturing North-Holland Publishing Co. (1977) 13 Lee, Y C and Fu, K S 'Machine understanding of CSG:
+         pp 137-151                          extraction and unification of manufacturing features'
+                                             IEEE Comput. Graph. AppL (1987) pp 20-32
+      4  Woo, T C 'Computer aided recognition of volumetric                       
+         designs' in McPherson, D (ed)Advances in computer- 14 Requicha, A A G 'Representations for rigid solids:
+         aided manufacturing North-Holland Publishing Co. theory, methods and systems' Comput. Surveys Vol 12
+         (1977) pp 121-135                   No 4 (December 1980) pp 437-464      
+       5 WOO, T C 'Interfacing solid modeling to CAD and 15 Joshi, S 'CAD interface for automated process plan-
+         CAM: data structures and algorithms for decomposing ning' PhD Thesis Purdue University, West Lafayette,
+         a solid' Technical Report 83-6 Department of Indus- IN, USA (1987)       
+                                                                                  
+                                                                                  
+                                                                                  
+       66                                                      computer-aided design
+                                                                                  
+                                                                                  

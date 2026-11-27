@@ -1,0 +1,43 @@
+2:16 • W. Wang et al.
+(a) An RMF based moving frame meeting boundary conditions. (b) Angle diﬀerence between the RMF and the frame in (a).
+(c) A table modeled with the moving frame in (a).
+Fig. 14. An RMF based moving frame is used to design the supporting structure of a glass table as a sweep surface.
+of the exact RMF U(h),
+r(h) = r(s)
+⏐⏐⏐⏐⏐
+s=0
++ κ(s)b(s) × r(s)
+/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+=r′(0)
+⏐⏐⏐⏐⏐
+s=0
+h + d ds (κ(s)b(s) × r(s)) /bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+=r′′(0)
+⏐⏐⏐⏐⏐
+s=0
+h2
+2
++ ... (27)
+Using the Frenet formulas and the fact that the derivatives of r(s)
+are given by the previously generated terms of the Taylor expansion,
+r(h) can be expressed solely by using derivatives of curvature and
+torsion at s = 0, and by the initial value r(0) = (0, C, S)⊤. Finally,
+we compare the Taylor expansions of r(h) and r1 to obtain
+r(h) − r1 = (O(h6), − 1 720 SKh 5 + O(h6), 1 720 CKh 5 + O(h6))⊤,
+where
+K = 2 κ1 2τ0 + κ0 2τ0 3 + κ1κ0τ1 − κ2κ0τ0. (28)
+Hence,
+‖r(h) − r1‖= 1 720 Kh 5 + O(h6).
+Next, we need to show that the coefﬁcient K in the O(h5) term
+above is ﬁnite for a regular smooth curve. This is a concern because
+the torsion τ0 appears in K (Equation (28)) and τ0 can become un-
+bounded for a regular curve (see our technical report [Wang et al.
+2007]). Note that only the curvature κ0, torsion τ0 and their deriva-
+tives are present in K . Since
+κ(s) =‖ ¨x(s)‖,τ (s) = ‖(˙x(s) × ¨x(s)) · ...x (s)‖ ‖¨x(s)‖3 ,
+it is easy to see that, if a spine curve has non-vanishing curvature,
+then κ0 = κ(0) ≡‖ ¨x(s)‖ is bounded from zero, and τ0 = τ(0) and
+its derivative are ﬁnite; consequently, K will be ﬁnite in this case.
+We will use a conformal mapping to turn an arbitrary curve seg-
+ment x(s), s ∈ [0, h], possibly with vanishing curvature, into another
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

@@ -1,0 +1,96 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:7
+                                                                                    
+                                TableI. Algorithm—DoubleReflection                  
+                     Input:Pointsxi andassociatedunittangentvectorsti,i=0,1,...,n.  
+                        AninitialframeU0 =(r0 ,s0 ,t0).                             
+                     Output:Ui =(ri ,si ,ti),i=0,1,2,...,n,asapproximateRMF.        
+                     Begin                                                          
+                     for i=0 to n−1 do                                              
+                         Begin                                                      
+                     1)  v1:=xi+1 −xi;    /*compute reflection vector of R1. */     
+                     2)  c1:=v1 ·v1;                                                
+                     3)  r                                                          
+                         i                                                          
+                          L :=ri −(2/c1)∗(v1 ·ri)∗v1; /*compute r                   
+                                                 i                                  
+                                                  L =R1ri. */                       
+                     4)  t                                                          
+                         i                                                          
+                         L :=ti −(2/c1)∗(v1 ·ti)∗v1; /*compute t                    
+                                                   i                                
+                                                   L =R1ti. */                      
+                     5)  v2:=ti+1 −t                                                
+                               i                                                    
+                               L;         /*compute reflection vector of R2. */     
+                     6)  c2:=v2 ·v2;                                                
+                     7)  ri+1:=r                                                    
+                             i                                                      
+                             L−(2/c2)∗(v2 ·r                                        
+                                      i                                             
+                                      L)∗v2; /*compute ri+1 =R2r                    
+                                                       i                            
+                                                       L. */                        
+                     8)  si+1:=ti+1 ×ri+1; /*compute vector si+1 of Ui+1. */        
+                     9)  Ui+1:=(ri+1 ,si+1 ,ti+1);                                  
+                         End                                                        
+                     End                                                            
+                                             PROOF. Wewillconsideronlythecaseofx(u)andy(u)being
+                 r                          onasphere S;thecaseoftheirbeingonaplanecanbeprovedin
+                   t                        asimilarway.FirstsupposethattheinitialframeU isthespecial
+                                                                     0              
+                                            frameU¯ =(r¯ ,s¯ ,t )wherer¯ istheunitoutwardnormalvector
+                                                0  0 0 0   0                        
+                                            of the sphere S at x and s¯ = t ×r¯ . Then, by Lemma 4.1,
+                  s                         theRMFsU¯ and V¯ 0 ofx(u) 0 andy 0 (u)at 0 x arethesame,thatis,
+                                                  1   1          1                  
+                                            U¯ = V¯ =(r¯ ,s¯ ,t ),wherer¯ istheunitoutwardnormalvector
+                                             1  1  1 1 1   1                        
+                                            n ofthesphereSatx ands¯ =t ×r¯ .        
+                                            1          1  1  1 1                    
+                                             NowsupposethattheinitialframeU = (r ,s ,t )isarbitrary.
+                                                               0   0 0 0            
+                                            Let α be the angle betweenU andU¯ . Then, by Corollary 3.3,
+                                              0            0   0                    
+                                            U(h ) andU¯ , as two RMFs of x(u) at the endpoint x , keep the
+                                              1   1                    1            
+                                            sameangleα .Similarly,theanglebetweenthe V(h )and V¯ ,as
+                                                  0                   2   1         
+                                            two RMFs of y(v) at the endpoint x , is also α . It follows that
+                                                              1     0               
+                                            U(h )=V(h ),sinceU¯ =V¯ .               
+                                              1   2     1  1                        
+                                             Nextweshowthatthedoublereflectionmethodyieldstheexact
+               Fig.6. AnRMFofasphericalcurve. RMFforasphericalcurve.                
+       givenbyU¯                                                                    
+             1                                                                      
+              =(r¯,s¯,t),where               THEOREM 4.3. Let x(u) be a curve segment, u ∈ [0,h], on a
+                                            sphereoraplanewithboundarydata(x ,t ;x ,t ).LetU(u)be
+               r¯(u)=n(u) and s¯(u)=t(u)×n(u). (12) an RMF of x(u). Let U = U(0) and U 0 = 0 U 1 (h 1 ). Then, given
+                                                        0        1                  
+         PROOF. Supposethatx(u)isonasphere.Withoutlossofgeneral- boundarydata(x 0 ,t 0 ;x 1 ,t 1 )andtheinitialframeU 0 ,thedouble
+       ity,supposethatthesphereSiscenteredattheoriginandhasradius reflectionmethodproducestheframeU 1 .
+       r. It is clear that r¯(u) = n(u), s¯(u) = t(u)×n(u) and t(u) form            
+       a right-handed orthonormal moving frame. Since n(u) = 1x(u), PROOF. Againwewillconsideronlythecaseofthecurvex(u)
+                                     r      beingonasphereS;thecaseofaplanecanbeprovedsimilarly.First
+       E r¯(cid:2) qu = ati n on (cid:2) = (4), r 1 t x h (cid:2) a , t w is h , ic it h is is a p r a o ra ta ll t e io l n t a o l t m (u in ). im T i h z e in re g fo v r e e c , to r¯ r. s H at e is n fi c e e s , p co ro n o s f id o e f r L th e e m s m pe a ci 4 a . l 2 c . a T s h e e o n f , U by 0 = Le U m ¯ 0 m = a4 (r¯ .1 0 , , U s¯ 0 ,t = 0 ), U¯ asd = efi (r¯ ne , d s¯ in ,t th ) e .
+       byDefinition1,U¯ (u)=(r¯,s¯,t)isanRMFofx(u).               1  1  1 1 1       
+                1                           Here,r¯ andr¯ areunitoutwardnormalvectorsofthesphereSat
+         Theproofissimilarwhenx(u)isaplanecurve. 0 1                                
+                                            x andx ,respectively.Recallthatinthedoublereflectionmethod
+                                            0   1                                   
+       R on M L th F e e m U i m n 1 - a o b f e 4 t a . w 1 s e s p e u h n g e s g r h i e c a s a p t l s e c t o u h f r a v x t, e (u g x ) i ( v , u e b ) n u a t t t d h t e e h p e i e n n p i d o ti s i a n l o t n f x r l a 1 y m d o o e n e U t s h 0 e no a b t t o d u x e n 0 p , d e a t n h ry d e ( ( f d c ra f e . m n S o e t e U e c ¯ d t 0 L io a = n s H 4 (r¯ . 1 1 0 L ) ) , o s¯ t 0 h L f , e x t 0 0 L fi ) r a . s n t B d e re c x fl a 1 u e , c s a e t n io t d h n e R R tw 1 1 o m i n s a o p i r s n m U t ¯ a h l 0 e s t r¯ o b 0 is a a e n c l d e ti f r¯ n t 1 - g h o a p f n l S d an e a d e t
+       d p a ro ta pe (x rt 0 y , , t a 0 ; s x s 1 t , at t e 1 d ). b T e h l i o s w w . illbereferredtoasthepathindependence x 0 L an et d H x 1 2 a d r e e n s o y te m t m he et b ri i c se a c b ti o n u g tt p h l e an p e la o n f e th H e 1 , tw w o e p h o a i v n e ts r¯ 0 L x 1 = + r¯ t 1 0 L . and
+                                            x +t . Clearly, r¯L (or r¯ ) is contained in H . Since the second
+         LEMMA 4.2. [Pathindependenceproperty]1 Letx(u)andy(v) re 1 flecti 1 onR ofthe 0 doubl 1 ereflectionmethodi 2 sintheplane H ,it
+       betwocurvesegments,u∈[0,h 1 ]andv ∈[0,h 2 ],onasphere(or preservesr¯L 2 =r¯ .Furthermore,byitsconstruction,R mapstL 2 to
+       aplane)sharingthesameboundarydata(x 0 ,t 0 ;x 1 ,t 1 ).LetU(u) t .Therefor 0 e,R 1 mapsU¯L toU¯ =(r¯ ,s¯ ,t ).Hence, 2 thetheor 0 em
+       andV(v)denotetheRMFsofx(u)andy(v),havingthesameinitial h 1 oldsinthespec 2 ialcaseo 0 fU = 1 U¯ . 1 1 1
+       frameU 0 ,i.e.,U(0)=V(0)=U 0 .ThenU(h 1 )=V(h 2 ). Nowconsideranarbitrary 0 initial 0 frameU =(r ,s ,t ).Letα
+                                                                  0  0 0 0  0       
+                                (cid:7)     denotetheanglebetweenU 0 andU¯ 0 .LetRdenotethecomposition
+       1 fo T r h c is lo p s r e o d p s e p rt h y er i i s c e a q l u cu iv r a v l e e s n [ t K to re t y h s e z f ig ac 1 t 9 th 9 a 1 t ]. theintegral a bτ(s)dsvanishes o fl f ec R ti 1 on an m d e R tho 2 , d t . h C a l t e i a s r , ly th , e R to m ta a l p r s o U ta 0 ti t o o n a e r f i f g e h c t t - e h d an b d y ed th o e r d th o o u n b o le rm re a - l
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

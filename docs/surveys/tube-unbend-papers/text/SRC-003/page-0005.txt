@@ -1,0 +1,38 @@
+/ 
+3 
+1 
+i ) 
+s/ 
+b 
+10 
+Y C 
+Figure 6. Type feature interaction 
+else (graph is cyclic) then 
+check if Pocket, Blind Step, Blind Slot, or Hole 
+if (recognized) then 
+return (feature_type) 
+else 
+return (not_recognized) 
+endif 
+endif 
+End 
+y 
+INTERACTING FEATURES 
+Sometimes primitive features may not exist by themselves 
+but may intersect with each other. Several interactions 
+may be possible between the features, and all the possible 
+ii,  o 
+interactions cannot be predefined using rules. Two types of 
+feature interactions are considered. 
+Type 1 
+Features intersect such that they only have common edges 
+between them. Examples of such cases are shown in Figure 6. 
+Interaction of features may cause faces of one feature to 
+be split up. In Figure 6(¢) faces {Fi, F2} and (F3, F4~} 
+(referred to as split faces) are split by a feature formed by 
+faces (Fi0, F11, F12 ~. Faces that cause the split are faces 
+Fio and Fi2. During the recognition process the split faces 
+may have to be merged into a single node. The recognition 
+procedure requires that the split face pairs satisfy two 
+conditions 
+62 computer-aided design 

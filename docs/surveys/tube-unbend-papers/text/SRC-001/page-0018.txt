@@ -1,0 +1,14 @@
+2:18 • W. Wang et al.
+SHANI,U . AND BALLARD, D. H. 1984. Splines as embeddings for gen-
+eralized cylinders. Comput. Vision Graph. Image Proces. 27, 129–156.
+SILTANEN,P . AND WOODWARD, C. 1992. Normal orientation methods
+for 3D offset curves, sweep surfaces, skinning. In Proceedings of Euro-
+graphics. 449–457.
+WANG,W .AND JOE, B. 1997. Robust computation of rotation minimizing
+frame for sweep surface modeling. Comput.-Aid Des. 29, 379–391.
+WANG, W., J ¨UTTLER, B., Z HENG, D., AND LIU, Y . 2007. Computa-
+tion of rotation minimizing frame in computer graphics. Tech. rep.,
+TR 2007-07, Department of Computer Science, University of Hong
+Kong.
+Received October 2006; revised August 2007; accepted October 2007
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

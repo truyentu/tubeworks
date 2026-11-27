@@ -1,0 +1,193 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:6 •  W.Wangetal.                                                        
+                                                                                    
+          Frenetframe.TheFrenetframecoincideswiththeRMFforplanar                    
+          curves,forwhichτ ≡0.                                                      
+           The RMF is also closely related to developable surfaces and              
+          principal curvature lines of a surface. Suppose that U(u) = rL            
+          (r(u),s(u),t(u)) is an RMF of a curve x(u). Then the surface 0            
+          D(u,v) = x(u)+vr(u) is developable. Let g(u) be the edge of               
+          regressionofthedevelopablesurfaceD(u,v).Thenthespinecurve                 
+                                                      r 0                           
+                                                              tL                    
+                                                               0  x 1               
+          isaninvoluteofthecurveg(u).Thisobservationsuggestsanatural                
+                                                        t                           
+          (butrestrictive)wayofmodelingadevelopableribbonsurfacealong 0             
+          aspinecurveusingtheRMF.                      x 0                          
+           Suppose that x(u) is a principal curvature line of a surface S.          
+                                                            R                       
+                                                             1                      
+          ThentheconsistentunitnormalvectorofSalongthecurvex(u)is                   
+          arotationminimizingvectorofx(u),thusdetermininganRMFof                    
+          x(u).Thisfollowsfromthewellknownfactthatthenormalsof S                    
+          alongx(u)formdevelopablesurfaceifandonlyifx(u)isaprincipal                
+          c                                                                         
+          is                                                                        
+          ur                                                                        
+           a                                                                        
+           v                                                                        
+            p                                                                       
+            at                                                                      
+             r                                                                      
+             u                                                                      
+             in                                                                     
+              re                                                                    
+              ci                                                                    
+               l                                                                    
+               p                                                                    
+               in                                                                   
+                a                                                                   
+                e                                                                   
+                lc                                                                  
+                 o                                                                  
+                 u                                                                  
+                 f                                                                  
+                  r                                                                 
+                  S                                                                 
+                  v                                                                 
+                   .                                                                
+                   a                                                                
+                   I                                                                
+                    t                                                               
+                    t                                                               
+                    u                                                               
+                    t                                                               
+                    r                                                               
+                     h                                                              
+                     e                                                              
+                     e                                                              
+                      l                                                             
+                      r                                                             
+                      i                                                             
+                      e                                                             
+                       n                                                            
+                       f                                                            
+                       e                                                            
+                       or                                                           
+                        o                                                           
+                        e                                                           
+                         f                                                          
+                         a                                                          
+                         t                                                          
+                          l                                                         
+                          h                                                         
+                          so                                                        
+                          e                                                         
+                           f                                                        
+                           d                                                        
+                            o                                                       
+                            e                                                       
+                            l                                                       
+                             v                                                      
+                             lo                                                     
+                             e                                                      
+                              w                                                     
+                              lo                                                    
+                              s                                                     
+                               p                                                    
+                               t                                                    
+                               a                                                    
+                               h                                                    
+                                b                                                   
+                                a                                                   
+                                l                                                   
+                                 t                                                  
+                                 e                                                  
+                                 th                                                 
+                                  D                                                 
+                                  e                                                 
+                                   (                                                
+                                   s                                                
+                                   u                                                
+                                   p                                                
+                                    ,                                               
+                                    in                                              
+                                    v                                               
+                                     e                                              
+                                     )                                              
+                                      c                                             
+                                      d                                             
+                                      u                                             
+                                       e                                            
+                                       r                                            
+                                       fi                                           
+                                       v                                            
+                                        n                                           
+                                        e                                           
+                                        e                                           
+                                         x                                          
+                                         d                                          
+                                         (u                                         
+                                          in                                        
+                                          )      Fig.4. ThefirstreflectionR 1ofthedoublereflectionmethod.
+          thelastparagraph.                                                         
+           AnotherimportantpropertyoftheRMFisthatitispreservedby                    
+          any conformal transformation of E3, which is a fact that we will          
+          formally prove in a forthcoming paper. This means that, given a           
+          spinecurvex(u)⊂E3andaconformalmappingCofE3,theRMF      rL                 
+                                                                  0                 
+          ofx(u)ismappedbyCtotheRMFofthetransformedspinecurve r 1                   
+          C(x(u)).Inotherwords,theoperationofcomputingRMFofacurve   t 1             
+                                                              tL                    
+          and a conformal transformation commute. This property will be r 0 0 x 1   
+          neededlaterintheanalysisoftheapproximationorderofournew                   
+                                                        t                           
+                                                        0                           
+          methodforcomputingtheRMF.                                R                
+           Note that the group of conformal mappings in 3D is exactly x 0 2         
+          the group generated by translations, rotations, uniform scalings          
+          and sphere inversions (reflections with respect to spheres). Since        
+          a straight line is mapped to a circle by a sphere inversion, in the       
+          abovethetransformofaunitframevectorvinRMFisunderstood                     
+          tobetheunittangentvectorofthecirclewhichistheimageofthe                   
+          straightlineassociatedwithv.                                              
+                                                Fig.5. ThesecondreflectionR 2ofthedoublereflectionmethod.
+          4. DOUBLEREFLECTIONMETHOD           4.2 GeometricInterpretation           
+          Inthissectionweshallfirstgiveanoutlineofthedoublereflection The reasons why the double reflection method described above
+          method, and, through a study of the RMF of a spherical curve, computes an accurate approximation of an RMF are the follow-
+          explainwhythemethodworkswell.Thenweshallgiveaprocedural ing:1)thedoublereflectionmethodisdesignedtoproduceanexact
+          descriptionofthemethodthathasanoptimizednumberofarithmetic RMFwhenthespinecurveisasphericalcurve;and2)anyspine
+          operations, and finally present an analysis of the approximation curve x(u) with boundary data (x 0 ,t 0 ;x 1 ,t 1 ) can well be approx-
+          orderofthemethod.Thedoublereflectionmethodisstraightforward imatedbyasphericalcurvexˆ(u)interpolatingthesameboundary
+          and can very easily be described; however, its justification takes data.Thereforethedoublereflectionmethodshouldcomputeanac-
+          interestinggeometricargumentsthatdonotappeartobetrivial. curateapproximationoftheexactRMFofanarbitraryspinecurve.
+                                              Furthermore,wenotethatanytwoconsecutiveframesinasequence
+                                              ofapproximateRMFarerelatedtoeachotherbyarigidmotion.As
+          4.1 OutlineofMethod                                                       
+                                              iswellknown,arigidmotioncanberealizedbythecomposition
+          Given boundary data (x ,t ;x ,t ) and an initial right-handed oftworeflectionsinaplane.Thesetworeflectionsareusedinour
+                       0 0 1 1                                                      
+          orthonormal frame U = (r ,s ,t ) at x , the next frame U = methodtorealizethedesiredrigidmotion.Thisexplainstheeffi-
+                     0  0 0 0  0         1                                          
+          (r ,s ,t )atx forRMFapproximationiscomputedbythedouble ciencyofthedoublereflectionmethod.
+           1 1 1 1                                                                  
+          reflectionmethodinthefollowingtwosteps. In the remaining of this section we shall provide a geometric
+                                              argument about the intuition and mechanism behind the double
+          Step1. LetR denotethereflectioninthebisectingplaneofthe reflectionmethodanddiscussitsproperties.FirstconsidertheRMF
+                 1                                                                  
+           pointsx andx (seeFigure4).UseR tomapU toaleft-handed ofasphericalcurve.Thenextlemmaindicatesthatthereisasimple
+               0  1          1     0                                                
+           orthonormalframeUL =(rL,sL,tL).    explicitcharacterizationoftheRMFofasphericalcurve.(Wewill
+                      0  0 0 0                                                      
+                                              treataplanarcurveasaspecialcaseofasphericalcurvewherethe
+          Step2. LetR 2 denotethereflectioninthebisectingplaneofthe radiusisinfinite.)
+           pointsx +tL andx +t (seeFigure5).UseR tomapUL to                         
+           aright-h 1 ande 0 dorthon 1 orm 1 alframeU                               
+                             1                                                      
+                              =(r                                                   
+                                1                                                   
+                                 ,s                                                 
+                                  1                                                 
+                                  ,t                                                
+                                   1                                                
+                                   2 ).OutputU 0                                    
+                                         1                                          
+                                          .     LEMMA 4.1. Letx(u),u ∈ [0,h],beacurvesegmentlyingon
+                                              a sphere S or a plane P (see Figure 6). Let n(u) be the outward
+           An efficient implementation of the above steps is given by the unitnormalvectorofthesphere S alongthecurvex(u)oraunit
+          pseudocodeinTableI.                 (constant)normalvectoroftheplane P.ThenanRMFofx(u)is
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

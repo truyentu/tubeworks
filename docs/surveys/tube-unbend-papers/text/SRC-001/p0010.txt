@@ -1,0 +1,108 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:10 •  W.Wangetal.                                                       
+                                                                                    
+             TableII. TheOperationsCountsoftheThreeMethods Toobserveapproximationerrors,weneedanexactRMFofthe
+             Method  #ofadds #ofmults #ofdivs #ofsqrt spinecurveoranapproximateRMFofveryhighaccuracyagainst
+             Projection 15  21    2     1     whichthecomputedapproximateRMFbythefourmethodscanbe
+             Rotation 26    36    1     0     compared.SincetheexactRMFofthetorusknotgivenbyEqua-
+                                              tion(16)isdifficulttoobtain,weusetheintegrationfunctionpro-
+           Doublereflection 28 32 2     0                                           
+                                              videdinMapletogetanapproximateRMFofx(u)whoseapprox-
+                                              imationerrorisknowntobelessthan10−16.Thishighlyaccurate
+          thedetailedcountingisreferredtoourtechnicalreport[Wangetal.               
+                                              RMFisusedinplaceofanexactRMFtomeasuretheglobalap-
+          2007].Thedoublereflectionmethodcanbeimplementedsuchthat                   
+                                              proximationerrorE definedin(2).       
+          itsperframecomputationcosts28additions,32multiplicationsand g             
+                                               Theglobalapproximationerrorse ofthefourmethodsareshown
+          2divisions.Fortheprojectionmethod[Klok1986],itsperframe k                 
+                                              inFigure10andalsoinTablesIIIandIV,wheree istheerrorof
+          computationneeds5additions,21multiplications,2divisions,and using2k segments,k = 6,7,...,11.Thesedatac k onfirmthatthe
+          1squareroot;consideringtherelativelyhighcostofthesquareroot,              
+                                              projectionmethodandtherotationmethodhavethesecondorder
+          thisislessthan,butcomparableto,thecostofthedoublereflection ofglobalapproximationerrorO(h2),andtheRunge-Kuttamethod
+          method.                                                                   
+                                              and the double reflection method have the fourth order of global
+           A procedure of the rotation method is given by Poston et al. approximationerrorO(h4).
+          [1995].Giventhetwoconsecutiveunittangentvectorst andt ,the                
+                                     0  1                                           
+          rotationaxisiscomputedas(a,b,c) = t ×t andthecosineof Example 2. Inthesecondexampleweusethedoublereflection
+                               0 1                                                  
+          rotationangleiscosα=t ·t .Thentherotationmatrixisgivenby methodtoapproximatetheRMFofaPH(Pythagorean-hodograph)
+                       0 1                                                          
+            ⎡          ⎤         ⎡       ⎤    curve,whoseRMFcanbecomputedexactlybyaclosed-formfor-
+          R=⎣ co c sα c − os c α − b a ⎦ + 1−cosα ⎣ a a b 2 a b b 2 a bc c ⎦. x mul = a [ ( F 1 a 0 r 0 o 0 u , k 2 i 0 2 0 0 0 0 , 2 4 ] 0 . 0 G 0) i T ve w n it t h wo ass p o o c in ia t t s ed x 0 un = -no ( r 1 m 00 a 0 li , z 0 ed ,0 t ) a T ng a e n n d t
+              −b  a cosα                                                            
+                           a2+b2+c2                                                 
+                                   ac bc c2   ve                                    
+                                               1                                    
+                                               ctorsˆt = (1,5,−1)T,ˆt = (−3,2,5)T,weobtainacubicPH
+                                                   0        1                       
+                                              curvex(u)asthespinecurveusingG1 Hermiteinterpolation,fol-
+          Fromhereitiseasytoseethattheperframecomputationofthe lowingJu¨ttlerandMa¨urer[1999].LettheFrenetframeofx(u)at
+          rotationmethodcanbeimplementedwith26additions,36multi- u=0betheinitialframeU .ComparedwiththeexactRMFofx(u)
+                                                            0                       
+          plicationsand1division.             attheendpointx =x(1),weobtaintheerrorsoftheapproximate
+                                                       1                            
+           Thenumberofoperationsforthethreemethodsaresummarized RMFcomputedbythefourmethods.TheseerrorsareshowninFig-
+          in Table II. The three methods have similar computational costs, ure11.Theerrorsofthedoublereflectionmethodandtherotation
+          asourtestsshowthatasqrtoradivisionisaboutsixtimesmore methodarealsogiveninTableV,andtheircolorcodedsurfacerep-
+          time-consuming than a multiplication; this makes sense because resentationsinFigure12.Thesedataconfirmagainthefourthorder
+          squarerootanddivisionareapproximatedbyatruncatedseriesin approximationerrorO(h4)ofthedoublereflectionmethod.
+          arithmetichardware.Theactualtimingcomparisonwillbegivenin                 
+          thenextsubsection.                  6. EXTENSIONS                         
+           Another procedure of the rotation method is given by                     
+          Bloomenthal[1990],whichuses19multsandasquareroottocom- 6.1 SpineCurveDefinedbyaSequenceofPoints
+          putetherotationmatrixRafterusing6multstogettherotationaxis                
+          t ×t .Hence,thatversionoftherotationmethodrequiresintotal In some applications a spine curve is specified by a sequence of
+          0  1                                pointsx in3DandweneedtocomputeasequenceofframesU
+          40 multiplications and one square root to compute a new frame, i     i    
+                                              whichhasminimalrotationaboutthespinecurve.Inthefollowing
+          assumingthatthet i areunittangentvectors.Inthesubsequentex- weassumethatthegivenpointsx,i = 0,1,...,n,aresampled
+          perimentalcomparisonsinvolvingtherotationmethodwewillrefer i              
+                                              fromaregularparametricx(u)withequallyspacedparameterval-
+          tothefasterimplementationbyPostonetal.[1995]. ues, i.e., x = x(u ), where u = u +i ∗h. Because now the
+           Two examples will be used to compare the double reflection i i i 0       
+                                              underlyingcurvex(u)isnotknown,weneedtoestimatethetangent
+          methodwiththefollowingexistingmethods:theprojectionmethod,                
+                                              vectorst atx fromthegivenpointsx,inordertoapplythedouble
+          therotationmethodandthefourth-orderRunge-Kuttamethod,in i i i             
+                                              reflectionmethod.Thekeyrequirementforcomputingthet isthat
+          termsofefficiencyandaccuracy.AlltestcaseswererunonaPC theapproximationerroroft tothetruetangentvectorx(cid:2)(u i )isof
+          withIntelXeon2.66GHzCPUand2.00GBRAM. theorderO(h5),sothegloba i lerrorofthedoublereflectionm i ethod
+                                              forcomputingtheRMFbasedontheestimatedtangentvectorswill
+           Example 1. In the first example we use the four methods to               
+                                              beoftheorderO(h4).                    
+          computetheRMFofthespinecurve,whichisatorusknot,given                      
+                                               Weusethefollowingformulastoestimatethetangentvectors.
+          by                                                                        
+                                              Foraninternalpointx,thatis,when2≤i ≤n−2,wehave
+                                                         i                          
+            x(u) = × [(0 s .6 in + (2u 0. ) 3 ,0 c . o 3 s( s 7 in u ( ) 7 ) u c ) o ] s T ( , 2u u ), ∈ (0 [ .6 0, + L] 0 . .3cos(7u)) (16) t i =x i−2 −8x i−1 +8x i+1 −x i+2 .
+                                              Forboundarypoints,i.e.,wheni =0,1,n−1orn,wehave
+          We compute the RMF using different step sizes h = 0.01∗2−k,               
+          k =0,1,...;thatis,foreachfixedstepsizeh,thesampledpoints t 0 = −25x 0 +48x 1 −36x 2 +16x 3 −3x 4 ,
+          arex(i∗h),i =0,1,...,L/h.                t                                
+                                                   1                                
+                                                    = −3x                           
+                                                        0                           
+                                                         −10x                       
+                                                            1                       
+                                                             +18x                   
+                                                                2                   
+                                                                 −6x                
+                                                                   3                
+                                                                    +x              
+                                                                      4             
+                                                                      ,             
+           The timings of computing the sequence of frames by the four t n−1 = 3x n +10x n−1 −18x n−2 +6x n−3 −x n−4 ,
+          m m e e t t h h o o d d s ,t a h r e e r s o h ta o t w io n n i m n e F t i h g o u d re a s nd 8 t a h n e d d 9 o . u W ble e r s e e fl e e t c h t a io t n th m e e p th ro o j d ec h t a io v n e t n = 25x n −48x n−1 +36x n−2 −16x n−3 +3x n−4 .
+          similartimecosts.TheRunge-Kuttamethodcostsmuchmoretime Using Taylor expansion, it is straightforward to verify that the
+          than the double reflection method, since it needs more function approximation error of the t to the true tangent x(cid:2)(u ) is O(h5).
+                                                             i           i          
+          evaluationsineachstepthantheotherthreemethods. Afternormalization,theerroroftheunittangentvector˜t =t/(cid:3)t(cid:3)
+                                                                          i i i     
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

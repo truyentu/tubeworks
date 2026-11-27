@@ -1,0 +1,71 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:13
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                         Fig.11. GlobalerrorsofthefourmethodsforthePHcurveinExample2.
+                                                                                    
+        TableV. Globalapproximation errorse ofthedoublereflection thetangentvectort(s).Inaddition,assumethatα(s)iscontinuous
+                            k                                                       
+        methodandtherotationmethodforthePHcurve.Theerrorratios                      
+                                            andsatisfiesα(0)=0.WewillcallM(s)themodifiedframe,since
+        e k /e k−1 confirm againtheO(h4)globalerrorofthedoublereflec- itisobtainedbyaddingarotationofangleα(s)totheRMF.Inthis
+        tionmethodandtheO(h2)globalerroroftherotationmethod. sensetheRMFservesasareferenceframewithrespecttowhich
+                                            anothermovingframeisspecified.          
+                 Doublereflection Rotationmethod                                    
+                                             Theboundaryconditions(18)implythat     
+         #ofsegments errorek,ratioek /ek−1 errorek,ratioek /ek−1                    
+           26    9.29E−9,N.A. 1.78E−4,N.A.       α(0)=0 and α(L)=∠(r(L),g )+2kπ (19)
+                                                                   1                
+           27    5.94E−10,0.063919 4.47E−5,0.250721                                 
+           28    3.75E−11,0.063181 1.12E−5,0.250321 forasomefixedintegerk.Theangularvelocityvectorofthemod-
+           29    2.36E−12,0.062926 2.80E−6,0.250151 ifiedframeM(s)is                
+           210   1.48E−13,0.062789 7.00E−7,0.250073                                 
+           211   9.25E−15,0.062521 1.75E−7,0.250036 ω modified(s)=κ(s)b(s)+α(cid:2)(s)t(s). (20)
+                                            Thefunctions (cid:13)→α(cid:2)(s)specifiestheangularspeedoftherotation
+       rotationtotheRMFalongtheclosedspinecurvetomaketheresult-                     
+                                            ofM(s)aroundthetangentofthecurvex(s).Wenowconsidertwo
+       ingmovingframeclosed.Evenforanopenspinecurve,itisoften                       
+                                            possiblewaysofchoosingα(s).             
+       requiredthatitsmovingframemeetgivenendconditionswhilehav-                    
+       inganaturaldistributionofrotationalongthespinecurve.Soan MinimalTotalAngularSpeed. Onemaychooseα(s)thatmin-
+       appropriateadditionalrotationtotheRMFneedstobecomputedin                     
+                                            imizesthefunctional                     
+       thiscase.Westudyinthissectionhowthisadditionalrotationcan                    
+                                             (cid:2)   (cid:2)                      
+       properlybedetermined.                  L          L(cid:15)                  
+         Morespecifically,consideracurvesegmentx(s),s ∈[0,L],in ||ω modified ||ds = κ(s)2+α(cid:2)(s)2ds → Min (21)
+       arc-lengthparameterization.Wewouldliketofindaone-parameter 0 0               
+       familyofunitvectorsg(s)orthogonaltothetangentvectort(s)and √and satisfies the boundary conditions (19). Let F(s,α,α(cid:2)) =
+       satisfyingtheboundaryconditions       κ2+α(cid:2)2.Thenwehaveathandafunctionaloftheangularfunc-
+                 g(0)=g and g(L)=g .  (18)  tionα(s).ThemovingframeM(s)correspondstoacurveontheunit
+                      0       1                                                     
+                                            quaternionsphere,andminimizingthefunctionalin(21)amounts
+       The vector g(s) defines an orthonormal frame M = (t,g,t×g) tominimizingthelengthofthiscurvesubjecttothatg(s)isperpen-
+       alongthespinecurve.                  diculartot(s);thisisthecomputationalapproachtakenbyHanson
+         WecomparetheframeM(s)withtheRMFgeneratedbyarefer- [1998].                  
+       encevectorr(s)satisfyingr(0)=g(0).Letα(s)=∠(r(s),g(s))be Herewewillanalyzethisvariationalproblemtogiveitasimple
+       theanglebetweenthetwoframes,wherethesignischosensuchthat geometricinterpretationaswellasansimplecomputationalmethod.
+       itcorrespondstoarotationaroundtheorientedlinedeterminedby Solving Euler’s equation of the functional (21) using calculus of
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

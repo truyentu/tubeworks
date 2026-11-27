@@ -1,0 +1,66 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                     4.4       2.~                
+                       1                          4.3     sl  I                   
+                       5                                                          
+                                                          3                       
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                           I)                                                     
+                                                                                  
+                                                                                  
+                                                                                  
+                  J  0   0                                                        
+                                                                                  
+                0            0                   0                  0             
+                           I)                                                     
+                                                          F5    0                 
+      a                0                                                          
+                  J                                                               
+                                                                                  
+                                          b                                       
+                                                                                  
+                                                                                  
+      Figure I O. Feature with combination of cylindrical and planar faces        
+                                                                                  
+      the form of a B-rep. Any other solid modeller capable of nising the features. The range of features recognised and
+      providing a B-rep can be used instead. The feature recogni- the types of feature interactions permitted far exceed the
+      tion module is coded in Fortran 77 programming language capabilities of the current existing systems.
+      and implemented on a Sun 3/50 workstation. The implementation of the AAG technique is currently
+        Several parts with a varying number of features, with limited to polyhedral features and parts, but the concept
+      and without interactions, were tested• Two sample results can be extended to features formed by combination of
+      are shown in Figure 9. Figure 9(a) shows a test part that planar and cylindrical faces. Extensions of the approach
+      comprises 22 faces, 56 edges, and 40 vertices. The part has to other types of faces used in solid modellers, such as
+      three features, a Step FTI = {F18, F17}, a nested Slot cone, sphere, and torus, needs further research. Two ap-
+      FT2 = {F15, F14, F13, F12, F10, F9, F~, Fo}, and a Slot proaches can be used to adapt the technique for features
+      FT3 = {F3, F2, FI}. The features FTI and FT2 exhibit a formed by combination of cylindrical and planar faces.
+      type I feature interaction. The execution time to recognise                 
+      the features was 2.5 s. As shown in the results, the nested Modify the concept of concave and convex adjacencies
+      slot is recognised as a generic feature Slot. Inclined faces at edges common to planar and cylindrical faces. The
+      can also be handled, as shown in the recognition of the Step. part shown in Figure 10 can be recognised as a Pocket
+        Figure 9(b) shows another sample part that has 21 faces, if the adjacencies between the cylindrical and planar
+      51 edges, and 36 vertices. The part has four elements, faces are ~dentified as concave.
+      a Pocket FT1 = {Fls, FzT, F16, F1s, F14), a Blind Slot Approximate the cylindrical faces by planar facets or
+      FT2 = {F13, F12, F11, F1o~, a Step FT3 = {Fs, F4, Fs}, strips and use the same concept for concave and convex
+      and another Blind Slot FT4 = (F3, F2, FI, F4}. Features adjacencies for each strip. Figure 10(b) shows the effect
+      FTI and FT2 exhibit a type I interaction, and features of using this approach. The cylindrical faces F2 and F4
+      FT3 and F4 have a type 2 interaction. Execution time was are approximated by four planar faces F2,1, F2,2, F2,3,
+      2.0 s.                                F2,4 and F4,1, F4,2, F4,3, F4,4 respectively. The AAG
+                                           created using this approximation will identify the
+                                           feature as a Pocket.                   
+      COMMENTS AND CONCLUSIONS                                                    
+      The AAG-based heuristics discussed provide an effective Further research needs to be conducted to incorporate
+      and efficient technique for recognising machined features compound features such as T-slots and other types of
+      in a part. The expert system-based techniques use a back- intersecting features not discussed here. The feature recog-
+      ward chaining procedure, where execution is performed niser fails to recognise all types of holes and is limited to
+      by invoking feature primitives one-by-one and performing all convex holes and some nonconvex holes. A hole is
+      an exhaustive search for the presence of the feature. Com- convex if all cross-sections of the hole are convex. Non-
+      putational time grows exponentially with the number of convex holes that have a hole face adjacent to other hole
+      features. The AAG approach, on the other hand, is a data- faces with only convex angles cannot be recognised. The
+      driven procedure and avoids the exhaustive search, hence feature recogniser is useful in a variety of manufacturing
+      resulting in drastic reduction in execution times for recog- applications. One such area is automated process planning,
+      volume 20 number 2 march 1988                                      65       

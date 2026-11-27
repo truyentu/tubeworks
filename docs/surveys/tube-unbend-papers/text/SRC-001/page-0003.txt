@@ -1,0 +1,9 @@
+Computation of Rotation Minimizing Frames • 2:3
+(a) The Frenet frame of a spine curve. Only normal vectors
+are shown.
+(b) A rotation minimizing frame (RMF) of the same curve
+in (a). Only reference vectors are shown.
+(c) A snake modeled using the RMF in (b).
+Fig. 2. An example of using the RMF in shape modeling.
+Fig. 3. Sweep surfaces showing moving frames of a deforming curve: the Frenet frames in the ﬁrst row and the RMF in the second row.
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

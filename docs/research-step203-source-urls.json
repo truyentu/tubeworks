@@ -1,0 +1,10 @@
+[
+  {"key":"loc-step-part21", "url":"https://www.loc.gov/preservation/digital/formats/fdd/fdd000448.shtml"},
+  {"key":"sw-step-files", "url":"https://help.solidworks.com/2026/english/SolidWorks/sldworks/c_STEP_Files.htm"},
+  {"key":"sw-step-export-options", "url":"https://help.solidworks.com/2026/english/SolidWorks/sldworks/HIDD_EXPORT_OPTIONS_STEP.htm"},
+  {"key":"nist-step-analyzer", "url":"https://www.nist.gov/services-resources/software/step-file-analyzer-and-viewer"},
+  {"key":"occt-step-790", "url":"https://dev.opencascade.org/doc/occt-7.9.0/overview/html/occt_user_guides__step.html"},
+  {"key":"steptools-ap203", "url":"https://www.steptools.com/stds/stp_aim/html/schema.html"},
+  {"key":"steptools-manifold-solid", "url":"https://www.steptools.com/stds/stp_aim/html/t_manifold_solid_brep.html"},
+  {"key":"search-iso203", "url":"https://www.google.com/search?q=site%3Aiso.org%2Fstandard%2F+ISO+10303-203%3A1994+2011"}
+]

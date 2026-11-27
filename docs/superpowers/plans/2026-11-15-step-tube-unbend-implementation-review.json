@@ -1,0 +1,607 @@
+{
+  "status": "DOCUMENT_FINDINGS_RESOLVED",
+  "reviewed_at_utc": "2026-11-15T13:02:41.705122+00:00",
+  "scope": "Fix and re-review of implementation planning only. Isolated managed snippets compiled/executed using installed .NET Framework; NOT a net10/native application build or OCCT geometry/accuracy test.",
+  "plan": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation.md",
+  "plan_version": "0.2",
+  "plan_sha256": "1923cc6edd172e1ed730857337d31479143b897c281db847acfb84faec70e448",
+  "plan_modified": true,
+  "runtime_slice": {
+    "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-runtime-slice.md",
+    "sha256": "61ab8903bf6c6518a16c9d3fb0de1cfcaefb3b3909cb24ed624cb9ebcbf67b5a"
+  },
+  "review_document": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation-review.md",
+  "finding_counts": {
+    "original_P1": 4,
+    "original_P2": 3,
+    "resolved_in_plan": 7,
+    "unresolved_from_review": 0
+  },
+  "findings": [
+    {
+      "id": "R01",
+      "priority": "P1",
+      "title": "Partition/join acceptance depends on comparison method introduced later",
+      "plan_lines": [
+        19,
+        289,
+        312,
+        318
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "P07A",
+          "P08",
+          "P10",
+          "P11"
+        ],
+        "change": "Early comparator baseline and explicit provisional GateB versus bounded GateC",
+        "verification_keys": [
+          "comparator_precedes_partition_join"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    },
+    {
+      "id": "R02",
+      "priority": "P1",
+      "title": "Numerical policy introduced after recognition, scope and split decisions",
+      "plan_lines": [
+        262,
+        275,
+        287,
+        311
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "P03A",
+          "P06",
+          "P08",
+          "P10"
+        ],
+        "change": "Initial numerical policy with units, guard, thresholds and explicit propagation before geometry decisions",
+        "verification_keys": [
+          "early_policy_precedes_recognition"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    },
+    {
+      "id": "R03",
+      "priority": "P1",
+      "title": "Inverse transform applied to source rather than output region in validator instruction",
+      "plan_lines": [
+        238,
+        322
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "P11",
+          "7"
+        ],
+        "change": "Compare source against inverse-transformed OUTPUT region, with nonidentity pose regression",
+        "verification_keys": [
+          "inverse_output_convention"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    },
+    {
+      "id": "R04",
+      "priority": "P1",
+      "title": "Clocking markers only upstream of all bends cannot expose downstream frame reset",
+      "plan_lines": [
+        298,
+        444,
+        460
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "P09",
+          "7"
+        ],
+        "change": "One-sided downstream markers plus spline/bevel features, forward/reverse/offset oracles and reset-frame mutation",
+        "verification_keys": [
+          "downstream_forward_reverse_offset_oracles",
+          "reset_frame_mutation_fails_oracle"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    },
+    {
+      "id": "R05",
+      "priority": "P2",
+      "title": "No runner suite command for P01 self-tests before GateA client exists",
+      "plan_lines": [
+        102,
+        149
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "P01",
+          "3"
+        ],
+        "slice_sections": [
+          "S02"
+        ],
+        "change": "Independent RunnerChecks, Runner suite, case filter, child exit0/1/2 and complete source/scripts",
+        "verification_keys": [
+          "runner_five_cases_passed",
+          "runner_filter_and_NotReady_exits",
+          "snippets_tested_match_current_document"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    },
+    {
+      "id": "R06",
+      "priority": "P2",
+      "title": "Missing negative test coverage for unsupported schemas and product representations",
+      "plan_lines": [
+        204,
+        273,
+        424
+      ],
+      "spec_lines": [
+        37,
+        251
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "P03",
+          "6"
+        ],
+        "change": "Input schema/product preflight and explicit provenance-backed unsupported fixtures, missing cases block acceptance",
+        "verification_keys": [
+          "scope_fixture_coverage"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    },
+    {
+      "id": "R07",
+      "priority": "P2",
+      "title": "Broad coding tasks lack execution-level commands, test bodies and algorithm decisions",
+      "plan_lines": [
+        151,
+        263,
+        287,
+        323
+      ],
+      "status": "resolved_in_plan",
+      "resolution": {
+        "master_sections": [
+          "1",
+          "8"
+        ],
+        "slice_sections": [
+          "S00",
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05"
+        ],
+        "change": "Master explicitly roadmap; executable foundation slice with native and geometry coding-plan/readiness gates",
+        "verification_keys": [
+          "native_coding_readiness_gate_explicit",
+          "geometry_execution_slice_gate_explicit"
+        ]
+      },
+      "original_line_references_apply_to_version": "v0.1 SHA256 45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+    }
+  ],
+  "verification": {
+    "checks": {
+      "task_order_20_with_early_policy_comparator": true,
+      "early_policy_precedes_recognition": true,
+      "comparator_precedes_partition_join": true,
+      "inverse_output_convention": true,
+      "downstream_forward_reverse_offset_oracles": true,
+      "reset_frame_mutation_fails_oracle": true,
+      "scope_fixture_coverage": true,
+      "runner_five_cases_passed": true,
+      "runner_filter_and_NotReady_exits": true,
+      "snippets_tested_match_current_document": true,
+      "native_coding_readiness_gate_explicit": true,
+      "geometry_execution_slice_gate_explicit": true,
+      "links_resolve": true,
+      "fences_balanced": true,
+      "no_app_checkboxes_completed": true,
+      "no_placeholder_markers": true,
+      "no_app_source_installed": true,
+      "sources_unchanged": true
+    },
+    "failed": [],
+    "local_links_checked": 60,
+    "missing_links": [],
+    "task_count": 20,
+    "master_open_steps": 106,
+    "runtime_slice_open_steps": 23,
+    "analytical_evidence": {
+      "markers": [
+        {
+          "marker": "2R",
+          "forward": [
+            17.000000000000004,
+            0.0,
+            287.0796326794897
+          ],
+          "reverse": [
+            -17.0,
+            1.0409497792752502e-14,
+            427.0796326794897
+          ]
+        },
+        {
+          "marker": "2S",
+          "forward": [
+            3.67394039744206e-15,
+            17.0,
+            317.0796326794897
+          ],
+          "reverse": [
+            0.0,
+            17.000000000000007,
+            397.0796326794897
+          ]
+        },
+        {
+          "marker": "3R",
+          "forward": [
+            17.000000000000004,
+            1.83697019872103e-15,
+            644.1592653589794
+          ],
+          "reverse": [
+            -17,
+            0,
+            70
+          ]
+        },
+        {
+          "marker": "3S",
+          "forward": [
+            3.67394039744206e-15,
+            17.000000000000004,
+            674.1592653589794
+          ],
+          "reverse": [
+            0,
+            17,
+            40
+          ]
+        }
+      ],
+      "offset_forward": [
+        2.8779199779962807e-15,
+        -17.000000000000004,
+        644.1592653589794
+      ],
+      "offset_reverse": [
+        -1.0409497792752501e-15,
+        17.0,
+        70.0
+      ],
+      "reset_frame_mutation": [
+        -17,
+        0,
+        644.1592653589794
+      ],
+      "policy_example": {
+        "linear_mm": 4e-05,
+        "clearance_mm": 8e-05,
+        "angular_rad": 1.1764705882347515e-06
+      }
+    },
+    "source_hashes": {
+      "docs/3dtube_ori.STEP": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+      "docs/3dtube_cut.STEP": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882"
+    },
+    "snippet_verification": "debug_output\\plan-v02-qa\\20261115T125733-edfb8cfc\\snippet-verification.json"
+  },
+  "execution_readiness": {
+    "master": "RoadmapOnly",
+    "inventory_compatibility": "Discovery tasks specified",
+    "foundation": "Complete planned source/scripts; snippet logic checked on installed Framework; actual SDK10 build pending S01",
+    "native": "DiscoveryOnly until S03 API audit and S04 concrete coding-plan gate",
+    "geometry": "DiscoveryOnly until geometry execution slice and P03A/P07A evidence"
+  },
+  "evidence_files": [
+    {
+      "path": "debug_output\\plan-v02-qa\\20261115T125733-edfb8cfc\\snippet-verification.json",
+      "sha256": "ed77140334a3fc2db97b1d7fdbd50fc5b0db536efa2111f63f54bafc8d617542"
+    },
+    {
+      "path": "debug_output\\plan-v02-qa\\20261115T125733-edfb8cfc\\document-verification.json",
+      "sha256": "0d01324c2dee79c32f7e217c0b2e5149cf96d0a7e23ca4db9f73a672227a7312"
+    }
+  ],
+  "document_hashes": [
+    {
+      "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation.md",
+      "sha256": "1923cc6edd172e1ed730857337d31479143b897c281db847acfb84faec70e448"
+    },
+    {
+      "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-runtime-slice.md",
+      "sha256": "61ab8903bf6c6518a16c9d3fb0de1cfcaefb3b3909cb24ed624cb9ebcbf67b5a"
+    },
+    {
+      "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation-review.md",
+      "sha256": "9d8bfcf9ad55184ee5762516d0aadc601ab7ab33e0ba79dbc2c0c0ab3e0bb185"
+    },
+    {
+      "path": "docs\\superpowers\\specs\\2026-11-15-step-tube-unbend-design.md",
+      "sha256": "7a59ddf1af8d024cd413a1ad3dab8fad859183b1fded2ee7268194d5c37389c6"
+    },
+    {
+      "path": "docs\\PROJECT_STATUS.md",
+      "sha256": "5e7e354b26bbcfb6b6d0d090b7d89cb65f46683c1854288dd717cbc6093d824a"
+    },
+    {
+      "path": "docs\\plan-environment-bootstrap.md",
+      "sha256": "3527170fa4a509b7a5450f46924fc718dfb0094d66267be749c29889740ce35f"
+    }
+  ],
+  "source_hashes": {
+    "docs/3dtube_ori.STEP": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+    "docs/3dtube_cut.STEP": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882"
+  },
+  "previous_technical_review": {
+    "status": "REQUEST_CHANGES",
+    "reviewed_at_utc": "2026-11-15T12:45:41.026689+00:00",
+    "scope": "Technical plan review against spec/bootstrap, dependency/coordinate/test-coverage reasoning and small independent algebraic counterexamples. No install, application build, native kernel test or numerical accuracy certification.",
+    "plan": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation.md",
+    "plan_sha256": "45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17",
+    "plan_modified": false,
+    "review_document": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation-review.md",
+    "finding_counts": {
+      "P1": 4,
+      "P2": 3,
+      "total": 7
+    },
+    "findings": [
+      {
+        "id": "R01",
+        "priority": "P1",
+        "title": "Partition/join acceptance depends on comparison method introduced later",
+        "plan_lines": [
+          19,
+          289,
+          312,
+          318
+        ]
+      },
+      {
+        "id": "R02",
+        "priority": "P1",
+        "title": "Numerical policy introduced after recognition, scope and split decisions",
+        "plan_lines": [
+          262,
+          275,
+          287,
+          311
+        ]
+      },
+      {
+        "id": "R03",
+        "priority": "P1",
+        "title": "Inverse transform applied to source rather than output region in validator instruction",
+        "plan_lines": [
+          238,
+          322
+        ]
+      },
+      {
+        "id": "R04",
+        "priority": "P1",
+        "title": "Clocking markers only upstream of all bends cannot expose downstream frame reset",
+        "plan_lines": [
+          298,
+          444,
+          460
+        ]
+      },
+      {
+        "id": "R05",
+        "priority": "P2",
+        "title": "No runner suite command for P01 self-tests before GateA client exists",
+        "plan_lines": [
+          102,
+          149
+        ]
+      },
+      {
+        "id": "R06",
+        "priority": "P2",
+        "title": "Missing negative test coverage for unsupported schemas and product representations",
+        "plan_lines": [
+          204,
+          273,
+          424
+        ],
+        "spec_lines": [
+          37,
+          251
+        ]
+      },
+      {
+        "id": "R07",
+        "priority": "P2",
+        "title": "Broad coding tasks lack execution-level commands, test bodies and algorithm decisions",
+        "plan_lines": [
+          151,
+          263,
+          287,
+          323
+        ]
+      }
+    ],
+    "verification": {
+      "local_links_resolve": true,
+      "local_links_checked": 55,
+      "original_steps_unchanged": true,
+      "plan_unchanged_during_review": true,
+      "finding_labels_consistent": true,
+      "no_app_source_created": true
+    },
+    "algebraic_evidence": {
+      "R03": {
+        "source": [
+          12.0,
+          23.0,
+          34.0
+        ],
+        "forward_output": [
+          3.0,
+          4.0,
+          102.0
+        ],
+        "inverse_of_output_correct": [
+          12.0,
+          23.0,
+          34.0
+        ],
+        "inverse_of_source_wrong": [
+          -56.0,
+          32.0,
+          53.0
+        ]
+      },
+      "R04": {
+        "third_straight_frame_RST": [
+          [
+            3.749399456654644e-33,
+            6.123233995736766e-17,
+            -1.0
+          ],
+          [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ],
+          [
+            6.123233995736766e-17,
+            1.0,
+            6.123233995736765e-17
+          ]
+        ],
+        "third_straight_start_station_mm": 614.1592653589794,
+        "physical_marker_point": [
+          400.0,
+          130.0,
+          183.0
+        ],
+        "correct_straight_point": [
+          17.000000000000004,
+          1.83697019872103e-15,
+          644.1592653589794
+        ],
+        "incorrect_reset_frame_point": [
+          -17.0,
+          0.0,
+          644.1592653589794
+        ],
+        "angular_error_deg": 180.0,
+        "circular_unfeatured_carrier_invariant": true
+      },
+      "R05": {
+        "allowed_suites": [
+          "GateA",
+          "Math",
+          "Carrier",
+          "Partition",
+          "Unbend",
+          "Validation",
+          "RoundTrip",
+          "Recovery",
+          "All"
+        ],
+        "Runner_present": false,
+        "GateA_client_introduced_in_task": "P04"
+      }
+    },
+    "source_hashes": {
+      "docs/3dtube_ori.STEP": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+      "docs/3dtube_cut.STEP": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882"
+    },
+    "document_hashes": [
+      {
+        "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation.md",
+        "sha256": "45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17"
+      },
+      {
+        "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation-review.md",
+        "sha256": "078fd36490a0e2512ecb3641b88b7ddaccb9aa725b3a54b876d15404dd8678e4"
+      },
+      {
+        "path": "docs\\superpowers\\specs\\2026-11-15-step-tube-unbend-design.md",
+        "sha256": "d00e624a7210432b298e2e1280f2bdfea6f2a2155367062f650057f6db5d5c0e"
+      },
+      {
+        "path": "docs\\PROJECT_STATUS.md",
+        "sha256": "c605afeb039d276367461ef1940bf4ff8628f7ce23bc3bc895ff13581eb48c9f"
+      },
+      {
+        "path": "docs\\plan-environment-bootstrap.md",
+        "sha256": "99bb2b3bfc5e30f9b4a0130d2940c03ed31ca5eb107eb01736b877e74fa08699"
+      }
+    ],
+    "previous_structural_review": {
+      "status": "PASS",
+      "reviewed_at_utc": "2026-11-15T12:38:05.797305+00:00",
+      "scope": "Implementation planning/document QA only: manual scope/dependency/runtime/verification-method review, textual checks, local links, analytical fixture constants and original STEP hashes. No application build, installation, native API/loader tests, kernel geometry validation or accuracy certification.",
+      "plan": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation.md",
+      "plan_sha256": "45ccf1cbc4413a0f6a28a1875c4a25a61a577d052a3a84503ddb5fffc478ba17",
+      "checks": {
+        "tasks_order_P00_P17": true,
+        "all_tasks_have_files_and_acceptance": true,
+        "implementation_checkboxes_remain_open": true,
+        "93_implementation_steps_present": true,
+        "fences_balanced": true,
+        "no_placeholder_markers": true,
+        "local_links_resolve": true,
+        "R01_R07_coverage": true,
+        "gate_0_A_B_C_D_present": true,
+        "native_api_discovery_explicit": true,
+        "bounded_verdict_defined": true,
+        "runtime_contract_split_explicit": true,
+        "no_agent_delegation_default": true,
+        "source_integrity": true,
+        "no_application_source_created": true,
+        "no_repository_created": true,
+        "synthetic_length_oracles_consistent": true,
+        "oblique_envelope_oracle_consistent": true,
+        "terminal_spline_extremum_oracle_consistent": true
+      },
+      "local_links_checked": 29,
+      "task_count": 18,
+      "implementation_steps_open": 93,
+      "source_hashes": {
+        "docs/3dtube_ori.STEP": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+        "docs/3dtube_cut.STEP": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882"
+      },
+      "planned_discovery_gates": [
+        "P00 OS/runtime support and dependency pinning",
+        "P02 native API audit/build/load",
+        "P11 bounded geometry verification method"
+      ],
+      "check_correction_note": "Gate-name check accepts whitespace (Gate D and GateD); an earlier literal substring check falsely reported the existing Gate D as absent.",
+      "execution_state": "No installers/clones/restores/app builds/tests executed in this planning turn."
+    },
+    "previous_review_interpretation": "Prior PASS applied to document structural QA only. It does not override these unresolved engineering findings."
+  },
+  "not_performed": [
+    "SDK/OCCT installation",
+    "third-party restore",
+    "net10 application/native build",
+    "kernel unbend/maximum-error validation",
+    "controller deployment/machine commands"
+  ]
+}

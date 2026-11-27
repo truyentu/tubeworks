@@ -1,0 +1,85 @@
+Computation of Rotation Minimizing Frames • 2:7
+Table I. Algorithm— Double Reﬂection
+Input: Points xi and associated unit tangent vectors ti , i = 0, 1,..., n.
+An initial frame U0 = (r0, s0, t0).
+Output: Ui = (ri , si , ti ), i = 0, 1, 2,..., n, as approximate RMF.
+Begin
+for i = 0 to n − 1 do
+Begin
+1) v1 := xi+1 − xi; /*compute reflection vector of R1.* /
+2) c1 := v1 · v1;
+3) rL i := ri − (2/c1) ∗ (v1 · ri ) ∗ v1; /*compute rL i = R1ri.* /
+4) tL i := ti − (2/c1) ∗ (v1 · ti ) ∗ v1; /*compute tL i = R1ti.* /
+5) v2 := ti+1 − tL i ; /*compute reflection vector of R2.* /
+6) c2 := v2 · v2;
+7) ri+1 := rL i − (2/c2) ∗ (v2 · rL i ) ∗ v2; /*compute ri+1 = R2rL i .* /
+8) si+1 := ti+1 × ri+1; /*compute vector si+1 of Ui+1.* /
+9) Ui+1 := (ri+1, si+1, ti+1);
+End
+End
+r
+s
+t
+Fig. 6. An RMF of a spherical curve.
+given by ¯U1 = (¯r, ¯s, t), where
+¯r(u) = n(u) and ¯s(u) = t(u) × n(u). (12)
+PROOF. Suppose that x(u) is on a sphere. Without loss of general-
+ity, suppose that the sphereS is centered at the origin and has radius
+r. It is clear that ¯r(u) = n(u), ¯s(u) = t(u) × n(u) and t(u) form
+a right-handed orthonormal moving frame. Since n(u) = 1 r x(u),
+¯r′ = n′ = 1 r x′, which is parallel to t(u). Therefore, ¯r satisﬁes Equation (4), that is, it is a rotational minimizing vector. Hence,
+by Deﬁnition 1, ¯U1(u) = (¯r, ¯s, t)i sa nR M Fo fx(u).
+The proof is similar when x(u) is a plane curve.
+Lemma 4.1 suggests that, given the initial frame U0 at x0, the
+RMF U1 of a spherical curve x(u) at the point x1 does not depend
+on the in-between shape of x(u), but depends only on the boundary
+data (x0, t0; x1, t1). This will be referred to as thepath independence
+property, as stated below.
+LEMMA 4.2. [Path independence property] 1 Let x(u) and y(v)
+be two curve segments, u ∈ [0, h1] and v ∈ [0, h2], on a sphere (or
+a plane) sharing the same boundary data (x0, t0; x1, t1). Let U (u)
+and V (v) denote the RMFs ofx(u) and y(v), having the same initial
+frame U0, i.e., U(0) = V (0) = U0. Then U(h1) = V (h2).
+1This property is equivalent to the fact that the integral ∫ b a τ(s)ds vanishes
+for closed spherical curves [Kreyszig 1991].
+PROOF. We will consider only the case of x(u) and y(u) being
+on a sphere S; the case of their being on a plane can be proved in
+a similar way. First suppose that the initial frame U0 is the special
+frame ¯U0 = (¯r0, ¯s0, t0) where ¯r0 is the unit outward normal vector
+of the sphere S at x0 and ¯s0 = t0 × ¯r0. Then, by Lemma 4.1,
+the RMFs ¯U1 and ¯V1 of x(u) and y(u)a t x1 are the same, that is, ¯U1 = ¯V1 = (¯r1, ¯s1, t1), where ¯r1 is the unit outward normal vector
+n1 of the sphere S at x1 and ¯s1 = t1 × ¯r1.
+Now suppose that the initial frame U0 = (r0, s0, t0) is arbitrary.
+Let α0 be the angle between U0 and ¯U0. Then, by Corollary 3.3,
+U(h1) and ¯U1, as two RMFs of x(u) at the endpoint x1, keep the
+same angle α0. Similarly, the angle between the V (h2) and ¯V1,a s
+two RMFs of y(v) at the endpoint x1, is also α0. It follows that
+U(h1) = V (h2), since ¯U1 = ¯V1 .
+Next we show that the double reﬂection method yields the exact
+RMF for a spherical curve.
+THEOREM 4.3. Let x(u) be a curve segment, u ∈ [0, h],o na
+sphere or a plane with boundary data (x0, t0; x1, t1). Let U (u) be
+an RMF of x(u). Let U 0 = U(0) and U 1 = U(h). Then, given
+boundary data (x0, t0; x1, t1) and the initial frame U 0, the double
+reﬂection method produces the frame U1.
+PROOF. Again we will consider only the case of the curve x(u)
+being on a sphereS; the case of a plane can be proved similarly. First
+consider the special case ofU0 = ¯U0 = (¯r0, ¯s0, t0), as deﬁned in the
+proof of Lemma 4.2. Then, by Lemma 4.1, U1 = ¯U1 = (¯r1, ¯s1, t1).
+Here, ¯r0 and ¯r1 are unit outward normal vectors of the sphere S at
+x0 and x1, respectively. Recall that in the double reﬂection method
+(cf. Section 4.1) the ﬁrst reﬂection R1 is in the bisecting plane
+(denoted as H1)o f x0 and x1, and R1 maps ¯U0 to a left-handed
+frame ¯U L 0 = (¯rL 0 , ¯sL 0 , tL 0 ). Because the two normals ¯r0 and ¯r1 of S at
+x0 and x1 are symmetric about the plane H1,w eh a v e¯rL 0 = ¯r1.
+Let H2 denote the bisecting plane of the two points x1 + tL 0 and
+x1 + t1. Clearly, ¯rL 0 (or ¯r1) is contained in H2. Since the second
+reﬂection R2 of the double reﬂection method is in the plane H2,i t
+preserves ¯rL 0 = ¯r1. Furthermore, by its construction, R2 maps tL 0 to
+t1. Therefore, R2 maps ¯U L 0 to ¯U1 = (¯r1, ¯s1, t1). Hence, the theorem
+holds in the special case of U0 = ¯U0.
+Now consider an arbitrary initial frame U0 = (r0, s0, t0). Let α0
+denote the angle betweenU0 and ¯U0. Let R denote the composition
+of R1 and R2, that is, the total rotation effected by the double re-
+ﬂection method. Clearly,R maps U0 to a right-handed orthonormal
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

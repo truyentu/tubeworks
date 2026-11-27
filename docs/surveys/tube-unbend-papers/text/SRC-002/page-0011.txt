@@ -1,0 +1,112 @@
+U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 729
+reconstruction (curve reconstruction, curve simplification, and
+arc-linesplineapproximation)tooklessthanonesecondintotal.
+Thepolygonalspinecurveapproximationconsistedof471vertices
+beforesimplificationand30verticesaftersimplification.
+Runningtimefortheleast-squaresoptimizationisproportional
+tothenumberofsamplesandthenumberofparametersofthe
+LRAdescription.Thismeansthatforcomplextubeobjects,such
+as the ones shown inFig. 9(c) and (d), optimization can take
+severalminutes.Thiscouldhoweverbeimprovedbyemploying
+moreelaborateoptimizationstrategiesthantheoneusedinour
+implementation.
+9. Future work
+As we mentioned above, the least-squares fitting of the
+reconstructedtubesurfacetotheinputpointcloudstillleaves
+roomforenhancements.Apossibledirectionwouldbetheuseof
+constrainedoptimizationmethods,suchasinteriorpointmethods
+orotherbarriermethods(see[ 27]).Thiswouldallowustooptimize
+intheconfigurationspace S=L×A×···× Lofthesegments,while
+enforcingthe G1continuityandthe ϵtoleranceofthesolution
+usingconstraints.
+There is an increasing trend in the industry to use more
+complicated shapes of tubes. Several assumptions, such as a
+constanttuberadiusoracircularcrosssectionofthetube,donot
+necessarilyholdanymore.Itwouldbeinterestingtoextendour
+methodtothesemoregeneralcases.
+10. Conclusion
+Wepresentacompleteprocessforparametricreconstructionof
+benttubesurfaces.Weproposeamovingleastsquaresmethodto
+computethespinecurveofapipesurfacefromapointcloudofthe
+surface.Wethengiveaheuristictotheproblemofapproximating
+apolygonalcurvebya G1continuousspatialarc-linespline.We
+construct a graph representing a certain subset of all possible
+solutions in a greedy way and then find the optimal solution
+containedinthissubset.
+Ouralgorithmhasbeenimplementedinasoftwareproductof
+ourindustrypartnerandisalreadyusedinthetubingprocessof
+severalcarmanufacturers.
+Acknowledgments
+Thefirstauthor’sworkwassupportedbyTubeExpert,Ltd.The
+secondauthorwassupportedbyDFGResearchCenterMATHEON
+‘‘Mathematicsforkeytechnologies’’inBerlin.ThankstoMartin
+KavalarfromTubeExpertforprovidingscandata.
+References
+[1] AmentaN,ChoiS,KolluriRK.Thepowercrust.In:SMA’01:Proceedingsofthe
+sixthACMsymposiumonSolidmodelingandapplications.ACMPress;2001.
+p.249–66.
+[2] AdamsonA,AlexaM.Approximatingandintersectingsurfacesfrompoints.In:
+SGP’03:Proceedingsofthe2003Eurographics/ACMSIGGRAPHsymposiumon
+Geometryprocessing,EurographicsAssociation.2003.p.230–9.
+[3] Grimson WEL, Lozano-Perez T, Noble N, White SJ. An automatic tube
+inspectionsystemthatfindscylindersinrangedata.In:IEEEcomputersociety
+conferenceoncomputervisionandpatternrecognition.1993.p.446–52.
+[4] GouletteF.Automaticcadmodelingofindustrialpipesfromrangeimages.
+In:Firstinternationalconferenceonrecentadvancesin3-Ddigitalimaging
+and modeling. Los Alamitos (CA, USA): IEEE Computer Society; 1997.
+p.229–33.
+[5] Lee I-K. Curve reconstruction from unorganized points. Computer Aided
+GeometricDesign2000;17(2):161–77.
+[6] Lee I-K, Kim K-J. Shrinking: Another method for surface reconstruction.
+In:GMP’04:Proceedingsofthegeometricmodelingandprocessing2004.IEEE
+ComputerSociety;2004.p.259.
+[7] LevinD.Mesh-independentsurfaceinterpolation.In:BrunnettG,HamannB,
+MüllerH,LinsenL,editors.Geometricmodelingforscientificvisualization.
+Springer;2003.p.37–49.
+[8] Cornea ND, Silver D, Min P. Curve-skeleton properties, applications, and
+algorithms.IEEETransactionsonVisualizationandComputerGraphics2007;
+13(3):530–48.
+[9] AmentaN,BernM,EppsteinD.Thecrustandthebeta-skeleton:Combinatorial
+curvereconstruction.GraphicalModelsandImageProcessing1998;60(2):
+125–35.
+[10] Dey TK, Kumar P. A simple provable algorithm for curve reconstruction.
+In:SODA’99:ProceedingsofthetenthannualACM-SIAMsymposiumon
+discretealgorithms.SocietyforIndustrialandAppliedMathematics;1999.
+p.893–4.
+[11] Douglas DH, Peucker TK. Algorithms for the reduction of the number of
+pointsrequiredtorepresentadigitizedlineoritscaricature.TheCanadian
+Cartographer1973;10(2):112–22.
+[12] EuD,ToussaintGT.Onapproximatingpolygonalcurvesintwoandthree
+dimensions.CVGIP:Graph.ModelsImageProcess.1994;56(3):231–46.
+[13] AgarwalPK,Har-PeledS,MustafaNH,WangY.Near-lineartimeapproxima-
+tionalgorithmsforcurvesimplification.Algorithmica2005;42(3):203–19.
+[14] GuibasLJ,HershbergerJE,MitchellJSB,SnoeyinkJS.Approximatingpolygons
+andsubdivisionswithminimumlinkpaths.InternationalJournalofComputa-
+tionalGeometryandApplications1993;3:383–415.
+[15] HoschekJ.Circularsplines.Computer-AidedDesign1992;24(11):611–8.
+[16] SafonovaA,RossignacJ.Compressedpiecewise-circularapproximationsof3d
+curves.Computer-AidedDesign2003;35(6):533–47.
+[17] DrysdaleS,RoteG,SturmA.Approximationofanopenpolygonalcurvewith
+aminimumnumberofcirculararcs.In:Proceedingsofthe22ndEuropean
+workshoponcomputationalgeometry.IEEEComputerSociety;2006.p.25–8.
+[18] Meek DS, Walton DJ. Approximation of discrete data byG1 arc splines.
+Computer-AidedDesign1992;24(6):301–6.
+[19] PieglL,TillerW.Dataapproximationusingbiarcs.EngineeringwithComputers
+2002;18(1):59–65.
+[20] HeldM,EiblJ.Biarcapproximationofpolygonswithinasymmetrictolerance
+bands.Computer-AidedDesign2005;37(4):357–71.
+[21] BoltonK.Biarccurves.Computer-AidedDesign1975;7(2):89–92.
+[22] CazalsF,PougetM.Estimatingdifferentialquantitiesusingpolynomialfitting
+ofosculatingjets.ComputerAidedGeometricDesign2005;22(2):121–46.
+[23] KrsekP,LukácsG,MartinR.Algorithmsforcomputingcurvaturesfromrange
+data. In: Proceedings of the 8th IMA conference on the mathematics of
+surfaces.1998p.1–16.
+[24] Lukács G, Martin R, Marshall D. Faithful least-squares fitting of spheres,
+cylinders, cones and tori for reliable segmentation. In: 5th European
+conferenceoncomputervision.Lecturenotesincomputerscience,vol.1406.
+Springer;1998.p.671–86.
+[25] Daescu O. New results on path approximation. Algorithmica 2003;38(1):
+131–43.
+[26] ChapmanP.Stateoftheartcnctubebending. TubeNet.org.URL:http://www.
+tubenet.org.uk/technical/addison_m.html.
+[27] NocedalJ,WrightSJ.Numericaloptimization.Springer;1999.

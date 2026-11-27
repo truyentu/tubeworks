@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net481;net10.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Tube.Contracts/Tube.Contracts.csproj" />
+    <ProjectReference Include="../Tube.Transport/Tube.Transport.csproj" />
+    <ProjectReference Include="../Tube.Client/Tube.Client.csproj" />
+  </ItemGroup>
+</Project>

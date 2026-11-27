@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <Import Project="../../build/CadDependencies.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="../Tube.Contracts/Tube.Contracts.csproj" />
+    <ProjectReference Include="../Tube.Transport/Tube.Transport.csproj" />
+    <ProjectReference Include="../Tube.Client/Tube.Client.csproj" />
+  </ItemGroup>
+</Project>
+

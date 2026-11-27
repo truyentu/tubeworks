@@ -1,0 +1,128 @@
+2:10 • W. Wang et al.
+Table II. The Operations Counts of the Three Methods
+Method #o f adds #o f mults #o f divs #o f sqrt
+Projection 15 21 2 1
+Rotation 26 36 1 0
+Double reﬂection 28 32 2 0
+the detailed counting is referred to our technical report [Wang et al.
+2007]. The double reﬂection method can be implemented such that
+its per frame computation costs 28 additions, 32 multiplications and
+2 divisions. For the projection method [Klok 1986], its per frame
+computation needs 5 additions, 21 multiplications, 2 divisions, and
+1 square root; considering the relatively high cost of the square root,
+this is less than, but comparable to, the cost of the double reﬂection
+method.
+A procedure of the rotation method is given by Poston et al.
+[1995]. Given the two consecutive unit tangent vectorst0 and t1, the
+rotation axis is computed as ( a, b, c) = t0 × t1 and the cosine of
+rotation angle is cosα = t0 · t1. Then the rotation matrix is given by
+R =
+⎡
+⎣
+cos α −cb
+c cos α −a
+−ba cos α
+⎤
+⎦ + 1 − cos α a2 + b2 + c2
+⎡
+⎣
+a2 ab ac
+ab b 2 bc
+ac bc c 2
+⎤
+⎦ .
+From here it is easy to see that the per frame computation of the
+rotation method can be implemented with 26 additions, 36 multi-
+plications and 1 division.
+The number of operations for the three methods are summarized
+in Table II. The three methods have similar computational costs,
+as our tests show that a sqrt or a division is about six times more
+time-consuming than a multiplication; this makes sense because
+square root and division are approximated by a truncated series in
+arithmetic hardware. The actual timing comparison will be given in
+the next subsection.
+Another procedure of the rotation method is given by
+Bloomenthal [1990], which uses 19mults and a square root to com-
+pute the rotation matrix R after using 6mults to get the rotation axis
+t0 × t1. Hence, that version of the rotation method requires in total
+40 multiplications and one square root to compute a new frame,
+assuming that the ti are unit tangent vectors. In the subsequent ex-
+perimental comparisons involving the rotation method we will refer
+to the faster implementation by Poston et al. [1995].
+Two examples will be used to compare the double reﬂection
+method with the following existing methods: the projection method,
+the rotation method and the fourth-order Runge-Kutta method, in
+terms of efﬁciency and accuracy. All test cases were run on a PC
+with Intel Xeon 2.66 GHz CPU and 2.00 GB RAM.
+Example 1. In the ﬁrst example we use the four methods to
+compute the RMF of the spine curve, which is a torus knot, given
+by
+x(u) = [(0.6 + 0.3 cos(7u)) cos(2u), (0.6 + 0.3 cos(7u))
+× sin(2u), 0.3 sin(7u)]T , u ∈ [0, L]. (16)
+We compute the RMF using different step sizes h = 0.01 ∗ 2−k ,
+k = 0, 1,... ; that is, for each ﬁxed step size h, the sampled points
+are x(i ∗ h), i = 0, 1,..., L/h.
+The timings of computing the sequence of frames by the four
+methods are shown in Figures 8 and 9. We see that the projection
+method, the rotation method and the double reﬂection method have
+similar time costs. The Runge-Kutta method costs much more time
+than the double reﬂection method, since it needs more function
+evaluations in each step than the other three methods.
+To observe approximation errors, we need an exact RMF of the
+spine curve or an approximate RMF of very high accuracy against
+which the computed approximate RMF by the four methods can be
+compared. Since the exact RMF of the torus knot given by Equa-
+tion (16) is difﬁcult to obtain, we use the integration function pro-
+vided in Maple to get an approximate RMF of x(u) whose approx-
+imation error is known to be less than 10 −16. This highly accurate
+RMF is used in place of an exact RMF to measure the global ap-
+proximation error Eg deﬁned in (2).
+The global approximation errorsek of the four methods are shown
+in Figure 10 and also in Tables III and IV, where ek is the error of
+using 2k segments, k = 6, 7,..., 11. These data conﬁrm that the
+projection method and the rotation method have the second order
+of global approximation error O(h2), and the Runge-Kutta method
+and the double reﬂection method have the fourth order of global
+approximation error O(h4).
+Example 2. In the second example we use the double reﬂection
+method to approximate the RMF of a PH (Pythagorean-hodograph)
+curve, whose RMF can be computed exactly by a closed-form for-
+mula [Farouki 2002]. Given two points x0 = (1000, 0, 0)T and
+x1 = (1000, 2000, 4000)T with associated un-normalized tangent
+vectors ˆt0 = (1, 5, −1)T , ˆt1 = (−3, 2, 5)T , we obtain a cubic PH
+curve x(u) as the spine curve using G1 Hermite interpolation, fol-
+lowing J¨uttler and M¨aurer [1999]. Let the Frenet frame of x(u)a t
+u = 0 be the initial frameU0. Compared with the exact RMF ofx(u)
+at the endpoint x1 = x(1), we obtain the errors of the approximate
+RMF computed by the four methods. These errors are shown in Fig-
+ure 11. The errors of the double reﬂection method and the rotation
+method are also given in Table V, and their color coded surface rep-
+resentations in Figure 12. These data conﬁrm again the fourth order
+approximation error O(h4) of the double reﬂection method.
+6. EXTENSIONS
+6.1 Spine Curve Deﬁned by a Sequence of Points
+In some applications a spine curve is speciﬁed by a sequence of
+points xi in 3D and we need to compute a sequence of frames Ui
+which has minimal rotation about the spine curve. In the following
+we assume that the given points xi , i = 0, 1,..., n, are sampled
+from a regular parametric x(u) with equally spaced parameter val-
+ues, i.e., xi = x(ui ), where ui = u0 + i ∗ h. Because now the
+underlying curve x(u) is not known, we need to estimate the tangent
+vectors ti at xi from the given pointsxi , in order to apply the double
+reﬂection method. The key requirement for computing theti is that
+the approximation error of ti to the true tangent vector x′(ui )i so f
+the order O(h5), so the global error of the double reﬂection method
+for computing the RMF based on the estimated tangent vectors will
+be of the order O(h4).
+We use the following formulas to estimate the tangent vectors.
+For an internal point xi , that is, when 2 ≤ i ≤ n − 2, we have
+ti = xi−2 − 8xi−1 + 8xi+1 − xi+2.
+For boundary points, i.e., when i = 0, 1, n − 1o r n,w eh a v e
+t0 =− 25x0 + 48x1 − 36x2 + 16x3 − 3x4,
+t1 =− 3x0 − 10x1 + 18x2 − 6x3 + x4,
+tn−1 = 3xn + 10xn−1 − 18xn−2 + 6xn−3 − xn−4,
+tn = 25xn − 48xn−1 + 36xn−2 − 16xn−3 + 3xn−4.
+Using Taylor expansion, it is straightforward to verify that the
+approximation error of the ti to the true tangent x′(ui )i s O(h5).
+After normalization, the error of the unit tangent vector˜ti = ti /‖ti ‖
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

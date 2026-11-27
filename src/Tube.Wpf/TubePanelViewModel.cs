@@ -1,0 +1,1382 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Data;
+using Tube.Contracts;
+using Tube.Transport;
+
+namespace Tube.Wpf
+{
+    public sealed class BudgetStageItem
+    {
+        public string StageName { get; set; }
+        public string BoundText { get; set; }
+        public string StatusText { get; set; }
+        public string Note { get; set; }
+    }
+
+    public sealed class TubePanelViewModel : INotifyPropertyChanged, IDisposable
+    {
+        private readonly ITubeSessionFactory _sessionFactory;
+        private readonly int _pollIntervalMs;
+        private readonly SemaphoreSlim _jobTransitionLock = new SemaphoreSlim(1, 1);
+        private readonly SemaphoreSlim _clientLock = new SemaphoreSlim(1, 1);
+        private readonly object _disposeSync = new object();
+        private readonly CancellationTokenSource _disposeCts = new CancellationTokenSource();
+        private readonly object _collectionSync = new object();
+
+        private ITubeJobClient _client;
+        private CancellationTokenSource _activePollCts;
+        private string _activeJobId;
+        private int _runGeneration;
+        private int _disposedFlag;
+
+        private string _sourcePreviewInputSha256;
+        private string _sourcePreviewStartEndId;
+        private double _sourcePreviewOffsetDegrees;
+
+        private string _inputPath = string.Empty;
+        private string _outputDirectory;
+        private string _startEndId = "A";
+        private double _angularOffsetDegrees;
+        private string _angularOffsetText = "0";
+        private bool _auditClosedReferences;
+        private string _activeViewSpace = "Source";
+        private bool _showWireframeOverlay;
+        private bool _showBendLabels = true;
+
+        private bool _isBusy;
+        private string _currentStateText = "Idle";
+        private string _statusMessage = "Select an AP203 STEP bent tube file to begin.";
+        private string _errorMessage = string.Empty;
+
+        private string _certificationBadgeText = "Awaiting Job";
+        private string _composedBoundText = "—";
+        private string _faceCoverageText = "—";
+        private string _dimensionsSummaryText = "—";
+        private string _tubeOdIdSummaryText = "OD — / ID — mm";
+        private string _tubeWallSummaryText = "Wall — mm";
+        private string _tubeCutBadgeText = "Awaiting STEP";
+        private string _ybcSummaryText = "Load an AP203 STEP bent tube to compute YBC schedule.";
+        private string _limitationsText = string.Empty;
+
+        private PreviewArtifact _sourcePreview;
+        private PreviewArtifact _straightPreview;
+        private JobPreparationPackage _latestPackage;
+        private YbcRowViewItem _selectedYbcRow;
+
+        private bool _exportAlignedWithCurrentInputs;
+        private bool _ybcAlignedWithCurrentInputs;
+        private string _lastYbcInputSha256;
+        private string _lastYbcStartEndId;
+        private double _lastOuterDiameterMm;
+        private double _lastInnerDiameterMm;
+        private double _lastDevelopedLengthMm;
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        public event EventHandler<JobPreparationPackage> OutputReady;
+        public event EventHandler PreviewChanged;
+        public event EventHandler OverlayStateChanged;
+
+        public ObservableCollection<CarrierSegmentSummary> CarrierSegments { get; } = new ObservableCollection<CarrierSegmentSummary>();
+        public ObservableCollection<YbcRowViewItem> YbcRows { get; } = new ObservableCollection<YbcRowViewItem>();
+        public ObservableCollection<BudgetStageItem> BudgetStages { get; } = new ObservableCollection<BudgetStageItem>();
+
+        public TubePanelViewModel(ITubeSessionFactory sessionFactory, string defaultOutputDirectory, int pollIntervalMs = 15)
+        {
+            _sessionFactory = sessionFactory ?? throw new ArgumentNullException(nameof(sessionFactory));
+            _outputDirectory = string.IsNullOrWhiteSpace(defaultOutputDirectory)
+                ? Path.Combine(Path.GetTempPath(), "TubeWorks", "output")
+                : Path.GetFullPath(defaultOutputDirectory);
+            _pollIntervalMs = Math.Max(2, pollIntervalMs);
+
+            BindingOperations.EnableCollectionSynchronization(CarrierSegments, _collectionSync);
+            BindingOperations.EnableCollectionSynchronization(YbcRows, _collectionSync);
+            BindingOperations.EnableCollectionSynchronization(BudgetStages, _collectionSync);
+        }
+
+        public async Task WarmUpAsync(CancellationToken cancellation = default)
+        {
+            await EnsureClientAsync(cancellation).ConfigureAwait(false);
+        }
+
+        public void WarmUpInBackground()
+        {
+            if (Volatile.Read(ref _disposedFlag) != 0)
+                return;
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await WarmUpAsync().ConfigureAwait(false);
+                }
+                catch
+                {
+                    // Silent background warm-up: any real failure surfaces cleanly when user submits a job.
+                }
+            });
+        }
+
+        public string InputPath
+        {
+            get => _inputPath;
+            private set
+            {
+                if (_inputPath == value) return;
+                _inputPath = value ?? string.Empty;
+                InvalidateAlignedExport(invalidateYbc: true);
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(HasInputLoaded));
+                OnPropertyChanged(nameof(LoadedBadgeText));
+                OnPropertyChanged(nameof(CanPreviewDatum));
+                OnPropertyChanged(nameof(CanUnbend));
+                OnPropertyChanged(nameof(StraightEmptyOverlayDetail));
+            }
+        }
+
+        public string OutputDirectory
+        {
+            get => _outputDirectory;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || _outputDirectory == value) return;
+                _outputDirectory = Path.GetFullPath(value);
+                OnPropertyChanged();
+            }
+        }
+
+        public string StartEndId
+        {
+            get => _startEndId;
+            set
+            {
+                var normalized = value == "B" ? "B" : "A";
+                if (_startEndId == normalized) return;
+                _startEndId = normalized;
+                SelectedYbcRow = null;
+                InvalidateAlignedExport(invalidateYbc: true);
+                if (!_isBusy && !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath))
+                {
+                    CertificationBadgeText = "START END CHANGED (AWAITING REFRESH / UNBEND)";
+                    StatusMessage = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Start End changed to {0} — click '↻ Refresh Bent Datum & YBC Preview' or '▶ Unbend & Verify AP203'.",
+                        _startEndId);
+                    if (YbcRows.Count > 0)
+                    {
+                        YbcSummaryText = string.Format(
+                            CultureInfo.InvariantCulture,
+                            "Pending refresh for Start End {0} @ {1:0.###}° — click Refresh or Unbend to update YBC schedule.",
+                            _startEndId,
+                            _angularOffsetDegrees);
+                    }
+                }
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsStartEndA));
+                OnPropertyChanged(nameof(IsStartEndB));
+                OnPropertyChanged(nameof(StraightEmptyOverlayDetail));
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public bool IsStartEndA
+        {
+            get => _startEndId == "A";
+            set { if (value) StartEndId = "A"; }
+        }
+
+        public bool IsStartEndB
+        {
+            get => _startEndId == "B";
+            set { if (value) StartEndId = "B"; }
+        }
+
+        public double AngularOffsetDegrees
+        {
+            get => _angularOffsetDegrees;
+            set
+            {
+                if (double.IsNaN(value) || double.IsInfinity(value)) return;
+                if (Math.Abs(_angularOffsetDegrees - value) <= 1e-12) return;
+                _angularOffsetDegrees = value;
+                _angularOffsetText = value.ToString("0.###", CultureInfo.InvariantCulture);
+                InvalidateAlignedExport(invalidateYbc: false);
+                NotifyClockingOffsetChanged();
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(AngularOffsetText));
+                OnPropertyChanged(nameof(StraightEmptyOverlayDetail));
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public string AngularOffsetText
+        {
+            get => _angularOffsetText;
+            set
+            {
+                if (_angularOffsetText == value) return;
+                _angularOffsetText = value ?? "0";
+                OnPropertyChanged();
+                if (double.TryParse(_angularOffsetText, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) &&
+                    !double.IsNaN(parsed) && !double.IsInfinity(parsed))
+                {
+                    if (Math.Abs(_angularOffsetDegrees - parsed) > 1e-12)
+                    {
+                        _angularOffsetDegrees = parsed;
+                        InvalidateAlignedExport(invalidateYbc: false);
+                        NotifyClockingOffsetChanged();
+                        OnPropertyChanged(nameof(AngularOffsetDegrees));
+                        OnPropertyChanged(nameof(StraightEmptyOverlayDetail));
+                        PreviewChanged?.Invoke(this, EventArgs.Empty);
+                    }
+                }
+            }
+        }
+
+        public bool AuditClosedReferences
+        {
+            get => _auditClosedReferences;
+            set
+            {
+                if (_auditClosedReferences == value) return;
+                _auditClosedReferences = value;
+                if (_auditClosedReferences &&
+                    _exportAlignedWithCurrentInputs &&
+                    _latestPackage != null &&
+                    !_latestPackage.ComposedErrorUpperBoundMm.HasValue)
+                {
+                    InvalidateAlignedExport(invalidateYbc: false);
+                    if (!_isBusy)
+                    {
+                        CertificationBadgeText = "P11H AUDIT ENABLED (AWAITING AUDITED UNBEND)";
+                        StatusMessage = "P11H Closed-Reference Homotopy Audit enabled — click '▶ Unbend & Verify AP203' to evaluate full 5-stage bound.";
+                    }
+                    PreviewChanged?.Invoke(this, EventArgs.Empty);
+                }
+                OnPropertyChanged();
+            }
+        }
+
+        public string ActiveViewSpace
+        {
+            get => _activeViewSpace;
+            set => SetActiveViewSpaceCore(value, raisePreviewChanged: true);
+        }
+
+        private void SetActiveViewSpaceCore(string value, bool raisePreviewChanged)
+        {
+            var normalized = value == "Straight" ? "Straight" : "Source";
+            if (_activeViewSpace == normalized) return;
+            _activeViewSpace = normalized;
+            OnPropertyChanged(nameof(ActiveViewSpace));
+            OnPropertyChanged(nameof(IsSourceViewActive));
+            OnPropertyChanged(nameof(IsStraightViewActive));
+            OnPropertyChanged(nameof(ActivePreview));
+            if (raisePreviewChanged)
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public bool IsSourceViewActive
+        {
+            get => _activeViewSpace == "Source";
+            set { if (value) ActiveViewSpace = "Source"; }
+        }
+
+        public bool IsStraightViewActive
+        {
+            get => _activeViewSpace == "Straight";
+            set { if (value) ActiveViewSpace = "Straight"; }
+        }
+
+        public bool ShowWireframeOverlay
+        {
+            get => _showWireframeOverlay;
+            set
+            {
+                if (_showWireframeOverlay == value) return;
+                _showWireframeOverlay = value;
+                OnPropertyChanged();
+                OverlayStateChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public bool ShowBendLabels
+        {
+            get => _showBendLabels;
+            set
+            {
+                if (_showBendLabels == value) return;
+                _showBendLabels = value;
+                OnPropertyChanged();
+                OverlayStateChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public YbcRowViewItem SelectedYbcRow
+        {
+            get => _selectedYbcRow;
+            set
+            {
+                if (ReferenceEquals(_selectedYbcRow, value)) return;
+                _selectedYbcRow = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(HasSelectedYbcRow));
+                OnPropertyChanged(nameof(ShowRightHighlightBadge));
+                OnPropertyChanged(nameof(LeftHighlightBadgeText));
+                OnPropertyChanged(nameof(RightHighlightBadgeText));
+                OverlayStateChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public bool HasSelectedYbcRow => _selectedYbcRow != null;
+        public bool ShowRightHighlightBadge => _selectedYbcRow != null && HasAlignedStraightPreview;
+
+        public string LeftHighlightBadgeText
+        {
+            get
+            {
+                var r = _selectedYbcRow;
+                if (r == null) return string.Empty;
+                if (r.IsTerminalStraight)
+                {
+                    return string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Selected Step #{0}: Final Straight Y = {1} mm",
+                        r.StepNumber,
+                        FormatBadgeNumber(r.Y, "0.00", 2));
+                }
+                return string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Selected Bend #{0}: Feed Y = {1} mm  •  Bend B = {2}° (CLR {3})  •  Next Rotate C = {4}°",
+                    r.StepNumber,
+                    FormatBadgeNumber(r.Y, "0.00", 2),
+                    FormatBadgeNumber(r.B, "0.00", 2),
+                    FormatBadgeNumber(r.ClrMm, "0.##", 2),
+                    FormatBadgeNumber(r.C, "0.00", 2));
+            }
+        }
+
+        public string RightHighlightBadgeText
+        {
+            get
+            {
+                var r = _selectedYbcRow;
+                if (r == null) return string.Empty;
+                return string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Developed Station: {0} → {1} mm",
+                    FormatBadgeNumber(r.StartStationMm, "0.00", 2),
+                    FormatBadgeNumber(r.EndStationMm, "0.00", 2));
+            }
+        }
+
+        public bool IsBusy
+        {
+            get => _isBusy;
+            private set
+            {
+                if (_isBusy == value) return;
+                _isBusy = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CanPreviewDatum));
+                OnPropertyChanged(nameof(CanUnbend));
+                OnPropertyChanged(nameof(CanCancel));
+                OnPropertyChanged(nameof(CanExportStep));
+                OnPropertyChanged(nameof(CanExportYbc));
+            }
+        }
+
+        public string CurrentStateText
+        {
+            get => _currentStateText;
+            private set { if (_currentStateText != value) { _currentStateText = value; OnPropertyChanged(); } }
+        }
+
+        public string StatusMessage
+        {
+            get => _statusMessage;
+            private set { if (_statusMessage != value) { _statusMessage = value; OnPropertyChanged(); } }
+        }
+
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            private set
+            {
+                if (_errorMessage == value) return;
+                _errorMessage = value ?? string.Empty;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(HasError));
+            }
+        }
+
+        public bool HasError => !string.IsNullOrEmpty(_errorMessage);
+
+        public string CertificationBadgeText
+        {
+            get => _certificationBadgeText;
+            private set { if (_certificationBadgeText != value) { _certificationBadgeText = value; OnPropertyChanged(); } }
+        }
+
+        public string ComposedBoundText
+        {
+            get => _composedBoundText;
+            private set { if (_composedBoundText != value) { _composedBoundText = value; OnPropertyChanged(); } }
+        }
+
+        public string FaceCoverageText
+        {
+            get => _faceCoverageText;
+            private set { if (_faceCoverageText != value) { _faceCoverageText = value; OnPropertyChanged(); } }
+        }
+
+        public string DimensionsSummaryText
+        {
+            get => _dimensionsSummaryText;
+            private set { if (_dimensionsSummaryText != value) { _dimensionsSummaryText = value; OnPropertyChanged(); } }
+        }
+
+        public string TubeOdIdSummaryText
+        {
+            get => _tubeOdIdSummaryText;
+            private set { if (_tubeOdIdSummaryText != value) { _tubeOdIdSummaryText = value; OnPropertyChanged(); } }
+        }
+
+        public string TubeWallSummaryText
+        {
+            get => _tubeWallSummaryText;
+            private set { if (_tubeWallSummaryText != value) { _tubeWallSummaryText = value; OnPropertyChanged(); } }
+        }
+
+        public string TubeCutBadgeText
+        {
+            get => _tubeCutBadgeText;
+            private set { if (_tubeCutBadgeText != value) { _tubeCutBadgeText = value; OnPropertyChanged(); } }
+        }
+
+        public string YbcSummaryText
+        {
+            get => _ybcSummaryText;
+            private set { if (_ybcSummaryText != value) { _ybcSummaryText = value; OnPropertyChanged(); } }
+        }
+
+        public string LimitationsText
+        {
+            get => _limitationsText;
+            private set { if (_limitationsText != value) { _limitationsText = value; OnPropertyChanged(); } }
+        }
+
+        public PreviewArtifact SourcePreview => _sourcePreview;
+        public PreviewArtifact StraightPreview => _straightPreview;
+        public PreviewArtifact ActivePreview => _activeViewSpace == "Straight" ? (_straightPreview ?? _sourcePreview) : (_sourcePreview ?? _straightPreview);
+        public JobPreparationPackage LatestPackage => _latestPackage;
+        public int ActiveWorkerProcessId => _client?.WorkerProcessId ?? 0;
+
+        public bool HasInputLoaded => !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath) && _sourcePreview != null;
+        public string LoadedBadgeText => HasInputLoaded ? "✓ Loaded" : "No File";
+        public bool HasAlignedStraightPreview => _exportAlignedWithCurrentInputs && _straightPreview != null;
+        public bool ShowStraightEmptyOverlay => !HasAlignedStraightPreview;
+        public string StraightEmptyOverlayTitle => "Unbent Straight Tube (+Z) Not Yet Generated";
+        public string StraightEmptyOverlayDetail => string.IsNullOrWhiteSpace(_inputPath)
+            ? "Select an AP203 STEP bent tube on the left, then click '▶ Unbend & Verify AP203'."
+            : string.Format(
+                CultureInfo.InvariantCulture,
+                "Click '▶ Unbend & Verify AP203' to generate the +Z straight solid for Start End {0} @ {1:0.###}°.",
+                _startEndId,
+                _angularOffsetDegrees);
+
+        public bool CanPreviewDatum => !_isBusy && !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath);
+        public bool CanUnbend => !_isBusy && !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath);
+        public bool CanCancel => _isBusy;
+        public bool CanExportStep =>
+            !_isBusy &&
+            _exportAlignedWithCurrentInputs &&
+            _latestPackage != null &&
+            !string.IsNullOrEmpty(_latestPackage.OutputStepPath) &&
+            File.Exists(_latestPackage.OutputStepPath);
+
+        public bool CanExportYbc =>
+            !_isBusy &&
+            _ybcAlignedWithCurrentInputs &&
+            YbcRows.Count > 0;
+
+        public void ToggleStartEnd() => StartEndId = _startEndId == "A" ? "B" : "A";
+
+        public void SelectYbcRowByIndex(int? rowIndex)
+        {
+            if (!rowIndex.HasValue || rowIndex.Value < 0 || rowIndex.Value >= YbcRows.Count)
+            {
+                SelectedYbcRow = null;
+                return;
+            }
+            SelectedYbcRow = YbcRows[rowIndex.Value];
+        }
+
+        public void ToggleYbcRowSelection(YbcRowViewItem row)
+        {
+            if (row == null || ReferenceEquals(_selectedYbcRow, row))
+                SelectedYbcRow = null;
+            else
+                SelectedYbcRow = row;
+        }
+
+        public void ClearYbcHighlight() => SelectedYbcRow = null;
+
+        public async Task SelectInputAsync(string path, bool autoPreview = true)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return;
+            var full = Path.GetFullPath(path);
+            if (!File.Exists(full))
+            {
+                ErrorMessage = "Selected STEP file does not exist: " + full;
+                return;
+            }
+
+            int selectGen = Interlocked.Increment(ref _runGeneration);
+            CancelCurrentPollOnly();
+            try
+            {
+                await _jobTransitionLock.WaitAsync(_disposeCts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            try
+            {
+                await CancelActiveWorkerJobLockedAsync();
+                if (selectGen != Volatile.Read(ref _runGeneration))
+                    return;
+
+                _sourcePreview = null;
+                _sourcePreviewInputSha256 = null;
+                _sourcePreviewStartEndId = null;
+                _sourcePreviewOffsetDegrees = 0.0;
+                _straightPreview = null;
+                SelectedYbcRow = null;
+                lock (_collectionSync)
+                {
+                    CarrierSegments.Clear();
+                    YbcRows.Clear();
+                    BudgetStages.Clear();
+                }
+                CertificationBadgeText = "Input Selected (Unprocessed)";
+                ComposedBoundText = "—";
+                FaceCoverageText = "—";
+                DimensionsSummaryText = "—";
+                TubeOdIdSummaryText = "OD — / ID — mm";
+                TubeWallSummaryText = "Wall — mm";
+                TubeCutBadgeText = "Selected";
+                YbcSummaryText = "Resolving YBC bending schedule...";
+                LimitationsText = string.Empty;
+                ErrorMessage = string.Empty;
+                InputPath = full;
+                SetActiveViewSpaceCore("Source", raisePreviewChanged: false);
+                if (!autoPreview && selectGen == Volatile.Read(ref _runGeneration))
+                    IsBusy = false;
+                StatusMessage = "Selected: " + Path.GetFileName(full);
+                NotifyViewportAlignmentProperties();
+            }
+            finally
+            {
+                _jobTransitionLock.Release();
+            }
+
+            if (selectGen != Volatile.Read(ref _runGeneration))
+                return;
+
+            PreviewChanged?.Invoke(this, EventArgs.Empty);
+
+            if (autoPreview && selectGen == Volatile.Read(ref _runGeneration))
+                await RefreshDatumPreviewAsync();
+        }
+
+        public Task RefreshDatumPreviewAsync() => ExecuteJobCoreAsync("PreviewDatum");
+
+        public Task RunUnbendAsync() => ExecuteJobCoreAsync("UnbendExport");
+
+        public async Task CancelActiveJobAsync()
+        {
+            int cancelGen = Interlocked.Increment(ref _runGeneration);
+            CancelCurrentPollOnly();
+
+            try
+            {
+                await _jobTransitionLock.WaitAsync(_disposeCts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            try
+            {
+                await CancelActiveWorkerJobLockedAsync();
+                if (cancelGen == Volatile.Read(ref _runGeneration))
+                {
+                    InvalidateAlignedExport(invalidateYbc: false);
+                    IsBusy = false;
+                    CurrentStateText = "Cancelled";
+                    StatusMessage = "Job cancelled.";
+                }
+            }
+            finally
+            {
+                _jobTransitionLock.Release();
+            }
+        }
+
+        public string ExportVerifiedStepTo(string destinationPath)
+        {
+            if (string.IsNullOrWhiteSpace(destinationPath))
+                throw new ArgumentException("Destination STEP path is required.", nameof(destinationPath));
+            if (!CanExportStep || _latestPackage == null)
+                throw new InvalidOperationException("No current, datum-aligned STEP output is available to export.");
+
+            var destFull = Path.GetFullPath(destinationPath);
+            var sourceFull = Path.GetFullPath(_inputPath);
+            if (string.Equals(destFull, sourceFull, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Refusing to overwrite the input STEP file.");
+            if (_latestPackage != null && !string.IsNullOrEmpty(_latestPackage.OutputStepPath) &&
+                string.Equals(destFull, Path.GetFullPath(_latestPackage.OutputStepPath), StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Refusing to overwrite the staged straight STEP output file.");
+
+            var currentSourceHash = ComputeSha256(sourceFull);
+            if (!string.Equals(currentSourceHash, _latestPackage.InputSha256, StringComparison.OrdinalIgnoreCase) ||
+                _latestPackage.StartEndId != _startEndId ||
+                Math.Abs(_latestPackage.AngularOffsetDegrees - _angularOffsetDegrees) > 1e-9)
+            {
+                InvalidateAlignedExport(invalidateYbc: true);
+                throw new InvalidOperationException("Source file or datum changed since this result was generated.");
+            }
+
+            var actualWorkerOutSha = ComputeSha256(_latestPackage.OutputStepPath);
+            if (!string.Equals(actualWorkerOutSha, _latestPackage.OutputStepSha256, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Worker output STEP hash mismatch; refusing to publish.");
+
+            var destDir = Path.GetDirectoryName(destFull);
+            if (!string.IsNullOrEmpty(destDir))
+                Directory.CreateDirectory(destDir);
+            var stageDest = destFull + ".tmp-" + Guid.NewGuid().ToString("N").Substring(0, 8);
+            try
+            {
+                File.Copy(_latestPackage.OutputStepPath, stageDest, overwrite: true);
+                var copiedSha = ComputeSha256(stageDest);
+                if (!string.Equals(copiedSha, _latestPackage.OutputStepSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("Copied STEP verification hash mismatch.");
+                if (File.Exists(destFull))
+                    File.Delete(destFull);
+                File.Move(stageDest, destFull);
+                StatusMessage = "Saved AP203 STEP: " + Path.GetFileName(destFull);
+                return destFull;
+            }
+            finally
+            {
+                if (File.Exists(stageDest))
+                {
+                    try { File.Delete(stageDest); } catch { }
+                }
+            }
+        }
+
+        public string ExportYbcTo(string destinationPath)
+        {
+            if (string.IsNullOrWhiteSpace(destinationPath))
+                throw new ArgumentException("Destination YBC path is required.", nameof(destinationPath));
+            if (!CanExportYbc || YbcRows.Count == 0)
+                throw new InvalidOperationException("No current, datum-aligned YBC schedule is available to export.");
+
+            var destFull = Path.GetFullPath(destinationPath);
+            var sourceFull = Path.GetFullPath(_inputPath);
+            if (string.Equals(destFull, sourceFull, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Refusing to overwrite the input STEP file.");
+            if (_latestPackage != null && !string.IsNullOrEmpty(_latestPackage.OutputStepPath) &&
+                string.Equals(destFull, Path.GetFullPath(_latestPackage.OutputStepPath), StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Refusing to overwrite the staged straight STEP output file.");
+
+            var currentSourceHash = ComputeSha256(sourceFull);
+            if (!string.Equals(currentSourceHash, _lastYbcInputSha256, StringComparison.OrdinalIgnoreCase) ||
+                _lastYbcStartEndId != _startEndId)
+            {
+                InvalidateAlignedExport(invalidateYbc: true);
+                throw new InvalidOperationException("Source file or Start End changed since this YBC table was computed.");
+            }
+
+            var dtos = YbcRows.Select(r => r.ToDto()).ToArray();
+            bool isCsv = destFull.EndsWith(".csv", StringComparison.OrdinalIgnoreCase);
+            string payload = isCsv
+                ? YbcExportFormatter.FormatCsv(dtos)
+                : YbcExportFormatter.FormatCalYbcJson(
+                    dtos,
+                    _lastOuterDiameterMm,
+                    _lastInnerDiameterMm,
+                    _lastDevelopedLengthMm,
+                    sourceFull,
+                    _startEndId,
+                    _angularOffsetDegrees);
+
+            var destDir = Path.GetDirectoryName(destFull);
+            if (!string.IsNullOrEmpty(destDir))
+                Directory.CreateDirectory(destDir);
+            var stageDest = destFull + ".tmp-" + Guid.NewGuid().ToString("N").Substring(0, 8);
+            try
+            {
+                File.WriteAllText(stageDest, payload, new UTF8Encoding(false));
+                if (File.Exists(destFull))
+                    File.Delete(destFull);
+                File.Move(stageDest, destFull);
+                StatusMessage = "Exported YBC schedule: " + Path.GetFileName(destFull);
+                return destFull;
+            }
+            finally
+            {
+                if (File.Exists(stageDest))
+                {
+                    try { File.Delete(stageDest); } catch { }
+                }
+            }
+        }
+
+        private async Task ExecuteJobCoreAsync(string mode)
+        {
+            if (string.IsNullOrWhiteSpace(_inputPath) || !File.Exists(_inputPath))
+            {
+                ErrorMessage = "Please select an existing STEP file first.";
+                return;
+            }
+
+            var capturedInputPath = Path.GetFullPath(_inputPath);
+            var capturedStartEnd = _startEndId;
+            var capturedOffset = _angularOffsetDegrees;
+            var capturedAudit = _auditClosedReferences;
+            var capturedOutDir = Path.GetFullPath(_outputDirectory);
+
+            int generation = Interlocked.Increment(ref _runGeneration);
+            CancelCurrentPollOnly();
+
+            var pollCts = CancellationTokenSource.CreateLinkedTokenSource(_disposeCts.Token);
+            ITubeJobClient client = null;
+            JobStatus submitted = null;
+            string inputSha = null;
+
+            try
+            {
+                await _jobTransitionLock.WaitAsync(_disposeCts.Token);
+                try
+                {
+                    await CancelActiveWorkerJobLockedAsync();
+                    if (generation != Volatile.Read(ref _runGeneration))
+                        return;
+
+                    _activePollCts = pollCts;
+                    ErrorMessage = string.Empty;
+                    IsBusy = true;
+                    CurrentStateText = "Starting";
+                    StatusMessage = mode == "UnbendExport"
+                        ? "Unbending tube & verifying AP203 + YBC..."
+                        : "Resolving carrier, CutEnvelope datum & YBC preview...";
+
+                    inputSha = ComputeSha256(capturedInputPath);
+                    Directory.CreateDirectory(capturedOutDir);
+
+                    bool reuseAlignedSourcePreview =
+                        mode == "UnbendExport" &&
+                        _sourcePreview != null &&
+                        string.Equals(_sourcePreviewInputSha256, inputSha, StringComparison.OrdinalIgnoreCase) &&
+                        _sourcePreviewStartEndId == capturedStartEnd &&
+                        Math.Abs(_sourcePreviewOffsetDegrees - capturedOffset) <= 1e-9;
+
+                    var request = new JobRequest
+                    {
+                        InputPath = capturedInputPath,
+                        InputSha256 = inputSha,
+                        OutputDirectory = capturedOutDir,
+                        StartEndId = capturedStartEnd,
+                        AngularOffsetDegrees = capturedOffset,
+                        ProcessingMode = mode,
+                        AuditClosedReferences = capturedAudit,
+                        SkipSourcePreview = reuseAlignedSourcePreview
+                    };
+
+                    client = await EnsureClientAsync(_disposeCts.Token);
+                    if (generation != Volatile.Read(ref _runGeneration))
+                        return;
+
+                    try
+                    {
+                        submitted = await client.SubmitAsync(request, _disposeCts.Token);
+                    }
+                    catch (Exception ex) when (
+                        ex is ObjectDisposedException ||
+                        ex is IOException ||
+                        (ex is ProtocolException pe && (
+                            pe.Code == "WorkerDisconnected" ||
+                            pe.Code == "RequestTimeout" ||
+                            pe.Code == "SessionJobLimit" ||
+                            pe.Code == "WorkerBusy")))
+                    {
+                        await ResetClientAsync();
+                        if (generation != Volatile.Read(ref _runGeneration))
+                            return;
+                        client = await EnsureClientAsync(_disposeCts.Token);
+                        submitted = await client.SubmitAsync(request, _disposeCts.Token);
+                    }
+
+                    _activeJobId = submitted.JobId;
+                    if (generation != Volatile.Read(ref _runGeneration))
+                    {
+                        await CancelActiveWorkerJobLockedAsync();
+                        return;
+                    }
+                }
+                finally
+                {
+                    _jobTransitionLock.Release();
+                }
+
+                JobStatus status = submitted;
+                int pollStep = 0;
+                while (!JobStates.IsTerminal(status.State))
+                {
+                    pollCts.Token.ThrowIfCancellationRequested();
+                    if (generation != Volatile.Read(ref _runGeneration)) return;
+                    CurrentStateText = status.State.ToString();
+                    StatusMessage = string.Format(CultureInfo.InvariantCulture, "{0}: {1}", mode, status.State);
+                    int delayMs = pollStep == 0 ? Math.Min(4, _pollIntervalMs)
+                                : pollStep == 1 ? Math.Min(8, _pollIntervalMs)
+                                : pollStep == 2 ? Math.Min(15, _pollIntervalMs)
+                                : _pollIntervalMs;
+                    pollStep++;
+                    await Task.Delay(delayMs, pollCts.Token);
+                    if (generation != Volatile.Read(ref _runGeneration)) return;
+                    status = await client.GetStatusAsync(submitted.JobId, _disposeCts.Token);
+                }
+
+                Interlocked.CompareExchange(ref _activeJobId, null, submitted.JobId);
+                if (generation != Volatile.Read(ref _runGeneration)) return;
+
+                var result = await client.GetResultAsync(submitted.JobId, _disposeCts.Token);
+                if (generation != Volatile.Read(ref _runGeneration)) return;
+
+                ApplyCompletedResult(client, result, capturedInputPath, inputSha, capturedStartEnd, capturedOffset, mode);
+            }
+            catch (OperationCanceledException)
+            {
+                if (generation == Volatile.Read(ref _runGeneration))
+                {
+                    CurrentStateText = "Cancelled";
+                    StatusMessage = "Operation cancelled.";
+                }
+            }
+            catch (Exception ex)
+            {
+                if (ex is ProtocolException || ex is IOException || ex is ObjectDisposedException)
+                {
+                    await ResetClientAsync();
+                }
+                if (generation == Volatile.Read(ref _runGeneration))
+                {
+                    InvalidateAlignedExport(invalidateYbc: true);
+                    CurrentStateText = "Error";
+                    ErrorMessage = ex.Message;
+                    StatusMessage = "Operation failed.";
+                }
+            }
+            finally
+            {
+                Interlocked.CompareExchange(ref _activePollCts, null, pollCts);
+                if (generation == Volatile.Read(ref _runGeneration))
+                {
+                    IsBusy = false;
+                }
+                pollCts.Dispose();
+            }
+        }
+
+        private void ApplyCompletedResult(
+            ITubeJobClient client,
+            JobResult result,
+            string expectedPath,
+            string expectedSha,
+            string expectedStartEnd,
+            double expectedOffset,
+            string mode)
+        {
+            if (result.State == JobState.Cancelled)
+            {
+                InvalidateAlignedExport(invalidateYbc: false);
+                CurrentStateText = "Cancelled";
+                StatusMessage = "Job cancelled.";
+                return;
+            }
+
+            if (result.State == JobState.Failed || result.State == JobState.Unsupported || result.Error != null)
+            {
+                InvalidateAlignedExport(invalidateYbc: true);
+                CurrentStateText = result.State.ToString();
+                ErrorMessage = result.Error != null
+                    ? result.Error.Code + ": " + result.Error.Message
+                    : "Worker returned " + result.State + ".";
+                StatusMessage = "Processing rejected.";
+                return;
+            }
+
+            if (!string.Equals(Path.GetFullPath(_inputPath), expectedPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            if (_startEndId != expectedStartEnd || Math.Abs(_angularOffsetDegrees - expectedOffset) > 1e-9)
+            {
+                bool endChanged = _startEndId != expectedStartEnd;
+                InvalidateAlignedExport(invalidateYbc: endChanged);
+                CurrentStateText = "Awaiting Refresh";
+                if (endChanged)
+                {
+                    CertificationBadgeText = "START END CHANGED (AWAITING REFRESH / UNBEND)";
+                    StatusMessage = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Start End changed to {0} — click '↻ Refresh Bent Datum & YBC Preview' or '▶ Unbend & Verify AP203'.",
+                        _startEndId);
+                }
+                else
+                {
+                    CertificationBadgeText = "CLOCKING CHANGED (AWAITING UNBEND)";
+                    StatusMessage = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Clocking offset changed to {0:0.###}° — click '▶ Unbend & Verify AP203' to regenerate +Z straight STEP.",
+                        _angularOffsetDegrees);
+                }
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            bool reuseExistingSourcePreview =
+                mode == "UnbendExport" &&
+                _sourcePreview != null &&
+                string.Equals(_sourcePreviewInputSha256, expectedSha, StringComparison.OrdinalIgnoreCase) &&
+                _sourcePreviewStartEndId == expectedStartEnd &&
+                Math.Abs(_sourcePreviewOffsetDegrees - expectedOffset) <= 1e-9;
+
+            if (!reuseExistingSourcePreview && !string.IsNullOrEmpty(result.SourcePreviewPath))
+            {
+                _sourcePreview = PreviewArtifactLoader.LoadVerified(
+                    result.SourcePreviewPath,
+                    client.SessionDirectory,
+                    result.JobId,
+                    expectedSha,
+                    result.SourcePreviewSha256);
+                _sourcePreviewInputSha256 = expectedSha;
+                _sourcePreviewStartEndId = expectedStartEnd;
+                _sourcePreviewOffsetDegrees = expectedOffset;
+            }
+
+            if (mode == "UnbendExport" && !string.IsNullOrEmpty(result.StraightPreviewPath))
+            {
+                _straightPreview = PreviewArtifactLoader.LoadVerified(
+                    result.StraightPreviewPath,
+                    client.SessionDirectory,
+                    result.JobId,
+                    expectedSha,
+                    result.StraightPreviewSha256);
+            }
+            else if (mode == "PreviewDatum")
+            {
+                _straightPreview = null;
+            }
+
+            int? prevSelectedStep = _selectedYbcRow?.StepNumber;
+            var resolvedYbcDtos = ResolveYbcDtos(result);
+            YbcRowViewItem restoredSelection = null;
+
+            lock (_collectionSync)
+            {
+                CarrierSegments.Clear();
+                if (result.CarrierSegments != null)
+                {
+                    for (int i = 0; i < result.CarrierSegments.Length; i++)
+                        CarrierSegments.Add(result.CarrierSegments[i]);
+                }
+
+                YbcRows.Clear();
+                for (int i = 0; i < resolvedYbcDtos.Length; i++)
+                {
+                    var item = new YbcRowViewItem(resolvedYbcDtos[i]);
+                    YbcRows.Add(item);
+                    if (prevSelectedStep.HasValue && item.StepNumber == prevSelectedStep.Value)
+                        restoredSelection = item;
+                }
+
+                BudgetStages.Clear();
+                if (result.ErrorBudgetStages != null)
+                {
+                    for (int i = 0; i < result.ErrorBudgetStages.Length; i++)
+                    {
+                        var s = result.ErrorBudgetStages[i];
+                        BudgetStages.Add(new BudgetStageItem
+                        {
+                            StageName = string.Format(CultureInfo.InvariantCulture, "{0}. {1}", i + 1, s.StageId),
+                            BoundText = s.UpperBoundMm.HasValue
+                                ? s.UpperBoundMm.Value.ToString("0.000000", CultureInfo.InvariantCulture) + " mm"
+                                : "N/A (Fast Mode)",
+                            StatusText = s.Status ?? "Unverified",
+                            Note = s.Note ?? string.Empty
+                        });
+                    }
+                }
+            }
+
+            SelectedYbcRow = restoredSelection;
+
+            int bendCount = YbcRows.Count(r => !r.IsTerminalStraight);
+            if (result.Datum != null)
+            {
+                _lastOuterDiameterMm = result.Datum.OuterDiameterMm;
+                _lastInnerDiameterMm = result.Datum.InnerDiameterMm;
+                _lastDevelopedLengthMm = result.Datum.DevelopedLengthMm;
+                double wallMm = Math.Max(0.0, 0.5 * (result.Datum.OuterDiameterMm - result.Datum.InnerDiameterMm));
+
+                TubeOdIdSummaryText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "OD {0:0.00} / ID {1:0.00} mm",
+                    result.Datum.OuterDiameterMm,
+                    result.Datum.InnerDiameterMm);
+                TubeWallSummaryText = string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00} mm", wallMm);
+
+                bool hasCutNotes = YbcRows.Any(r => r.Notes.IndexOf("Cut", StringComparison.OrdinalIgnoreCase) >= 0);
+                TubeCutBadgeText = hasCutNotes ? "Laser Cuts" : "Uncut Ref";
+
+                DimensionsSummaryText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "OD {0:0.##} / ID {1:0.##} mm  |  Length {2:0.000} mm  |  Start {3} @ {4:0.###}°",
+                    result.Datum.OuterDiameterMm,
+                    result.Datum.InnerDiameterMm,
+                    result.Datum.DevelopedLengthMm,
+                    result.Datum.StartEndId,
+                    result.Datum.AngularOffsetDegrees);
+
+                YbcSummaryText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Start End: {0} @ {1:0.###}°  |  OD {2:0.##} / ID {3:0.##} mm  |  Bends: {4}  |  Total Developed Length (Lsum): {5:0.00} mm",
+                    result.Datum.StartEndId,
+                    result.Datum.AngularOffsetDegrees,
+                    result.Datum.OuterDiameterMm,
+                    result.Datum.InnerDiameterMm,
+                    bendCount,
+                    result.Datum.DevelopedLengthMm);
+            }
+
+            _lastYbcInputSha256 = expectedSha;
+            _lastYbcStartEndId = expectedStartEnd;
+            _ybcAlignedWithCurrentInputs = YbcRows.Count > 0;
+
+            if (result.TotalEvaluatedFaceCount > 0)
+            {
+                double pct = 100.0 * result.AdoptedFaceCount / result.TotalEvaluatedFaceCount;
+                FaceCoverageText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0}/{1} faces ({2:0.0}%)",
+                    result.AdoptedFaceCount,
+                    result.TotalEvaluatedFaceCount,
+                    pct);
+            }
+
+            LimitationsText = result.Limitations != null && result.Limitations.Length > 0
+                ? string.Join(" • ", result.Limitations)
+                : string.Empty;
+
+            if (mode == "UnbendExport" && result.StepExportCompleted && !string.IsNullOrEmpty(result.OutputStepPath))
+            {
+                ComposedBoundText = result.ComposedErrorUpperBoundMm.HasValue
+                    ? result.ComposedErrorUpperBoundMm.Value.ToString("0.000000", CultureInfo.InvariantCulture) + " mm (≤ 0.05 mm)"
+                    : "Partial (Homotopy Skipped)";
+
+                CertificationBadgeText = result.ComposedErrorUpperBoundMm.HasValue
+                    ? "ANALYTICAL BUDGET ≤ 0.05 mm (UNVERIFIED PARSER)"
+                    : "FAST MODE EXPORT (HOMOTOPY SKIPPED)";
+
+                _latestPackage = new JobPreparationPackage
+                {
+                    JobId = result.JobId,
+                    InputPath = expectedPath,
+                    InputSha256 = expectedSha,
+                    OutputStepPath = result.OutputStepPath,
+                    OutputStepSha256 = result.OutputStepSha256,
+                    StartEndId = expectedStartEnd,
+                    AngularOffsetDegrees = expectedOffset,
+                    OuterDiameterMm = result.Datum?.OuterDiameterMm ?? 0,
+                    InnerDiameterMm = result.Datum?.InnerDiameterMm ?? 0,
+                    DevelopedLengthMm = result.Datum?.DevelopedLengthMm ?? 0,
+                    CertificationStatus = result.CertificationStatus,
+                    ComposedErrorUpperBoundMm = result.ComposedErrorUpperBoundMm,
+                    AdoptedFaceCount = result.AdoptedFaceCount,
+                    TotalEvaluatedFaceCount = result.TotalEvaluatedFaceCount,
+                    YbcRows = resolvedYbcDtos,
+                    ReportPath = result.ReportPath,
+                    Limitations = result.Limitations
+                };
+                _exportAlignedWithCurrentInputs = true;
+                SetActiveViewSpaceCore("Straight", raisePreviewChanged: false);
+                CurrentStateText = "Export Ready";
+                StatusMessage = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Straight AP203 STEP & YBC Table ready (Start End {0} @ {1:0.###}°): {2}",
+                    expectedStartEnd,
+                    expectedOffset,
+                    Path.GetFileName(result.OutputStepPath));
+                OnPropertyChanged(nameof(LatestPackage));
+                OutputReady?.Invoke(this, _latestPackage);
+            }
+            else
+            {
+                _exportAlignedWithCurrentInputs = false;
+                CertificationBadgeText = "DATUM & YBC PREVIEW READY (AWAITING UNBEND)";
+                ComposedBoundText = "Run Unbend to evaluate";
+                SetActiveViewSpaceCore("Source", raisePreviewChanged: false);
+                CurrentStateText = "Awaiting Unbend";
+                StatusMessage = "Carrier, CutEnvelope & YBC Table resolved. Click '▶ Unbend & Verify AP203' to generate +Z solid.";
+            }
+
+            NotifyViewportAlignmentProperties();
+            PreviewChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private static YbcRowDto[] ResolveYbcDtos(JobResult result)
+        {
+            if (result.YbcRows != null && result.YbcRows.Length > 0)
+                return result.YbcRows;
+
+            if (result.CarrierSegments == null || result.CarrierSegments.Length == 0)
+                return Array.Empty<YbcRowDto>();
+
+            // Fallback synthesis for lightweight mock/fake sessions that only populate CarrierSegments
+            var list = new List<YbcRowDto>();
+            CarrierSegmentSummary pendingLine = null;
+            int pendingLineIdx = -1;
+            double lastClr = 0.0;
+            int step = 1;
+
+            for (int i = 0; i < result.CarrierSegments.Length; i++)
+            {
+                var seg = result.CarrierSegments[i];
+                if (seg == null) continue;
+                if (string.Equals(seg.Kind, "Line", StringComparison.OrdinalIgnoreCase))
+                {
+                    pendingLine = seg;
+                    pendingLineIdx = i;
+                }
+                else
+                {
+                    double clr = seg.RadiusMm ?? 0.0;
+                    lastClr = clr;
+                    list.Add(new YbcRowDto
+                    {
+                        StepNumber = step,
+                        StepLabel = "Bend " + step.ToString(CultureInfo.InvariantCulture),
+                        IsTerminalStraight = false,
+                        Y = pendingLine?.LengthMm ?? 0.0,
+                        B = seg.AngleDegrees ?? 0.0,
+                        C = 0.0,
+                        Larc = seg.LengthMm,
+                        ClrMm = clr,
+                        StartStationMm = pendingLine?.StartStationMm ?? seg.StartStationMm,
+                        EndStationMm = seg.EndStationMm,
+                        LineSegmentPositionIndex = pendingLine != null ? pendingLineIdx : -1,
+                        ArcSegmentPositionIndex = i,
+                        Notes = "Bend " + step.ToString(CultureInfo.InvariantCulture)
+                    });
+                    step++;
+                    pendingLine = null;
+                    pendingLineIdx = -1;
+                }
+            }
+
+            if (pendingLine != null)
+            {
+                list.Add(new YbcRowDto
+                {
+                    StepNumber = step,
+                    StepLabel = list.Count == 0 ? "1 (Straight)" : step.ToString(CultureInfo.InvariantCulture) + " (End)",
+                    IsTerminalStraight = true,
+                    Y = pendingLine.LengthMm,
+                    B = 0.0,
+                    C = 0.0,
+                    Larc = 0.0,
+                    ClrMm = lastClr,
+                    StartStationMm = pendingLine.StartStationMm,
+                    EndStationMm = pendingLine.EndStationMm,
+                    LineSegmentPositionIndex = pendingLineIdx,
+                    ArcSegmentPositionIndex = -1,
+                    Notes = "Final Straight"
+                });
+            }
+
+            return list.ToArray();
+        }
+
+        private void CancelCurrentPollOnly()
+        {
+            var prevCts = Interlocked.Exchange(ref _activePollCts, null);
+            if (prevCts != null)
+            {
+                try { prevCts.Cancel(); } catch { }
+            }
+        }
+
+        private async Task CancelActiveWorkerJobLockedAsync()
+        {
+            CancelCurrentPollOnly();
+            var prevJob = Interlocked.Exchange(ref _activeJobId, null);
+            var client = _client;
+            if (client != null && !string.IsNullOrEmpty(prevJob))
+            {
+                try
+                {
+                    await client.CancelAsync(prevJob, _disposeCts.Token);
+                }
+                catch
+                {
+                    await ResetClientAsync();
+                }
+            }
+        }
+
+        private async Task<ITubeJobClient> EnsureClientAsync(CancellationToken cancellation)
+        {
+            if (Volatile.Read(ref _disposedFlag) != 0)
+                throw new ObjectDisposedException(nameof(TubePanelViewModel));
+
+            using (var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellation, _disposeCts.Token))
+            {
+                await _clientLock.WaitAsync(linked.Token).ConfigureAwait(false);
+                try
+                {
+                    lock (_disposeSync)
+                    {
+                        if (_disposedFlag != 0)
+                            throw new ObjectDisposedException(nameof(TubePanelViewModel));
+                        if (_client != null)
+                            return _client;
+                    }
+
+                    var started = await _sessionFactory.StartClientAsync(linked.Token).ConfigureAwait(false);
+                    lock (_disposeSync)
+                    {
+                        if (_disposedFlag != 0)
+                        {
+                            started?.Dispose();
+                            throw new ObjectDisposedException(nameof(TubePanelViewModel));
+                        }
+                        _client = started;
+                        return _client;
+                    }
+                }
+                finally
+                {
+                    _clientLock.Release();
+                }
+            }
+        }
+
+        private async Task ResetClientAsync()
+        {
+            Interlocked.Exchange(ref _activeJobId, null);
+            await _clientLock.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                ITubeJobClient old;
+                lock (_disposeSync)
+                {
+                    old = _client;
+                    _client = null;
+                }
+                old?.Dispose();
+            }
+            finally
+            {
+                _clientLock.Release();
+            }
+        }
+
+        private void InvalidateAlignedExport(bool invalidateYbc)
+        {
+            _exportAlignedWithCurrentInputs = false;
+            if (invalidateYbc)
+                _ybcAlignedWithCurrentInputs = false;
+            NotifyViewportAlignmentProperties();
+        }
+
+        private void NotifyClockingOffsetChanged()
+        {
+            if (!_isBusy && !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath))
+            {
+                CertificationBadgeText = "CLOCKING CHANGED (AWAITING UNBEND)";
+                StatusMessage = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Clocking offset changed to {0:0.###}° — click '▶ Unbend & Verify AP203' to regenerate +Z straight STEP.",
+                    _angularOffsetDegrees);
+            }
+        }
+
+        private static string FormatBadgeNumber(double value, string format, int decimals)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value))
+                return "—";
+            double rounded = Math.Round(value, decimals, MidpointRounding.AwayFromZero);
+            if (Math.Abs(rounded) < 1e-12)
+                rounded = 0.0;
+            return rounded.ToString(format, CultureInfo.InvariantCulture);
+        }
+
+        private void NotifyViewportAlignmentProperties()
+        {
+            OnPropertyChanged(nameof(HasInputLoaded));
+            OnPropertyChanged(nameof(LoadedBadgeText));
+            OnPropertyChanged(nameof(SourcePreview));
+            OnPropertyChanged(nameof(StraightPreview));
+            OnPropertyChanged(nameof(ActivePreview));
+            OnPropertyChanged(nameof(HasAlignedStraightPreview));
+            OnPropertyChanged(nameof(ShowRightHighlightBadge));
+            OnPropertyChanged(nameof(ShowStraightEmptyOverlay));
+            OnPropertyChanged(nameof(StraightEmptyOverlayDetail));
+            OnPropertyChanged(nameof(CanExportStep));
+            OnPropertyChanged(nameof(CanExportYbc));
+        }
+
+        private static string ComputeSha256(string path)
+        {
+            using (var sha = SHA256.Create())
+            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, FileOptions.SequentialScan))
+                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        }
+
+        private void OnPropertyChanged([CallerMemberName] string propertyName = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+        public void Dispose()
+        {
+            ITubeJobClient clientToDispose;
+            lock (_disposeSync)
+            {
+                if (_disposedFlag != 0) return;
+                _disposedFlag = 1;
+                clientToDispose = _client;
+                _client = null;
+            }
+            Interlocked.Increment(ref _runGeneration);
+            try { _disposeCts.Cancel(); } catch { }
+            try { _activePollCts?.Cancel(); } catch { }
+            clientToDispose?.Dispose();
+        }
+    }
+}

@@ -1,0 +1,63 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                             U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 727
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                 r = 16 mm                        
+                                         a                                        
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                 r = 2 mm         
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                         b                                        
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                    0 0.2 0.4 0.6 0.8 mm                                          
+                    median = 0.127 mm                   r = 16 mm c               
+                                                                                  
+      Fig.9. Resultsofouralgorithmondifficultreal-worlddata.Ourmethodcanreconstructthicktubes(a)justaswellaswiththinwires(b).Itcanhandlefairlycomplicated
+      tubes(d),(e)andspecialcasessuchasmultipleconsecutivebendsjoinedbyveryshortstraightsegments(a),bendswithanglesgreaterthanπ(f),andverysmallangles(g).
+      Coloringthedistancesbetweenthesamplesandthereconstructedsurfaceclearlyshowsthatdeviationsaremainlycausedbydeformationofthetubesatthebends(c),(h).
+                                                                                  
+      distance between the projected sample and its original position 2 to 50 mm. Our algorithm was able to determine the correct
+      shouldbeclosetothepiperadius.Ifthisisnotthecase,thesample segmentation of the tubes in 28 of 30 cases. In the two cases
+      isdiscardedasanoutlier.Thiserrorcanstemsfrombothdisplace- where the algorithm failed, it produced one and two additional
+      mentofanindividualsamplepfromthesurfaceandfromthedevi- arcsegments,respectively,whilestillproperlyapproximatingthe
+      ationofthebestfittingcylinder’saxistotheactualspinecurve.We spinecurve.Fig.9showstheresultsofafewinterestingexamples
+      setourthresholdforoutlierclassificationusingthiserrorto0 . 1r . fromourtestdataset.
+                                        P                                         
+                                             After optimization by least-squares distance fitting, the me-
+      8. Results                           dian distance of input surface samples to the reconstructed sur-
+                                                             µ                    
+                                           face was between 50 and 150 m, which is within the or-
+        We have tested our algorithm on a benchmark data set der of magnitude of the accuracy of the used laser scanners
+      consistingofscansof30differenttubes,withradiirangingfrom (FARO Platinum Laser ScanArm and KonicaMinolta VIVID 9i).

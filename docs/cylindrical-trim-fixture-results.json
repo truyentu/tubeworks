@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "stage": "P11E-cylinder-exact-restrictions",
+  "status": "Partial",
+  "methodVersion": "p11-representation-5",
+  "scope": "Exact same-chart axis-line reparameterization, reversal and segmentation; no general perturbed material-domain bound",
+  "build": {
+    "startedUtc": "2026-11-16T19:06:45.1985433Z",
+    "finishedUtc": "2026-11-16T19:07:11.0703100Z",
+    "exit": 0
+  },
+  "all": {
+    "startedUtc": "2026-11-16T19:07:13.1881744Z",
+    "finishedUtc": "2026-11-16T19:34:11.4197047Z",
+    "exit": 2
+  },
+  "summary": {
+    "path": "debug_output/checks/20261116T190714821-3fb422f211f7453387cc7b626bc1af6e/summary.json",
+    "sha256": "f93528682a20cae9c6c5e8bd488943e1b0dc9cd08ad4e8810c60f28da4d2973f"
+  },
+  "passedExecutions": 197,
+  "failures": 0,
+  "validationCases": 58,
+  "newCases": [
+    "Validation.CylinderExactParameterArithmetic",
+    "Validation.CylinderAffineRestrictions",
+    "Validation.CylinderAffineGuards",
+    "Validation.CylinderAffineBoundaryBounds"
+  ],
+  "unopenedSuites": [
+    "RoundTrip",
+    "Recovery"
+  ],
+  "testedSource": {
+    "path": "debug_output/environment/p11e-cylinder-final-tested-source.json",
+    "sha256": "19eb2ac6851f8369397ac7e6a2bb8a1c33f6355baa9b299d90da8337881fceca"
+  },
+  "sourceFiles": 117,
+  "binaries": 25,
+  "preservedHistoricalFiles": 15,
+  "processingAndFinalGeometryUnchanged": true,
+  "nativeDirectory": "debug_output/kernel-checks/20261116T192801228-cecebfde6ce24961bcce528fb22d1593",
+  "jobs": [
+    {
+      "input": "3dtube_cut.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261116T192801228-cecebfde6ce24961bcce528fb22d1593/cut.p11e.json",
+        "sha256": "1d124b39e6c615c718f4a37f5ae543bfd064bc63fb36e2e41b31e0fd794ab83d"
+      },
+      "diagnostics": {
+        "path": "debug_output/kernel-checks/20261116T192801228-cecebfde6ce24961bcce528fb22d1593/3dtube_cut.STEP.cylinder-rejections.json",
+        "sha256": "6f8fc5114cb8877eba8f72140a3458bb666e0528ccf9631c6f8a7f295aed0627"
+      },
+      "metrics": {
+        "Verified": 365,
+        "Unverified": 127
+      },
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "rejections": {
+        "GapOrOverlap": 22,
+        "UnmatchedExactBaseOrChart": 4
+      },
+      "status": "Unverified",
+      "maximumErrorUpperBoundMm": null
+    },
+    {
+      "input": "3dtube_ori.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261116T192801228-cecebfde6ce24961bcce528fb22d1593/3dtube_ori.STEP.bounded.json",
+        "sha256": "1382e6a2e117f3d24aa6200da9dc2e942c7a23ba80b1b14818fb462801dbd13d"
+      },
+      "diagnostics": {
+        "path": "debug_output/kernel-checks/20261116T192801228-cecebfde6ce24961bcce528fb22d1593/3dtube_ori.STEP.cylinder-rejections.json",
+        "sha256": "17fe15036fed77ed4ff94d9b72699afdebecbc26fa4b4067d50745cf98654760"
+      },
+      "metrics": {
+        "Verified": 138,
+        "Unverified": 99
+      },
+      "trimPairs": 42,
+      "verifiedTrimPairs": 14,
+      "unverifiedTrimPairs": 28,
+      "rejections": {
+        "UnmatchedExactBaseOrChart": 6,
+        "GapOrOverlap": 22
+      },
+      "status": "Unverified",
+      "maximumErrorUpperBoundMm": null
+    }
+  ],
+  "ipc": [
+    {
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-54c6da0a63d34d74a9920532caafacff/500875aa25ed4479a98037fdeda77074/diagnostic-manifest.json",
+        "sha256": "8ccd3f20ebbe0d8ce23c191c1a785e9199305514c1891ae55aaa222fbb3271cf"
+      },
+      "jobId": "500875aa25ed4479a98037fdeda77074",
+      "startEndId": "B",
+      "offsetRad": 1.5707963267948966,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "artifactsChecked": 7
+    },
+    {
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-6600f4b10cec41d9b22dfa5905c9bd73/a473068512354d3fa94d76fdcd11fb49/diagnostic-manifest.json",
+        "sha256": "49a2bb5543f3d6574f6fe0620d012f4d274882d5ffe7b30804540f5fa3d477b7"
+      },
+      "jobId": "a473068512354d3fa94d76fdcd11fb49",
+      "startEndId": "B",
+      "offsetRad": 1.5707963267948966,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "artifactsChecked": 7
+    },
+    {
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-ffb708c0ff99444d98912bf44c882533/a2026bd4066e49b9b92be3f4f3998b8d/diagnostic-manifest.json",
+        "sha256": "8b2afa68119d603c49b82285868b8b742a9a84d9e7b6f2b83cd60a23835c2a0c"
+      },
+      "jobId": "a2026bd4066e49b9b92be3f4f3998b8d",
+      "startEndId": "B",
+      "offsetRad": 1.5707963267948966,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "artifactsChecked": 7
+    }
+  ],
+  "normalization": {
+    "report": {
+      "path": "debug_output/kernel-checks/20261116T192801228-cecebfde6ce24961bcce528fb22d1593/cut.normalization-reference.json",
+      "sha256": "273acee747325d2db79d43a34785a0c2e7c6c208d19cf446da8ec4dfbc0f22c8"
+    },
+    "pcurveRebuilds": 45,
+    "verifiedTrimDomains": 16,
+    "unverifiedTrimDomains": 33,
+    "materialUpperMm": null
+  },
+  "all16PlanarPairsVerified": true,
+  "productStepPublished": false,
+  "geometryCertified": false,
+  "evidenceChecks": 657
+}

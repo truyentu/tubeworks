@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "skill_version": "manual-survey/0.2.0",
+  "source_id": "SRC-001",
+  "source_sha256": "a36ec47bc140f0d62e22bbcefe0017c8edc1ebd97205a10b8a4cc8978b5997d2",
+  "backend": "pymupdf",
+  "dpi": 110,
+  "processed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "contact_sheet": "contact_sheets/B-SRC-001-0001-0018-pymupdf.png",
+  "pages": [
+    {
+      "pdf_page": 1,
+      "image": "rendered_pages/SRC-001/p0001.png",
+      "text": "text/SRC-001/p0001.txt",
+      "characters": 6222,
+      "ocr": false
+    },
+    {
+      "pdf_page": 2,
+      "image": "rendered_pages/SRC-001/p0002.png",
+      "text": "text/SRC-001/p0002.txt",
+      "characters": 7878,
+      "ocr": false
+    },
+    {
+      "pdf_page": 3,
+      "image": "rendered_pages/SRC-001/p0003.png",
+      "text": "text/SRC-001/p0003.txt",
+      "characters": 4477,
+      "ocr": false
+    },
+    {
+      "pdf_page": 4,
+      "image": "rendered_pages/SRC-001/p0004.png",
+      "text": "text/SRC-001/p0004.txt",
+      "characters": 10212,
+      "ocr": false
+    },
+    {
+      "pdf_page": 5,
+      "image": "rendered_pages/SRC-001/p0005.png",
+      "text": "text/SRC-001/p0005.txt",
+      "characters": 9776,
+      "ocr": false
+    },
+    {
+      "pdf_page": 6,
+      "image": "rendered_pages/SRC-001/p0006.png",
+      "text": "text/SRC-001/p0006.txt",
+      "characters": 16871,
+      "ocr": false
+    },
+    {
+      "pdf_page": 7,
+      "image": "rendered_pages/SRC-001/p0007.png",
+      "text": "text/SRC-001/p0007.txt",
+      "characters": 9880,
+      "ocr": false
+    },
+    {
+      "pdf_page": 8,
+      "image": "rendered_pages/SRC-001/p0008.png",
+      "text": "text/SRC-001/p0008.txt",
+      "characters": 11389,
+      "ocr": false
+    },
+    {
+      "pdf_page": 9,
+      "image": "rendered_pages/SRC-001/p0009.png",
+      "text": "text/SRC-001/p0009.txt",
+      "characters": 17261,
+      "ocr": false
+    },
+    {
+      "pdf_page": 10,
+      "image": "rendered_pages/SRC-001/p0010.png",
+      "text": "text/SRC-001/p0010.txt",
+      "characters": 10542,
+      "ocr": false
+    },
+    {
+      "pdf_page": 11,
+      "image": "rendered_pages/SRC-001/p0011.png",
+      "text": "text/SRC-001/p0011.txt",
+      "characters": 4432,
+      "ocr": false
+    },
+    {
+      "pdf_page": 12,
+      "image": "rendered_pages/SRC-001/p0012.png",
+      "text": "text/SRC-001/p0012.txt",
+      "characters": 6192,
+      "ocr": false
+    },
+    {
+      "pdf_page": 13,
+      "image": "rendered_pages/SRC-001/p0013.png",
+      "text": "text/SRC-001/p0013.txt",
+      "characters": 6224,
+      "ocr": false
+    },
+    {
+      "pdf_page": 14,
+      "image": "rendered_pages/SRC-001/p0014.png",
+      "text": "text/SRC-001/p0014.txt",
+      "characters": 14160,
+      "ocr": false
+    },
+    {
+      "pdf_page": 15,
+      "image": "rendered_pages/SRC-001/p0015.png",
+      "text": "text/SRC-001/p0015.txt",
+      "characters": 9246,
+      "ocr": false
+    },
+    {
+      "pdf_page": 16,
+      "image": "rendered_pages/SRC-001/p0016.png",
+      "text": "text/SRC-001/p0016.txt",
+      "characters": 5894,
+      "ocr": false
+    },
+    {
+      "pdf_page": 17,
+      "image": "rendered_pages/SRC-001/p0017.png",
+      "text": "text/SRC-001/p0017.txt",
+      "characters": 9352,
+      "ocr": false
+    },
+    {
+      "pdf_page": 18,
+      "image": "rendered_pages/SRC-001/p0018.png",
+      "text": "text/SRC-001/p0018.txt",
+      "characters": 4592,
+      "ocr": false
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-11-15T09:50:07.427312+00:00",
+  "visual_review": "NOT_PERFORMED_BY_ADAPTER"
+}

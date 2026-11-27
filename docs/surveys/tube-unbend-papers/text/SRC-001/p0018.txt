@@ -1,0 +1,60 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:18 •  W.Wangetal.                                                       
+                                                                                    
+          SHANI,U.ANDBALLARD,D.H. 1984. Splinesasembeddingsforgen- WANG, W., JU¨TTLER, B., ZHENG, D., AND LIU, Y. 2007. Computa-
+           eralizedcylinders.Comput.VisionGraph.ImageProces.27,129–156. tion of rotation minimizing frame in computer graphics. Tech. rep.,
+          SILTANEN,P.ANDWOODWARD,C. 1992. Normalorientationmethods TR 2007-07, Department of Computer Science, University of Hong
+           for3Doffsetcurves,sweepsurfaces,skinning. InProceedingsofEuro- Kong.     
+           graphics.449–457.                                                        
+          WANG,W.ANDJOE,B. 1997. Robustcomputationofrotationminimizing              
+           frameforsweepsurfacemodeling.Comput.-AidDes.29,379–391. ReceivedOctober2006;revisedAugust2007;acceptedOctober2007
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    

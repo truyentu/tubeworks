@@ -1,0 +1,12 @@
+{
+  "scope": "Sampled source edge illustration; not shaded CAD or solid validation.",
+  "source_files": [
+    "docs\\3dtube_ori.STEP",
+    "docs\\3dtube_cut.STEP"
+  ],
+  "edge_endpoint_warnings": [],
+  "rendered_edges": [
+    72,
+    138
+  ]
+}

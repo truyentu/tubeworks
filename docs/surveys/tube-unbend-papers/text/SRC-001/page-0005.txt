@@ -1,0 +1,117 @@
+Computation of Rotation Minimizing Frames • 2:5
+Another problem is that the Runge-Kutta method does not strictly
+enforce the orthogonality between the solved reference vectors ri
+and the tangent vectorsti , even though in the initial conditionsr0 =
+r(0) is orthogonal tot0 = t(0). Therefore eachri has to be projected
+onto the normal plane of the spine curve to make it perpendicular
+to ti ; this adds further to the cost of the method.
+Guggenheimer [1989] proposes the following method based on
+the observation that an RMF and the Frenet frame differ by a rotation
+determined by the torsion in the normal plane of the spine curve.
+Let θ(u) be the angle of this rotation. Let τ(u) be the torsion of the
+spine curve x(u). Then θ(u)i sg i v e nb y
+θ(u) =−
+∫ u
+u0
+τ(v)‖x′(v)‖dv. (3)
+With this formula, θ(u) may be computed with some quadrature
+rule and used to compute the RMF by compensating the rotation
+of the Frenet frame. However, at inﬂection points of a spine curve,
+the Frenet frame itself becomes discontinuous and exhibits abrupt
+change, and the torsion τ(u) becomes ill-deﬁned (i.e., unbounded),
+making it difﬁcult to evaluate the integration (3) accurately;
+therefore in this case the method becomes unstable.
+3. PRELIMINARIES
+3.1 Deﬁnition by Differential Equations
+First we introduce the rotation minimizing frame under weak
+assumptions on a spine curve, using differential equations. These
+results will later be connected to the classical results from differ-
+ential geometry. Generally, we assume the spine curve x(u)t ob e
+a C1 regular curve, that is, x′(u) ⁄= 0 in its domain of deﬁnition,
+but higher differentiability is needed for analysis of approximation
+orders. Again we uset(u) = x′(u)/||x′(u)|| to denote the unit tangent
+vector.
+Consider a one-parameter family of unit vectors f(u) perpen-
+dicular to the tangent vector t(u). Such a vector function f(u)i s
+said to exhibit the minimal rotation, and therefore called a rotation
+minimizing vector , if it is a solution to the following system of
+differential–algebraic equations (DAE)
+f′(u) − φ(u) t(u) = 0
+f(u) · t(u) = 0
+}
+(4)
+for the functions f(u) = ( f1(u), f2(u), f3(u))⊤ and some function
+φ(u). Here the ﬁrst equation (in vector form) constrains the direction
+of change of f(u) (i.e., f′(u)) to be parallel to the tangent, and the
+second equation serves to preserve orthogonality.
+A rotation minimizing vectorf(u) is not necessarily differentiable
+for a C1 spine curve x(u); for example, consider the case of a C1
+curve composed of a circular arc and a straight line segment. In view
+of this, one may adopt the following weak form of the DAE (4)
+f(u) −
+∫ u
+0
+φ(v) t(v)d v = 0
+f(u) · t(u) = 0
+⎫
+⎬
+⎭ (5)
+which does not involve any derivative off(u).
+If the spine curve is of the C2 class, then the above DAE is
+equivalent to the ODE
+f′(u) = [t(u) × t′(u)] × f(u) (6)
+since
+φ t = (f′ · t)t = (−f · t′)t = [t(u) × t′(u)] × f(u) (7)
+A rotation minimizing frame (RMF) is determined by a rotation
+minimizing vector. Speciﬁcally, we have
+Deﬁnition 1. [Rotation Minimizing Frame] Given a C1 curve
+x(u) ⊂ E3, u ∈ [0, L], a moving orthonormal frame U(u) =
+(r(u), s(u), t(u)), where r(u) × s(u) = t(u), is called a rotation
+minimizing frame (RMF) ofx(u)i f t(u) = x′(u)/||x′(u)|| and r(u)i s
+a solution of Equation. (5) (or Equation.(4) if x(u)i s C2) for some
+initial condition U(0) = U0. Here r(u) is called the reference vector
+of the RMF U(u).
+Since the frame vector t(u)o f U(u) is always constrained to be
+the unit tangent vector of x(u), U(u) is uniquely determined by its
+reference vector r(u), which is a rotation minimizing vector. The
+third frame vector is given by s(u) = t(u) × r(u).
+The evolution deﬁned by DAE (4) preserves the inner product of
+two vectors. Indeed, if vectorsf(u) andg(u) both satisfy Equation (4)
+with associated functions φ(u) and ψ(u), then
+d
+dt (f · g) = f′ · g + f · g′ = (φ t) · g + f · (ψ t) = 0 (8)
+Hence, the inner product (f · g) is a constant. From this we have the
+following observations:
+COROLLARY 3.1. If two vectors f1(u) and f2(u) satisfy Equa-
+tion. (4) and the three vectors f1(0), f2(0) and t(0) form a right–
+handed orthonormal frame, thenf1(u), f2(u) and t(u) deﬁne an RMF
+of the spine curve x(u).
+COROLLARY 3.2. Suppose that r(u) is a rotation minimizing
+vector of a spine curve x(u). Then another normal vector ˜r(u) of
+x(u) is a rotation minimizing vector ofx(u) if and only if ˜r(u) keeps
+a constant angle with r(u).
+Or, equivalently,
+COROLLARY 3.3. Suppose that U (u) = (r(u), s(u), t(u)) is an
+RMF of a spine curvex(u). Then another right-handed orthonormal
+moving frame ˜U(u) = (˜r(u), ˜s(u), t(u)) of x(u) is also an RMF of
+x(u) if and only if ˜U(u) keeps a constant angle with U(u).
+Finally, we note that the RMF is determined only by the geometry
+of a spine curve and independent of any particular parameterization
+x(u) of the curve.
+3.2 Some Differential Geometry
+In this subsection we shall use the arc-length parameterization x(s)
+of the spine curve. Using the Frenet formulas one may express (6)
+as
+f′(s) = κ(s)b(s) × f(s), (9)
+where κ(s) and b(s) are the curvature and the binormal vector of
+x(s). The vector
+ωRMF(s) = κ(s)b(s) (10)
+is the angular velocity of the RMF.
+The angular velocity of the Frenet frame is the so–called Darboux
+vector [Kreyszig 1991]
+ωFrenet(s) = κ(s)b(s) + τ(s)t(s) (11)
+This shows that, compared to the RMF, the Frenet frame involves
+an additional rotation around the tangent, whose speed equals the
+torsion τ. This observation explains the integral formula (3) for
+computing the RMF by correcting the unwanted rotation of the
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

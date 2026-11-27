@@ -1,0 +1,108 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:8 •  W.Wangetal.                                                        
+                                                                                    
+                          x(u)                 SinceonlytransformationofvectorsmattersinRMFcomputa-
+                                              tion,wemayjustusethelinearparts,denotedbymatrices R and
+                                                                             1      
+                                              R ,ofthetworeflectionsR andR .SinceR isareflectionin
+                                               2            1    2    1             
+                      x 0 xˆ(u)               aplanewithnormalvectorv 1 ≡ x 1 −x 0 ,itcanbeshownthatits
+                                              linearpartis                          
+                                                              (cid:8) (cid:9) (cid:8) (cid:9)
+                                x 1                     R 1 = I −2 v 1 v 1 T / v 1 Tv 1 , (13)
+                                              where I isthe3×3identitymatrix.Wewillcallv thereflection
+                                                                        1           
+                                              vector of R . (Note that R is none other than the Householder
+                                                    1       1                       
+                                              transformusedforQRmatrixdecomposition.)
+                                               ThereflectionR hasthereflectionvectorv ≡(x +t )−(x +
+                                                        2            2  1 1   1     
+                                              tL)=t −tL,wheretL = R t .Soitslinearpartis
+                                               0  1 0    0  1 0                     
+                                                              (cid:8) (cid:9) (cid:8) (cid:9)
+                                                        R = I −2 v vT / vTv . (14)  
+                                                         2     2 2 2 2              
+               Fig.7. Sphericalprojectionofacurvesegment. Let r be the reference vector of U . Then r = R R r is the
+                                                 0               0   1   2 1 0      
+                                              referencevectorofthenextframeU .Withtheknowntangentvector
+                                                               1                    
+          frame Uˆ = (rˆ ,sˆ ,ˆt ) such that ˆt = t . Therefore, Uˆ and U¯ t , the remaining vector s of U = (r ,s ,t ) is given by s =
+              1   1 1 1     1  1      1   1    1           1   1  1 1 1      1      
+          differbyarotationinthenormalplaneofx(u)atx .Furthermore, t ×r .           
+                                   1           1 1                                  
+          sincetherotationRisangle-preserving,theanglebetweenUˆ and TheprocedureofthedoublereflectionmethodisgiveninTableI.
+                                        1                                           
+          U¯ isalsoα ,sinceRmapsU¯ toU¯ ,andU toUˆ .Ontheother Foragivensequenceofsampledpointsx andassociatedunittangent
+           1    0        0  1   0  1                              i                 
+          hand,byCorollary3.3,theanglebetweenU =U(h)andU¯ isalso vectorst,withaninitialframeU definedatx ,onejustneedsto
+                               1       1          i            0      0             
+          α .ItfollowsthatUˆ =U ;thatis,theexactRMFU ofthecurve apply the two reflections R and R to successively generate the
+           0        1  1            1                       1   2                   
+          x(u)atx isgeneratedbythedoublereflectionmethod. approximateRMFU atx.Ineachstep,fromthecurrentframeU,
+              1                                         i  i                  i     
+                                              weformthefirstreflectionR followingEquation(13)anduseR to
+                                                            1                1      
+           NotonlytheRMFofasphericalorplanecurvex(u)iscomputed mapthereferencevectorr torL,andalsothetangentvectort totL.
+          e d p x o o a e s c s s i t n b ly o le t b b m y e a c th k a e e us u d e s o e o u f o b t f l h e t e h r e e p fl a sp t e h h ct i e i n r o d e n e o p m r e t e n h t d e h e o p n d l c a , e n b e p u r c t o o a p n l e s ta r o t i y n th i o n i f s g t c h x o e ( m u R ) p . M u T t F h a a t o i t o f i n a s T t E h h q e e u n n a e t w i x o t e n f u r ( a s 1 m e 4) t e i L a U n a i d n + d 1 u . s t i e +1 R t 2 o i to fo m rm i ap th r e i L s t e o co th n e d r r e e f fl e e re c n ti c o e n v R ec 2 t f o o r ll r i o i+ w 1 in o i g f
+          sphericalcurve(cf.Lemma4.2).Notethatwhenthecurvesegment                   
+          x(u)isC1regularandparameterizesalinesegment,sincex(u)isa                  
+          planecurve,itsRMFiscomputedexactlybythedoublereflection 4.4 Degeneracy,Stability,andSymmetry
+          method,withnoneedofthresholdasintherotationmethodtoavoid                  
+          numericalinstability(seeSection2.1). By degeneracy we mean that either of the reflections R 1 and R 2
+           Nowconsiderapplyingthedoublereflectionmethodtocomput- becomesundefined.Clearly,R 1 isundefinedifandonlyifx 1 −x 0 =
+          ingtheRMFofageneralspinecurvex(u)⊂E3,u∈[0,h],which 0,andR                 
+                                                   2                                
+                                                   isundefinedifandonlyifx          
+                                                                 1                  
+                                                                  +t                
+                                                                   0                
+                                                                   L =x             
+                                                                      1             
+                                                                       +t           
+                                                                        1           
+                                                                         ,i.e.,thetwo
+          o h p n a la s n S b a a o r. n u I d n n d t g a 0 e r a y n n e d d r a a t t l 1 a , a t ( h r x e e 0 r , t e a t n 0 is ; g x a e 1 n u , t n t t 1 i o q ) u S a e n a d s t p i x h s 0 e n a r o e n t d S n x s e 1 u c . e c L s h s e t a t h r x a i ˆ l t ( y u x ) s 0 p d a h e n e n d r o i x c te 1 al t a h o r e e r p x o o f 0 ) i x n × 0 ts a ( n x t 1 d 0 − + x 1 ; t t 0 0 t ) h a i = n s d i 0 s x . e 1 H q + u e i n v t c 1 a e l a e , r n t e o t s t p o y r m o (x p m 1 er e − l t y r x ic a 0 p ) a p · b l ( o y t u 1 t t h + t e h t d e 0 ) o b u = is b e l 0 e ct a r i e n n fl g d e ( p c x l t a 1 io n − n e
+          projectionofthecurvex(u)ontothesphereSthroughthecenterof method, we need to ensure that the following two conditions are
+          S (seeFigure7).Thenitiseasytoseethatthecurvexˆ(u)shares satisfied: (1) x 1 −x 0 (cid:6)= 0; and (2) (x 1 −x 0 )·(t 1 +t 0 ) (cid:6)= 0 or
+          thesameboundarydata(x 0 ,t 0 ;x 1 ,t 1 )withx(u),soitfollowsfrom (x 1 −x 0 )×(t 1 −t 0 ) (cid:6)= 0.Bothconditionsaresimpletotestand
+          thebasicresultsofHermitecurveinterpolationthattheapproxima- caneasilybesatisfiedprovidedthatthespinecurveissufficiently
+          tionerror(cid:3)x(u)−xˆ(u)(cid:3)betweenx(u)anditssphericalprojection subdividedorsampled.
+          xˆ(u)isoftheorderO(h4).Sincex(u)iswellapproximatedbyxˆ(u) It has been observed earlier (cf. Section 2.1) that the rotation
+          and the double reflection method computes an exact RMF of the method suffers from numerically instability when the vectors t 0
+          sphericalcurvexˆ(u),itisreasonabletoexpectthatthedoublere- and t 1 are collinear or nearly so. Now we examine the stability
+          flectionmethodcomputesanaccurateapproximationtotheRMFof of the double reflection method for the same kind of local data
+          theoriginalspinecurvex(u).          (x 0 ,t 0 ;x 1 ,t 1 ) , i.e., when v 1 = x 1 −x 0 , t 0 and t 1 are collinear
+           Notethattheaboveargumentdoesnotconstituteaformalanalysis ornearlyso.SincethefirstreflectionR 1 ofthedoublereflection
+          oftheapproximationaccuracyofthedoublereflectionmethod;it methodusesv 1 =x 1 −x 0 asthereflectionvector,R 1 isnumerically
+          merely provides a geometric and intuitive understanding of why stablebecausev 1 canbeassumedtobeanonzerovector,andthis
+          themethodisexpectedtoworkwellforRMFcomputation.Itwill stabilityholdsregardlessofwhetherv 1 iscollinearwitht 0 (ort 1 ).
+          beprovedinSection4.7thattheglobalapproximationerrorofthe ThesecondreflectionR 2 usesthereflectionvectorv 2 = t 1 −t 0 L,
+          doublereflectionmethodhastheorderO(h4). wheret                            
+                                                  0                                 
+                                                  Listheimageoft                    
+                                                           0                        
+                                                           underR                   
+                                                               1                    
+                                                                .Hence,whent        
+                                                                       0            
+                                                                        andt        
+                                                                           1        
+                                                                           become   
+                                              collinearornearlyso,v wouldapproachtot +t ≈ 2t ,since
+                                                          2          1  0  1        
+                                              tL approachesto−t inthiscase.Hence,v wellbedefined,which
+          4.3 ProceduralDescription            0        1          2                
+                                              ensuresthenumericalstabilityofthesecondreflectionR .Clearly,
+                                                                          2         
+          The description of the double reflection method in Section 4.1, theaboveargumentforthestabilityappliesalsowhenthespinecurve
+          though simple in geometric terms, is not for efficient implemen- isspecifiedbyasequenceofsamplepoints{x}n (seeSection6.1).
+                                                                    i i=0           
+          tation.Inthissectionwewillgiveaproceduraldescriptionofthe Inthiscasethetangentvectorst havetobeestimatedfromthepoints
+                                                             i                      
+          method,aimingatminimizingthenumberofarithmeticoperations x,andnearlycollineardatawouldresultifthepointsx aredensely
+                                               i                         i          
+          required.                           sampled.                              
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

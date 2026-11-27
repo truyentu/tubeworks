@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "stage": "P11G-residual-reference-bounds",
+  "status": "Partial",
+  "scopeImplementationStatus": "Verified",
+  "methodVersion": "p11-representation-9",
+  "build": {
+    "startedUtc": "2026-11-17T07:30:25.5067218Z",
+    "finishedUtc": "2026-11-17T07:30:40.1194420Z",
+    "exit": 0
+  },
+  "all": {
+    "startedUtc": "2026-11-17T07:30:45.8742438Z",
+    "finishedUtc": "2026-11-17T07:57:21.5613249Z",
+    "exit": 2
+  },
+  "surveyRun": {
+    "startedUtc": "2026-11-17T07:57:21.6452226Z",
+    "finishedUtc": "2026-11-17T07:59:33.3484810Z",
+    "exit": 0
+  },
+  "summary": {
+    "path": "debug_output/checks/20261117T073046313-ad98c5279768447cba71363356dca230/summary.json",
+    "sha256": "ca20aeb5ca5372d90489497e455e0da1c0eb392a83e61589a779d7cec30003aa"
+  },
+  "passedExecutions": 216,
+  "failures": 0,
+  "validationCases": 77,
+  "newCases": [
+    "Validation.ReferenceResidualArrangement",
+    "Validation.ReferenceResidualCancellation",
+    "Validation.ReferenceResidualSliver",
+    "Validation.ReferenceResidualSupportGuards",
+    "Validation.ReferenceResidualSplineWitness",
+    "Validation.ReferenceResidualSuppliedDomains"
+  ],
+  "unopenedSuites": [
+    "RoundTrip",
+    "Recovery"
+  ],
+  "nativeDirectory": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406",
+  "jobs": [
+    {
+      "input": "3dtube_cut.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/cut.p11e.json",
+        "sha256": "391af8d7d0151dd99e798d2fa5663616a82cf0838471d5a3e86177d51dfe60f2"
+      },
+      "nativeTrimPairs": 80,
+      "nativeTrimProved": 54,
+      "referenceObligations": 26,
+      "boundedReferencePairs": 26,
+      "maximumReferenceUpperMm": 1.7600995474886056e-08
+    },
+    {
+      "input": "3dtube_ori.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/3dtube_ori.STEP.bounded.json",
+        "sha256": "4fa80c28dcbd2d92f1af9f141509c4eb4e81d4f3cf5e23663e72ca69b86a0e21"
+      },
+      "nativeTrimPairs": 42,
+      "nativeTrimProved": 14,
+      "referenceObligations": 28,
+      "boundedReferencePairs": 26,
+      "maximumReferenceUpperMm": 1.7600995474886056e-08
+    }
+  ],
+  "nativeB90": {
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/cut.phase-b90.json",
+      "sha256": "db74a35621d5a819c2408c8fa5ed97b8102bed135d2eb67fc3650c0789143957"
+    },
+    "nativeTrimPairs": 80,
+    "nativeTrimProved": 54,
+    "referenceObligations": 26,
+    "boundedReferencePairs": 26,
+    "maximumReferenceUpperMm": 1.0830740539910394e-08
+  },
+  "ipc": [
+    {
+      "runtime": "net10",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-087f7b2463234258bb2504f68f230470/ef49f57190974259a088cde8739cbedb/diagnostic-manifest.json",
+        "sha256": "835d436e812c46099d668d224ed1308d1cc47ab14f901774fca7082cfbf9aae8"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-087f7b2463234258bb2504f68f230470/ef49f57190974259a088cde8739cbedb/geometry-verification.json",
+        "sha256": "74556f4bbfc03528b446d2ad3b9208b2f55f659a80723f2a2dab094b85aab4e3"
+      },
+      "nativeTrimPairs": 80,
+      "nativeTrimProved": 54,
+      "referenceObligations": 26,
+      "boundedReferencePairs": 26,
+      "maximumReferenceUpperMm": 1.0830740539910394e-08
+    },
+    {
+      "runtime": "net481-x86",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-fb77bec300f04416bf3e3715089777fc/f2b3a660e81a4d64a42b96ed0d48b6d0/diagnostic-manifest.json",
+        "sha256": "aaff7b0ada36867633561ed7f6e1ef418f57150433d2910ab22f7267bb02c6ac"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-fb77bec300f04416bf3e3715089777fc/f2b3a660e81a4d64a42b96ed0d48b6d0/geometry-verification.json",
+        "sha256": "74556f4bbfc03528b446d2ad3b9208b2f55f659a80723f2a2dab094b85aab4e3"
+      },
+      "nativeTrimPairs": 80,
+      "nativeTrimProved": 54,
+      "referenceObligations": 26,
+      "boundedReferencePairs": 26,
+      "maximumReferenceUpperMm": 1.0830740539910394e-08
+    },
+    {
+      "runtime": "net481-x64",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-6993bb41e9b548598ffb9a08bb1c4768/6a10ea245cd542ac865df912ec73d054/diagnostic-manifest.json",
+        "sha256": "0a46c63dbc8be4631be6a2cb810412c3a34d0abb61b28d3f313a2bd39b80c269"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-6993bb41e9b548598ffb9a08bb1c4768/6a10ea245cd542ac865df912ec73d054/geometry-verification.json",
+        "sha256": "74556f4bbfc03528b446d2ad3b9208b2f55f659a80723f2a2dab094b85aab4e3"
+      },
+      "nativeTrimPairs": 80,
+      "nativeTrimProved": 54,
+      "referenceObligations": 26,
+      "boundedReferencePairs": 26,
+      "maximumReferenceUpperMm": 1.0830740539910394e-08
+    }
+  ],
+  "survey": {
+    "path": "debug_output/p11g-residual-probe/final-survey.json",
+    "sha256": "840317bd434606a8ddeaf1878d4a34365b8ddbd9ac31a0ec045b35d2b8387abc"
+  },
+  "suppliedRegression": {
+    "path": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/reference-residual-supplied.json",
+    "sha256": "32c808c6095ebff656bf96df8bbc301666e1f84bc4cdd51041c70ca86fc4d72c"
+  },
+  "normalization": {
+    "nativeTrimProved": 16,
+    "unresolvedNativeTrims": 33,
+    "unavailableReferenceReasons": {
+      "Nonzero exact nonlinear reference-cycle coverage.": 27,
+      "Reference requires stored finite positive oriented pcurve restrictions.": 6
+    },
+    "materialUpperMm": null
+  },
+  "testedSource": {
+    "path": "debug_output/environment/p11g-residual-final-tested-source.json",
+    "sha256": "bed96552c75577fffb4f191e93d7c4a1d5770b9bd93efeeb449edaadd56aad65"
+  },
+  "sourceFiles": 140,
+  "binaries": 29,
+  "historicalArchiveFiles": 199,
+  "independentRationalReadbackChecks": 668,
+  "evidenceChecks": 5994,
+  "collector": {
+    "path": "debug_output/environment/p11g-residual-collect.py",
+    "sha256": "7db725bda13badd0ef4521c72bcb50d0e8f16f6d3152756b35cd79d070f0ebee"
+  },
+  "diagnosticStep": {
+    "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+  },
+  "diagnosticSidecar": {
+    "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+    "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+  },
+  "diagnosticExactInvalidFaces": 20,
+  "nativeReferenceCostUpperMm": null,
+  "maximumErrorUpperBoundMm": null,
+  "geometryCertified": false,
+  "productStepPublished": false
+}

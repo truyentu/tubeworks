@@ -1,0 +1,62 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+       Computation    of Rotation  Minimizing  Frames                               
+                                                                                    
+                                                                                   2
+       WENPINGWANG                                                                  
+       UniversityofHongKong                                                         
+       BERTJU¨TTLER                                                                 
+       JohannesKeplerUniversity                                                     
+       and                                                                          
+       DAYUEZHENGandYANGLIU                                                         
+       UniversityofHongKong                                                         
+                                                                                    
+                                                                                    
+       Duetoitsminimaltwist,therotationminimizingframe(RMF)iswidelyusedincomputergraphics,includingsweeporblendingsurfacemodeling,motion
+       designandcontrolincomputeranimationandrobotics,streamlinevisualization,andtoolpathplanninginCAD/CAM.Wepresentanovelsimpleandefficient
+       methodforaccurateandstablecomputationofRMFofacurvein3D.Thismethod,calledthedoublereflectionmethod,usestworeflectionstocomputeeach
+       framefromitsprecedingonetoyieldasequenceofframestoapproximateanexactRMF.Thedoublereflectionmethodhasthefourthorderglobalapproximation
+       error,thusitismuchmoreaccuratethanthetwocurrentlyprevailingmethodswiththesecondorderapproximationerror—theprojectionmethodbyKlokand
+       therotationmethodbyBloomenthal,whileallthesemethodshavenearlythesameper-framecomputationalcost.Furthermore,thedoublereflectionmethod
+       ismuchsimplerandfasterthanusingthestandardfourthorderRunge-KuttamethodtointegratethedefiningODEoftheRMF,thoughtheyhavethesame
+       accuracy.Wealsoinvestigatefurtherpropertiesandextensionsofthedoublereflectionmethod,anddiscussthevariationalprinciplesindesignmovingframes
+       withboundaryconditions,basedonRMF.                                           
+       CategoriesandSubjectDescriptors:G.1.0[NumericalAnalysis]:General—Numericalalgorithms;G.1.7[NumericalAnalysis]:OrdinaryDifferentialEqua-
+       tions—Erroranalysis                                                          
+       GeneralTerms:Algorithms,Theory                                               
+       AdditionalKeyWordsandPhrases:Curve,motion,rotationminimizingframe,motiondesign,sweepsurface,differentialgeometry
+       ACMReferenceFormat:                                                          
+       Wang,W.,Ju¨ttler,B.,Zheng,D.,andLiu,Y.2008.Computationofrotationminimizingframe.ACMTrans.Graph.27,1,Article2(March2008),18pages.
+       DOI=10.1145/1330511.1330513 http://doi.acm.org/10.1145/1330511.1330513       
+       1. INTRODUCTION                      orthogonalaxisvectorsaredefinedas       
+       1.1 Background                                                               
+                                                x(cid:2)(u) x(cid:2)(u)×x(cid:2)(cid:2)(u)
+                                            t(u)=   , s(u)=      , r(u)=s(u)×t(u).  
+                                                (cid:3)x(cid:2)(u)(cid:3) (cid:3)x(cid:2)(u)×x(cid:2)(cid:2)(u)(cid:3)
+       Let x(u) = (x(u),y(u),z(u))T be a C1 regular curve in E3,                    
+                                                                           (1)      
+       the 3D Euclidean space. Denote x(cid:2)(u) = dx(u)/du and t(u) =             
+       x(cid:2)(u)/||x(cid:2)(u)||, which is the unittangent vector of the curve x(u). AlthoughtheFrenetframecaneasilybecomputed,itsrotationabout
+       We define a moving frame associated with x(u) to be a right- thetangentofageneralspinecurveoftenleadstoundesirabletwist
+       handedorthonormalsystemcomposedofanorderedtripleofvec- inmotiondesignorsweepsurfacemodeling.Moreover,theFrenet
+       tors U(u) = (r(u),s(u),t(u)) satisfying r(u)×s(u) = t(u) (see frameisnotcontinuouslydefinedforaC1 spinecurve,andeven
+       Figure 1). The curve x(u) in this context will be called a spine for a C2 spine curve the Frenet frame becomes undefined at an
+       curve.Sincet(u)isknownands(u)=t(u)×r(u),amovingframe inflectionpoint(i.e.,curvatureκ = 0),thuscausingunacceptable
+       isuniquelydeterminedbytheunitnormalvectorr(u).Thusr(u) discontinuitywhenusedforsweepsurfacemodeling[Bloomenthal
+       willbecalledthereferencevectorofamovingframe. 1990].                         
+         Fromthedifferentialgeometrypointofview,areadilyavailable A moving frame that does not rotate about the instantaneous
+       moving frame of a curve in 3D is the Frenet frame, whose three tangent of the spine curve x(u) is called a rotation minimizing
+       ThisworkofW.WangwaspartiallysupportedbytheNationalKeyBasicResearchProjectofChinaunder2004CB31800.
+       Authors’addresses;W.Wang,D.Zheng,andY.Liu,DepartmentofComputerScience,UniversityofHongKong,PokfulamRoad,HongKong,China;email:
+       {wenping,dyzheng,yliu}@cs.hku.hk;BertJu¨ttler,JohannesKeplerUniversity,InstituteofAppliedGeometry,Linz,Austria;email:Bert.Juettler@jku.at.
+       Permissiontomakedigitalorhardcopiesofpartorallofthisworkforpersonalorclassroomuseisgrantedwithoutfeeprovidedthatcopiesarenotmadeor
+       distributedforprofitordirectcommercialadvantageandthatcopiesshowthisnoticeonthefirstpageorinitialscreenofadisplayalongwiththefullcitation.
+       CopyrightsforcomponentsofthisworkownedbyothersthanACMmustbehonored.Abstractingwithcreditispermitted.Tocopyotherwise,torepublish,to
+       postonservers,toredistributetolists,ortouseanycomponentofthisworkinotherworksrequirespriorspecificpermissionand/orafee.Permissionsmaybe
+       requestedfromPublicationsDept.,ACM,Inc.,2PennPlaza,Suite701,NewYork,NY10121-0701USA,fax+1(212)869-0481,orpermissions@acm.org.
+       (cid:2)c 2008ACM0730-0301/2008/03-ART2$5.00DOI10.1145/1330511.1330513http://doi.acm.org/10.1145/1330511.1330513
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.

@@ -1,0 +1,5549 @@
+Open CASCADE Technology: Modeling Data 
+
+https://dev.opencascade.org/
+
+Open navigation
+
+Development Tools
+
+Explore & integrate
+
+All components & SDKs
+
+https://dev.opencascade.org/components/
+
+ 
+
+Supported file formats
+
+https://dev.opencascade.org/data-exchange-formats/
+
+ 
+
+Conversion guides
+
+https://dev.opencascade.org/conversions/
+
+ 
+
+Technical articles
+
+https://dev.opencascade.org/blog/
+
+ 
+
+Engineering use cases
+
+https://dev.opencascade.org/use-cases/
+
+Data exchange & wrappers
+
+ACIS Import-Export
+
+https://dev.opencascade.org/components/acis-exchange/
+
+ 
+
+Assimp Import
+
+https://dev.opencascade.org/components/assimp-import/
+
+ 
+
+C# Wrapper
+
+https://dev.opencascade.org/components/csharp-wrapper/
+
+ 
+
+DXF Import-Export
+
+https://dev.opencascade.org/components/dxf-exchange/
+
+ 
+
+JT Import-Export
+
+https://dev.opencascade.org/components/jt-exchange/
+
+ 
+
+Language Wrappers
+
+https://dev.opencascade.org/components/wrappers/
+
+ 
+
+Parasolid Import
+
+https://dev.opencascade.org/components/parasolid-import/
+
+ 
+
+STEP XML Reader & Writer
+
+https://dev.opencascade.org/components/step-xml-exchange/
+
+ 
+
+USD Import & Export
+
+https://dev.opencascade.org/components/usd-exchange/
+
+Modeling & meshing
+
+Advanced Fillets & Chamfers
+
+https://dev.opencascade.org/components/advanced-fillets-chamfers/
+
+ 
+
+Advanced HLR
+
+https://dev.opencascade.org/components/advanced-hlr/
+
+ 
+
+Advanced Mesher
+
+https://dev.opencascade.org/components/advanced-mesher/
+
+ 
+
+BestFit
+
+https://dev.opencascade.org/components/best-fit/
+
+ 
+
+Catalog-Based Feature Recognition
+
+https://dev.opencascade.org/components/feature-recognition/
+
+ 
+
+Distance & Clearance Analysis
+
+https://dev.opencascade.org/components/clearance-analysis/
+
+ 
+
+Express Mesh
+
+https://dev.opencascade.org/components/express-mesh/
+
+ 
+
+Implicit Geometry
+
+https://dev.opencascade.org/components/implicit-geometry/
+
+ 
+
+Mesh Framework
+
+https://dev.opencascade.org/components/mesh-framework/
+
+ 
+
+Parametric Sketcher
+
+https://dev.opencascade.org/components/parametric-sketcher/
+
+ 
+
+Shape Healing & Validation
+
+https://dev.opencascade.org/components/shape-healing/
+
+ 
+
+Surface from Scattered Points
+
+https://dev.opencascade.org/components/surface-from-scattered-points/
+
+ 
+
+Surface Wrapping
+
+https://dev.opencascade.org/components/surface-wrapping/
+
+ 
+
+Unfolding
+
+https://dev.opencascade.org/components/sheet-metal-operations/
+
+Automation & visualization
+
+Advanced Samples
+
+https://dev.opencascade.org/components/samples/
+
+ 
+
+CAM Library
+
+https://dev.opencascade.org/components/cam-library/
+
+ 
+
+Canonical Recognition
+
+https://dev.opencascade.org/components/canonical-recognition/
+
+ 
+
+Collision Detection
+
+https://dev.opencascade.org/components/collision-detection/
+
+ 
+
+Light Web Viewer
+
+https://dev.opencascade.org/components/light-web-viewer/
+
+ 
+
+PMI Editor
+
+https://dev.opencascade.org/components/pmi-editor/
+
+ 
+
+PMI View
+
+https://dev.opencascade.org/components/pmi-visualization/
+
+ 
+
+Volume Rendering
+
+https://dev.opencascade.org/components/volume-rendering/
+
+Services
+
+Commercial services
+
+Custom development overview
+
+https://dev.opencascade.org/custom-software-development-services/
+
+ 
+
+Support packages & pricing
+
+https://dev.opencascade.org/technology-support/
+
+ 
+
+Training & e-learning
+
+https://dev.opencascade.org/training-programs/
+
+ 
+
+Product maintenance
+
+https://dev.opencascade.org/product-maintenance/
+
+Work with our engineers
+
+Technical assistance
+
+https://dev.opencascade.org/services/technical-support/
+
+ 
+
+Architecture & consulting
+
+https://dev.opencascade.org/services/expert-consulting/
+
+ 
+
+Bug fixes & performance
+
+https://dev.opencascade.org/services/bug-corrections-and-improvements/
+
+ 
+
+CAD integration
+
+https://dev.opencascade.org/services/integrated_software_solutions/
+
+ 
+
+Software development
+
+https://dev.opencascade.org/services/custom-software-development/
+
+ 
+
+Software customization
+
+https://dev.opencascade.org/services/software-customization/
+
+Open Source
+
+OCCT & documentation
+
+Open CASCADE Technology
+
+https://dev.opencascade.org/open-cascade-technology/
+
+ 
+
+Documentation overview
+
+https://dev.opencascade.org/documentation/
+
+ 
+
+Getting started & guides
+
+https://dev.opencascade.org/dev/doc/overview/html/index.html
+
+ 
+
+User guides
+
+https://dev.opencascade.org/dev/doc/overview/html/user_guides.html
+
+ 
+
+C++ API reference
+
+https://dev.opencascade.org/dev/doc/refman/html/index.html
+
+ 
+
+Upgrade guides
+
+https://dev.opencascade.org/dev/doc/overview/html/occt__upgrade.html
+
+ 
+
+Contribution guide
+
+https://dev.opencascade.org/dev/doc/overview/html/contribution.html
+
+Community archives
+
+Developer archive overview
+
+https://dev.opencascade.org/dev/
+
+ 
+
+Forum archive
+
+https://dev.opencascade.org/dev/#forum-directory-title
+
+ 
+
+Tickets archive
+
+https://dev.opencascade.org/dev/tickets/
+
+Applications
+
+Explore applications
+
+Applications overview
+
+https://dev.opencascade.org/applications/
+
+ 
+
+CascadeScope
+
+https://dev.opencascade.org/cascadescope/
+
+ 
+
+End-user applications
+
+https://dev.opencascade.org/products/
+
+ 
+
+CADRays
+
+https://dev.opencascade.org/products/cad-rays/
+
+ 
+
+CAD Processor
+
+https://dev.opencascade.org/products/cad-processor/
+
+ 
+
+CAD Assistant
+
+https://dev.opencascade.org/products/cad-assistant/
+
+ 
+
+CAD Builder
+
+https://dev.opencascade.org/products/cad-builder/
+
+Company
+
+About OCCT3D
+
+Company overview
+
+https://dev.opencascade.org/about-us/
+
+ 
+
+Industries
+
+https://dev.opencascade.org/industries/
+
+ 
+
+Customer stories
+
+https://dev.opencascade.org/success-stories/
+
+ 
+
+Customers & partners
+
+https://dev.opencascade.org/customers-and-partners/
+
+ 
+
+News
+
+https://dev.opencascade.org/news/
+
+ 
+
+Careers
+
+https://dev.opencascade.org/careers/
+
+ 
+
+Contact OCCT3D
+
+https://dev.opencascade.org/contact/?topic=general
+
+Search
+
+https://dev.opencascade.org/search/
+
+ 
+
+Contact us
+
+https://dev.opencascade.org/contact/?topic=general
+
+OCCT 8.0.1
+
+Browse pages Pages 
+
+Guides
+
+https://dev.opencascade.org/dev/doc/overview/html/index.html
+
+ 
+
+API reference API
+
+https://dev.opencascade.org/dev/doc/refman/html/index.html
+
+ Search
+
+OCCT documentation
+
+Search guides and API reference
+
+×
+
+Search by concept, package, class, or method
+
+Enter at least two characters.
+
+ 
+
+Open CASCADE Technology 8.0.1
+
+Browse pages
+
+ ×
+
+javascript:void(0)
+
+Open CASCADE Technology
+
+https://dev.opencascade.org/doc/overview/html/index.html
+
+javascript:void(0)
+
+Introduction
+
+https://dev.opencascade.org/doc/overview/html/index.html
+
+javascript:void(0)
+
+Build, Debug and Upgrade
+
+https://dev.opencascade.org/doc/overview/html/build_upgrade.html
+
+javascript:void(0)
+
+Contribution
+
+https://dev.opencascade.org/doc/overview/html/contribution.html
+
+javascript:void(0)
+
+License
+
+https://dev.opencascade.org/doc/overview/html/occt_public_license.html
+
+javascript:void(0)
+
+Tutorials and Samples
+
+https://dev.opencascade.org/doc/overview/html/samples.html
+
+javascript:void(0)
+
+Specifications
+
+https://dev.opencascade.org/doc/overview/html/specification.html
+
+javascript:void(0)
+
+User Guides
+
+https://dev.opencascade.org/doc/overview/html/user_guides.html
+
+javascript:void(0)
+
+Foundation Classes
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__foundation_classes.html
+
+javascript:void(0)
+
+Modeling Data
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html
+
+javascript:void(0)
+
+Modeling Algorithms
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_algos.html
+
+javascript:void(0)
+
+Mesh
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__mesh.html
+
+javascript:void(0)
+
+Shape Healing
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__shape_healing.html
+
+javascript:void(0)
+
+Visualization
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__visualization.html
+
+javascript:void(0)
+
+VTK Integration Services (VIS)
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__vis.html
+
+javascript:void(0)
+
+IGES Translator
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__iges.html
+
+javascript:void(0)
+
+STEP Translator
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__step.html
+
+javascript:void(0)
+
+Extended Data Exchange (XDE)
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__xde.html
+
+javascript:void(0)
+
+Data Exchange Wrapper (DE_Wrapper)
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__de_wrapper.html
+
+javascript:void(0)
+
+OCAF
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__ocaf.html
+
+javascript:void(0)
+
+Draw Test Harness
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__test_harness.html
+
+Modeling Data
+
+Introduction
+
+Modeling Data supplies data structures to represent 2D and 3D geometric models.
+
+This manual explains how to use Modeling Data.
+
+Geometry Utilities
+
+Geometry Utilities provide the following services:
+
+Creation of shapes by interpolation and approximation
+
+Direct construction of shapes
+
+Conversion of curves and surfaces to BSpline curves and surfaces
+
+Computation of the coordinates of points on 2D and 3D curves
+
+Calculation of extrema between shapes.
+
+Interpolations and Approximations
+
+In modeling, it is often required to approximate or interpolate points into curves and surfaces. In interpolation, the process is complete when the curve or surface passes through all the points; in approximation, when it is as close to these points as possible.
+
+Approximation of Curves and Surfaces groups together a variety of functions used in 2D and 3D geometry for:
+
+the interpolation of a set of 2D points using a 2D BSpline or Bezier curve;
+
+the approximation of a set of 2D points using a 2D BSpline or Bezier curve;
+
+the interpolation of a set of 3D points using a 3D BSpline or Bezier curve, or a BSpline surface;
+
+the approximation of a set of 3D points using a 3D BSpline or Bezier curve, or a BSpline surface.
+
+You can program approximations in two ways:
+
+Using high-level functions, designed to provide a simple method for obtaining approximations with minimal programming,
+
+Using low-level functions, designed for users requiring more control over the approximations.
+
+Analysis of a set of points
+
+The class 
+
+GProp_PEquation
+
+ from 
+
+GProp
+
+ package allows analyzing a collection or cloud of points and verifying if they are coincident, collinear or coplanar within a given precision. If they are, the algorithm computes the mean point, the mean line or the mean plane of the points. If they are not, the algorithm computes the minimal box, which includes all the points.
+
+Basic Interpolation and Approximation
+
+Packages 
+
+Geom2dAPI
+
+ and 
+
+GeomAPI
+
+ provide simple methods for approximation and interpolation with minimal programming
+
+2D Interpolation
+
+The class 
+
+Interpolate
+
+ from 
+
+Geom2dAPI
+
+ package allows building a constrained 2D BSpline curve, defined by a table of points through which the curve passes. If required, the parameter values and vectors of the tangents can be given for each point in the table.
+
+3D Interpolation
+
+The class 
+
+Interpolate
+
+ from 
+
+GeomAPI
+
+ package allows building a constrained 3D BSpline curve, defined by a table of points through which the curve passes. If required, the parameter values and vectors of the tangents can be given for each point in the table.
+
+ 
+
+Approximation of a BSpline from scattered points
+
+This class may be instantiated as follows:
+
+GeomAPI_Interpolate
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_a_p_i___interpolate.html
+
+ Interp(Points);
+
+GeomAPI_Interpolate
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_a_p_i___interpolate.html
+
+From this object, the BSpline curve may be requested as follows:
+
+occ::handle<Geom_BSplineCurve>
+
+https://dev.opencascade.org/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b
+
+ C = Interp.Curve();
+
+occ::handle
+
+https://dev.opencascade.org/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b
+
+opencascade::handle< T > handle
+
+2D Approximation
+
+The class 
+
+PointsToBSpline
+
+ from 
+
+Geom2dAPI
+
+ package allows building a 2D BSpline curve, which approximates a set of points. You have to define the lowest and highest degree of the curve, its continuity and a tolerance value for it. The tolerance value is used to check that points are not too close to each other, or tangential vectors not too small. The resulting BSpline curve will be C2 or second degree continuous, except where a tangency constraint is defined on a point through which the curve passes. In this case, it will be only C1 continuous.
+
+3D Approximation
+
+The class 
+
+PointsToBSpline
+
+ from 
+
+GeomAPI
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_a_p_i.html
+
+ package allows building a 3D BSpline curve, which approximates a set of points. It is necessary to define the lowest and highest degree of the curve, its continuity and tolerance. The tolerance value is used to check that points are not too close to each other, or that tangential vectors are not too small.
+
+The resulting BSpline curve will be C2 or second degree continuous, except where a tangency constraint is defined on a point, through which the curve passes. In this case, it will be only C1 continuous. This class is instantiated as follows:
+
+GeomAPI_PointsToBSpline
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_a_p_i___points_to_b_spline.html
+
+Approx(Points,DegMin,DegMax,Continuity, Tol);
+
+GeomAPI_PointsToBSpline
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_a_p_i___points_to_b_spline.html
+
+From this object, the BSpline curve may be requested as follows:
+
+occ::handle<Geom_BSplineCurve>
+
+https://dev.opencascade.org/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b
+
+ K = Approx.Curve();
+
+Surface Approximation
+
+The class 
+
+PointsToBSplineSurface
+
+ from 
+
+GeomAPI
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_a_p_i.html
+
+ package allows building a BSpline surface, which approximates or interpolates a set of points.
+
+Advanced Approximation
+
+Packages 
+
+AppDef
+
+ and 
+
+AppParCurves
+
+ provide low-level functions, allowing more control over the approximations.
+
+The low-level functions provide a second API with functions to:
+
+Define compulsory tangents for an approximation. These tangents have origins and extremities.
+
+Approximate a set of curves in parallel to respect identical parameterization.
+
+Smooth approximations. This is to produce a faired curve.
+
+You can also find functions to compute:
+
+The minimal box which includes a set of points
+
+The mean plane, line or point of a set of coplanar, collinear or coincident points.
+
+Approximation by multiple point constraints
+
+AppDef
+
+ package provides low-level tools to allow parallel approximation of groups of points into Bezier or B-Spline curves using multiple point constraints.
+
+The following low level services are provided:
+
+Definition of an array of point constraints: The class 
+
+MultiLine
+
+ allows defining a given number of multi-point constraints in order to build the multi-line, multiple lines passing through ordered multiple point constraints.
+
+ Definition of a MultiLine using Multiple Point Constraints In this image:
+
+Pi
+
+, 
+
+Qi
+
+, 
+
+Ri
+
+ ... 
+
+Si
+
+ can be 2D or 3D points.
+
+Defined as a group: 
+
+Pn
+
+, 
+
+Qn
+
+, 
+
+Rn,
+
+ ... 
+
+Sn
+
+ form a MultipointConstraint. They possess the same passage, tangency and curvature constraints.
+
+P1
+
+, 
+
+P2
+
+, ... 
+
+Pn
+
+, or the 
+
+Q
+
+, 
+
+R
+
+, ... or 
+
+S
+
+ series represent the lines to be approximated.
+
+Definition of a set of point constraints: The class 
+
+MultiPointConstraint
+
+ allows defining a multiple point constraint and computing the approximation of sets of points to several curves.
+
+Computation of an approximation of a Bezier curve from a set of points: The class 
+
+Compute
+
+ allows making an approximation of a set of points to a Bezier curve.
+
+Computation of an approximation of a BSpline curve from a set of points: The class 
+
+BSplineCompute
+
+ allows making an approximation of a set of points to a BSpline curve.
+
+Definition of Variational Criteria: The class 
+
+TheVariational
+
+ allows fairing the approximation curve to a given number of points using a least squares method in conjunction with a variational criterion, usually the weights at each constraint point.
+
+Approximation by parametric or geometric constraints
+
+AppParCurves
+
+ package provides low-level tools to allow parallel approximation of groups of points into Bezier or B-Spline curve with parametric or geometric constraints, such as a requirement for the curve to pass through given points, or to have a given tangency or curvature at a particular point.
+
+The algorithms used include:
+
+the least squares method
+
+a search for the best approximation within a given tolerance value.
+
+The following low-level services are provided:
+
+Association of an index to an object: The class 
+
+ConstraintCouple
+
+ allows you associating an index to an object to compute faired curves using 
+
+AppDef_TheVariational
+
+.
+
+Definition of a set of approximations of Bezier curves: The class 
+
+MultiCurve
+
+ allows defining the approximation of a multi-line made up of multiple Bezier curves.
+
+Definition of a set of approximations of BSpline curves: The class 
+
+MultiBSpCurve
+
+ allows defining the approximation of a multi-line made up of multiple BSpline curves.
+
+Definition of points making up a set of point constraints The class 
+
+MultiPoint
+
+ allows defining groups of 2D or 3D points making up a multi-line.
+
+Example: How to approximate a curve with respect to tangency
+
+To approximate a curve with respect to tangency, follow these steps:
+
+Create an object of type 
+
+AppDef_MultiPointConstraints
+
+ from the set of points to approximate and use the method 
+
+SetTang
+
+ to set the tangency vectors.
+
+Create an object of type 
+
+AppDef_MultiLine
+
+ from the 
+
+AppDef_MultiPointConstraint
+
+.
+
+Use 
+
+AppDef_BSplineCompute
+
+, which instantiates 
+
+Approx_BSplineComputeLine
+
+ to perform the approximation.
+
+Direct Construction
+
+Direct Construction methods from 
+
+gce
+
+ and 
+
+GC
+
+ packages provide simplified algorithms to build elementary geometric entities such as lines, circles and curves. ( 
+
+GC
+
+ handles both 2D and 3D construction, superseding the deprecated 
+
+GCE2d
+
+ package.) They complement the reference definitions provided by the 
+
+gp
+
+, 
+
+Geom
+
+ and 
+
+Geom2d
+
+ packages.
+
+The algorithms implemented by 
+
+gce
+
+ and 
+
+GC
+
+ packages are simple: there is no creation of objects defined by advanced positional constraints (for more information on this subject, see 
+
+Geom2dGcc
+
+ and 
+
+GccAna
+
+, which describe geometry by constraints).
+
+For example, to construct a circle from a point and a radius using the 
+
+gp
+
+ package, it is necessary to construct axis 
+
+Ax2d
+
+ before creating the circle. If 
+
+gce
+
+ package is used, and 
+
+Ox
+
+ is taken for the axis, it is possible to create a circle directly from a point and a radius.
+
+Another example is the class 
+
+gce_MakeCirc
+
+ providing a framework for defining eight problems encountered in the geometric construction of circles and implementing the eight related construction algorithms.
+
+The object created (or implemented) is an algorithm which can be consulted to find out, in particular:
+
+its result, which is a 
+
+gp_Circ
+
+, and
+
+its status. Here, the status indicates whether or not the construction was successful.
+
+If it was unsuccessful, the status gives the reason for the failure.
+
+gp_Pnt
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___pnt.html
+
+ P1 (0.,0.,0.);
+
+gp_Pnt
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___pnt.html
+
+ P2 (0.,10.,0.);
+
+gp_Pnt
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___pnt.html
+
+ P3 (10.,0.,0.);
+
+gce_MakeCirc
+
+https://dev.opencascade.org/dev/doc/refman/html/classgce___make_circ.html
+
+ MC (P1,P2,P3);
+
+if (MC.IsDone())
+
+{
+
+const 
+
+gp_Circ
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___circ.html
+
+& C = MC.Value();
+
+}
+
+gce_MakeCirc
+
+https://dev.opencascade.org/dev/doc/refman/html/classgce___make_circ.html
+
+gp_Circ
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___circ.html
+
+gp_Pnt
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___pnt.html
+
+In addition, 
+
+gce
+
+ and 
+
+GC
+
+ each have a 
+
+Root
+
+ class. This class is the root of all classes in the package, which return a status. The returned status (successful construction or construction error) is described by the enumeration 
+
+gce_ErrorType
+
+.
+
+Note, that classes, which construct geometric transformations do not return a status, and therefore do not inherit from 
+
+Root
+
+.
+
+Simple geometric entities
+
+The following algorithms used to build entities from 
+
+gp
+
+ package are provided by 
+
+gce
+
+ package.
+
+2D line parallel to another at a distance,
+
+2D line parallel to another passing through a point,
+
+2D circle passing through two points,
+
+2D circle parallel to another at a distance,
+
+2D circle parallel to another passing through a point,
+
+2D circle passing through three points,
+
+2D circle from a center and a radius,
+
+2D hyperbola from five points,
+
+2D hyperbola from a center and two apexes,
+
+2D ellipse from five points,
+
+2D ellipse from a center and two apexes,
+
+2D parabola from three points,
+
+2D parabola from a center and an apex,
+
+line parallel to another passing through a point,
+
+line passing through two points,
+
+circle coaxial to another passing through a point,
+
+circle coaxial to another at a given distance,
+
+circle passing through three points,
+
+circle with its center, radius, and normal to the plane,
+
+circle with its axis (center + normal),
+
+hyperbola with its center and two apexes,
+
+ellipse with its center and two apexes,
+
+plane passing through three points,
+
+plane from its normal,
+
+plane parallel to another plane at a given distance,
+
+plane parallel to another passing through a point,
+
+plane from an array of points,
+
+cylinder from a given axis and a given radius,
+
+cylinder from a circular base,
+
+cylinder from three points,
+
+cylinder parallel to another cylinder at a given distance,
+
+cylinder parallel to another cylinder passing through a point,
+
+cone from four points,
+
+cone from a given axis and two passing points,
+
+cone from two points (an axis) and two radii,
+
+cone parallel to another at a given distance,
+
+cone parallel to another passing through a point,
+
+all transformations (rotations, translations, mirrors,scaling transformations, etc.).
+
+Each class from 
+
+gp
+
+ package, such as 
+
+Circ, Circ2d, Mirror, Mirror2d
+
+, etc., has the corresponding 
+
+MakeCirc, MakeCirc2d, MakeMirror, MakeMirror2d
+
+, etc. class from 
+
+gce
+
+ package.
+
+It is possible to create a point using a 
+
+gce
+
+ package class, then question it to recover the corresponding 
+
+gp
+
+ object.
+
+gp_Pnt2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___pnt2d.html
+
+ Point1,Point2;
+
+...
+
+// Initialization of Point1 and Point2
+
+gce_MakeLin2d L = 
+
+gce_MakeLin2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgce___make_lin2d.html
+
+(Point1,Point2);
+
+if (L.Status() == 
+
+gce_Done
+
+https://dev.opencascade.org/dev/doc/refman/html/gce___error_type_8hxx.html#a5004bbccd7c5a5e222822ef54783ddc9a9f2d628bcd7ffc86902b1883cd8324ac
+
+)
+
+{
+
+gp_Lin2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___lin2d.html
+
+ l = L.Value();
+
+}
+
+gce_MakeLin2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgce___make_lin2d.html
+
+gp_Lin2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___lin2d.html
+
+gp_Pnt2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___pnt2d.html
+
+gce_Done
+
+https://dev.opencascade.org/dev/doc/refman/html/gce___error_type_8hxx.html#a5004bbccd7c5a5e222822ef54783ddc9a9f2d628bcd7ffc86902b1883cd8324ac
+
+gce_Done
+
+This is useful if you are uncertain as to whether the arguments can create the 
+
+gp
+
+ object without raising an exception. In the case above, if 
+
+Point1
+
+ and 
+
+Point2
+
+ are closer than the tolerance value required by 
+
+MakeLin2d
+
+, the function 
+
+Status
+
+ will return the enumeration 
+
+gce_ConfusedPoint
+
+. This tells you why the 
+
+gp
+
+ object cannot be created. If you know that the points 
+
+Point1
+
+ and 
+
+Point2
+
+ are separated by the value exceeding the tolerance value, then you may create the 
+
+gp
+
+ object directly, as follows:
+
+gp_Lin2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgp___lin2d.html
+
+ l = 
+
+gce_MakeLin2d
+
+https://dev.opencascade.org/dev/doc/refman/html/classgce___make_lin2d.html
+
+(Point1,Point2);
+
+Geometric entities manipulated by handle
+
+GC
+
+ package (superseding the deprecated 
+
+GCE2d
+
+ package) provides an implementation of algorithms used to build entities from 
+
+Geom
+
+ and 
+
+Geom2d
+
+ packages. It implements the same algorithms as the 
+
+gce
+
+ package, and also contains algorithms for trimmed surfaces and curves. The following algorithms are available:
+
+arc of a circle trimmed by two points,
+
+arc of a circle trimmed by two parameters,
+
+arc of a circle trimmed by one point and one parameter,
+
+arc of an ellipse from an ellipse trimmed by two points,
+
+arc of an ellipse from an ellipse trimmed by two parameters,
+
+arc of an ellipse from an ellipse trimmed by one point and one parameter,
+
+arc of a parabola from a parabola trimmed by two points,
+
+arc of a parabola from a parabola trimmed by two parameters,
+
+arc of a parabola from a parabola trimmed by one point and one parameter,
+
+arc of a hyperbola from a hyperbola trimmed by two points,
+
+arc of a hyperbola from a hyperbola trimmed by two parameters,
+
+arc of a hyperbola from a hyperbola trimmed by one point and one parameter,
+
+segment of a line from two points,
+
+segment of a line from two parameters,
+
+segment of a line from one point and one parameter,
+
+trimmed cylinder from a circular base and a height,
+
+trimmed cylinder from three points,
+
+trimmed cylinder from an axis, a radius, and a height,
+
+trimmed cone from four points,
+
+trimmed cone from two points (an axis) and a radius,
+
+trimmed cone from two coaxial circles.
+
+Each 
+
+GC
+
+ class for 2D construction (such as 
+
+MakeCircle2d
+
+, 
+
+MakeEllipse2d
+
+, 
+
+MakeMirror2d
+
+, historically in the deprecated 
+
+GCE2d
+
+ package) produces entities from the 
+
+Geom2d
+
+ package. Besides, the class 
+
+MakeArcOfCircle2d
+
+ returns an object of type 
+
+TrimmedCurve
+
+ from 
+
+Geom2d
+
+.
+
+Each class from 
+
+GC
+
+ package, such as 
+
+Circle, Ellipse, Mirror
+
+, etc., has the corresponding 
+
+MakeCircle, MakeEllipse, MakeMirror
+
+, etc. class from 
+
+Geom
+
+ package. The following classes return objects of type 
+
+TrimmedCurve
+
+ from 
+
+Geom
+
+:
+
+MakeArcOfCircle
+
+MakeArcOfEllipse
+
+MakeArcOfHyperbola
+
+MakeArcOfParabola
+
+MakeSegment
+
+Conversion to and from BSplines
+
+The Conversion to and from BSplines component has two distinct purposes:
+
+Firstly, it provides a homogeneous formulation which can be used to describe any curve or surface. This is useful for writing algorithms for a single data structure model. The BSpline formulation can be used to represent most basic geometric objects provided by the components which describe geometric data structures ("Fundamental Geometry Types", "2D Geometry Types" and "3D Geometry Types" components).
+
+Secondly, it can be used to divide a BSpline curve or surface into a series of curves or surfaces, thereby providing a higher degree of continuity. This is useful for writing algorithms which require a specific degree of continuity in the objects to which they are applied. Discontinuities are situated on the boundaries of objects only.
+
+The "Conversion to and from BSplines" component is composed of three packages.
+
+The 
+
+Convert
+
+ package provides algorithms to convert the following into a BSpline curve or surface:
+
+a bounded curve based on an elementary 2D curve (line, circle or conic) from the 
+
+gp
+
+ package,
+
+a bounded surface based on an elementary surface (cylinder, cone, sphere or torus) from the 
+
+gp
+
+ package,
+
+a series of adjacent 2D or 3D Bezier curves defined by their poles.
+
+These algorithms compute the data needed to define the resulting BSpline curve or surface. This elementary data (degrees, periodic characteristics, poles and weights, knots and multiplicities) may then be used directly in an algorithm, or can be used to construct the curve or the surface by calling the appropriate constructor provided by the classes 
+
+Geom2d_BSplineCurve, Geom_BSplineCurve
+
+ or 
+
+Geom_BSplineSurface
+
+.
+
+The 
+
+Geom2dConvert
+
+ package provides the following:
+
+a global function which is used to construct a BSpline curve from a bounded curve based on a 2D curve from the Geom2d package,
+
+a splitting algorithm which computes the points at which a 2D BSpline curve should be cut in order to obtain arcs with the same degree of continuity,
+
+global functions used to construct the BSpline curves created by this splitting algorithm, or by other types of segmentation of the BSpline curve,
+
+an algorithm which converts a 2D BSpline curve into a series of adjacent Bezier curves,
+
+an algorithm which converts an arbitrary 2D curve into a series of adjacent 2D circular arcs and 2D linear segments.
+
+The 
+
+GeomConvert
+
+ package also provides the following:
+
+a global function used to construct a BSpline curve from a bounded curve based on a curve from the Geom package,
+
+a splitting algorithm, which computes the points at which a BSpline curve should be cut in order to obtain arcs with the same degree of continuity,
+
+global functions to construct BSpline curves created by this splitting algorithm, or by other types of BSpline curve segmentation,
+
+an algorithm, which converts a BSpline curve into a series of adjacent Bezier curves,
+
+a global function to construct a BSpline surface from a bounded surface based on a surface from the Geom package,
+
+a splitting algorithm, which determines the curves along which a BSpline surface should be cut in order to obtain patches with the same degree of continuity,
+
+global functions to construct BSpline surfaces created by this splitting algorithm, or by other types of BSpline surface segmentation,
+
+an algorithm, which converts a BSpline surface into a series of adjacent Bezier surfaces,
+
+an algorithm, which converts a grid of adjacent Bezier surfaces into a BSpline surface.
+
+algorithms that converts NURBS, Bezier and other general parametrized curves and surface into analytical curves and surfaces.
+
+Points on Curves
+
+The Points on Curves component comprises high level functions providing an API for complex algorithms that compute points on a 2D or 3D curve.
+
+The following characteristic points exist on parameterized curves in 3d space:
+
+points equally spaced on a curve,
+
+points distributed along a curve with equal chords,
+
+a point at a given distance from another point on a curve.
+
+GCPnts
+
+ package provides algorithms to calculate such points:
+
+AbscissaPoint
+
+ calculates a point on a curve at a given distance from another point on the curve.
+
+UniformAbscissa
+
+ calculates a set of points at a given abscissa on a curve.
+
+UniformDeflection
+
+ calculates a set of points at maximum constant deflection between the curve and the polygon that results from the computed points.
+
+Example: Visualizing a curve.
+
+Let us take an adapted curve 
+
+C
+
+, i.e. an object which is an interface between the services provided by either a 2D curve from the package Geom2d (in case of an Adaptor_Curve2d curve) or a 3D curve from the package Geom (in case of an Adaptor_Curve curve), and the services required on the curve by the computation algorithm. The adapted curve is created in the following way:
+
+2D case:
+
+occ::handle<Geom2d_Curve>
+
+https://dev.opencascade.org/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b
+
+ mycurve = ... ;
+
+Geom2dAdaptor_Curve
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom2d_adaptor___curve.html
+
+ C (mycurve);
+
+Geom2dAdaptor_Curve
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom2d_adaptor___curve.html
+
+3D case:
+
+occ::handle<Geom_Curve>
+
+https://dev.opencascade.org/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b
+
+ mycurve = ... ;
+
+GeomAdaptor_Curve
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_adaptor___curve.html
+
+ C (mycurve);
+
+GeomAdaptor_Curve
+
+https://dev.opencascade.org/dev/doc/refman/html/class_geom_adaptor___curve.html
+
+The algorithm is then constructed with this object:
+
+GCPnts_UniformDeflection
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html
+
+ anAlgo;
+
+double Deflection = ... ;
+
+anAlgo. 
+
+Initialize
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#aec2edcdf39a68e86dc8f17619d061cda
+
+ (C, Deflection);
+
+if (anAlgo. 
+
+IsDone
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#a361457f12c2a32f69279107907dad956
+
+())
+
+{
+
+int nbr = anAlgo. 
+
+NbPoints
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#aed152da139ec086eae40d83b6bcea620
+
+();
+
+double 
+
+param
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ac7c896d55e93a6cf7ff8524005b4e7b4
+
+;
+
+for ( int i = 1; i <= nbr; i++)
+
+{
+
+param
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ac7c896d55e93a6cf7ff8524005b4e7b4
+
+ = anAlgo. 
+
+Parameter
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#af5967349c7231f40ceb61ced52713afd
+
+ (i);
+
+...
+
+}
+
+}
+
+param
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ac7c896d55e93a6cf7ff8524005b4e7b4
+
+GLfloat param
+
+GCPnts_UniformDeflection
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html
+
+GCPnts_UniformDeflection::IsDone
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#a361457f12c2a32f69279107907dad956
+
+bool IsDone() const
+
+GCPnts_UniformDeflection::Initialize
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#aec2edcdf39a68e86dc8f17619d061cda
+
+void Initialize(const Adaptor3d_Curve &theC, const double theDeflection, const bool theWithControl=true)
+
+GCPnts_UniformDeflection::NbPoints
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#aed152da139ec086eae40d83b6bcea620
+
+int NbPoints() const
+
+GCPnts_UniformDeflection::Parameter
+
+https://dev.opencascade.org/dev/doc/refman/html/class_g_c_pnts___uniform_deflection.html#af5967349c7231f40ceb61ced52713afd
+
+double Parameter(const int Index) const
+
+Extrema
+
+The classes to calculate the minimum distance between points, curves, and surfaces in 2d and 3d are provided by 
+
+GeomAPI
+
+ and 
+
+Geom2dAPI
+
+ packages.
+
+These packages calculate the extrema of distance between:
+
+point and a curve,
+
+point and a surface,
+
+two curves,
+
+a curve and a surface,
+
+two surfaces.
+
+Extrema between Point and Curve / Surface
+
+The 
+
+GeomAPI_ProjectPointOnCurve
+
+ class allows calculation of all extrema between a point and a curve. Extrema are the lengths of the segments orthogonal to the curve. The 
+
+GeomAPI_ProjectPointOnSurf
+
+ class allows calculation of all extrema between a point and a surface. Extrema are the lengths of the segments orthogonal to the surface. These classes use the "Projection" criteria for optimization.
+
+Extrema between Curves
+
+The 
+
+Geom2dAPI_ExtremaCurveCurve
+
+ class allows calculation of all minimal distances between two 2D geometric curves. The 
+
+GeomAPI_ExtremaCurveCurve
+
+ class allows calculation of all minimal distances between two 3D geometric curves. These classes use Euclidean distance as the criteria for optimization.
+
+Extrema between Curve and Surface
+
+The 
+
+GeomAPI_ExtremaCurveSurface
+
+ class allows calculation of one extrema between a 3D curve and a surface. Extrema are the lengths of the segments orthogonal to the curve and the surface. This class uses the "Projection" criteria for optimization.
+
+Extrema between Surfaces
+
+The 
+
+GeomAPI_ExtremaSurfaceSurface
+
+ class allows calculation of one minimal and one maximal distance between two surfaces. This class uses Euclidean distance to compute the minimum, and "Projection" criteria to compute the maximum.
+
+2D Geometry
+
+Geom2d
+
+ package defines geometric objects in 2dspace. All geometric entities are STEP processed. The objects are handled by reference.
+
+In particular, 
+
+Geom2d
+
+ package provides classes for:
+
+description of points, vectors and curves,
+
+their positioning in the plane using coordinate systems,
+
+their geometric transformation, by applying translations, rotations, symmetries, scaling transformations and combinations thereof.
+
+The following objects are available:
+
+point,
+
+Cartesian point,
+
+vector,
+
+direction,
+
+vector with magnitude,
+
+axis,
+
+curve,
+
+line,
+
+conic: circle, ellipse, hyperbola, parabola,
+
+rounded curve: trimmed curve, NURBS curve, Bezier curve,
+
+offset curve.
+
+Before creating a geometric object, it is necessary to decide how the object is handled. The objects provided by 
+
+Geom2d
+
+ package are handled by reference rather than by value. Copying an instance copies the handle, not the object, so that a change to one instance is reflected in each occurrence of it. If a set of object instances is needed rather than a single object instance, 
+
+TColGeom2d
+
+ package can be used. This package provides standard and frequently used instantiations of one-dimensional arrays and sequences for curves from 
+
+Geom2d
+
+ package.
+
+Note
+
+In OCCT 8.0.0 the package-level TCol* typedefs are deprecated. Prefer NCollection_*
+
+ directly – see the 
+
+Upgrade to OCCT 8.0.0
+
+https://dev.opencascade.org/doc/overview/html/occt__upgrade.html#upgrade_occt800
+
+. All objects are available in two versions:
+
+handled by reference and
+
+handled by value.
+
+The key characteristic of 
+
+Geom2d
+
+ curves is that they are parameterized. Each class provides functions to work with the parametric equation of the curve, and, in particular, to compute the point of parameter u on a curve and the derivative vectors of order 1, 2.., N at this point.
+
+As a consequence of the parameterization, a 
+
+Geom2d
+
+ curve is naturally oriented.
+
+Parameterization and orientation differentiate elementary 
+
+Geom2dcurves
+
+ from their equivalent as provided by 
+
+gp
+
+ package. 
+
+Geom2d
+
+ package provides conversion functions to transform a 
+
+Geom2d
+
+ object into a 
+
+gp
+
+ object, and vice-versa, when this is possible.
+
+Moreover, 
+
+Geom2d
+
+ package provides more complex curves, including Bezier curves, BSpline curves, trimmed curves and offset curves.
+
+Geom2d
+
+ objects are organized according to an inheritance structure over several levels.
+
+Thus, an ellipse (specific class 
+
+Geom2d_Ellipse
+
+) is also a conical curve and inherits from the abstract class 
+
+Geom2d_Conic
+
+, while a Bezier curve (concrete class 
+
+Geom2d_BezierCurve
+
+) is also a bounded curve and inherits from the abstract class 
+
+Geom2d_BoundedCurve
+
+; both these examples are also curves (abstract class 
+
+Geom2d_Curve
+
+). Curves, points and vectors inherit from the abstract class 
+
+Geom2d_Geometry,
+
+ which describes the properties common to any geometric object from the 
+
+Geom2d
+
+ package.
+
+This inheritance structure is open and it is possible to describe new objects, which inherit from those provided in the 
+
+Geom2d
+
+ package, provided that they respect the behavior of the classes from which they are to inherit.
+
+Finally, 
+
+Geom2d
+
+ objects can be shared within more complex data structures. This is why they are used within topological data structures, for example.
+
+Geom2d
+
+ package uses the services of the 
+
+gp
+
+ package to:
+
+implement elementary algebraic calculus and basic analytic geometry,
+
+describe geometric transformations which can be applied to 
+
+Geom2d
+
+ objects,
+
+describe the elementary data structures of 
+
+Geom2d
+
+ objects.
+
+However, the 
+
+Geom2d
+
+ package essentially provides data structures and not algorithms. You can refer to the 
+
+GC
+
+ package (using classes ending in *2d, e.g., 
+
+MakeLine2d
+
+, 
+
+MakeCircle2d
+
+) to find more evolved construction algorithms for 
+
+Geom2d
+
+ objects.
+
+3D Geometry
+
+The 
+
+Geom
+
+ package defines geometric objects in 3d space and contains all basic geometric transformations, such as identity, rotation, translation, mirroring, scale transformations, combinations of transformations, etc. as well as special functions depending on the reference definition of the geometric object (e.g. addition of a control point on a B-Spline curve,modification of a curve, etc.). All geometrical entities are STEP processed.
+
+In particular, it provides classes for:
+
+description of points, vectors, curves and surfaces,
+
+their positioning in 3D space using axis or coordinate systems, and
+
+their geometric transformation, by applying translations, rotations, symmetries, scaling transformations and combinations thereof.
+
+The following objects are available:
+
+Point
+
+Cartesian point
+
+Vector
+
+Direction
+
+Vector with magnitude
+
+Axis
+
+Curve
+
+Line
+
+Conic: circle, ellipse, hyperbola, parabola
+
+Offset curve
+
+Elementary surface: plane, cylinder, cone, sphere, torus
+
+Bounded curve: trimmed curve, NURBS curve, Bezier curve
+
+Bounded surface: rectangular trimmed surface, NURBS surface,Bezier surface
+
+Swept surface: surface of linear extrusion, surface of revolution
+
+Offset surface.
+
+The key characteristic of 
+
+Geom
+
+ curves and surfaces is that they are parameterized. Each class provides functions to work with the parametric equation of the curve or surface, and, in particular, to compute:
+
+the point of parameter u on a curve, or
+
+the point of parameters (u, v) on a surface. together with the derivative vectors of order 1, 2, ... N at this point.
+
+As a consequence of this parameterization, a Geom curve or surface is naturally oriented.
+
+Parameterization and orientation differentiate elementary Geom curves and surfaces from the classes of the same (or similar) names found in 
+
+gp
+
+ package. 
+
+Geom
+
+ package also provides conversion functions to transform a Geom object into a 
+
+gp
+
+ object, and vice-versa, when such transformation is possible.
+
+Moreover, 
+
+Geom
+
+ package provides more complex curves and surfaces, including:
+
+Bezier and BSpline curves and surfaces,
+
+swept surfaces, for example surfaces of revolution and surfaces of linear extrusion,
+
+trimmed curves and surfaces, and
+
+offset curves and surfaces.
+
+Geom objects are organized according to an inheritance structure over several levels. Thus, a sphere (concrete class 
+
+Geom_SphericalSurface
+
+) is also an elementary surface and inherits from the abstract class 
+
+Geom_ElementarySurface
+
+, while a Bezier surface (concrete class 
+
+Geom_BezierSurface
+
+) is also a bounded surface and inherits from the abstract class 
+
+Geom_BoundedSurface
+
+; both these examples are also surfaces (abstract class 
+
+Geom_Surface
+
+). Curves, points and vectors inherit from the abstract class 
+
+Geom_Geometry
+
+, which describes the properties common to any geometric object from the 
+
+Geom
+
+ package.
+
+This inheritance structure is open and it is possible to describe new objects, which inherit from those provided in the Geom package, on the condition that they respect the behavior of the classes from which they are to inherit.
+
+Finally, Geom objects can be shared within more complex data structures. This is why they are used within topological data structures, for example.
+
+If a set of object instances is needed rather than a single object instance, 
+
+TColGeom
+
+ package can be used. This package provides instantiations of one- and two-dimensional arrays and sequences for curves from 
+
+Geom
+
+ package.
+
+Note
+
+In OCCT 8.0.0 the package-level TCol* typedefs are deprecated. Prefer NCollection_*
+
+ directly – see the 
+
+Upgrade to OCCT 8.0.0
+
+https://dev.opencascade.org/doc/overview/html/occt__upgrade.html#upgrade_occt800
+
+. All objects are available in two versions:
+
+handled by reference and
+
+handled by value.
+
+The 
+
+Geom
+
+ package uses the services of the 
+
+gp
+
+ package to:
+
+implement elementary algebraic calculus and basic analytic geometry,
+
+describe geometric transformations which can be applied to Geom objects,
+
+describe the elementary data structures of Geom objects.
+
+However, the Geom package essentially provides data structures, not algorithms.
+
+You can refer to the 
+
+GC
+
+ package to find more evolved construction algorithms for Geom objects.
+
+Topology
+
+OCCT Topology allows accessing and manipulating data of objects without dealing with their 2D or 3D representations. Whereas OCCT Geometry provides a description of objects in terms of coordinates or parametric values, Topology describes data structures of objects in parametric space. These descriptions use location in and restriction of parts of this space.
+
+Topological library allows you to build pure topological data structures. Topology defines relationships between simple geometric entities. In this way, you can model complex shapes as assemblies of simpler entities. Due to a built-in non-manifold (or mixed-dimensional) feature, you can build models mixing:
+
+0D entities such as points;
+
+1D entities such as curves;
+
+2D entities such as surfaces;
+
+3D entities such as volumes.
+
+You can, for example, represent a single object made of several distinct bodies containing embedded curves and surfaces connected or non-connected to an outer boundary.
+
+Abstract topological data structure describes a basic entity – a shape, which can be divided into the following component topologies:
+
+Vertex – a zero-dimensional shape corresponding to a point in geometry;
+
+Edge – a shape corresponding to a curve, and bound by a vertex at each extremity;
+
+Wire – a sequence of edges connected by their vertices;
+
+Face – part of a plane (in 2D geometry) or a surface (in 3D geometry) bounded by a closed wire;
+
+Shell – a collection of faces connected by some edges of their wire boundaries;
+
+Solid – a part of 3D space bound by a shell;
+
+Compound solid – a collection of solids.
+
+The wire and the solid can be either infinite or closed.
+
+A face with 3D underlying geometry may also refer to a collection of connected triangles that approximate the underlying surface. The surfaces can be undefined leaving the faces represented by triangles only. If so, the model is purely polyhedral.
+
+Topology defines the relationship between simple geometric entities, which can thus be linked together to represent complex shapes.
+
+Abstract Topology is provided by six packages. The first three packages describe the topological data structure used in Open CASCADE Technology:
+
+TopAbs
+
+ package provides general resources for topology-driven applications. It contains enumerations that are used to describe basic topological notions: topological shape, orientation and state. It also provides methods to manage these enumerations.
+
+TopLoc
+
+ package provides resources to handle 3D local coordinate systems: 
+
+Datum3D
+
+ and 
+
+Location
+
+. 
+
+Datum3D
+
+ describes an elementary coordinate system, while 
+
+Location
+
+ comprises a series of elementary coordinate systems.
+
+TopoDS
+
+ package describes classes to model and build data structures that are purely topological.
+
+Three additional packages provide tools to access and manipulate this abstract topology:
+
+TopTools
+
+ package provides basic tools to use on topological data structures.
+
+TopExp
+
+ package provides classes to explore and manipulate the topological data structures described in the 
+
+TopoDS
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html
+
+ package.
+
+BRepTools
+
+ package provides classes to explore, manipulate, read and write BRep data structures. These more complex data structures combine topological descriptions with additional geometric information, and include rules for evaluating equivalence of different possible representations of the same object, for example, a point.
+
+Shape content
+
+The 
+
+TopAbs
+
+ package provides general enumerations describing the basic concepts of topology and methods to handle these enumerations. It contains no classes. This package has been separated from the rest of the topology because the notions it contains are sufficiently general to be used by all topological tools. This avoids redefinition of enumerations by remaining independent of modeling resources. The 
+
+TopAbs
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_abs.html
+
+ package defines three notions:
+
+Type
+
+ - 
+
+TopAbs_ShapeEnum
+
+;
+
+Orientation
+
+ - 
+
+TopAbs_Orientation
+
+;
+
+State
+
+ - 
+
+TopAbs_State
+
+.
+
+Topological types
+
+TopAbs
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_abs.html
+
+ contains the 
+
+TopAbs_ShapeEnum
+
+ enumeration, which lists the different topological types:
+
+COMPOUND – a group of any type of topological objects.
+
+COMPSOLID – a composite solid is a set of solids connected by their faces. It expands the notions of WIRE and SHELL to solids.
+
+SOLID – a part of space limited by shells. It is three dimensional.
+
+SHELL – a set of faces connected by their edges. A shell can be open or closed.
+
+FACE – in 2D it is a part of a plane; in 3D it is a part of a surface. Its geometry is constrained (trimmed) by contours. It is two dimensional.
+
+WIRE – a set of edges connected by their vertices. It can be an open or closed contour depending on whether the edges are linked or not.
+
+EDGE – a topological element corresponding to a restrained curve. An edge is generally limited by vertices. It has one dimension.
+
+VERTEX – a topological element corresponding to a point. It has zero dimension.
+
+SHAPE – a generic term covering all of the above.
+
+A topological model can be considered as a graph of objects with adjacency relationships. When modeling a part in 2D or 3D space it must belong to one of the categories listed in the ShapeEnum enumeration. The 
+
+TopAbs
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_abs.html
+
+ package lists all the objects, which can be found in any model. It cannot be extended but a subset can be used. For example, the notion of solid is useless in 2D.
+
+The terms of the enumeration appear in order from the most complex to the most simple, because objects can contain simpler objects in their description. For example, a face references its wires, edges, and vertices.
+
+ 
+
+ShapeEnum
+
+Orientation
+
+The notion of orientation is represented by the 
+
+TopAbs_Orientation
+
+ enumeration. Orientation is a generalized notion of the sense of direction found in various modelers. This is used when a shape limits a geometric domain; and is closely linked to the notion of boundary. The three cases are the following:
+
+Curve limited by a vertex.
+
+Surface limited by an edge.
+
+Space limited by a face.
+
+In each case the topological form used as the boundary of a geometric domain of a higher dimension defines two local regions of which one is arbitrarily considered as the 
+
+default region
+
+.
+
+For a curve limited by a vertex the default region is the set of points with parameters greater than the vertex. That is to say it is the part of the curve after the vertex following the natural direction along the curve.
+
+For a surface limited by an edge the default region is on the left of the edge following its natural direction. More precisely it is the region pointed to by the vector product of the normal vector to the surface and the vector tangent to the curve.
+
+For a space limited by a face the default region is found on the negative side of the normal to the surface.
+
+Based on this default region the orientation allows definition of the region to be kept, which is called the 
+
+interior
+
+ or 
+
+material
+
+. There are four orientations defining the interior.
+
+Orientation
+
+
+Description
+
+
+FORWARD
+
+
+The interior is the default region.
+
+
+REVERSED
+
+
+The interior is the region complementary to the default.
+
+
+INTERNAL
+
+
+The interior includes both regions. The boundary lies inside the material. For example a surface inside a solid.
+
+
+EXTERNAL
+
+
+The interior includes neither region. The boundary lies outside the material. For example an edge in a wire-frame model.
+
+
+
+
+
+
+
+
+Four Orientations
+
+The notion of orientation is a very general one, and it can be used in any context where regions or boundaries appear. Thus, for example, when describing the intersection of an edge and a contour it is possible to describe not only the vertex of intersection but also how the edge crosses the contour considering it as a boundary. The edge would therefore be divided into two regions: exterior and interior and the intersection vertex would be the boundary. Thus an orientation can be associated with an intersection vertex as in the following figure:
+
+Orientation
+
+
+Association
+
+
+FORWARD
+
+
+Entering
+
+
+REVERSED
+
+
+Exiting
+
+
+INTERNAL
+
+
+Touching from inside
+
+
+EXTERNAL
+
+
+Touching from outside
+
+
+
+
+
+
+
+
+Four orientations of intersection vertices
+
+Along with the Orientation enumeration the 
+
+TopAbs
+
+ package defines four methods:
+
+State
+
+The 
+
+TopAbs_State
+
+ enumeration described the position of a vertex or a set of vertices with respect to a region. There are four terms:
+
+Position
+
+
+Description
+
+
+IN
+
+
+The point is interior.
+
+
+OUT
+
+
+The point is exterior.
+
+
+ON
+
+
+The point is on the boundary(within tolerance).
+
+
+UNKNOWN
+
+
+The state of the point is indeterminate.
+
+
+The UNKNOWN term has been introduced because this enumeration is often used to express the result of a calculation, which can fail. This term can be used when it is impossible to know if a point is inside or outside, which is the case with an open wire or face.
+
+ 
+
+The four states
+
+The State enumeration can also be used to specify various parts of an object. The following figure shows the parts of an edge intersecting a face.
+
+ 
+
+State specifies the parts of an edge intersecting a face
+
+Shape Location
+
+A local coordinate system can be viewed as either of the following:
+
+A right-handed trihedron with an origin and three orthonormal vectors. The 
+
+gp_Ax2
+
+ package corresponds to this definition.
+
+A transformation of a +1 determinant, allowing the transformation of coordinates between local and global references frames. This corresponds to the 
+
+gp_Trsf
+
+.
+
+TopLoc
+
+ package distinguishes two notions:
+
+TopLoc_Datum3D
+
+ class provides the elementary reference coordinate, represented by a right-handed orthonormal system of axes or by a right-handed unitary transformation.
+
+TopLoc_Location
+
+ class provides the composite reference coordinate made from elementary ones. It is a marker composed of a chain of references to elementary markers. The resulting cumulative transformation is stored in order to avoid recalculating the sum of the transformations for the whole list.
+
+ 
+
+Structure of TopLoc_Location
+
+Two reference coordinates are equal if they are made up of the same elementary coordinates in the same order. There is no numerical comparison. Two coordinates can thus correspond to the same transformation without being equal if they were not built from the same elementary coordinates.
+
+For example, consider three elementary coordinates:
+
+R1, R2, R3;
+
+The composite coordinates are:
+
+C1 = R1 * R2;
+
+C2 = R2 * R3;
+
+C3 = C1 * R3;
+
+C4 = R1 * C2;
+
+NOTE
+
+ C3 and C4 are equal because they are both R1 * R2 * R3.
+
+The 
+
+TopLoc
+
+ package is chiefly targeted at the topological data structure, but it can be used for other purposes.
+
+Change of coordinates
+
+TopLoc_Datum3D
+
+ class represents a change of elementary coordinates. Such changes must be shared so this class inherits from 
+
+Standard_Transient
+
+. The coordinate is represented by the 
+
+gp_Trsf
+
+ class from the 
+
+gp
+
+ package. This transformation has no scaling factor.
+
+Manipulating shapes and sub-shapes
+
+The 
+
+TopoDS
+
+ package describes the topological data structure with the following characteristics:
+
+reference to an abstract shape with neither orientation nor location.
+
+Access to the data structure through the tool classes.
+
+As stated above, OCCT Topology describes data structures of objects in parametric space. These descriptions use localization in and restriction of parts of this space. The types of shapes, which can be described in these terms, are the vertex, the face and the shape. The vertex is defined in terms of localization in parametric space, and the face and shape, in terms of restriction of this space.
+
+OCCT topological descriptions also allow the simple shapes defined in these terms to be combined into sets. For example, a set of edges forms a wire; a set of faces forms a shell, and a set of solids forms a composite solid (CompSolid in Open CASCADE Technology). You can also combine shapes of either sort into compounds. Finally, you can give a shape an orientation and a location.
+
+Listing shapes in order of complexity from vertex to composite solid leads us to the notion of the data structure as knowledge of how to break a shape down into a set of simpler shapes. This is in fact, the purpose of the 
+
+TopoDS
+
+ package.
+
+The model of a shape is a shareable data structure because it can be used by other shapes (an edge can be used by more than one face of a solid). A shareable data structure is handled by reference. When a simple reference is insufficient, two pieces of information are added: an orientation and a local coordinate reference.
+
+An orientation tells how the referenced shape is used in a boundary ( 
+
+Orientation
+
+ from 
+
+TopAbs
+
+).
+
+A local reference coordinate ( 
+
+Location
+
+ from 
+
+TopLoc
+
+) allows referencing a shape at a position different from that of its definition.
+
+The 
+
+TopoDS_TShape
+
+ class is the root of all shape descriptions. It contains a list of shapes. Classes inheriting 
+
+TopoDS_TShape
+
+ can carry the description of a geometric domain if necessary (for example, a geometric point associated with a TVertex). A 
+
+TopoDS_TShape
+
+ is a description of a shape in its definition frame of reference. This class is manipulated by reference.
+
+The 
+
+TopoDS_Shape
+
+ class describes a reference to a shape. It contains a reference to an underlying abstract shape, an orientation, and a local reference coordinate. This class is manipulated by value and thus cannot be shared.
+
+The class representing the underlying abstract shape is never referenced directly. The 
+
+TopoDS_Shape
+
+ class is always used to refer to it.
+
+The information specific to each shape (the geometric support) is always added by inheritance to classes deriving from 
+
+TopoDS_TShape
+
+. The following figures show the example of a shell formed from two faces connected by an edge.
+
+ 
+
+Structure of a shell formed from two faces
+
+ 
+
+Data structure of the above shell
+
+In the previous diagram, the shell is described by the underlying shape TS, and the faces by TF1 and TF2. There are seven edges from TE1 to TE7 and six vertices from TV1 to TV6.
+
+The wire TW1 references the edges from TE1 to TE4; TW2 references from TE4 to TE7.
+
+The vertices are referenced by the edges as follows:TE1(TV1,TV4), TE2(TV1,TV2), TE3(TV2,TV3), TE4(TV3,TV4), TE5(TV4,TV5), TE6(T5,TV6),TE7(TV3,TV6).
+
+Note
+
+ that this data structure does not contain any 
+
+back references
+
+. All references go from more complex underlying shapes to less complex ones. The techniques used to access the information are described later. The data structure is as compact as possible. Sub-objects can be shared among different objects.
+
+Two very similar objects, perhaps two versions of the same object, might share identical sub-objects. The usage of local coordinates in the data structure allows the description of a repetitive sub-structure to be shared.
+
+The compact data structure avoids the loss of information associated with copy operations which are usually used in creating a new version of an object or when applying a coordinate change.
+
+The following figure shows a data structure containing two versions of a solid. The second version presents a series of identical holes bored at different positions. The data structure is compact and yet keeps all information on the sub-elements.
+
+The three references from 
+
+TSh2
+
+ to the underlying face 
+
+TFcyl
+
+ have associated local coordinate systems, which correspond to the successive positions of the hole.
+
+ 
+
+Data structure containing two versions of a solid
+
+Classes inheriting TopoDS_Shape
+
+TopoDS
+
+ is based on class 
+
+TopoDS_Shape
+
+ and the class defining its underlying shape. This has certain advantages, but the major drawback is that these classes are too general. Different shapes they could represent do not type them (Vertex, Edge, etc.) hence it is impossible to introduce checks to avoid incoherences such as inserting a face in an edge.
+
+TopoDS
+
+ package offers two sets of classes, one set inheriting the underlying shape with neither orientation nor location and the other inheriting 
+
+TopoDS_Shape
+
+, which represent the standard topological shapes enumerated in 
+
+TopAbs
+
+ package.
+
+The following classes inherit Shape: 
+
+TopoDS_Vertex, TopoDS_Edge, TopoDS_Wire, TopoDS_Face, TopoDS_Shell, TopoDS_Solid, TopoDS_CompSolid,
+
+ and 
+
+TopoDS_Compound
+
+. In spite of the similarity of names with those inheriting from 
+
+TopoDS_TShape
+
+ there is a profound difference in the way they are used.
+
+TopoDS_Shape
+
+ class and the classes, which inherit from it, are the natural means to manipulate topological objects. 
+
+TopoDS_TShape
+
+ classes are hidden. 
+
+TopoDS_TShape
+
+ describes a class in its original local coordinate system without orientation. 
+
+TopoDS_Shape
+
+ is a reference to 
+
+TopoDS_TShape
+
+ with an orientation and a local reference.
+
+TopoDS_TShape
+
+ class is deferred; 
+
+TopoDS_Shape
+
+ class is not. Using 
+
+TopoDS_Shape
+
+ class allows manipulation of topological objects without knowing their type. It is a generic form. Purely topological algorithms often use the 
+
+TopoDS_Shape
+
+ class.
+
+TopoDS_TShape
+
+ class is manipulated by reference; 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ class by value. A 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ is nothing more than a reference enhanced with an orientation and a local coordinate. The sharing of 
+
+TopoDS_Shapes
+
+ is meaningless. What is important is the sharing of the underlying 
+
+TopoDS_TShapes
+
+. Assignment or passage in argument does not copy the data structure: this only creates new 
+
+TopoDS_Shapes
+
+ which refer to the same 
+
+TopoDS_TShape
+
+.
+
+Although classes inheriting 
+
+TopoDS_TShape
+
+ are used for adding extra information, extra fields should not be added in a class inheriting from 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+. Classes inheriting from 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ serve only to specialize a reference in order to benefit from static type control (carried out by the compiler). For example, a routine that receives a 
+
+TopoDS_Face
+
+ in argument is more precise for the compiler than the one, which receives a 
+
+TopoDS_Shape
+
+. It is pointless to derive other classes than those found in 
+
+TopoDS
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html
+
+. All references to a topological data structure are made with the Shape class and its inheritors defined in 
+
+TopoDS
+
+.
+
+There are no constructors for the classes inheriting from the 
+
+TopoDS_Shape
+
+ class, otherwise the type control would disappear through 
+
+implicit casting
+
+ (a characteristic of C++). The 
+
+TopoDS
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html
+
+ package provides package methods for 
+
+casting
+
+ an object of the 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ class in one of these sub-classes, with type verification.
+
+The following example shows a routine receiving an argument of the 
+
+TopoDS_Shape
+
+ type, then putting it into a variable V if it is a vertex or calling the method ProcessEdge if it is an edge.
+
+#include 
+
+#include < 
+
+TopoDS_Vertex.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___vertex_8hxx.html
+
+>
+
+#include < 
+
+TopoDS_Edge.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___edge_8hxx.html
+
+>
+
+void ProcessEdge ( const 
+
+TopoDS_Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___edge.html
+
+& theEdge);
+
+void Process ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& theShape)
+
+{
+
+if (theShape. 
+
+ShapeType
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#adb1e564b8db9872a241d97883bea184e
+
+() == 
+
+TopAbs_VERTEX
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a7eabd4d6205992ed126cc296011a3bb9
+
+)
+
+{
+
+TopoDS_Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___vertex.html
+
+ V;
+
+V = 
+
+TopoDS::Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a61625580779cf1f5de9d426cdcfc2362
+
+ (theShape); // Also correct
+
+TopoDS_Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___vertex.html
+
+ V2 = theShape; // Rejected by the compiler
+
+TopoDS_Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___vertex.html
+
+ V3 = 
+
+TopoDS::Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a61625580779cf1f5de9d426cdcfc2362
+
+ (theShape); // Correct
+
+}
+
+else if (theShape. 
+
+ShapeType
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#adb1e564b8db9872a241d97883bea184e
+
+() == 
+
+TopAbs_EDGE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a42bf338aa0234146a66f999861c9b928
+
+)
+
+{
+
+ProcessEdge (theShape); // This is rejected
+
+ProcessEdge ( 
+
+TopoDS::Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a51f4f59e588d6f68eeda5d5a800ab4d1
+
+ (theShape)); // Correct
+
+}
+
+else
+
+{
+
+std::cout << "Neither a vertex nor an edge?\n";
+
+ProcessEdge ( 
+
+TopoDS::Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a51f4f59e588d6f68eeda5d5a800ab4d1
+
+ (theShape));
+
+// OK for compiler but an exception will be raised at run-time
+
+}
+
+}
+
+TopAbs_EDGE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a42bf338aa0234146a66f999861c9b928
+
+TopAbs_EDGE
+
+TopAbs_VERTEX
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a7eabd4d6205992ed126cc296011a3bb9
+
+TopAbs_VERTEX
+
+TopoDS_Edge.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___edge_8hxx.html
+
+TopoDS_Vertex.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___vertex_8hxx.html
+
+TopoDS_Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___edge.html
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+TopoDS_Shape::ShapeType
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#adb1e564b8db9872a241d97883bea184e
+
+TopAbs_ShapeEnum ShapeType() const
+
+TopoDS_Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___vertex.html
+
+TopoDS::Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a51f4f59e588d6f68eeda5d5a800ab4d1
+
+const TopoDS_Edge & Edge(const TopoDS_Shape &theShape)
+
+TopoDS::Vertex
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a61625580779cf1f5de9d426cdcfc2362
+
+const TopoDS_Vertex & Vertex(const TopoDS_Shape &theShape)
+
+Exploration of Topological Data Structures
+
+The 
+
+TopExp
+
+ package provides tools for exploring the data structure described with the 
+
+TopoDS
+
+ package. Exploring a topological structure means finding all sub-objects of a given type, for example, finding all the faces of a solid.
+
+The 
+
+TopExp
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp.html
+
+ package provides the class 
+
+TopExp_Explorer
+
+ to find all sub-objects of a given type. An explorer is built with:
+
+The shape to be explored.
+
+The type of shapes to be found e.g. VERTEX, EDGE with the exception of SHAPE, which is not allowed.
+
+The type of Shapes to avoid. e.g. SHELL, EDGE. By default, this type is SHAPE. This default value means that there is no restriction on the exploration.
+
+The Explorer visits the whole structure in order to find the shapes of the requested type not contained in the type to avoid. The example below shows how to find all faces in the shape 
+
+S
+
+:
+
+void test()
+
+{
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ S;
+
+for ( 
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ Ex (S, 
+
+TopAbs_FACE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a6085c6950ee7034040ef4b5c9be16f8c
+
+); Ex. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html#a3a57c56c07f176cf2250c31e8899ad47
+
+(); Ex.Next())
+
+{
+
+ProcessFace (Ex.Current());
+
+}
+
+}
+
+TopAbs_FACE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a6085c6950ee7034040ef4b5c9be16f8c
+
+TopAbs_FACE
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+TopExp_Explorer::More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html#a3a57c56c07f176cf2250c31e8899ad47
+
+bool More() const noexcept
+
+Find all the vertices which are not in an edge
+
+for ( 
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ Ex (S, 
+
+TopAbs_VERTEX
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a7eabd4d6205992ed126cc296011a3bb9
+
+, 
+
+TopAbs_EDGE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a42bf338aa0234146a66f999861c9b928
+
+); Ex. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html#a3a57c56c07f176cf2250c31e8899ad47
+
+(); Ex.Next()) {}
+
+Find all the faces in a SHELL, then all the faces not in a SHELL:
+
+void test()
+
+{
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ S;
+
+for ( 
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ anExpShell(S, 
+
+TopAbs_SHELL
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667af31a409401d305e2cd8f908d7477ef58
+
+); anExpShell. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html#a3a57c56c07f176cf2250c31e8899ad47
+
+(); anExpShell.Next())
+
+{
+
+// visit all shells
+
+for ( 
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ anExpFace(anExpShell.Current(), 
+
+TopAbs_FACE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a6085c6950ee7034040ef4b5c9be16f8c
+
+); anExpFace. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html#a3a57c56c07f176cf2250c31e8899ad47
+
+(); anExpFace.Next())
+
+{
+
+// visit all the faces of the current shell
+
+ProcessFaceinAshell(anExpFace.Current());
+
+...
+
+}
+
+}
+
+for ( 
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ anExpFace(S, 
+
+TopAbs_FACE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a6085c6950ee7034040ef4b5c9be16f8c
+
+, 
+
+TopAbs_SHELL
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667af31a409401d305e2cd8f908d7477ef58
+
+); anExpFace. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html#a3a57c56c07f176cf2250c31e8899ad47
+
+(); anExpFace.Next())
+
+{
+
+// visit all faces not in a shell
+
+ProcessFace(anExpFace.Current());
+
+}
+
+}
+
+TopAbs_SHELL
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667af31a409401d305e2cd8f908d7477ef58
+
+TopAbs_SHELL
+
+The Explorer presumes that objects contain only objects of an equal or inferior type. For example, if searching for faces it does not look at wires, edges, or vertices to see if they contain faces.
+
+The 
+
+MapShapes
+
+ method from 
+
+TopExp
+
+ package allows filling a Map. An exploration using the Explorer class can visit an object more than once if it is referenced more than once. For example, an edge of a solid is generally referenced by two faces. To process objects only once, they have to be placed in a Map.
+
+Example
+
+void 
+
+TopExp::MapShapes
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp.html#a4b31fecd02e84d2d81b22b9d7c3b6b25
+
+ ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& S,
+
+const 
+
+TopAbs_ShapeEnum
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667
+
+ T,
+
+NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+& M)
+
+{
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ Ex (S, T);
+
+while (Ex.More())
+
+{
+
+M. 
+
+Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html#ac46d21d27f1a49dc6318be265274243e
+
+ (Ex.Current());
+
+Ex.Next();
+
+}
+
+}
+
+TopAbs_ShapeEnum
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667
+
+TopAbs_ShapeEnum
+
+NCollection_IndexedMap
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+NCollection_IndexedMap::Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html#ac46d21d27f1a49dc6318be265274243e
+
+int Add(const TheKeyType &theKey1)
+
+TopExp::MapShapes
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp.html#a4b31fecd02e84d2d81b22b9d7c3b6b25
+
+static void MapShapes(const TopoDS_Shape &S, const TopAbs_ShapeEnum T, NCollection_IndexedMap< TopoDS_Shape, TopTools_ShapeMapHasher > &M)
+
+In the following example all faces and all edges of an object are drawn in accordance with the following rules:
+
+The faces are represented by a network of 
+
+NbIso
+
+ iso-parametric lines with 
+
+FaceIsoColor
+
+ color.
+
+The edges are drawn in a color, which indicates the number of faces sharing the edge:
+
+FreeEdgeColor
+
+ for edges, which do not belong to a face (i.e. wireframe element).
+
+BorderEdgeColor
+
+ for an edge belonging to a single face.
+
+SharedEdgeColor
+
+ for an edge belonging to more than one face.
+
+The methods 
+
+DrawEdge
+
+ and 
+
+DrawFaceIso
+
+ are also available to display individual edges and faces.
+
+The following steps are performed:
+
+Storing the edges in a map and create in parallel an array of integers to count the number of faces sharing the edge. This array is initialized to zero.
+
+Exploring the faces. Each face is drawn.
+
+Exploring the edges and for each of them increment the counter of faces in the array.
+
+From the Map of edges, drawing each edge with the color corresponding to the number of faces.
+
+void DrawShape ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& theShape,
+
+const int nbIsos,
+
+const 
+
+Quantity_Color
+
+https://dev.opencascade.org/dev/doc/refman/html/class_quantity___color.html
+
+ FaceIsocolor,
+
+const 
+
+Quantity_Color
+
+https://dev.opencascade.org/dev/doc/refman/html/class_quantity___color.html
+
+ FreeEdgeColor,
+
+const 
+
+Quantity_Color
+
+https://dev.opencascade.org/dev/doc/refman/html/class_quantity___color.html
+
+ BorderEdgeColor,
+
+const 
+
+Quantity_Color
+
+https://dev.opencascade.org/dev/doc/refman/html/class_quantity___color.html
+
+ SharedEdgeColor)
+
+{
+
+// Store the edges in a Map
+
+NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+ edgeMap;
+
+TopExp::MapShapes
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp.html#a4b31fecd02e84d2d81b22b9d7c3b6b25
+
+ (theShape, 
+
+TopAbs_EDGE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a42bf338aa0234146a66f999861c9b928
+
+, edgeMap);
+
+// Create an array set to zero
+
+NCollection_Array1
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___array1.html
+
+ faceCount (1, edgeMap. 
+
+Extent
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___base_map.html#acb398b82e2bd50db1ff87ca829216abd
+
+());
+
+faceCount.Init (0);
+
+// Explore the faces.
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ expFace(theShape, 
+
+TopAbs_FACE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a6085c6950ee7034040ef4b5c9be16f8c
+
+);
+
+while (expFace.More())
+
+{
+
+// Draw the current face.
+
+DrawFaceIsos ( 
+
+TopoDS::Face
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a913da789090f893403c3bf1faa299d67
+
+ (expFace.Current()), nbIsos, FaceIsoColor);
+
+// Explore the edges of the face
+
+TopExp_Explorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_exp___explorer.html
+
+ expEdge (expFace.Current(), 
+
+TopAbs_EDGE
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___shape_enum_8hxx.html#a67b8aa38656811eaee45f9df08499667a42bf338aa0234146a66f999861c9b928
+
+);
+
+while (expEdge.More())
+
+{
+
+// Increment the face count for this edge
+
+++faceCount[edgeMap. 
+
+FindIndex
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html#a3026f62017eecb124d342571a3c1047a
+
+ (expEdge.Current())];
+
+expEdge.Next();
+
+}
+
+expFace.Next();
+
+}
+
+// Draw the edges of aMap
+
+for ( int i = 1; i <= edgeMap. 
+
+Extent
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___base_map.html#acb398b82e2bd50db1ff87ca829216abd
+
+(); i++)
+
+{
+
+switch (faceCount[i])
+
+{
+
+case 0:
+
+DrawEdge ( 
+
+TopoDS::Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a51f4f59e588d6f68eeda5d5a800ab4d1
+
+ (edgeMap (i)), FreeEdgeColor);
+
+break;
+
+case 1:
+
+DrawEdge ( 
+
+TopoDS::Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a51f4f59e588d6f68eeda5d5a800ab4d1
+
+ (edgeMap (i)), BorderEdgeColor);
+
+break;
+
+default:
+
+DrawEdge ( 
+
+TopoDS::Edge
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a51f4f59e588d6f68eeda5d5a800ab4d1
+
+ (edgeMap (i)), SharedEdgeColor);
+
+break;
+
+}
+
+}
+
+}
+
+NCollection_Array1
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___array1.html
+
+NCollection_BaseMap::Extent
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___base_map.html#acb398b82e2bd50db1ff87ca829216abd
+
+int Extent() const noexcept
+
+NCollection_IndexedMap::FindIndex
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html#a3026f62017eecb124d342571a3c1047a
+
+int FindIndex(const TheKeyType &theKey1) const
+
+Quantity_Color
+
+https://dev.opencascade.org/dev/doc/refman/html/class_quantity___color.html
+
+TopoDS::Face
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_topo_d_s.html#a913da789090f893403c3bf1faa299d67
+
+const TopoDS_Face & Face(const TopoDS_Shape &theShape)
+
+Lists and Maps of Shapes
+
+TopTools
+
+ package contains tools for exploiting the 
+
+TopoDS
+
+ data structure: hashers ( 
+
+TopTools_ShapeMapHasher
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_tools___shape_map_hasher.html
+
+, TopTools_OrientedShapeMapHasher) and ready-to-use map / set types specialised for 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+:
+
+TopTools_MapOfShape
+
+ – a hash set of shapes built on 
+
+NCollection_Map
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___map.html
+
+.
+
+TopTools_IndexedMapOfShape
+
+ – an indexed hash set of shapes built on 
+
+NCollection_IndexedMap
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+.
+
+TopTools_DataMapOfShapeShape
+
+, 
+
+TopTools_IndexedDataMapOfShapeShape
+
+ and similar – hash maps keyed by shape.
+
+For arrays and lists of shapes, use the NCollection_* templates directly with 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ (e.g. 
+
+NCollection_Array1
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___array1.html
+
+< 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+>, 
+
+NCollection_Sequence
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___sequence.html
+
+< 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+>); legacy package-level typedefs such as TopTools_Array1OfShape and TopTools_SequenceOfShape are kept for backward compatibility under src/Deprecated/NCollectionAliases/ and should not be used in new code.
+
+With a 
+
+TopTools_Map
+
+, a set of references to Shapes can be kept without duplication. The following example counts the size of a data structure as a number of 
+
+TShapes
+
+.
+
+#include < 
+
+TopoDS_Iterator.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___iterator_8hxx.html
+
+>
+
+int Size ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& theShape)
+
+{
+
+// This is a recursive method.
+
+// The size of a shape is1 + the sizes of the subshapes.
+
+int 
+
+size
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a3d1e3edfcf61ca2d831883e1afbad89e
+
+ = 1;
+
+for ( 
+
+TopoDS_Iterator
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html
+
+ It (theShape); It. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#ad7dc284b1e4149267bf255a6f96561e9
+
+(); It.Next())
+
+{
+
+size
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a3d1e3edfcf61ca2d831883e1afbad89e
+
+ += Size (It.Value());
+
+}
+
+return 
+
+size
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a3d1e3edfcf61ca2d831883e1afbad89e
+
+;
+
+}
+
+size
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a3d1e3edfcf61ca2d831883e1afbad89e
+
+GLsizeiptr size
+
+TopoDS_Iterator.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___iterator_8hxx.html
+
+TopoDS_Iterator
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html
+
+TopoDS_Iterator::More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#ad7dc284b1e4149267bf255a6f96561e9
+
+bool More() const
+
+This program is incorrect if there is sharing in the data structure.
+
+Thus for a contour of four edges it should count 1 wire + 4 edges +4 vertices with the result 9, but as the vertices are each shared by two edges this program will return 13. One solution is to put all the Shapes in a Map so as to avoid counting them twice, as in the following example:
+
+#include < 
+
+TopoDS_Iterator.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___iterator_8hxx.html
+
+>
+
+#include < 
+
+NCollection_Map.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_n_collection___map_8hxx.html
+
+>
+
+void MapShapes ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& theShape,
+
+NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___map.html
+
+& theMap)
+
+{
+
+// This is a recursive auxiliary method. It stores all subShapes of theShape in a Map.
+
+if (theMap. 
+
+Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___map.html#aec06697364b475ca34e263781bf86e81
+
+ (theShape))
+
+{
+
+// Add returns True if theShape was not already in the Map.
+
+for ( 
+
+TopoDS_Iterator
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html
+
+ It (theShape); It. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#ad7dc284b1e4149267bf255a6f96561e9
+
+(); It.Next())
+
+{
+
+MapShapes (It.Value(), theMap);
+
+}
+
+}
+
+}
+
+int Size ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& theShape)
+
+{
+
+// Store Shapes in a Mapand return the size.
+
+NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___map.html
+
+ M;
+
+MapShapes (theShape, M);
+
+return M. 
+
+Extent
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___base_map.html#acb398b82e2bd50db1ff87ca829216abd
+
+();
+
+}
+
+NCollection_Map.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_n_collection___map_8hxx.html
+
+NCollection_Map
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___map.html
+
+NCollection_Map::Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___map.html#aec06697364b475ca34e263781bf86e81
+
+bool Add(const TheKeyType &theKey)
+
+Note
+
+ For more details about Maps, refer to the 
+
+NCollection
+
+ documentation (Foundation Classes Reference Manual).
+
+The following example is more ambitious and writes a program which copies a data structure using an 
+
+IndexedMap
+
+. The copy is an identical structure but it shares nothing with the original. The principal algorithm is as follows:
+
+All Shapes in the structure are put into an 
+
+IndexedMap
+
+.
+
+A table of Shapes is created in parallel with the map to receive the copies.
+
+The structure is copied using the auxiliary recursive function,which copies from the map to the array.
+
+#include < 
+
+TopoDS_Shape.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___shape_8hxx.html
+
+>
+
+#include < 
+
+TopoDS_Iterator.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___iterator_8hxx.html
+
+>
+
+#include < 
+
+NCollection_IndexedMap.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_n_collection___indexed_map_8hxx.html
+
+>
+
+#include < 
+
+NCollection_Array1.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_n_collection___array1_8hxx.html
+
+>
+
+#include <TopoDS_Location.hxx>
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ Copy ( const 
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+& theShape,
+
+const 
+
+TopoDS_Builder
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___builder.html
+
+& theBuilder)
+
+{
+
+// Copies the wholestructure of theShape using theBuilder.
+
+// Stores all thesub-Shapes in an IndexedMap.
+
+NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+ aMap;
+
+TopoDS_Iterator
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html
+
+ It;
+
+TopLoc_Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_loc___location.html
+
+ Identity;
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ S = theShape;
+
+S. 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+ (Identity);
+
+S. 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+( 
+
+TopAbs_FORWARD
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___orientation_8hxx.html#aef2ab53e456d85e29ffb94a23a373808a57185829b8dd970cec2a4f609979be35
+
+);
+
+aMap. 
+
+Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html#ac46d21d27f1a49dc6318be265274243e
+
+(S);
+
+for ( int i = 1; i <= aMap. 
+
+Extent
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___base_map.html#acb398b82e2bd50db1ff87ca829216abd
+
+(); i++)
+
+{
+
+for (It. 
+
+Initialize
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a48540e9f8416d04f19aed4160ebb000d
+
+(aMap(i)); It. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#ad7dc284b1e4149267bf255a6f96561e9
+
+(); It. 
+
+Next
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a8e60b9b6925dfdb0c9bbb6efe33e8ed1
+
+())
+
+{
+
+S = It. 
+
+Value
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a5448cf98601de8a20662dec959f6fb52
+
+();
+
+S. 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+(Identity);
+
+S. 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+ ( 
+
+TopAbs_FORWARD
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___orientation_8hxx.html#aef2ab53e456d85e29ffb94a23a373808a57185829b8dd970cec2a4f609979be35
+
+);
+
+aMap. 
+
+Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html#ac46d21d27f1a49dc6318be265274243e
+
+ (S);
+
+}
+
+}
+
+}
+
+NCollection_Array1.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_n_collection___array1_8hxx.html
+
+NCollection_IndexedMap.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_n_collection___indexed_map_8hxx.html
+
+TopAbs_FORWARD
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___orientation_8hxx.html#aef2ab53e456d85e29ffb94a23a373808a57185829b8dd970cec2a4f609979be35
+
+TopAbs_FORWARD
+
+TopoDS_Shape.hxx
+
+https://dev.opencascade.org/dev/doc/refman/html/_topo_d_s___shape_8hxx.html
+
+TopLoc_Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_loc___location.html
+
+TopoDS_Builder
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___builder.html
+
+TopoDS_Iterator::Initialize
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a48540e9f8416d04f19aed4160ebb000d
+
+void Initialize(const TopoDS_Shape &S, const bool cumOri=true, const bool cumLoc=true)
+
+TopoDS_Iterator::Value
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a5448cf98601de8a20662dec959f6fb52
+
+const TopoDS_Shape & Value() const
+
+TopoDS_Iterator::Next
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a8e60b9b6925dfdb0c9bbb6efe33e8ed1
+
+void Next()
+
+TopoDS_Shape::Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+const TopLoc_Location & Location() const
+
+TopoDS_Shape::Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+TopAbs_Orientation Orientation() const
+
+In the above example, the index 
+
+i
+
+ is that of the first object not treated in the Map. When 
+
+i
+
+ reaches the same size as the Map this means that everything has been treated. The treatment consists in inserting in the Map all the sub-objects, if they are not yet in the Map, they are inserted with an index greater than 
+
+i
+
+.
+
+Note
+
+ that the objects are inserted with a local reference set to the identity and a FORWARD orientation. Only the underlying TShape is of great interest.
+
+// Create an array to store the copies.
+
+NCollection_Array1<TopoDS_Shape>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___array1.html
+
+ theCopies (1, aMap. 
+
+Extent
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___base_map.html#acb398b82e2bd50db1ff87ca829216abd
+
+());
+
+// Use a recursivefunction to copy the first element.
+
+void AuxiliaryCopy ( int theIndex,
+
+const 
+
+NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+& theSource,
+
+NCollection_Array1<TopoDS_Shape>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___array1.html
+
+& theCopies,
+
+const 
+
+TopoDS_Builder
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___builder.html
+
+& theBuilder);
+
+AuxiliaryCopy (1, aMap, theCopies, theBuilder);
+
+// Get the result with the correct local reference and orientation.
+
+S = theCopies (1);
+
+S. 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+ (theShape. 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+());
+
+S. 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+ (theShape. 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+());
+
+return S;
+
+Below is the auxiliary function, which copies the element of rank 
+
+i
+
+ from the map to the table. This method checks if the object has been copied; if not copied, then an empty copy is performed into the table and the copies of all the sub-elements are inserted by finding their rank in the map.
+
+void AuxiliaryCopy ( int 
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+,
+
+const 
+
+NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___indexed_map.html
+
+& 
+
+sources
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ae1fbbe89ea78359127c4b085d201c063
+
+,
+
+NCollection_Array1<TopoDS_Shape>
+
+https://dev.opencascade.org/dev/doc/refman/html/class_n_collection___array1.html
+
+& copies,
+
+const 
+
+TopoDS_Builder
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___builder.html
+
+& theBuilder)
+
+{
+
+// If the copy is a null Shape the copy is not done.
+
+if (copies[ 
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+].IsNull())
+
+{
+
+copies[ 
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+] = 
+
+sources
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ae1fbbe89ea78359127c4b085d201c063
+
+( 
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+).EmptyCopied();
+
+// Insert copies of the sub-shapes.
+
+TopoDS_Shape
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html
+
+ S;
+
+TopLoc_Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_top_loc___location.html
+
+ Identity;
+
+for ( 
+
+TopoDS_Iterator
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html
+
+ It ( 
+
+sources
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ae1fbbe89ea78359127c4b085d201c063
+
+ ( 
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+)); It. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#ad7dc284b1e4149267bf255a6f96561e9
+
+(); It. 
+
+Next
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a8e60b9b6925dfdb0c9bbb6efe33e8ed1
+
+())
+
+{
+
+S = It. 
+
+Value
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a5448cf98601de8a20662dec959f6fb52
+
+();
+
+S. 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+ (Identity);
+
+S. 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+ ( 
+
+TopAbs_FORWARD
+
+https://dev.opencascade.org/dev/doc/refman/html/_top_abs___orientation_8hxx.html#aef2ab53e456d85e29ffb94a23a373808a57185829b8dd970cec2a4f609979be35
+
+);
+
+AuxiliaryCopy ( 
+
+sources
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ae1fbbe89ea78359127c4b085d201c063
+
+.FindIndex (S), 
+
+sources
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ae1fbbe89ea78359127c4b085d201c063
+
+, copies, theBuilder);
+
+S. 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+ (It. 
+
+Value
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a5448cf98601de8a20662dec959f6fb52
+
+(). 
+
+Location
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#a6bfce84720915afe04ccc9206b36dee6
+
+());
+
+S. 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+ (It. 
+
+Value
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___iterator.html#a5448cf98601de8a20662dec959f6fb52
+
+(). 
+
+Orientation
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___shape.html#aee4d6575b3c7f585d61d7c6aeeca5eed
+
+());
+
+theBuilder. 
+
+Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___builder.html#abccd091087310c8ca90293a3ac80d224
+
+ (copies[ 
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+], S);
+
+}
+
+}
+
+}
+
+index
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#a6468fe3bfff24d7d939eb21863b88268
+
+GLuint index
+
+sources
+
+https://dev.opencascade.org/dev/doc/refman/html/_open_gl__glext_8h.html#ae1fbbe89ea78359127c4b085d201c063
+
+GLsizei GLenum * sources
+
+TopoDS_Builder::Add
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___builder.html#abccd091087310c8ca90293a3ac80d224
+
+void Add(TopoDS_Shape &S, const TopoDS_Shape &C) const
+
+Wire Explorer
+
+BRepTools_WireExplorer
+
+ class can access edges of a wire in their order of connection.
+
+For example, in the wire in the image we want to recuperate the edges in the order {e1, e2, e3,e4, e5}:
+
+ 
+
+A wire composed of 6 edges.
+
+TopExp_Explorer
+
+, however, recuperates the lines in any order.
+
+TopoDS_Wire
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___wire.html
+
+ W = ...;
+
+for ( 
+
+BRepTools_WireExplorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_b_rep_tools___wire_explorer.html
+
+ anExp(W); anExp. 
+
+More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_b_rep_tools___wire_explorer.html#af86a7d7fa61c00486bf7d14ef7baa4a7
+
+(); anExp.Next())
+
+{
+
+ProcessTheCurrentEdge(anExp.Current());
+
+ProcessTheVertexConnectingTheCurrentEdgeToThePreviousOne(anExp.CurrentVertex());
+
+}
+
+BRepTools_WireExplorer
+
+https://dev.opencascade.org/dev/doc/refman/html/class_b_rep_tools___wire_explorer.html
+
+BRepTools_WireExplorer::More
+
+https://dev.opencascade.org/dev/doc/refman/html/class_b_rep_tools___wire_explorer.html#af86a7d7fa61c00486bf7d14ef7baa4a7
+
+bool More() const
+
+TopoDS_Wire
+
+https://dev.opencascade.org/dev/doc/refman/html/class_topo_d_s___wire.html
+
+Properties of Shapes
+
+Local Properties of Shapes
+
+BRepLProp
+
+ package provides the Local Properties of Shapes component, which contains algorithms computing various local properties on edges and faces in a BRep model.
+
+The local properties which may be queried are:
+
+for a point of parameter u on a curve which supports an edge:
+
+the point,
+
+the derivative vectors, up to the third degree,
+
+the tangent vector,
+
+the normal,
+
+the curvature, and the center of curvature;
+
+for a point of parameter (u, v) on a surface which supports a face:
+
+the point,
+
+the derivative vectors, up to the second degree,
+
+the tangent vectors to the u and v isoparametric curves,
+
+the normal vector,
+
+the minimum or maximum curvature, and the corresponding directions of curvature;
+
+the degree of continuity of a curve which supports an edge, built by the concatenation of two other edges, at their junction point.
+
+Analyzed edges and faces are described as 
+
+BRepAdaptor
+
+ curves and surfaces, which provide shapes with an interface for the description of their geometric support. The base point for local properties is defined by its u parameter value on a curve, or its (u, v) parameter values on a surface.
+
+Local Properties of Curves and Surfaces
+
+The "Local Properties of Curves and Surfaces" component provides algorithms for computing various local properties on a Geom curve (in 2D or 3D space) or a surface. It is composed of:
+
+Geom2dLProp
+
+ package, which allows computing Derivative and Tangent vectors (normal and curvature) of a parametric point on a 2D curve;
+
+GeomLProp
+
+ package, which provides local properties on 3D curves and surfaces;
+
+LProp
+
+ package, which provides an enumeration used to characterize a particular point on a 2D curve.
+
+Curves are either 
+
+Geom_Curve
+
+ curves (in 3D space) or 
+
+Geom2d_Curve
+
+ curves (in the plane). Surfaces are 
+
+Geom_Surface
+
+ surfaces. The point on which local properties are calculated is defined by its u parameter value on a curve, and its (u,v) parameter values on a surface.
+
+It is possible to query the same local properties for points as mentioned above, and additionally for 2D curves:
+
+the points corresponding to a minimum or a maximum of curvature;
+
+the inflection points.
+
+Example: How to check the surface concavity
+
+To check the concavity of a surface, proceed as follows:
+
+Sample the surface and compute at each point the Gaussian curvature.
+
+If the value of the curvature changes of sign, the surface is concave or convex depending on the point of view.
+
+To compute a Gaussian curvature, use the class 
+
+SLprops
+
+ from 
+
+GeomLProp
+
+, which instantiates the generic class 
+
+SLProps
+
+ from 
+
+LProp
+
+ and use the method 
+
+GaussianCurvature
+
+.
+
+Continuity of Curves and Surfaces
+
+Types of supported continuities for curves and surfaces are described in 
+
+GeomAbs_Shape
+
+ enumeration.
+
+In respect of curves, the following types of continuity are supported (see the figure below):
+
+C0 ( 
+
+GeomAbs_C0
+
+) - parametric continuity. It is the same as G0 (geometric continuity), so the last one is not represented by separate variable.
+
+G1 ( 
+
+GeomAbs_G1
+
+) - tangent vectors on left and on right are parallel.
+
+C1 ( 
+
+GeomAbs_C1
+
+) - indicates the continuity of the first derivative.
+
+G2 ( 
+
+GeomAbs_G2
+
+) - in addition to G1 continuity, the centers of curvature on left and on right are the same.
+
+C2 ( 
+
+GeomAbs_C2
+
+) - continuity of all derivatives till the second order.
+
+C3 ( 
+
+GeomAbs_C3
+
+) - continuity of all derivatives till the third order.
+
+CN ( 
+
+GeomAbs_CN
+
+) - continuity of all derivatives till the N-th order (infinite order of continuity).
+
+Note:
+
+ Geometric continuity (G1, G2) means that the curve can be reparametrized to have parametric (C1, C2) continuity.
+
+Continuity of Curves
+
+The following types of surface continuity are supported:
+
+C0 ( 
+
+GeomAbs_C0
+
+) - parametric continuity (the surface has no points or curves of discontinuity).
+
+G1 ( 
+
+GeomAbs_G1
+
+) - surface has single tangent plane in each point.
+
+C1 ( 
+
+GeomAbs_C1
+
+) - indicates the continuity of the first derivatives.
+
+G2 ( 
+
+GeomAbs_G2
+
+) - in addition to G1 continuity, principal curvatures and directions are continuous.
+
+C2 ( 
+
+GeomAbs_C2
+
+) - continuity of all derivatives till the second order.
+
+C3 ( 
+
+GeomAbs_C3
+
+) - continuity of all derivatives till the third order.
+
+CN ( 
+
+GeomAbs_CN
+
+) - continuity of all derivatives till the N-th order (infinite order of continuity).
+
+Continuity of Surfaces
+
+Against single surface, the connection of two surfaces (see the figure above) defines its continuity in each intersection point only. Smoothness of connection is a minimal value of continuities on the intersection curve.
+
+Regularity of Shared Edges
+
+Regularity of an edge is a smoothness of connection of two faces sharing this edge. In other words, regularity is a minimal continuity between connected faces in each point on edge.
+
+Edge's regularity can be set by 
+
+BRep_Builder::Continuity
+
+ method. To get the regularity use 
+
+BRep_Tool::Continuity
+
+ method.
+
+Some algorithms like 
+
+Fillet
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_algos.html#occt_modalg_6
+
+ set regularity of produced edges by their own algorithms. On the other hand, some other algorithms (like 
+
+Boolean Operations
+
+https://dev.opencascade.org/doc/overview/html/specification__boolean_operations.html
+
+, 
+
+Shape Healing
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__shape_healing.html
+
+, etc.) do not set regularity. If the regularity is needed to be set correctly on a shape, the method 
+
+BRepLib::EncodeRegularity
+
+ can be used. It calculates and sets correct values for all edges of the shape.
+
+The regularity flag is extensively used by the following high level algorithms: 
+
+Chamfer
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_algos.html#occt_modalg_6_1_2
+
+, 
+
+Draft Angle
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_algos.html#occt_modalg_7_3
+
+, 
+
+Hidden Line Removal
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_algos.html#occt_modalg_10
+
+, 
+
+Gluer
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_algos.html#occt_modalg_9_2
+
+.
+
+Global Properties of Shapes
+
+The Global Properties of Shapes component provides algorithms for computing the global properties of a composite geometric system in 3D space, and frameworks to query the computed results.
+
+The global properties computed for a system are:
+
+mass,
+
+mass center,
+
+matrix of inertia,
+
+moment about an axis,
+
+radius of gyration about an axis,
+
+principal properties of inertia such as principal axis, principal moments, and principal radius of gyration.
+
+Geometric systems are generally defined as shapes. Depending on the way they are analyzed, these shapes will give properties of:
+
+lines induced from the edges of the shape,
+
+surfaces induced from the faces of the shape, or
+
+volumes induced from the solid bounded by the shape.
+
+The global properties of several systems may be brought together to give the global properties of the system composed of the sum of all individual systems.
+
+The Global Properties of Shapes component is composed of:
+
+seven functions for computing global properties of a shape: one function for lines, two functions for surfaces and four functions for volumes. The choice of functions depends on input parameters and algorithms used for computation ( 
+
+BRepGProp
+
+ global functions),
+
+a framework for computing global properties for a set of points ( 
+
+GProp_PGProps
+
+),
+
+a general framework to bring together the global properties retained by several more elementary frameworks, and provide a general programming interface to consult computed global properties.
+
+Packages 
+
+GeomLProp
+
+ and 
+
+Geom2dLProp
+
+ provide algorithms calculating the local properties of curves and surfaces
+
+A curve (for one parameter) has the following local properties:
+
+Point
+
+Derivative
+
+Tangent
+
+Normal
+
+Curvature
+
+Center of curvature.
+
+A surface (for two parameters U and V) has the following local properties:
+
+point
+
+derivative for U and V)
+
+tangent line (for U and V)
+
+normal
+
+max curvature
+
+min curvature
+
+main directions of curvature
+
+mean curvature
+
+Gaussian curvature
+
+The following methods are available:
+
+CLProps
+
+ – calculates the local properties of a curve (tangency, curvature, normal);
+
+CurAndInf2d
+
+ – calculates the maximum and minimum curvatures and the inflection points of 2d curves;
+
+SLProps
+
+ – calculates the local properties of a surface (tangency, the normal and curvature).
+
+Continuity
+
+ – calculates regularity at the junction of two curves.
+
+Note that the B-spline curve and surface are accepted but they are not cut into pieces of the desired continuity. It is the global continuity, which is seen.
+
+Adaptors for Curves and Surfaces
+
+Some Open CASCADE Technology general algorithms may work theoretically on numerous types of curves or surfaces.
+
+To do this, they simply get the services required of the analyzed curve or surface through an interface so as to a single API, whatever the type of curve or surface. These interfaces are called adaptors.
+
+For example, 
+
+Adaptor3d_Curve
+
+ is the abstract class which provides the required services by an algorithm which uses any 3d curve.
+
+GeomAdaptor
+
+ package provides interfaces:
+
+On a Geom curve;
+
+On a curve lying on a Geom surface;
+
+On a Geom surface;
+
+Geom2dAdaptor
+
+ package provides interfaces:
+
+On a 
+
+Geom2d
+
+ curve.
+
+BRepAdaptor
+
+ package provides interfaces:
+
+On a Face
+
+On an Edge
+
+When you write an algorithm which operates on geometric objects, use 
+
+Adaptor3d
+
+ (or 
+
+Adaptor2d
+
+) objects.
+
+As a result, you can use the algorithm with any kind of object, if you provide for this object an interface derived from 
+
+Adaptor3d
+
+ or 
+
+Adaptor2d
+
+. These interfaces are easy to use: simply create an adapted curve or surface from a 
+
+Geom2d
+
+ curve, and then use this adapted curve as an argument for the algorithm? which requires it.
+
+Bounding boxes
+
+Bounding boxes are used in many OCCT algorithms. The most common use is as a filter avoiding check of excess interferences between pairs of shapes (check of interferences between bounding boxes is much simpler then between shapes and if they do not interfere then there is no point in searching interferences between the corresponding shapes). Generally, bounding boxes can be divided into two main types:
+
+axis-aligned bounding box (AABB) is the box whose edges are parallel to the axes of the World Coordinate System (WCS);
+
+oriented BndBox (OBB) is defined in its own coordinate system that can be rotated with respect to the WCS. Indeed, an AABB is a specific case of OBB.
+
+The image below illustrates the example, when using OBB is better than AABB.
+
+ 
+
+Illustrating the problem with AABB.
+
+AABBs in this picture are interfered. Therefore, many OCCT algorithms will spend much time to interfere the shapes. However, if we check OBBs, which are not interfered, then searching of interferences between the shapes will not be necessary. At that, creation and analysis of OBBs takes significantly more time than the analogical operations with AABB.
+
+Later in this section, the bounding boxes having the smallest surface area will be called 
+
+optimal
+
+.
+
+In OCCT, bounding boxes are defined in 
+
+Bnd
+
+ package. 
+
+Bnd_Box
+
+ class defines AABB, 
+
+Bnd_OBB
+
+ class defines OBB. These classes contain the following common methods (this list is not complete; see the documentation about the corresponding class for detailed information):
+
+IsVoid
+
+ method indicates whether the bounding box is empty (uninitialized).
+
+SetVoid
+
+ method clears the existing bounding box.
+
+Enlarge(...)
+
+ extends the current bounding box.
+
+Add(...)
+
+ extends the bounding box as necessary to include the object (a point, a shape, etc.) passed as the argument.
+
+IsOut(...)
+
+ checks whether the argument is inside/outside of the current BndBox.
+
+BRepBndLib
+
+https://dev.opencascade.org/dev/doc/refman/html/class_b_rep_bnd_lib.html
+
+ class contains methods for creation of bounding boxes (both AABB and OBB) from the shapes.
+
+Brief description of some algorithms working with OBB
+
+Creation of OBB from set of points
+
+The algorithm is described in "Fast Computation of Tight Fitting Oriented Bounding Boxes" by Thomas Larsson and Linus Källberg (FastOBBs.pdf). It includes the following steps:
+
+Choose initial axes.
+
+Project every given point to the every chosen (in item 1) axis. At that, "minimal" and "maximal" points of every axis (i.e. point having minimal and maximal parameter (correspondingly) of the projection to this axis) are chosen. I.e. points will be held and this set can contain equal points. Later (unless otherwise specified) in this algorithm we will work with these points only.
+
+Choose one pair of points among all pairs of "minimal" and "maximal" points of every axis (from item 1), with two furthest points. Let and be the "minimal" and "maximal" point of this pair.
+
+Create an axis (i.e. having direction ).
+
+Choose the point (from the set defined in item 2) which is in the maximal distance from the infinite line directed along axis.
+
+Further, let us consider the triangle (i.e. having vertices and ). Namely:
+
+Create new axes: , , , , , .
+
+Create OBBs based on the following axis: , and . Choose optimal OBB.
+
+Choose the points and (from the set defined in item 2), which are in maximal distance from the plane of the triangle (from both sides of this plane). At that, has minimal coordinate along the axis , has a maximal coordinate.
+
+Repeat the step 6...7 for the triangles , , , , , .
+
+Compute the center of OBB and its half dimensions.
+
+Create OBB using the center, axes and half dimensions.
+
+Creation of Optimal OBB from set of points
+
+For creation of the optimal OBB from set of points the same algorithm as described above is used but with some simplifications in logic and increased computation time. For the optimal OBB it is necessary to check all possible axes which can be created by the extremal points. And since the extremal points are only valid for the initial axes it is necessary to project the whole set of points on each axis. This approach usually provides much tighter OBB but the performance is lower. The complexity of the algorithm is still linear and with use of 
+
+BVH
+
+https://dev.opencascade.org/dev/doc/refman/html/namespace_b_v_h.html
+
+ for the set of points it is O(N + C*log(N)).
+
+Here is the example of optimal and not optimal OBB for the model using the set of 125K nodes:
+
+ 
+
+Not optimal OBB by DiTo-14
+
+ 
+
+Optimal OBB by DiTo-14
+
+ 
+
+Not optimal OBB by PCA
+
+Computation of the not optimal OBB in this case took 0.007 sec, optimal - 0.1 sec, which is about 14 times slower. Such performance is comparable to creation of the OBB for this shape by PCA approach (see below) which takes about 0.17 sec. (Note: these timings are illustrative and depend on the hardware used.)
+
+The computation of optimal OBB is controlled by the same 
+
+theIsOptimal
+
+ flag in the 
+
+BRepBndLib::AddOBB
+
+https://dev.opencascade.org/dev/doc/refman/html/class_b_rep_bnd_lib.html#a7276b3fc79899312ae348a4d50d78b2a
+
+ method as for PCA algorithm.
+
+These algorithms are implemented in the 
+
+Bnd_OBB::ReBuild(...)
+
+ method.
+
+Creation of OBB based on Axes of inertia
+
+The algorithm contains the following steps:
+
+Calculate three inertia axes, which will be the axes of the OBB.
+
+Transform the source object 
+
+( TopoDS_Shape)
+
+ into the local coordinate system based on the axes from item 1.
+
+Create an AABB for the shape obtained in the item 2.
+
+Compute the center of AABB and its half dimensions.
+
+Transform the center into the WCS.
+
+Create OBB using the center, axes and half dimensions.
+
+Method IsOut for a point
+
+Project the point to each axis.
+
+Check, whether the absolute value of the projection parameter greater than the correspond half-dimension. In this case, 
+
+IsOut
+
+ method will return TRUE.
+
+Method IsOut for another OBB
+
+According to the 
+
+"Separating Axis Theorem for Oriented Bounding Boxes"
+
+https://www.jkh.me/files/tutorials/Separating%20Axis%20Theorem%20for%20Oriented%20Bounding%20Boxes.pdf
+
+, it is necessary to check the 15 separating axes: 6 axes of the boxes and 9 are their cross products.
+
+The algorithm of analyzing axis is following:
+
+Compute the "length" according to the formula: . Here, is an i-th axis (X-axis, Y-axis, Z-axis) of j-th BndBox (j=1...2). is a half-dimension along i-th axis.
+
+If (where is the center of j-th OBB) then the considered OBBs are not interfered in terms of the axis .
+
+If OBBs are not interfered in terms of at least one axis (of 15) then they are not interfered at all.
+
+Method Add for point or another bounding box
+
+Create a new OBB (see the section 
+
+Creation of OBB from set of points
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html#occt_modat_6_1_1
+
+) based on the source point and all vertices of the given bounding boxes.
+
+Add a shape
+
+Method 
+
+BRepBndLib::AddOBB(...)
+
+ allows creating the bounding box from a complex object 
+
+( TopoDS_Shape)
+
+. This method uses both algorithms described in the sections 
+
+Creation of OBB from set of points
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html#occt_modat_6_1_1
+
+ and sections 
+
+Creation of OBB based on Axes of inertia
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html#occt_modat_6_1_2
+
+.
+
+The first algorithm is used if the outer shell of the shape can be represented by a set of points contained in it. Namely, only the following elements are the source of set of points:
+
+Nodes of triangulation;
+
+Nodes of 
+
+Poly_Polygon3D
+
+;
+
+Vertices of edges with a linear 3D-curve lying in the planar face;
+
+Vertices of edges with a linear 3D-curve if the source shape does not contain a more complex topological structure (e.g. the source shape is a compound of edges);
+
+Vertices if the source shape does not contain a more complex topological structure (e.g. the source shape is a compound of vertices).
+
+If the required set of points cannot be extracted then the algorithm from section 
+
+Creation of OBB based on Axes of inertia
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html#occt_modat_6_1_2
+
+ is used for OBB creation.
+
+The package 
+
+BRepBndLib
+
+ contains methods 
+
+BRepBndLib::Add(...), BRepBndLib::AddClose(...)
+
+ and 
+
+BRepBndLib::AddOptimal(...)
+
+ for creation of AABB of a shape. See the reference manual for the detailed information.
+
+Limitations of algorithm for OBB creation
+
+The algorithm described in the section 
+
+Creation of OBB from set of points
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html#occt_modat_6_1_1
+
+ works significantly better (finds resulting OBB with less surface area) and faster than the algorithm from the section 
+
+Creation of OBB based on Axes of inertia
+
+https://dev.opencascade.org/doc/overview/html/occt_user_guides__modeling_data.html#occt_modat_6_1_2
+
+. Nevertheless, (in general) the result returned by both algorithms is not always optimal (i.e. sometimes another OBB exists with a smaller surface area). Moreover, the first method does not allow computing OBBs of shapes with a complex geometry.
+
+Currently, the algorithm of OBB creation is implemented for objects in 3D space only.
+
+Open CASCADE Technology 8.0.1 documentation
+
+Documentation
+
+ 
+
+Overview
+
+https://dev.opencascade.org/documentation/
+
+ 
+
+Guides
+
+https://dev.opencascade.org/dev/doc/overview/html/index.html
+
+ 
+
+API reference
+
+https://dev.opencascade.org/dev/doc/refman/html/index.html
+
+OCCT3D
+
+ 
+
+Website home
+
+https://dev.opencascade.org/
+
+ 
+
+Developer archive
+
+https://dev.opencascade.org/dev/
+
+ 
+
+Contact us
+
+https://dev.opencascade.org/contact/?topic=general
+
+© 2026 Open Cascade. Part of Capgemini. 
+
+Privacy Policy
+
+https://dev.opencascade.org/privacy-policy/
+
+ 
+
+Terms
+
+https://dev.opencascade.org/terms-of-use/
+
+ 
+
+Cookie Policy
+
+https://dev.opencascade.org/cookie-policy/
+
+ 
+
+Third-party notices
+
+https://dev.opencascade.org/open-source-components/
+
+Introduction
+
+Geometry Utilities
+
+Interpolations and Approximations
+
+Analysis of a set of points
+
+Basic Interpolation and Approximation
+
+2D Interpolation
+
+3D Interpolation
+
+2D Approximation
+
+3D Approximation
+
+Surface Approximation
+
+Advanced Approximation
+
+Approximation by multiple point constraints
+
+Approximation by parametric or geometric constraints
+
+Example: How to approximate a curve with respect to tangency
+
+Direct Construction
+
+Simple geometric entities
+
+Geometric entities manipulated by handle
+
+Conversion to and from BSplines
+
+Points on Curves
+
+Example: Visualizing a curve.
+
+Extrema
+
+Extrema between Point and Curve / Surface
+
+Extrema between Curves
+
+Extrema between Curve and Surface
+
+Extrema between Surfaces
+
+2D Geometry
+
+3D Geometry
+
+Topology
+
+Shape content
+
+Topological types
+
+Orientation
+
+State
+
+Shape Location
+
+Change of coordinates
+
+Manipulating shapes and sub-shapes
+
+Classes inheriting TopoDS_Shape
+
+Exploration of Topological Data Structures
+
+Lists and Maps of Shapes
+
+Properties of Shapes
+
+Local Properties of Shapes
+
+Local Properties of Curves and Surfaces
+
+Example: How to check the surface concavity
+
+Continuity of Curves and Surfaces
+
+Regularity of Shared Edges
+
+Global Properties of Shapes
+
+Adaptors for Curves and Surfaces
+
+Bounding boxes
+
+Brief description of some algorithms working with OBB
+
+Creation of OBB from set of points
+
+Creation of Optimal OBB from set of points
+
+Creation of OBB based on Axes of inertia
+
+Method IsOut for a point
+
+Method IsOut for another OBB
+
+Method Add for point or another bounding box
+
+Add a shape
+
+Limitations of algorithm for OBB creation
+
+Generated by 
+
+ 1.17.0

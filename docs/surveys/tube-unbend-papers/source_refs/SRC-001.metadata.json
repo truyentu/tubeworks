@@ -1,0 +1,16 @@
+{
+  "source_id": "SRC-001",
+  "sha256": "a36ec47bc140f0d62e22bbcefe0017c8edc1ebd97205a10b8a4cc8978b5997d2",
+  "page_count": 18,
+  "bookmarks": [],
+  "metadata": {
+    "/ModDate": "D:20080403222939+05'30'",
+    "/Author": "iaz",
+    "/Title": "ACMB008A-432.tex",
+    "/Producer": "Acrobat Distiller 7.0.5 for Macintosh",
+    "/Creator": "Textures®: LaserWriter 8 8.7.3",
+    "/CreationDate": "D:20080309094932+05'30'"
+  },
+  "extraction_method": "pypdf; metadata only",
+  "created_at": "2026-11-15T09:49:08.134759+00:00"
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net481;net10.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tube.Client/Tube.Client.csproj" />
+    <ProjectReference Include="../../src/Tube.Wpf/Tube.Wpf.csproj" />
+    <Compile Include="../Support/Check.cs" Link="Check.cs" />
+    <Compile Include="../Support/ConsoleRunner.cs" Link="ConsoleRunner.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
+    <Reference Include="System.Runtime.Serialization" />
+    <ProjectReference Include="../../src/Tube.Standalone/Tube.Standalone.csproj" />
+    <ProjectReference Include="../Tube.HostStub/Tube.HostStub.csproj" />
+  </ItemGroup>
+</Project>

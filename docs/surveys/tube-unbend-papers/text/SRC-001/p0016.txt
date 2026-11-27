@@ -1,0 +1,69 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:16 •  W.Wangetal.                                                       
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+            (a) AnRMFbasedmovingframemeetingboundaryconditions. (b) Angledifferencebetween theRMFand theframein(a).
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                            (c) Atablemodeledwiththemovingframein(a).               
+                   Fig.14. AnRMFbasedmovingframeisusedtodesignthesupportingstructureofaglasstableasasweepsurface.
+                                                                                    
+          oftheexactRMFU(h),                  Hence,                                
+                 (cid:24)  (cid:24)      (cid:24)                                   
+                 (cid:24)  (cid:24)      (cid:24)              1                    
+                 (cid:24)  (cid:24) d    (cid:24) h2  (cid:3)r(h)−r (cid:3)= Kh5+O(h6).
+          r(h) = r(s)(cid:24) (cid:24) +κ(s)b(s)×r(s)(cid:24) (cid:24) h+ ds (κ(s)b(s)×r(s))(cid:24) (cid:24) 2 1 720
+                   (cid:25) (cid:26)(cid:27) (cid:28) (cid:25) (cid:26)(cid:27) (cid:28)
+                 s=0        s=0          s=0   Next,weneedtoshowthatthecoefficient K intheO(h5)term
+                      =r(cid:2)(0) =r(cid:2)(cid:2)(0)                              
+                                              aboveisfiniteforaregularsmoothcurve.Thisisaconcernbecause
+              +...                        (27) thetorsionτ appearsinK (Equation(28))andτ canbecomeun-
+                                                    0                 0             
+                                              boundedforaregularcurve(seeourtechnicalreport[Wangetal.
+          UsingtheFrenetformulasandthefactthatthederivativesofr(s) 2007]).Notethatonlythecurvatureκ ,torsionτ andtheirderiva-
+          aregivenbythepreviouslygeneratedtermsoftheTaylorexpansion, 0 0            
+                                              tivesarepresentinK.Since              
+          r(h)canbeexpressedsolelybyusingderivativesofcurvatureand                  
+                                                                       ...          
+          torsionats =0,andbytheinitialvaluer(0)=(0,C,S)(cid:7).Finally, (cid:3)(x˙(s)×x¨(s))· x(s)(cid:3)
+                                                   κ(s)=(cid:3)x¨(s)(cid:3), τ(s)= ,
+          wecomparetheTaylorexpansionsofr(h)andr                                    
+                                  1                                                 
+                                  toobtain                         (cid:3)x¨(s)(cid:3)3
+          r(h)−r =(O(h6),− 1 SKh5+O(h6), 1 CKh5+O(h6))(cid:7), itiseasytoseethat,ifaspinecurvehasnon-vanishingcurvature,
+              1      720        720           thenκ =κ(0)≡(cid:3)x¨(s)(cid:3)isboundedfromzero,andτ =τ(0)and
+                                                 0                       0          
+          where                               itsderivativearefinite;consequently,K willbefiniteinthiscase.
+                                               Wewilluseaconformalmappingtoturnanarbitrarycurveseg-
+                K =2κ 1 2τ 0 +κ 0 2τ 0 3+κ 1 κ 0 τ 1 −κ 2 κ 0 τ 0 . (28) mentx(s),s ∈[0,h],possiblywithvanishingcurvature,intoanother
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

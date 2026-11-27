@@ -1,0 +1,99 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                             U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 723
+      3.1. Estimatingthepiperadius                                                
+                                                                                  
+        Cylinderfittingcanbedoneusingeitherafixedoravariable                      
+      cylinderradius.Dependingonthequalityoftheinputsample,the                    
+      oneortheotheroptionmaybemoredesirable.                                      
+        Under the general assumption that the bend radius r of the                
+                                    B                                             
+      pipeisalwaysmorethantwiceaslargeasthepiperadiusr ,the                       
+                                      P                                           
+                    κ                                                             
+      largerprincipalcurvature correspondstothepiperadiusof                       
+                     max                                                          
+      thesurface:r = 1 .Theprincipalcurvaturesareobtainedusing                    
+             P κ                                                                  
+                max                                                               
+      polynomialfittingasdescribedinSection2.2.Thisassumptionalso                 
+      impliesthatsmoothnessofthesurfaceisthesameasforthespine                     
+      curve.                                                                      
+        For cylinder fitting with fixed radius, we estimate the global l i        
+      piperadiusasthemedianofthelargerprincipalcurvaturevalues                    
+      κ                                                                           
+        forasufficientnumberofsamplesofthepointcloud.                             
+       max                                                                        
+                                                                            l     
+                                                                             j    
+      3.2. Choosinganeighborhoodsize                                              
+        Wenowdiscussappropriatechoicesfortheneighborhoodsize,                     
+                           θ                                                      
+      i.e.thesupportoftheweightingfunction .SimilartoMLScurves,a                  
+      largesupportfor θ hasasmoothingandshrinkingeffectoncurved Fig.4. Acirculararcandtwolinesegmentsapproximatingasetofpoints.
+      partsofthespinecurve,whilesmallneighborhoodscancausein-                     
+      stabilityinthecylinderfittingstep.Wefoundthataneighborhood 4. Curveapproximationbyarc-linesplines
+           .                                                                      
+      ofabout12r (wherer isthebendradius)providesagoodtrade-                      
+             B    B                                                               
+      off,ensuringastableprojectionwhilekeepingshrinkageatalow In this section, we propose an algorithm for the problem of
+      level. For a cylindrical point set, this neighborhood is a cylinder approximating a polygonal curve in R3 with a G1 continuous
+      withaheightofabout1 . 3r (wherer isthepiperadius).Under curveconsistingofcirculararcsandlinesegments.Ourgoalisto
+                    P     P                                                       
+      thementionedassumptionr > 2r ,numericalevaluationusing minimizethenumberofarcsegmentsoftheapproximatingcurve,
+                     B   P                                      (cid:15)          
+      randomsamplingofatorusshowsthatthedeviationofthespine whileguaranteeingadistanceofatmost fromeachofthevertices
+                                           oftheinputpolygontotheapproximatingcurve.
+      curveapproximationfoundbycylinderfittingfromtherealspine                    
+                  .                                                               
+      curveisstilllessthan0038r intheworstcase.                                   
+                     P                                                            
+                                           4.1. Algorithmicframework              
+      3.3. Tangentdirectionestimation                                             
+                                             Thealgorithmisbasedonageneralframeworkusedinseveral
+                                           polygon simplification algorithms [12,25]. The main idea is to
+        An estimation for the tangent direction of the spine curve is construct a shortcut graph G = ( V , E ) over the vertices of
+      requiredasaninitialguessforcylinderfitting.Agoodinitialguess the input curve, with an edge e ∈ E if and only if the chain
+                                                            ij                    
+      iscrucialforobtainingthecorrectsolution,asabadinitialguess [p i , p i+1 ,..., p j , p j+1 ]can be approximatedby a circular arc and
+      cancausetheoptimizationalgorithmtorunintoalocal(butnot two line segments, as shown in Fig. 4. To ensure tangential
+      theglobal)minimumofthecylinderdistancefunction. continuity of the segments, we fix estimated tangent lines on
+        Fromtheshapeoperatorestimateatasurfacepointp,wecan whichthelinesegmentsshouldlie.Forthevertexiinthegraph,
+      deriveanestimateforthetangentdirectionofthespinecurveatp˜ wesimplychoosethelinel i =p i p i+1 astheestimatedtangentline.
+      (theprojectionofpontothespinecurve).Itiseasytoobservethat Anapproximatingarc-linewithminimumnumberofsegments
+      thetangentdirectionofthespinecurvecorrelatestotheprincipal canthensimplybefoundusingbreadthfirstsearchonthisgraph.
+                                           Thegraphdoesnothavetobeconstructedexplicitly;thereforeour
+      curvaturedirectionsonthepipesurfaceitself.Sinceweknowby                     
+      assumptionthatthecurvatureofthespinecurveislessthan 1 ,                     
+                                           algorithmonlyrequiresO(                
+                                                         n                        
+                                                          )                       
+                                                           space,see[25].         
+                                       2rP   For the computation of an edge e of the shortcut graph,
+      themaximaldirectionalcurvature κ isalwayslessthan 1,and   ij                
+                         max         rP    the estimated tangent lines t i and t j are generally not coplanar.
+      the corresponding principal curvature direction is perpendicular Therefore, we project the tangent line of the second segment t
+                                                                             j    
+      t c o or t r h e e sp sp o i n n d e in cu g r t v o e. κ C m o i n n s i e s q p u a e r n a t l l l y e , l th to ep th ri e nc ta ip n a g l e c n u t r ia v l at v u e r c e to d r ire o c f t t io h n e o ta n n t g o e t n h t e l p in la e n t e j (cid:48) t P o s d p e a c n id n e ed w b h y et p h i , e p r i+ th 1 e ,a re nd is p a j+ n 1 e a d n g d e u e i s j e in th th is e m sh o o d r i t f c ie u d t
+      spinecurve.                          graph(seeSection4.2).                  
+                                                                         (cid:48) 
+                                             Notethatwegetadifferentmodifiedtangentlinet foreach
+                                                                        j         
+                                           edge e . To ensure G1 continuity of the solution, the modified
+      3.4. Astartingpointforcylinderfitting    ij                                 
+                                                  (cid:48)                        
+                                           tangent line t according to the shortest path in the graph from
+                                                  j                               
+                                           vertex 1 to vertex j is used for subsequent computations of
+                              ν                                                   
+        Theaboveestimatesofthesurfacenormal (Section2.1)and                       
+                                           outgoing edges of j, since this path is a candidate for a prefix of
+      thepiperadiusr (Section3.1)provideaninitialpointp onthe                     
+               P                    0      theoptimalsolution.                    
+      cylinderaxisforcylinderfitting.Wetranslatethesurfacesample Itisimportanttonotethatoptimalitycannotbeguaranteed
+      p by the pipe radius in normal direction: p 0 = p − r P · ν . For forouralgorithm,becauseweonlyconsiderasubsetofallpossible
+      exact values of the normal and pipe radius, p 0 is a point on the solutions,definedbytheestimatedtangentlines.Thisrestriction
+      spinecurve.Togetherwiththetangentdirection,thisprovidesa is comparable to the situation for polygon simplification, where
+      completeinitialguessforcylinderfitting. algorithmsusingashortcutgraphonlyfindsimplifiedcurveswith

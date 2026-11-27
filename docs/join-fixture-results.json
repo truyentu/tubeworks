@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "2026-11-16",
+  "runtime": "Macad4.4.2193/OCCT7.9.1",
+  "geometryStatus": "Unverified",
+  "joinedDiagnosticSolidExists": true,
+  "straightStepExists": false,
+  "maximumErrorUpperBoundMm": null,
+  "verification": {
+    "summary": "debug_output/checks/20261116T095620919-b2d5a1a4c25240a1b47cdc8018ac660c/summary.json",
+    "passedExecutions": 139,
+    "failures": 0,
+    "joinNativeCases": 9,
+    "joinClientExecutions": 9,
+    "allExit": 2,
+    "remaining": [
+      "Validation",
+      "RoundTrip",
+      "Recovery"
+    ]
+  },
+  "cut": {
+    "artifact": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.join.json",
+    "brep": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.joined.brep",
+    "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+    "finalFaces": 43,
+    "sourceStraightFaces": 37,
+    "payloadFaces": 21,
+    "developedLengthMm": 1474.6297119322462,
+    "removedInternalCaps": 12,
+    "finalWireOccurrences": 48,
+    "finalEdgeOccurrences": 284,
+    "maximumToleranceMm": 0.0010226242991678712,
+    "sewingToleranceMm": 0.004090497196671485,
+    "maximumObservedBeforeAfterMm": 1.958352954174269e-11,
+    "maximumObservedInverseSourceMm": 1.9583578202163558e-11,
+    "numericalDistancePrecisionMm": 1e-7,
+    "maximumErrorUpperBoundMm": null
+  },
+  "original": {
+    "artifact": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.join.json",
+    "brep": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.joined.brep",
+    "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+    "finalFaces": 24,
+    "sourceStraightFaces": 18,
+    "payloadFaces": 2,
+    "developedLengthMm": 1505.309592801548,
+    "removedInternalCaps": 12,
+    "finalWireOccurrences": 26,
+    "finalEdgeOccurrences": 152,
+    "maximumToleranceMm": 1.0000025105547661e-7,
+    "sewingToleranceMm": 4e-7,
+    "maximumObservedBeforeAfterMm": 5.11604629465364e-13,
+    "maximumObservedInverseSourceMm": 7.054082769849888e-13,
+    "numericalDistancePrecisionMm": 1e-7,
+    "maximumErrorUpperBoundMm": null
+  },
+  "marked": {
+    "forwardReport": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.join.json",
+    "reverseReport": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.join.json",
+    "angularOffsetRad": 1.5707963267948966,
+    "developedLengthMm": 714.1592653589793,
+    "markers": "Four one-sided asymmetric downstream cylindrical walls; rational full-wall slots and bevels retained",
+    "independentOracle": "Hard-coded source-coordinate/station tables in JoinChecks and UnbendChecks"
+  },
+  "workerArtifacts": [
+    {
+      "directory": "debug_output/client-checks/kiểm tra-17afb30edfd0425a82bca981dd53c65d/63650ca6ae234e4c973a8a91a6172ad9",
+      "jobId": "63650ca6ae234e4c973a8a91a6172ad9",
+      "result": "debug_output/client-checks/kiểm tra-17afb30edfd0425a82bca981dd53c65d/63650ca6ae234e4c973a8a91a6172ad9/report.json",
+      "manifest": "debug_output/client-checks/kiểm tra-17afb30edfd0425a82bca981dd53c65d/63650ca6ae234e4c973a8a91a6172ad9/diagnostic-manifest.json"
+    },
+    {
+      "directory": "debug_output/client-checks/kiểm tra-419445d3dd384d43ad0e3699762e74fb/6d310e16a27642b6a878b863ba769d7c",
+      "jobId": "6d310e16a27642b6a878b863ba769d7c",
+      "result": "debug_output/client-checks/kiểm tra-419445d3dd384d43ad0e3699762e74fb/6d310e16a27642b6a878b863ba769d7c/report.json",
+      "manifest": "debug_output/client-checks/kiểm tra-419445d3dd384d43ad0e3699762e74fb/6d310e16a27642b6a878b863ba769d7c/diagnostic-manifest.json"
+    },
+    {
+      "directory": "debug_output/client-checks/kiểm tra-8ab2c0f618a6476283693d5fc05cf1b8/c935c0d905aa4334bd1f0e0cb90055ff",
+      "jobId": "c935c0d905aa4334bd1f0e0cb90055ff",
+      "result": "debug_output/client-checks/kiểm tra-8ab2c0f618a6476283693d5fc05cf1b8/c935c0d905aa4334bd1f0e0cb90055ff/report.json",
+      "manifest": "debug_output/client-checks/kiểm tra-8ab2c0f618a6476283693d5fc05cf1b8/c935c0d905aa4334bd1f0e0cb90055ff/diagnostic-manifest.json"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-0.brep",
+      "sha256": "cc5e8edb5c8866b2ef753c52a52653847ea1c75234f333d9908c8268a623e3cd"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-1.brep",
+      "sha256": "477c0067c99219bbb66116757d4a7a580c6bba322b7ca5a0a2f4ab759c7f4474"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-2.brep",
+      "sha256": "7b8379a5ffd8d68548cad8f88de974d2925aefc360ba87370e16443b4cb059f7"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-3.brep",
+      "sha256": "9cbe8bc29f217811fefac96545c4d6da8b95877769b05913b72adfb667a6f74b"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-4.brep",
+      "sha256": "b21d5a29131cf492c797076c6a9e14a668da5a46516ec424fec2355b91f9eb69"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-5.brep",
+      "sha256": "570740d3bbaa45a235aca116de0235f7b1886037164c14e0c8b8be409f2aac70"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.final-region-6.brep",
+      "sha256": "57a37f4631ed4c4ccb40049230fe0bef7c1e6165aa8716c9b61ded012c7748ad"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.join.json",
+      "sha256": "10a7b9e85da2fd0c810c5c3710ccdafca8b520f5f68e4a6ebb4bcabcddb9a1f3"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_cut.STEP.joined.brep",
+      "sha256": "b860f5e8b97c9e8c33925e7df925ef0cc665a5dc5b8ca04e0dfdc33f00035d3a"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-0.brep",
+      "sha256": "ed859c7e2aceb3b238648e8f0daab7fd1e3342df21df125310c82c56aa00009c"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-1.brep",
+      "sha256": "04e36c7fc738de160c9aa9e3a42175505d5f406053e75f97eab83597a8d8b1ee"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-2.brep",
+      "sha256": "6d0c29eeb229d2c2b3468b14c87eeafc5f1affb9e6e49506ea69b8776696eb7e"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-3.brep",
+      "sha256": "1e6b5cae0bb4519c826d869500ccfc0b751513614ef09a8e6ad6d8e96e279475"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-4.brep",
+      "sha256": "1ce2574fa60ad6249a6d4c9b1d13442564b22c1b368a2d90a61c0b8bd04077fe"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-5.brep",
+      "sha256": "60c9db040a5b65d1ec614adf7f65342df99bdbbe98825f01ec711a2fdb1f4e0c"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.final-region-6.brep",
+      "sha256": "299714607a63e4b395ad24f24ea90b4a02257efdca7c147dfd7aa29279c287f4"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.join.json",
+      "sha256": "9bc1f22f5020ff37b55d03a00b26af7356035e26b38b124abe0de854bcd4c913"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/3dtube_ori.STEP.joined.brep",
+      "sha256": "763f3bfd1a0832c3ff0bcd7ad17aa6a4741d2ae8da3f11bf614566c5ce828ab6"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.final-region-0.brep",
+      "sha256": "926f75e85ad79f4faf65478ed755a99e20e3c454c3a11095e13ab302318cd33c"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.final-region-1.brep",
+      "sha256": "1f85f9ca2637c3c4daeee3d43969bc9e621f6a7c6791036aaf6f85e45346cb22"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.final-region-2.brep",
+      "sha256": "80046d39fb8c3afdb9e4abc60e76cf6937c863b1fc566a24654a1de8b632b9a8"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.final-region-3.brep",
+      "sha256": "2d0fb57b3cc3d5c61f3c79f8320a6772a22b299fb6597dfdebb31baf57f37760"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.final-region-4.brep",
+      "sha256": "6f5ba485b5c875d2ac0efbdcb70e4d98a9942512f2b77e47d0bdf05a0bedb88f"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.join.json",
+      "sha256": "a236bc2397e4072d104b037aa35062b8419f7b7124cb747c73442235a07f1846"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-A.joined.brep",
+      "sha256": "b07a7718cca55fba30d226b7368da1ebd670d5ca00adfee2dabc4faf325ea599"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.final-region-0.brep",
+      "sha256": "345b4a0ffd3e0dd0b0dd132866ef82f6aceb282ba25ab14fb679a7b0b57ec6f8"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.final-region-1.brep",
+      "sha256": "e69c5c28ecdedb3d1c3338ff36d0d0912d04ed5e445afac8c705fbb90fd8d7ed"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.final-region-2.brep",
+      "sha256": "3a067f160799e05ef40727f3731f98ba72915ea6247bc7a4b9b0f2eef2d5df7a"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.final-region-3.brep",
+      "sha256": "2cf3f1cab0db95e52899652ff88974b7e9ee133ed88aebbe6cd8e20bf38adc31"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.final-region-4.brep",
+      "sha256": "862b9762fbeeaa440105e4b1a287a0c5c6afe6a794c51cdb779c546e04acbe7e"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.join.json",
+      "sha256": "386e8969ef055190b847fe055a77a86d8985bac881fb8296e77671b35db6b458"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T100326557-c12b921cea354e0187798b4edb53e5b3/marked-B.joined.brep",
+      "sha256": "b56c0ec7a5f5a33340f88e8f219307ec5f55021937df458fc73cb9599b0886ce"
+    }
+  ],
+  "limits": [
+    "No continuous deviation bound; finite native distance observations remain Unverified",
+    "Serialized 3D/support signatures use native writer precision; direct supported pcurve representation checks are separate",
+    "One-to-one retained faces required; arbitrary face split/merge unsupported",
+    "P07 full master fixture breadth remains partial; B004 absolute-volume uncertainty open",
+    "No product STEP, WPF/controller deployment, hardware operation or manufacturing compensation"
+  ]
+}

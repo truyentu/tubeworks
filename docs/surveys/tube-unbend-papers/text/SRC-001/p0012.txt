@@ -1,0 +1,69 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          2:12 •  W.Wangetal.                                                       
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                            Fig.10. GlobalerrorsofthefourmethodsforthetorusknotinExample1.
+                                                                                    
+          TableIII. Globalapproximationerrorse ofthedoublereflection TableIV. Globalapproximationerrorse oftheprojectionmethod
+                              k                                   k                 
+          method andby usingthe4-thorder runge-kutta methodforthe andtherotationmethodfortheTorusknotinExample1.Theerror
+          Torusknot in Example1. Theerrorratiose k /e k−1 showthatthe ratios e k /e k−1 show thatthe approximation orders ofthese two
+          approximationordersoftheseTwomethodsarebothO(h4). methodsarebothO(h2).    
+                    Doublereflection Runge-Kutta        Projectionmethod Rotationmethod
+           #ofsegments errorek,ratioek /ek−1 errorek,ratioek /ek−1 #ofsegments errorek,ratioek /ek−1 errorek,ratioek /ek−1
+              26    5.10E−3,N.A. 3.58E−2,N.A.     26    1.56E−1,N.A. 2.60E−1,N.A.   
+              27    3.24E−4,0.063577 2.32E−3,0.064846 27 9.03E−2,0.579295 1.91E−1,0.736606
+              28    2.03E−5,0.062776 1.46E−4,0.062737 28 2.26E−2,0.249757 4.76E−2,0.248776
+              29    1.27E−6,0.062571 9.10E−6,0.062408 29 5.64E−3,0.249939 1.19E−2,0.249668
+              210   7.95E−8,0.062578 5.68E−7,0.062422 210 1.41E−3,0.249983 2.97E−3,0.249906
+              211   4.97E−9,0.062575 3.55E−8,0.062438 211 3.52E−4,0.249995 7.42E−4,0.249971
+                                               In order to apply the double reflection method in this case, all
+          isatmostO(h5).Hence,theglobalerrorofthedoublereflection                   
+                                              weneedtodoisprovideareflectionvectorforthefirstreflection
+          methodbasedonthelocaldata(x i ,˜t i ;x i+1 ,˜t i+1 )isO(h4).Thishas R 1 .OuranalysisshowsthattheglobalapproximationorderO(h4)
+          alsobeenconfirmedbyournumericalexperiments,whicharenot tothetrueRMFofx(u)ispreservedifthefirstreflectionvectoris
+          includedhereduetospacelimitation.   chosentobe                            
+           Itisassumedintheprecedingthatthereareatleast5samplepoints                
+          x i ;thatis,n≥4.Ifn<4,someothersimplermethodcanbeused v 1 =13(t i +t i+1 )−(t i−1 +t i+2 ). (17)
+          to estimate the tangent vectors t (which would necessarily have           
+          approximationerrorslargerthanO i (h5)).Weskipthediscussionon Thentheremainingstepsofthedoublereflectionmethodarethe
+                                              same.Thisassertioncanbeprovedinasimilarwaytothatofproving
+          thisspecialcaseforthesakeofbrevity.                                       
+                                              Theorem4.7.Notethatthecomputationofv inEquation(17)does
+                                                                    1               
+                                              notinvolvesubtractionbetweentwoclosequantities,andtherefore
+          6.2 UsingOnlyTangentVectors         isnumericallyrobust.However,adifferenttreatmentisneededto
+                                              compute v 0 and v n−1 , such that an order O(h5) approximation to
+          Accordingtoitsdefiningequation(4),theRMFofaspinecurve x 1 −x 0 andx n −x n−1 areachieved.Weskipthedetailshere.
+          x(u)isentirelydeterminedbytheunittangentvectort(u).Thusit                 
+          is natural to consider computing the RMF of x(u) using only the 6.3 VariationalPrinciplesforRMFwithBoundary
+          sampledtangentvectort =x˙(u ).Fromapracticalpointofview,                  
+                      i   i                      Conditions                         
+          thistreatmentisalsodesirablewhenthepointsx(u )aresampledtoo               
+                                  i                                                 
+          densely,whichmaymakethefirstreflectionvectorv 1 =x i+1 −x i Ingeneral,theRMFofaclosedsmoothspinecurvedoesnotforma
+          toosmallandthereforemakecomputationofthereflectionR less closedmovingframe.Therefore,whenaclosedmovingframewith
+                                        1                                           
+          stable.                             least rotation is needed, it can be generated by adding a gradual
+          ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008. 

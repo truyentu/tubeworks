@@ -1,0 +1,306 @@
+﻿{
+    "schemaVersion":  1,
+    "stage":  "P11D",
+    "status":  "Partial",
+    "methodVersion":  "p11-representation-4",
+    "scope":  "Exact trim restrictions/segmentation, conditional source-support and native normalization evidence, and explicit composition obligations; no new supplied-cut trim matches or full certificate",
+    "allSummary":  "debug_output/checks/20261116T154243869-40fafcdd14474513ab3438a8e6a8c21c/summary.json",
+    "allSummarySha256":  "adf6acb015e34a3e2ba9f21944443656b044981e42acae58d7931f27bae8cc0c",
+    "allStatus":  "Incomplete",
+    "passedExecutions":  190,
+    "failures":  0,
+    "validationCases":  51,
+    "newCases":  [
+                     "Validation.TrimExactSegmentation",
+                     "Validation.TrimExactRestrictions",
+                     "Validation.TrimRestrictionGuards",
+                     "Validation.TrimSplitVertexBounds",
+                     "Validation.TrimInternalVertexGuard",
+                     "Validation.NormalizationReferenceSeparation",
+                     "Validation.TorusReferenceBound",
+                     "Validation.SequentialBudgetComposition",
+                     "Validation.SourceCarrierSupportBounds",
+                     "Validation.TrimReferencePipeline"
+                 ],
+    "unopenedSuites":  [
+                           "RoundTrip",
+                           "Recovery"
+                       ],
+    "build":  {
+                  "startedUtc":  "2026-11-16T15:42:26.8636638Z",
+                  "finishedUtc":  "2026-11-16T15:42:43.4128208Z",
+                  "exit":  0
+              },
+    "exitCapture":  {
+                        "startedUtc":  "2026-11-16T15:42:43.4213279Z",
+                        "finishedUtc":  "2026-11-16T16:01:14.9452627Z",
+                        "outerProcessExit":  2
+                    },
+    "sourceSnapshot":  "debug_output/environment/p11d-tested-source.json",
+    "sourceSnapshotSha256":  "7db2adc1edd5f4210523304eb1567ef4df8ced327f7dde7f2544578a70b51a2c",
+    "jobs":  [
+                 {
+                     "input":  "3dtube_cut.STEP",
+                     "report":  "debug_output/kernel-checks/20261116T155704702-53393e08591c47f9a25cac83cd2fff48/cut.p11d.json",
+                     "reportSha256":  "98bdb45c6d25e93f5ba0bf6c21b7ae53a4c6a88718cb9db8afe443f6448ef9b5",
+                     "normalizationEvidenceIncluded":  true,
+                     "status":  "Unverified",
+                     "metricCount":  528,
+                     "verifiedMetrics":  356,
+                     "unverifiedMetrics":  172,
+                     "failedMetrics":  0,
+                     "maximumErrorUpperBoundMm":  null,
+                     "geometryCertified":  false,
+                     "trimPairs":  80,
+                     "verifiedTrimPairs":  39,
+                     "restrictionMatches":  0,
+                     "sourceSupportCount":  28,
+                     "sourceSupportUpperMm":  1.1027710245094659E-12,
+                     "terminalMetrics":  [
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/A",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  0.0027763768613340294,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[236.6938557736787,236.69663289786172]mm; nominal=236.69385652100038mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             },
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/B",
+                                                 "LowerBoundMm":  1.6188826634788709E-06,
+                                                 "UpperBoundMm":  0.0010013316442609723,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[139.57676111402552,139.5777608267871]mm; nominal=139.57675949514285mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             }
+                                         ],
+                     "metricGroups":  [
+                                          {
+                                              "group":  "Topology, Verified",
+                                              "count":  1
+                                          },
+                                          {
+                                              "group":  "Correspondence, Verified",
+                                              "count":  40
+                                          },
+                                          {
+                                              "group":  "Boundary, Verified",
+                                              "count":  100
+                                          },
+                                          {
+                                              "group":  "CutWalls, Verified",
+                                              "count":  14
+                                          },
+                                          {
+                                              "group":  "Correspondence, Unverified",
+                                              "count":  41
+                                          },
+                                          {
+                                              "group":  "Boundary, Unverified",
+                                              "count":  69
+                                          },
+                                          {
+                                              "group":  "CutWalls, Unverified",
+                                              "count":  7
+                                          },
+                                          {
+                                              "group":  "Replacements, Unverified",
+                                              "count":  12
+                                          },
+                                          {
+                                              "group":  "DatumPose, Verified",
+                                              "count":  35
+                                          },
+                                          {
+                                              "group":  "Stations, Verified",
+                                              "count":  7
+                                          },
+                                          {
+                                              "group":  "Clocking, Verified",
+                                              "count":  14
+                                          },
+                                          {
+                                              "group":  "EndEnvelope, Verified",
+                                              "count":  2
+                                          },
+                                          {
+                                              "group":  "CarrierReference, Verified",
+                                              "count":  28
+                                          },
+                                          {
+                                              "group":  "CarrierReference, Unverified",
+                                              "count":  1
+                                          },
+                                          {
+                                              "group":  "NormalizationTopology, Verified",
+                                              "count":  1
+                                          },
+                                          {
+                                              "group":  "NormalizationSupport, Verified",
+                                              "count":  49
+                                          },
+                                          {
+                                              "group":  "NormalizationTrim, Verified",
+                                              "count":  16
+                                          },
+                                          {
+                                              "group":  "Normalization3D, Verified",
+                                              "count":  49
+                                          },
+                                          {
+                                              "group":  "NormalizationTrim, Unverified",
+                                              "count":  33
+                                          },
+                                          {
+                                              "group":  "InputReference, Unverified",
+                                              "count":  2
+                                          },
+                                          {
+                                              "group":  "ErrorBudget, Unverified",
+                                              "count":  6
+                                          },
+                                          {
+                                              "group":  "Section, Unverified",
+                                              "count":  1
+                                          }
+                                      ]
+                 },
+                 {
+                     "input":  "3dtube_ori.STEP",
+                     "report":  "debug_output/kernel-checks/20261116T155704702-53393e08591c47f9a25cac83cd2fff48/3dtube_ori.STEP.p11c.json",
+                     "reportSha256":  "80a03cadd7beaaa34beb159fad0e4a7f6fc295b81418f16828455caec0e5c190",
+                     "normalizationEvidenceIncluded":  false,
+                     "status":  "Unverified",
+                     "metricCount":  245,
+                     "verifiedMetrics":  140,
+                     "unverifiedMetrics":  105,
+                     "failedMetrics":  0,
+                     "maximumErrorUpperBoundMm":  null,
+                     "geometryCertified":  false,
+                     "trimPairs":  42,
+                     "verifiedTrimPairs":  12,
+                     "restrictionMatches":  0,
+                     "sourceSupportCount":  28,
+                     "sourceSupportUpperMm":  1.1027710245094659E-12,
+                     "terminalMetrics":  [
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/A",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  1.9895196601282808E-13,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[255.02415930563518,255.02415930563546]mm; nominal=255.02415930563527mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             },
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/B",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  4.2632564145606016E-13,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[151.9263375798095,151.92633757981005]mm; nominal=151.92633757980963mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             }
+                                         ],
+                     "metricGroups":  [
+                                          {
+                                              "group":  "Topology, Verified",
+                                              "count":  1
+                                          },
+                                          {
+                                              "group":  "Correspondence, Verified",
+                                              "count":  13
+                                          },
+                                          {
+                                              "group":  "Boundary, Verified",
+                                              "count":  40
+                                          },
+                                          {
+                                              "group":  "Correspondence, Unverified",
+                                              "count":  30
+                                          },
+                                          {
+                                              "group":  "Boundary, Unverified",
+                                              "count":  52
+                                          },
+                                          {
+                                              "group":  "CutWalls, Unverified",
+                                              "count":  2
+                                          },
+                                          {
+                                              "group":  "Replacements, Unverified",
+                                              "count":  12
+                                          },
+                                          {
+                                              "group":  "DatumPose, Verified",
+                                              "count":  35
+                                          },
+                                          {
+                                              "group":  "Stations, Verified",
+                                              "count":  7
+                                          },
+                                          {
+                                              "group":  "Clocking, Verified",
+                                              "count":  14
+                                          },
+                                          {
+                                              "group":  "EndEnvelope, Verified",
+                                              "count":  2
+                                          },
+                                          {
+                                              "group":  "CarrierReference, Verified",
+                                              "count":  28
+                                          },
+                                          {
+                                              "group":  "CarrierReference, Unverified",
+                                              "count":  1
+                                          },
+                                          {
+                                              "group":  "ErrorBudget, Unverified",
+                                              "count":  6
+                                          },
+                                          {
+                                              "group":  "Section, Unverified",
+                                              "count":  1
+                                          },
+                                          {
+                                              "group":  "InputReference, Unverified",
+                                              "count":  1
+                                          }
+                                      ]
+                 }
+             ],
+    "normalization":  {
+                          "report":  "debug_output/kernel-checks/20261116T155704702-53393e08591c47f9a25cac83cd2fff48/cut.normalization-reference.json",
+                          "sha256":  "273acee747325d2db79d43a34785a0c2e7c6c208d19cf446da8ec4dfbc0f22c8",
+                          "pcurveRebuilds":  45,
+                          "toleranceUpdateOccurrences":  36,
+                          "supportUpperMm":  1.329540991424337E-13,
+                          "curveVertexUpperMm":  1.1761496746596417E-13,
+                          "materialUpperMm":  null
+                      },
+    "manifests":  [
+                      {
+                          "path":  "debug_output/client-checks/kiểm tra-171375895ae5403498fbe78f77a23289/6e7860d689074196b57de99b46d60f84/diagnostic-manifest.json",
+                          "sha256":  "9182107cc622978156139f51136add7d804dd8585bd7ce4c8ad5243184fc2720",
+                          "jobId":  "6e7860d689074196b57de99b46d60f84",
+                          "artifactCount":  7
+                      },
+                      {
+                          "path":  "debug_output/client-checks/kiểm tra-1f737419667341cab53450dd03429078/d9ffd5cc23c84330abe02fdd6933d9f7/diagnostic-manifest.json",
+                          "sha256":  "6c5ac40cbfa6128c50efaec61da917871ff9206fee1a5f93a284415f5e89f9e8",
+                          "jobId":  "d9ffd5cc23c84330abe02fdd6933d9f7",
+                          "artifactCount":  7
+                      },
+                      {
+                          "path":  "debug_output/client-checks/kiểm tra-3b70dcec1b2149b4b6d7735de075f8d4/81ac0acf1b094af18737693ff87f8776/diagnostic-manifest.json",
+                          "sha256":  "7e96eaf713bee4c8ec189b68a53b51c28be2bb6532e925080c7603d3e0e373f1",
+                          "jobId":  "81ac0acf1b094af18737693ff87f8776",
+                          "artifactCount":  7
+                      }
+                  ],
+    "noStraightStepPublication":  true,
+    "endToEndCertified":  false
+}

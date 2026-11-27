@@ -1,0 +1,104 @@
+Graph-based heuristics for 
+recognition of machined features 
+from a 3D solid model 
+S Joshi and T C Chang* 
+The internal representation of the solid modeller provides a 
+description of parts which when used directly is useful for 
+automation of the process planning function. So that the 
+CAD model can be used toprovide the information required 
+for manufacturing, techniques to improve machine under- 
+standing of the part as required for manufacturing are 
+needed. This paper presents the development of the con- 
+cept attributed adjacency graph (AAG) for the recognition 
+of machined features from a 3D boundary representation 
+of a solid. Current implementation of the feature recogniser 
+is limited to polyhedral features such as pockets, slots, 
+steps, bfind steps, blind slots, and polyhedral holes. Sample 
+results that show the capabilities of the system are presented. 
+process planning, part description, attributed adjacency graph, 
+feature recognition, polyhedral features 
+Computers are being used extensively to assist in the deve- 
+lopment of generative process planning systems. One such 
+area is the development of a CAD interface for process 
+planning 1 . The internal representation of the solid modeller 
+provides a form of part description which when used 
+directly is useful for automation of the process planning 
+function. Part description in 3D CAD models is in a form 
+of basic geometry and topology that is unsuitable for direct 
+application to process planning. Process planning needs 
+information in the form of features, which need to be 
+extracted from this CAD model. Current generation of 
+process planning systems require human input to interpret 
+a part drawing or model and translate it into a set of 
+machinable features suitable for process planning. The 
+importance of feature recognition stems from the fact that 
+each feature can be associated with knowledge about how 
+the feature can be manufactured, and this information can 
+be collectively used to generate a process plan. Hence 
+feature extraction forms a major component of the CAD 
+interface for process planning. Extraction of features can 
+also be viewed as a fundamental aspect of the more general 
+problem of machine understanding of designed parts. This 
+understanding can also be extended to other applications 
+besides manufacturing. 
+The problem of extracting geometric features involves 
+recognising high level entities from the set of lower level 
+entities in a geometric model. Depending on the application 
+and the type of part representation scheme used, geometric 
+entities such as faces, edges, vertices, primitive solids, etc. 
+may be considered lower level entities. The definition of a 
+Department of Industrial and Management Systems Engineering, 
+Pennsylvania State University, University Park, PA 16802, USA 
+*School of Industrial Engineering, Purdue University, West Lafay- 
+ette, IN 47907, USA 
+feature is dependent on context. Features that are required 
+for machining may differ considerably from those required 
+for forging, even though they may be based on the same 
+lower level entities. Features of a geometric model are 
+relevant within a given context and highly dependent on 
+what the model is used for. In this paper features are 
+considered to be 'regions of a part having some manufac- 
+turing significance in the context of machining'. Examples 
+of such features are Hole, Slot, Pocket, etc., each of which 
+needs to be defined uniquely for the recognition procedure. 
+The development of a feature recogniser entails the 
+following problems 2 : 
+• a representation scheme for the features that is suitable 
+for automatic recognition 
+• unique definition of the feature based on the represen- 
+tation scheme 
+• inference procedure capable of recognition in a complete 
+and consistent manner 
+REVIEW OF RELEVANT WORK 
+To increase the usefulness of solid models for manufactur- 
+ing, enhanced machine understanding of the part is needed. 
+The low level description has to be converted to the higher 
+level conceptual information required for manufacturing. 
+Several approaches have been used in the past. Grayer a 
+used the boundary representation of the part, compared it 
+to the initial workpiece, and divided the material to be 
+machined into luminae to compute numerical control 
+(NC) tool paths. Woo 4 focused on cavity recognition to 
+transform volumetric designs of parts into descriptions for 
+NC machining. Using a constructive solid geometry (CSG) 
+tree, thb cavities are recognised from the spatial relation- 
+ships between the primitive volumes. These methods do 
+not provide any semantic information that could be asso- 
+ciated with the machined volumes and are based on local 
+information. To improve global understanding of the part, 
+Woo s proposed using the alternating sum of volumes. Here 
+the raw material to be removed is decomposed into a set 
+of volumes, using the alternating sum technique. No seman- 
+tic information is associated with the volumes, and the 
+volumes produced may be difficult to machine using a 
+conventional machining process. 
+Another approach that was used was based on the syn- 
+tactic pattern recognition methods. This approach was used 
+by J akubowski e to characterize overall part shapes. Choi 7'8 
+used a similar approach to recognise and classify various 
+types of holes and generate process planning information 
+based on it. Staley et al. 9 also used syntactic pattern recog- 
+nition to classify and recognise various types of holes. 
+Kyprianou 1° used a feature grammar to recognise features 
+characterized by protrusions and depressions from a 3D 
+58 0010-4485/88/020058-09 $03.00 © 1988 Butterworth & Co (Publishers) Ltd computer-aided design 

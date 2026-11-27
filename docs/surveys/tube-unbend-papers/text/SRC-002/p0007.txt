@@ -1,0 +1,88 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                             U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 725
+                                           on the polygonal spine curve as a preprocessing step. We used
+                                           the algorithm from [25], which computes a minimum segment
+                                           approximationusingasubsetoftheinputverticeswithdistance
+                                           less than or equal to                  
+                                                       (cid:15)                   
+                                                         in time                  
+                                                             O( n3)               
+                                                                , using space     
+                                                                        O(        
+                                                                          n       
+                                                                          )       
+                                                                           . We   
+                                           observedareal-worldrunningtimeoftheorderofmagnitudeof
+                                           aboutO( n2)                            
+                                                 .                                
+                                             Additionally, we choose from all possible optimal curves the
+                     c                                                            
+                                           onewiththesmallestsumofsquarederrors.Thiscanbedoneina
+                                           greedywaywithoutincreasingtheasymptoticrunningtimebound
+                                           ofthealgorithm.                        
+                                           5. Representationofarc-linesplines     
+                                             Wenowinvestigatepropertiesandrepresentationsofarc-line
+                                           splines,theclassofcurvesthatourcurveapproximationalgorithm
+       l1                                                                         
+                                           shouldoutput.                          
+         l1 '                                                                     
+                                       l2                                         
+                                    l2 '   5.1. Localcontrolofarc-linesplines     
+                                             Weshowthatnoparametricrepresentationofarc-linesplines
+                                           existswhichhasthelocalcontrolproperty,i.e.,thepropertythat
+      Fig.5. TheApolloniusLLCproblemandcentersofapproximatingarcs.Thesolid        
+                                           every parameter has only influence to a constant number of
+      circles(greenandyellow)aretangenttothelinesl1andl2andthecirclec.The         
+      dottedlinesandcircleshowtheauxiliaryLLPconstruction.(Forinterpretationofthe segmentsofthecurve.Forpolygonalchainsandotherpiecewise
+      referencestocolourinthisfigurelegend,thereaderisreferredtothewebversion defined curves such as B-splines, the canonical representations
+      ofthisarticle.)                      fulfill this property. Local control would be very desirable as it
+                                           would simplify construction and local modification of arc-line
+                                           splines, especially in the context of least squares fitting (see
+                                           Section6).                             
+                                             Considertheconfigurationspaceofanarc-linesplinewithpoint
+                                           andtangentconstraintsonbothendpoints;weassumealternating
+                                           arcandlinesegments,andlinesegmentsatthebeginningandend
+                                           ofthecurve.Thisspacecanbeconsideredasanalgebraicsetinthe
+                                           cartesianproductoftheconfigurationspacesofthelineandarc
+                                           segments                               
+                                           S =L×A×···×L                           
+                                           subjecttotheconditionthattheendpointsandendtangentsof
+                                           twoconsecutivesegmentscoincide.TheconfigurationspaceLof
+                                           line segments embedded in R3 has dimension 6; the space A of
+                                           arc segments embedded in R3 is 8-dimensional. The continuity
+                                           constraintscanbeexpressedusing5equations:3forG0continuity
+                                           –sincethejunctionpointbetweentwoconsecutivesegmentsisan
+                                           elementofR3–and2forG1continuity,sincetheunittangentat
+                                           thispointcanbeidentifiedwithapointonthesphereS2.Therefore,
+                                           thedimensionoftheconfigurationspaceofanarc-linesplineis
+                                           d=6−5+8−5+···+6=4n+6                   
+                                           wherenisthenumberofarcsegmentsofthecurve.
+                                             Now consider the subspace of this configuration space S
+                                                                             c    
+      Fig.6. TheApolloniusLLPproblem.Theyellowcirclestouchthetwobluelinesl1       
+                                           obtainedbyadditionallyfixingtheendpointsandendtangentsof
+      andl2andthepointP.(Forinterpretationofthereferencestocolourinthisfigure     
+                                           thecurve.Thissubspaceisanalgebraicsetofdimensionatleast
+      legend,thereaderisreferredtothewebversionofthisarticle.)                    
+                                           d−10 = 4n−4forn > 1.Toachievelocalcontrolofthecurve,
+      4.4. Complexity                      wehavetofindaparameterizationofthecurvethathastheform
+                                           Rd →(R3×S2)×S ×(R3×S2).                
+        Theworst-casecomplexityofouralgorithmoninputpolygons c                    
+      of size n is                                                                
+             O( n3)                                                               
+                , because each of the three nested loops can 10 parameters should describe the constraints at the endpoints,
+      haveO( n ) iterations.However,onreal-worlddata,theinnerloop andtheremaining ( d−10 ) parametersshouldbemappedontothe
+      often does not have to be executed if the distance of one of the spaceS ofallcurveswithnsegmentsfulfillingtheseconstraints.
+      points{p i , p i+1 ,..., p j+1 }totheplanePislargerthan (cid:15) .Therefore, In othe c r words, we require that the two ends of the curve are
+      we observed a better running time in practice, of the order of locallycontrolled.Anecessaryconditionfortheexistenceofsuch
+      magnitudeofaboutO( n2.5)                                                    
+                    .                      aparametrizationschemeisthatforanychoiceofconstraints,the
+                                           subspaceS isa ( d−10 ) -dimensionalmanifold.Thismeansthatall
+                                                 c                                
+      4.5. Preprocessing                   constraintequationsmustbeindependent.Thisishowevernotthe
+                                           caseifthetwoconstraintsattheendpointarecollinear,i.e.,ifthe
+        To speed up the computation and to stabilize the estimation twoendpointscanbeconnectedbyalinewiththesamedirection
+      ofthetangentlines,weapplyapolygonsimplificationalgorithm asthetwoendtangents.

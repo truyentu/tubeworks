@@ -1,0 +1,13 @@
+/.tools/
+/external/
+/debug_output/
+/artifacts/
+/docs/research-step203-sources/
+/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.tmp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,87 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                         following observation: a face that is adjacent to all its
+                                         neighbouring faces with a convex angle does not form part
+                                         of a feature. This is used as the basis to separate out the
+                                         subgraphs that could correspond to features from the
+                                         original graph. These subgraphs are analysed by the Recog-
+                                         nizer to determine the feature types. The procedure to
+                                         recognise the features is outlined below.
+                                          Procedure Recognize_ Features           
+                                           create AAG                             
+                                           delete nodes (and the incident arcs at the nodes) such that
+                                            for each node deleted, all incident arcs have attribute '1'
+                                           form components of the graph           
+                                           for each component                     
+                                            Call Recognizer                       
+                                            if recognized then                    
+                                              return (feature_type, comprising_faces)
+                                            else                                  
+                                              call Split_Edges                    
+                                               form subcomponents of the graph    
+                                               for each subcomponent              
+                                                 Call Recognizer                  
+                                                 if recognized then               
+                                                  return (feature_type, comprising_faces)
+                                                 else                             
+                             j                                                    
+                                                  call Split_Nodes                
+                                                  form sub _components            
+                                                  for each sub_subcomponent       
+                                                    Call Recognizer               
+                                                    if recognized then            
+                                                     return (feature_type, comprising_faces)
+                                                    else                          
+                                                     Call Virtual_Pocket          
+                                                     if recognized                
+                                                       return (feature_type, comprising_faces)
+                                                     else                         
+      Figure 5. Different pockets recognised by rules for Pocket return (Not_recognized)
+                                                     endif                        
+      • the graph is cyclic                         endif                         
+      • it has exactly one node n with number of incident 0 next sub_subcomponent 
+                                                 endif                            
+       arcs equal to the total number of nodes - 1                                
+                                                next subcomponent                 
+      • all other nodes have degree = 3                                           
+                                              endif                               
+      • the number of 0 arcs is greater than the number of 1 arcs                 
+                                             next component                       
+       (after deleting node n)             Call Join_ Features                    
+                                          End                                     
+      These properties of the Pocket are general enough to                        
+      identify a wide range of pockets formed. Some examples                      
+      of the types of pockets that can be recognised by the rule After the initial AAG is created from the boundary model,
+      based on these properties are shown in Figure 5. Similarly, subsequent operations such as delete node are performed
+      the other rules are general enough to recognise a wide range on the graph. The effect of deleting a node from the graph
+      of feature instances. For example, the rule for Slot allows only corresponds to eliminating a face from being con-
+      the recognition of nested as well as simple slots, since it has sidered as part of a feature. It does not correspond to
+      a varying number of faces.          deleting a face from the boundary model.
+       Similar rules are written for each feature. The rules have                 
+                                           The algorithm is capable of recognising disjoint features
+      to be unique for each feature. In the case of the simple                    
+                                          and the types of intersecting features described in the next
+      Blind step, the AAG is not unique and can correspond to                     
+                                          section. The Recognizer incorporates all the feature recog-
+      a triangular hole (hole formed by three faces); hence in this               
+                                          nition rules. Each graph component is analysed to deter-
+      case an addition,d test needs to be performed to distinguish                
+                                          mine the feature type it corresponds to.
+      it from the triangular hole. All other features have unique                 
+      properties of the AAG.                                                      
+                                          Procedure Recognizer (graph, feature-type)
+                                           if (graph is acyclic) then             
+      FEATURE RECOGNITION PROCEDURE          check if linear or can be made linear by merging split faces
+                                             if (linear) then                     
+      The features in the part are subgraphs of the complete AAG,                 
+                                              check if Slot or Step               
+      and recognition of the features involves identification of                  
+                                              if (recognized) then                
+      the subgraphs that correspond to the features. The search return (feature-type)
+      for subgraphs in a larger graph is a subgraph isomorphism else              
+      problem and is computationally exhaustive. A heuristic return (not_recognized)
+      method is proposed to identify components of the graph endif                
+      that could form a feature. The heuristic is based on the endif              
+      volume 20 number 2 march 1988                                      61       

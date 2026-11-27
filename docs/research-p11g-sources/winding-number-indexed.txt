@@ -1,0 +1,3321 @@
+WINDING NUMBER AND APPLICATIONS
+
+CMR10
+
+We denote by 
+
+CMR10
+
+S 
+
+CMR10
+
+1 ⊂ R2 the unit circle in the plane (or in the complex
+plane C). Let 
+
+CMR10
+
+c : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 be a continuous 
+
+CMR10
+
+closed 
+
+CMR10
+
+curve in the unit circle,
+
+
+CMR10
+
+c(
+
+CMR10
+
+0) = 
+
+CMR10
+
+c(
+
+CMR10
+
+2π) (the parametrizing interval chosen is not important.) We want
+to measure the “net number of turns around the origin” made by 
+
+CMR10
+
+c 
+
+CMR10
+
+as 
+
+CMR10
+
+t
+
+
+CMR10
+
+varies in [0, 2π].
+
+CMR10
+
+The angle function.
+
+CMTI10
+
+Let 
+
+CMR10
+
+c(t) = (a(t),b(t)) 
+
+CMR10
+
+be a smooth parametrized curve in the plane, 
+
+CMR10
+
+t ∈
+I, 
+
+CMR10
+
+0 ∈ 
+
+CMR10
+
+I, 
+
+CMR10
+
+with values in the unit circle: 
+
+CMR10
+
+a 
+
+CMR10
+
+2 + 
+
+CMR10
+
+b 
+
+CMR10
+
+2 ≡ 1. Let 
+
+CMR10
+
+ϕ ∈ [
+
+CMR10
+
+0, 2π) be such
+
+CMR10
+
+0
+
+CMR8
+
+that cos ϕ0 = 
+
+CMR10
+
+a(
+
+CMR10
+
+0), sin ϕ0 = 
+
+CMR10
+
+b(
+
+CMR10
+
+0). Then the smooth function 
+
+CMR10
+
+ϕ : [
+
+CMR10
+
+0, 2π) → 
+
+CMR10
+
+R:
+
+CMR10
+
+∫ t
+
+CMMI8
+
+ϕ(t) = ϕ + (ab ′ − ba′)dτ
+
+CMMI10
+
+0
+
+CMR8
+
+0
+
+CMR8
+
+satisfies 
+
+CMR10
+
+a(t) = 
+
+CMR10
+
+cos 
+
+CMR10
+
+ϕ(t),b(t) = 
+
+CMR10
+
+sin 
+
+CMR10
+
+ϕ(t), t ∈ I.
+
+CMR10
+
+Proof. 
+
+CMR10
+
+Define:
+
+CMR10
+
+F (t) = (a(t) − 
+
+CMR10
+
+cos 
+
+CMR10
+
+ϕ(t)) 
+
+CMR10
+
+2 + (
+
+CMR10
+
+b(t) − 
+
+CMR10
+
+sin 
+
+CMR10
+
+ϕ(t)) 
+
+CMR10
+
+2,
+
+CMR10
+
+and show (by differentiation) 
+
+CMR10
+
+F ′ (t) ≡ 
+
+CMR10
+
+0.
+
+CMR10
+
+We refer to 
+
+CMR10
+
+ϕ(t) 
+
+CMR10
+
+as an ‘angle function’ for the curve 
+
+CMR10
+
+c. (
+
+CMR10
+
+It is unique up
+to adding a constant.)
+
+CMR10
+
+Definition. 
+
+CMR10
+
+Let 
+
+CMR10
+
+c : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 be a closed parametrized curve, with
+values in the unit circle: 
+
+CMR10
+
+c(
+
+CMR10
+
+0) = 
+
+CMR10
+
+c(
+
+CMR10
+
+2π), |
+
+CMR10
+
+c(t)| ≡ 
+
+CMR10
+
+1. Let 
+
+CMR10
+
+ϕ(t) 
+
+CMR10
+
+be an angle
+function for 
+
+CMR10
+
+c. 
+
+CMR10
+
+We define the 
+
+CMR10
+
+winding number 
+
+CMR10
+
+of 
+
+CMR10
+
+c 
+
+CMR10
+
+by:
+
+CMR10
+
+n(c) = 
+
+CMR10
+
+1 / 2π[
+
+CMR10
+
+ϕ(
+
+CMR10
+
+2π) − 
+
+CMR10
+
+ϕ(
+
+CMR10
+
+0)].
+
+CMR10
+
+Note that since 
+
+CMR10
+
+c 
+
+CMR10
+
+is closed, 
+
+CMR10
+
+n(c) 
+
+CMR10
+
+is necessarily an integer (positive or nega-
+tive).
+
+CMR10
+
+If 
+
+CMR10
+
+c(t) = (a(t),b(t)) 
+
+CMR10
+
+takes values in R2 \ {0}, we write 
+
+CMR10
+
+c(t) = r(t)γ(t)
+
+CMR10
+
+√
+
+CMSY10
+
+with 
+
+CMR10
+
+r = 
+
+CMR10
+
+a2 + b2 > 0 and 
+
+CMR10
+
+γ(t) 
+
+CMR10
+
+taking values in the unit circle, and define
+
+
+CMR10
+
+n(c) = n(γ), 
+
+CMR10
+
+using an angle function 
+
+CMR10
+
+ϕ(t) 
+
+CMR10
+
+for 
+
+CMR10
+
+γ.
+
+CMR10
+
+In fact the winding number can be expressed as the line integral of a
+closed 1-form on R2 \ {0}. Let:
+
+CMR10
+
+ω0 = (xdy − ydx) / (x2 +y2)
+
+CMR10
+
+1
+
+CMR10
+
+Problem 1. 
+
+CMR10
+
+Prove that, for a parametrized curve 
+
+CMR10
+
+c 
+
+CMR10
+
+taking values in the
+plane minus the origin: ∫
+
+CMR10
+
+1
+
+CMR10
+
+n(c) = 
+
+CMMI10
+
+ω0.
+
+CMMI10
+
+2π 
+
+CMMI10
+
+c
+
+CMMI10
+
+Hint. 
+
+CMR10
+
+Use the definition of line integral and the fact 
+
+CMR10
+
+c(t) = (r(t) 
+
+CMR10
+
+cos 
+
+CMR10
+
+ϕ(t),r(t) 
+
+CMR10
+
+sin 
+
+CMR10
+
+ϕ(t))
+
+
+CMR10
+
+and the corresponding expression for 
+
+CMR10
+
+c ′ (t).
+
+CMR10
+
+Properties of the winding number.
+
+CMBX10
+
+Recall two closed plane curves c0,c1 not meeting the origin (parametrized
+
+CMR10
+
+over [0, 2π]) are said to 
+
+CMR10
+
+befreely homotopic 
+
+CMR10
+
+if there exists a continuous map
+
+
+CMR10
+
+H : [
+
+CMR10
+
+0, 1] × [0, 2π] → R2 \ {0} so that:
+
+CMR10
+
+For each fixed 
+
+CMR10
+
+s ∈ [
+
+CMR10
+
+0, 1] : 
+
+CMR10
+
+H(s, 
+
+CMR10
+
+0) = 
+
+CMR10
+
+H(s, 
+
+CMR10
+
+2π);
+
+CMR10
+
+F (
+
+CMR10
+
+0,
+
+CMR10
+
+t) = 
+
+CMR10
+
+c0(
+
+CMR10
+
+t),F (
+
+CMR10
+
+1,
+
+CMR10
+
+t) = 
+
+CMR10
+
+c1(
+
+CMR10
+
+t). 
+
+CMR10
+
+Thus the closed curves 
+
+CMR10
+
+cs(t) = F (s,t)
+
+
+CMR10
+
+deform c0 to c1, without hitting the origin.
+
+CMR10
+
+If 
+
+CMR10
+
+c ,c 
+
+CMR10
+
+are freely homotopic closed curves in R2 \ {0}, then 
+
+CMR10
+
+n(c ) =
+
+CMR10
+
+0 1 0
+
+CMR8
+
+n(
+
+CMR10
+
+c1).
+
+CMR10
+
+Conversely, if c0,c1 are closed plane curves not hitting the origin and
+
+
+CMR10
+
+n(
+
+CMR10
+
+c0) = 
+
+CMR10
+
+n(
+
+CMR10
+
+c1), then they are freely homotopic;
+
+CMR10
+
+c(t) = (
+
+CMR10
+
+cos 
+
+CMR10
+
+kt, 
+
+CMR10
+
+sin 
+
+CMR10
+
+kt); t ∈ [
+
+CMR10
+
+0, 2π] satisfies 
+
+CMR10
+
+n(c) = k, ∀k ∈ 
+
+CMR10
+
+Z;
+
+CMR10
+
+If 
+
+CMR10
+
+c ,c 
+
+CMR10
+
+are closed curves in R2 \{0} and the line segment in R2 from
+
+CMR10
+
+0 1
+
+CMR8
+
+c0(
+
+CMR10
+
+t) 
+
+CMR10
+
+to c1(
+
+CMR10
+
+t) 
+
+CMR10
+
+does not include the origin (for any 
+
+CMR10
+
+t), 
+
+CMR10
+
+then 
+
+CMR10
+
+n(
+
+CMR10
+
+c0) = 
+
+CMR10
+
+n(
+
+CMR10
+
+c1). In
+particular this is true if |c0(
+
+CMR10
+
+t) − 
+
+CMR10
+
+c1(
+
+CMR10
+
+t)| < |
+
+CMR10
+
+c0(
+
+CMR10
+
+t)| 
+
+CMR10
+
+for each 
+
+CMR10
+
+t ∈ [
+
+CMR10
+
+0, 2π].
+
+CMR10
+
+Proof. (
+
+CMR10
+
+1) follows from the invariance of line integrals of closed 1-forms
+
+CMR10
+
+under free homotopy. (3) is clear (use 
+
+CMR10
+
+kt 
+
+CMR10
+
+as an angle function). To see (4),
+use the line segment homotopy from c0 to c1:
+
+CMR10
+
+cs(t) = H(s,t) = (
+
+CMR10
+
+1 − 
+
+CMR10
+
+s)
+
+CMR10
+
+c0(
+
+CMR10
+
+t) + sc1(t), t ∈ [
+
+CMR10
+
+0, 2π],
+
+CMR10
+
+s ∈ [
+
+CMR10
+
+0, 1.
+
+CMR10
+
+The hypothesis of (4) implies the closed curves 
+
+CMR10
+
+cs 
+
+CMR10
+
+do not hit the origin.
+
+CMR10
+
+To prove (2), assume first c0 and c1 take values in the unit circle, and let
+
+CMR10
+
+ϕ0,ϕ1 : [0, 2π] → 
+
+CMR10
+
+R 
+
+CMR10
+
+be choices of angle functions for c0,c1 (resp.) Consider:
+
+CMR10
+
+ϕ(s,t) = (
+
+CMR10
+
+1−
+
+CMR10
+
+s)
+
+CMR10
+
+ϕ0(
+
+CMR10
+
+t)+sϕ1(t), H(s,t) = (
+
+CMR10
+
+cos 
+
+CMR10
+
+ϕ(s,t), 
+
+CMR10
+
+sin 
+
+CMR10
+
+ϕ(s,t)), s ∈ [
+
+CMR10
+
+0, 1],
+
+CMR10
+
+t ∈ [
+
+CMR10
+
+0, 2π].
+
+CMR10
+
+Note that:
+
+CMR10
+
+ϕ(s, 
+
+CMR10
+
+2π)−
+
+CMR10
+
+ϕ(s, 
+
+CMR10
+
+0) = (1−
+
+CMR10
+
+s)2πn(
+
+CMR10
+
+c0)+
+
+CMR10
+
+s2πn(
+
+CMR10
+
+c1) = 
+
+CMR10
+
+2πn, 
+
+CMR10
+
+since 
+
+CMR10
+
+n(
+
+CMR10
+
+c0) = 
+
+CMR10
+
+n(
+
+CMR10
+
+c1) := 
+
+CMR10
+
+n.
+
+CMR10
+
+Thus the curves 
+
+CMR10
+
+cs(t) = H(s,t) 
+
+CMR10
+
+on the unit circle are closed (with same
+winding number 
+
+CMR10
+
+n), 
+
+CMR10
+
+and deform c0 to c1.
+
+CMR10
+
+2
+
+CMR10
+
+For the general case, just note that a closed curve 
+
+CMR10
+
+c(t) 
+
+CMR10
+
+on the plane minus
+the origin and its normalization cˆ(
+
+CMR10
+
+t) = c(t) , 
+
+CMR10
+
+with values in the unit circle,
+
+CMR10
+
+|c(t)|
+
+CMR8
+
+are freely homotopic via a line segment homotopy avoiding the origin (and
+by definition 
+
+CMR10
+
+c,
+
+CMR10
+
+cˆ have the same winding number).
+
+CMR10
+
+Some applications of the winding number.
+
+CMTI10
+
+1. Topological proof of the Fundamental Theorem of Algebra.
+
+CMBX10
+
+Let 
+
+CMR10
+
+p(z) 
+
+CMR10
+
+be a polynomial of degree 
+
+CMR10
+
+k > 
+
+CMR10
+
+0 with complex coefficients:
+
+CMR10
+
+p(z) = a +a z +a z 
+
+CMMI10
+
+2 +...+
+
+CMMI10
+
+a zk, a ∈ 
+
+CMMI10
+
+C,
+
+CMMI10
+
+a ̸= 
+
+CMMI10
+
+0,
+
+CMMI10
+
+0 1 2 
+
+CMR8
+
+k i k
+
+CMR8
+
+considered as a function 
+
+CMR10
+
+p : 
+
+CMR10
+
+C → C. The 
+
+CMR10
+
+Fundamental Theorem of Algebra
+
+
+CMR10
+
+asserts there exists at least one z0 ∈ C so that 
+
+CMR10
+
+p(
+
+CMR10
+
+z0) = 0.
+
+CMR10
+
+Proof. (
+
+CMR10
+
+By contradiction) For 
+
+CMR10
+
+r ≥ 
+
+CMR10
+
+0, let 
+
+CMR10
+
+cr 
+
+CMR10
+
+be the image under 
+
+CMR10
+
+p 
+
+CMR10
+
+of the
+circle of radius 
+
+CMR10
+
+r 
+
+CMR10
+
+centered at the origin 0 ∈ C: 
+
+CMR10
+
+c (t) = p(reit ), t ∈ [
+
+CMR10
+
+0, 2π].
+
+CMR10
+
+r
+
+CMMI8
+
+If 
+
+CMR10
+
+p(z) ̸= 
+
+CMR10
+
+0∀
+
+CMR10
+
+z, c 
+
+CMR10
+
+is a curve in C∗ (the complex plane minus the origin), for
+
+CMR10
+
+r
+
+CMMI8
+
+each 
+
+CMR10
+
+r ≥ 
+
+CMR10
+
+0. We 
+
+CMR10
+
+claim n(cr ) = k (
+
+CMR10
+
+the degree of 
+
+CMR10
+
+p) 
+
+CMR10
+
+if 
+
+CMR10
+
+r 
+
+CMR10
+
+is sufficiently large.
+This follows easily from (3) above, if 
+
+CMR10
+
+p(z) = a z k .
+
+CMR10
+
+k
+
+CMMI8
+
+In general, we may write 
+
+CMR10
+
+p(z) = a z k + q(z), 
+
+CMR10
+
+where 
+
+CMR10
+
+q 
+
+CMR10
+
+is a polynomial of
+
+CMR10
+
+k
+
+CMMI8
+
+degree 
+
+CMR10
+
+k − 
+
+CMR10
+
+1, so:
+
+CMR10
+
+|p(z) − a z k| = |a zk||f(z)| f(z) = 
+
+CMR10
+
+q(z) / (a zk k) → 0 as 
+
+CMR10
+
+z → ∞.
+
+CMR10
+
+k k
+
+CMMI8
+
+In particular, if |
+
+CMR10
+
+z| = r > r (
+
+CMR10
+
+for some 
+
+CMR10
+
+r > 
+
+CMR10
+
+0), we have: |
+
+CMR10
+
+p(z) − a z k | <
+
+CMR10
+
+0 0 
+
+CMR8
+
+k
+
+CMR8
+
+|a z k |, 
+
+CMR10
+
+and using (4) above we see that 
+
+CMR10
+
+n(c ) = k 
+
+CMR10
+
+for 
+
+CMR10
+
+r > r , 
+
+CMR10
+
+proving the
+
+CMR10
+
+k r 
+
+CMMI8
+
+0
+
+CMMI8
+
+claim.
+
+CMR10
+
+Now to prove the FTA, just observe that 
+
+CMR10
+
+n(cr ) 
+
+CMR10
+
+is independent of 
+
+CMR10
+
+r (
+
+CMR10
+
+since
+all the closed curves 
+
+CMR10
+
+cr 
+
+CMR10
+
+are freely homotopic to one another, via line-segment
+homotopies.) But 
+
+CMR10
+
+n(
+
+CMR10
+
+c0) = 0, since it is a constant curve. Contradiction.
+
+CMR10
+
+2. Degree of a map of the circle.
+
+CMBX10
+
+Define 
+
+CMR10
+
+π : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 by 
+
+CMR10
+
+π (t) = eit .
+
+CMR10
+
+0 0
+
+CMR8
+
+Given 
+
+CMR10
+
+f : S 
+
+CMR10
+
+1 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 continuous, let 
+
+CMR10
+
+ϕ : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+R 
+
+CMR10
+
+be an angle function
+for the closed curve 
+
+CMR10
+
+c = f ◦ π : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 , and define the degree of 
+
+CMR10
+
+f 
+
+CMR10
+
+by:
+
+CMR10
+
+0
+
+CMR8
+
+deg(f ) = n(f ◦ 
+
+CMMI10
+
+π0).
+
+CMMI10
+
+Note that:
+
+CMR10
+
+3
+
+CMR10
+
+If 
+
+CMR10
+
+f 
+
+CMR10
+
+is homotopic to a second map 
+
+CMR10
+
+g : S 
+
+CMR10
+
+1 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 , then the curves 
+
+CMR10
+
+f ◦π
+
+
+CMR10
+
+0
+and 
+
+CMR10
+
+g ◦ 
+
+CMR10
+
+π0 are freely homotopic; hence they have the same winding number,
+hence 
+
+CMR10
+
+deg(f ) = deg(g).
+
+CMR10
+
+Conversely, if 
+
+CMR10
+
+n(f ◦ 
+
+CMR10
+
+π0) = 
+
+CMR10
+
+n(g ◦ 
+
+CMR10
+
+π0), we know the curves 
+
+CMR10
+
+f ◦ 
+
+CMR10
+
+π0 and
+
+
+CMR10
+
+g ◦ π 
+
+CMR10
+
+are homotopic (via 
+
+CMR10
+
+K(s,t),K : [
+
+CMR10
+
+0, 1] × [0, 2π] → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 ) so:
+
+CMR10
+
+0
+
+CMR8
+
+H(s,e it) = K(s,t)
+
+CMMI10
+
+defines a homotopy from 
+
+CMR10
+
+f 
+
+CMR10
+
+to 
+
+CMR10
+
+g. (
+
+CMR10
+
+Note 
+
+CMR10
+
+K(s, 
+
+CMR10
+
+2π) = 
+
+CMR10
+
+K(s, 
+
+CMR10
+
+0), so 
+
+CMR10
+
+H(s,x),
+x ∈ S 
+
+CMR10
+
+1 , is well-defined by this formula).
+
+CMR10
+
+The degree of a map indicates if it can be lifted to a map from 
+
+CMR10
+
+S 
+
+CMR10
+
+1 to 
+
+CMR10
+
+R:
+
+CMR10
+
+Lemma 1. 
+
+CMR10
+
+Let 
+
+CMR10
+
+f : S 
+
+CMR10
+
+1 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 be a continuous map. Then 
+
+CMR10
+
+deg(f ) = 
+
+CMR10
+
+0 if
+and only if It is possible to find a function 
+
+CMR10
+
+f˜ : 
+
+CMR10
+
+S1 → 
+
+CMR10
+
+R 
+
+CMR10
+
+so that 
+
+CMR10
+
+f(x) = eif˜(x)
+
+
+CMR10
+
+on 
+
+CMR10
+
+S 
+
+CMR10
+
+1 (if and only if 
+
+CMR10
+
+f 
+
+CMR10
+
+is homotopic to a constant.)
+
+CMR10
+
+Proof. 
+
+CMR10
+
+First suppose 
+
+CMR10
+
+deg(f ) = 
+
+CMR10
+
+0, and let 
+
+CMR10
+
+ϕ : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+R 
+
+CMR10
+
+be an angle
+function for the curve 
+
+CMR10
+
+f ◦ π : [
+
+CMR10
+
+0, 2π] → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 . Then 
+
+CMR10
+
+ϕ(
+
+CMR10
+
+0) = 
+
+CMR10
+
+ϕ(
+
+CMR10
+
+2π), so we may
+
+CMR10
+
+0
+
+CMR8
+
+define 
+
+CMR10
+
+f˜ 
+
+CMR10
+
+on S1 by 
+
+CMR10
+
+f˜(eit ) = ϕ(t). 
+
+CMR10
+
+Then 
+
+CMR10
+
+eif˜(x) = eiϕ(t) = f(x) 
+
+CMR10
+
+if 
+
+CMR10
+
+x = eit .
+
+CMR10
+
+Conversely, if 
+
+CMR10
+
+f˜ : 
+
+CMR10
+
+S1 → 
+
+CMR10
+
+R 
+
+CMR10
+
+exists with 
+
+CMR10
+
+f(x) = eif˜(x) , 
+
+CMR10
+
+then letting 
+
+CMR10
+
+f˜(x) =
+
+CMR10
+
+s
+
+CMMI8
+
+(1−
+
+CMR10
+
+s)f˜(x) 
+
+CMR10
+
+for 
+
+CMR10
+
+s ∈ [
+
+CMR10
+
+0, 1], and setting:
+
+CMR10
+
+if˜s(x) i(
+
+CMR8
+
+1−
+
+CMR8
+
+s)f˜(x)
+
+CMR8
+
+fs(x) = e = e
+
+CMMI10
+
+we define a homotopy from 
+
+CMR10
+
+f 
+
+CMR10
+
+to a constant map, so 
+
+CMR10
+
+deg(f ) = 
+
+CMR10
+
+0.
+
+
+CMR10
+
+Corollary (of lemma 1). 
+
+CMR10
+
+If 
+
+CMR10
+
+f : S 
+
+CMR10
+
+1 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 (continuous) is homotopic to a
+constant map, then there exists 
+
+CMR10
+
+z ∈ S 
+
+CMR10
+
+1 so that 
+
+CMR10
+
+f (z) = f (−z).
+Proof. 
+
+CMR10
+
+Let 
+
+CMR10
+
+f˜ : 
+
+CMR10
+
+S1 → 
+
+CMR10
+
+R 
+
+CMR10
+
+be such that 
+
+CMR10
+
+f(z) = eif˜(z) 
+
+CMR10
+
+for all 
+
+CMR10
+
+z ∈ 
+
+CMR10
+
+S1 . Fix
+
+
+CMR10
+
+z ∈ 
+
+CMR10
+
+S1; if 
+
+CMR10
+
+f˜(z ) = f˜(−z ), 
+
+CMR10
+
+we’re done. Otherwise the continuous function
+
+CMR10
+
+0 0 0
+
+CMR8
+
+g(z) = f˜(z) − f˜(−z) 
+
+CMR10
+
+from 
+
+CMR10
+
+S 
+
+CMR10
+
+1 to 
+
+CMR10
+
+R 
+
+CMR10
+
+takes values with opposite signs at 
+
+CMR10
+
+z
+
+
+CMR10
+
+0
+and −
+
+CMR10
+
+z , 
+
+CMR10
+
+hence must vanish somewhere on 
+
+CMR10
+
+S 
+
+CMR10
+
+1 .
+
+CMR10
+
+0
+
+CMR8
+
+4
+
+CMR10
+
+3. Brouwer fixed point theorem for the disk in 
+
+CMBX10
+
+R2 .
+
+CMBX10
+
+Theorem. 
+
+CMR10
+
+Let 
+
+CMR10
+
+D = {z ∈ 
+
+CMR10
+
+C; |
+
+CMR10
+
+z| ≤ 
+
+CMR10
+
+1} be the closed unit disk. If 
+
+CMR10
+
+f : D → D
+
+
+CMR10
+
+is continuous, 
+
+CMR10
+
+f 
+
+CMR10
+
+has a fixed point z0 ∈ 
+
+CMR10
+
+D (f (
+
+CMR10
+
+z0) = z0.).
+
+CMR10
+
+Proof. 
+
+CMR10
+
+If there are no fixed points in 
+
+CMR10
+
+D, 
+
+CMR10
+
+consider the map 
+
+CMR10
+
+g : D → S 
+
+CMR10
+
+1
+(continuous):
+
+CMR10
+
+g(z) = (
+
+CMR10
+
+f(z) −z) / (|f(z) − z|).
+
+CMR10
+
+It is easy to see 
+
+CMR10
+
+g 
+
+CMR10
+
+has no fixed points on the unit circle 
+
+CMR10
+
+S 
+
+CMR10
+
+1 : 
+
+CMR10
+
+g(z) = z 
+
+CMR10
+
+with
+|
+
+CMR10
+
+z| = 
+
+CMR10
+
+1 implies 
+
+CMR10
+
+f (z) = z(
+
+CMR10
+
+1 + |
+
+CMR10
+
+f (z) − z|), 
+
+CMR10
+
+so |
+
+CMR10
+
+f (z)| > 
+
+CMR10
+
+1, impossible.
+
+CMR10
+
+But this implies the restriction of 
+
+CMR10
+
+g 
+
+CMR10
+
+to 
+
+CMR10
+
+S 
+
+CMR10
+
+1 is homotopic to the antipodal
+map 
+
+CMR10
+
+α : S 
+
+CMR10
+
+1 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 , 
+
+CMR10
+
+α(z) = −z: 
+
+CMR10
+
+just note that (1 − 
+
+CMR10
+
+s)g(z) + sα(z) ̸= 
+
+CMR10
+
+0 if
+|
+
+CMR10
+
+z| = 
+
+CMR10
+
+1 and 
+
+CMR10
+
+s ∈ [
+
+CMR10
+
+0, 1]. (Otherwise (1 −
+
+CMR10
+
+s)|g(z)| = s|α(z)|, 
+
+CMR10
+
+so 
+
+CMR10
+
+s = 
+
+CMR10
+
+1/2, leading
+to 
+
+CMR10
+
+g(z) = z, 
+
+CMR10
+
+contradiction.) Thus we may set:
+
+CMR10
+
+H(s,z) = ((
+
+CMR10
+
+1 − s)g(z) + sα(z)) / (|(1 − s)g(z) + sα(z)|) ∈ S1; |
+
+CMR10
+
+z| = 
+
+CMR10
+
+1,
+
+CMR10
+
+s ∈ [
+
+CMR10
+
+0, 1].
+
+CMR10
+
+H 
+
+CMR10
+
+defines a homotopy from 
+
+CMR10
+
+g 
+
+CMR10
+
+to 
+
+CMR10
+
+α (
+
+CMR10
+
+as continuous maps from 
+
+CMR10
+
+S 
+
+CMR10
+
+1 to 
+
+CMR10
+
+S 
+
+CMR10
+
+1 .)
+
+CMR10
+
+But on the other hand 
+
+CMR10
+
+α 
+
+CMR10
+
+is homotopic to the identity map on 
+
+CMR10
+
+S 
+
+CMR10
+
+1 (via
+the deformation 
+
+CMR10
+
+h (z) = eiπs z, s ∈ [
+
+CMR10
+
+0, 1].) In particular the degree of 
+
+CMR10
+
+α 
+
+CMR10
+
+is
+
+CMR10
+
+s
+
+CMMI8
+
+1, and therefore also 
+
+CMR10
+
+deg(g|S 
+
+CMR10
+
+1 ) = 1 (winding number of the restriction of 
+
+CMR10
+
+g
+
+
+CMR10
+
+to the unit circle.) But in fact the map 
+
+CMR10
+
+g|S 
+
+CMR10
+
+1 of the circle is homotopic to
+a constant: since 
+
+CMR10
+
+g 
+
+CMR10
+
+is defined on the whole disk, we have the deformation
+
+
+CMR10
+
+gs(z) = g(sz), s ∈ [
+
+CMR10
+
+0, 1], |
+
+CMR10
+
+z| = 
+
+CMR10
+
+1, with g0 the constant map and g1 = 
+
+CMR10
+
+g|
+
+CMR10
+
+S1,
+implying 
+
+CMR10
+
+deg(g|S 
+
+CMR10
+
+1 ) = 0, contradiction. This concludes the proof of Brouwer’s
+fixed point theorem.
+
+CMR10
+
+Problem 2. 
+
+CMR10
+
+Recall a 
+
+CMR10
+
+homeomorphism h : U → V 
+
+CMR10
+
+between sets 
+
+CMR10
+
+U,V ⊂
+Rn 
+
+CMR10
+
+is a bijective continuous map with continuous inverse. Prove that if
+
+
+CMR10
+
+U ⊂ 
+
+CMR10
+
+R2 is open and 
+
+CMR10
+
+U (
+
+CMR10
+
+the closure of 
+
+CMR10
+
+U ) 
+
+CMR10
+
+is homeomorphic to the closed
+disk 
+
+CMR10
+
+D, 
+
+CMR10
+
+then any continuous map 
+
+CMR10
+
+f : U → U 
+
+CMR10
+
+has a fixed point in 
+
+CMR10
+
+U .
+
+CMR10
+
+For the problems below, we use the following definition. Let 
+
+CMR10
+
+S n ⊂ Rn+
+
+CMR10
+
+1
+be the unit sphere. Two continuous maps 
+
+CMR10
+
+f,g : S n → S n 
+
+CMR10
+
+are 
+
+CMR10
+
+homotopic
+
+
+CMR10
+
+if there exists a continuous map 
+
+CMR10
+
+H : [
+
+CMR10
+
+0, 1] × 
+
+CMR10
+
+S n → S n 
+
+CMR10
+
+such that 
+
+CMR10
+
+H(
+
+CMR10
+
+0,
+
+CMR10
+
+x) =
+f (x),H(
+
+CMR10
+
+1,
+
+CMR10
+
+x) = g(x), 
+
+CMR10
+
+for all 
+
+CMR10
+
+x ∈ Sn .
+
+CMR10
+
+Problem 3. (
+
+CMR10
+
+i) Show that if 
+
+CMR10
+
+f,g : S n → S n (
+
+CMR10
+
+continuous) satisfy
+
+CMR10
+
+||f (x) − g(x)|| < 
+
+CMR10
+
+2 for all 
+
+CMR10
+
+x ∈ S n
+
+CMR10
+
+5
+
+CMR10
+
+(for the usual norm in 
+
+CMR10
+
+Rn+
+
+CMR10
+
+1 ), then 
+
+CMR10
+
+f 
+
+CMR10
+
+and 
+
+CMR10
+
+g 
+
+CMR10
+
+are homotopic .
+
+CMR10
+
+Hint: 
+
+CMR10
+
+the hypothesis implies 
+
+CMR10
+
+f (x) 
+
+CMR10
+
+and 
+
+CMR10
+
+g(x) 
+
+CMR10
+
+are never antipodal points
+(prove this), so (1 − 
+
+CMR10
+
+s)f (x) + sg(x) ̸= 
+
+CMR10
+
+0, for all 
+
+CMR10
+
+s ∈ [
+
+CMR10
+
+0, 1] and all 
+
+CMR10
+
+x ∈ S n
+(
+
+CMR10
+
+prove this too.) Now use the norm of this expression as a denominator, to
+construct a natural homotopy.
+
+CMR10
+
+Prove that if 
+
+CMR10
+
+f : S n → S n (
+
+CMR10
+
+continuous) has no fixed points on 
+
+CMR10
+
+S n ,
+
+
+CMR10
+
+then 
+
+CMR10
+
+f 
+
+CMR10
+
+is homotopic to the antipodal map 
+
+CMR10
+
+α (α(x) = −x). (
+
+CMR10
+
+Look at the hint
+in part (i).)
+
+CMR10
+
+Show that if 
+
+CMR10
+
+f : S n → S n (
+
+CMR10
+
+continuous) and 
+
+CMR10
+
+f (x) ̸= α(x)∀x, 
+
+CMR10
+
+then 
+
+CMR10
+
+f
+
+
+CMR10
+
+is homotopic to the identity map.
+
+CMR10
+
+Problem 4. 
+
+CMR10
+
+Prove that if 
+
+CMR10
+
+n 
+
+CMR10
+
+is odd, the antipodal map 
+
+CMR10
+
+α : S n → S n 
+
+CMR10
+
+is
+homotopic to the identity (generalizing the case 
+
+CMR10
+
+n = 
+
+CMR10
+
+1 used in the proof of
+Brouwer fixed point, above.)
+
+CMR10
+
+Hint: 
+
+CMR10
+
+Realize 
+
+CMR10
+
+S 
+
+CMR10
+
+2m−1 as the unit sphere in Cm :
+
+CMR10
+
+S 
+
+CMMI10
+
+2m−1 = {
+
+CMMI10
+
+z = (z ,z ,...,z ) ∈ 
+
+CMMI10
+
+Cm; |
+
+CMMI10
+
+z | 
+
+CMMI10
+
+2 + ... + |
+
+CMMI10
+
+z |
+
+CMMI10
+
+2 = 1}.
+
+CMMI10
+
+1 2 
+
+CMR8
+
+m 
+
+CMR8
+
+1 
+
+CMR8
+
+m
+
+CMR8
+
+Borsuk-Ulam Theorem. 
+
+CMR10
+
+Let 
+
+CMR10
+
+f : S 
+
+CMR10
+
+2 → R2 be a continuous map.
+Then there exists 
+
+CMR10
+
+x ∈ S 
+
+CMR10
+
+2 so that 
+
+CMR10
+
+f (x) = f (−x).
+
+CMR10
+
+Proof of the Borsuk-Ulam theorem. (
+
+CMTI10
+
+By contradiction.)
+
+CMTI10
+
+If 
+
+CMR10
+
+f (x) ̸= f (−x)∀x ∈ S 
+
+CMR10
+
+2 , consider the map 
+
+CMR10
+
+g : S 
+
+CMR10
+
+2 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 (continuous and
+odd, 
+
+CMR10
+
+g(−x) = −g(x)):
+
+CMR10
+
+g(x) = (
+
+CMR10
+
+f (x) − f (−x)) / (|f (x) − f (−x)|).
+
+CMR10
+
+Restricting 
+
+CMR10
+
+g 
+
+CMR10
+
+to the equatorial 
+
+CMR10
+
+S 
+
+CMR10
+
+1 , we have a map 
+
+CMR10
+
+g : S 
+
+CMR10
+
+1 → 
+
+CMR10
+
+S 
+
+CMR10
+
+1 , which is
+
+CMR10
+
+|S 
+
+CMR6
+
+1
+
+CMR6
+
+homotopic to a constant map (since it extends to the upper hemisphere).
+By the corollary of lemma 1 (see above), there exists 
+
+CMR10
+
+z ∈ S 
+
+CMR10
+
+1 so that 
+
+CMR10
+
+g(z) =
+g(−z). 
+
+CMR10
+
+But this contradicts the fact that 
+
+CMR10
+
+g 
+
+CMR10
+
+is odd on 
+
+CMR10
+
+S 
+
+CMR10
+
+2 .
+
+CMR10
+
+Index of a planar vector field on the boundary of a disk. (
+
+CMBX10
+
+See
+[dC], p.24–26.)
+
+CMBX10
+
+Let 
+
+CMR10
+
+X : U ⊂ 
+
+CMR10
+
+R2 be a smooth vector field on an open set 
+
+CMR10
+
+U ⊂ 
+
+CMR10
+
+R2 . A
+
+
+CMR10
+
+closed orbit 
+
+CMR10
+
+of 
+
+CMR10
+
+X 
+
+CMR10
+
+is a simple closed curve 
+
+CMR10
+
+c (
+
+CMR10
+
+bounding a region homeomorphic
+to the disk) satisfying: 
+
+CMR10
+
+c ′ (t) = X(c(t). (
+
+CMR10
+
+In particular 
+
+CMR10
+
+X 
+
+CMR10
+
+does not vanish at
+points of 
+
+CMR10
+
+c.).
+
+CMR10
+
+6
+
+CMR10
+
+Problem 5. 
+
+CMR10
+
+Show that the region 
+
+CMR10
+
+D 
+
+CMR10
+
+bounded by 
+
+CMR10
+
+c 
+
+CMR10
+
+must contain a zero
+of 
+
+CMR10
+
+X.
+
+CMR10
+
+Hint. 
+
+CMR10
+
+Prove first that 
+
+CMR10
+
+n(X,D) (
+
+CMR10
+
+the index of 
+
+CMR10
+
+X 
+
+CMR10
+
+along 
+
+CMR10
+
+c = ∂D) 
+
+CMR10
+
+equals 1.
+(Note that the winding number of a simple closed curve enclosing the origin,
+traversed once counterclockwise, is 1–why?)
+
+CMR10
+
+7
+
+CMR10

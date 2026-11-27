@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/src/ModelingData/TKGeomBase/GeomConvert/GeomConvert_SurfToAnaSurf.hxx",
+    "local": "docs\\research-github\\followup\\occt-canonical.hxx",
+    "sha256": "c0bd0ef331a90ef60c7a499d306393f6e10c7d2da5ac9d65391020fd6e03c62d",
+    "bytes": 7471
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CadQuery/cadquery/v2.8.0/setup.py",
+    "local": "docs\\research-github\\followup\\cadquery-v2.8.0-setup.py",
+    "sha256": "89812297f0344e8f56f6e4104c073d9aa55a91c19d472a0b4b4f6bafe391a1fb",
+    "bytes": 3080
+  },
+  {
+    "url": "https://raw.githubusercontent.com/gumyr/build123d/v0.13.0/pyproject.toml",
+    "local": "docs\\research-github\\followup\\build123d-v0.13.0-pyproject.toml",
+    "sha256": "5ca1ad9e05261caf0a830a7d9081dcbb687bc3406d1416ef4df667accd67d0e0",
+    "bytes": 3305
+  },
+  {
+    "url": "https://raw.githubusercontent.com/materializr-cad/materializr/main/README.md",
+    "local": "docs\\research-github\\followup\\materializr-README.md",
+    "sha256": "3f30e3d429321251f744dd721c07916e8194d6e6c53005fcacb2e8efe0861d5c",
+    "bytes": 13913
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Ravenbs/solvecraft/main/README.md",
+    "local": "docs\\research-github\\followup\\solvecraft-README.md",
+    "sha256": "bfd97d073dfd537e04175ac41fca52b22828b2615223c0c4e9e6cc286b846da1",
+    "bytes": 24237
+  },
+  {
+    "url": "https://raw.githubusercontent.com/tangency-labs/solidcraft/main/README.md",
+    "local": "docs\\research-github\\followup\\solidcraft-README.md",
+    "sha256": "f2e52b510471ba5755b18098da4a5e084f143293d9342a94e71df1ab4b9031f5",
+    "bytes": 19705
+  },
+  {
+    "url": "https://raw.githubusercontent.com/tangency-labs/solidcraft/main/ROADMAP.md",
+    "local": "docs\\research-github\\followup\\solidcraft-ROADMAP.md",
+    "sha256": "bb0ecccc1e09162dde3784ee288a2f6a4ee4e057aede1e238c0f0490f27860a8",
+    "bytes": 76606
+  },
+  {
+    "url": "https://raw.githubusercontent.com/andymai/brepjs/main/README.md",
+    "local": "docs\\research-github\\followup\\brepjs-README.md",
+    "sha256": "899865d802c4ed992bc896490661ed5786140ef9cc86e50c5748cc0104a2447d",
+    "bytes": 17093
+  },
+  {
+    "url": "https://raw.githubusercontent.com/andymai/brepjs/main/CHANGELOG.md",
+    "local": "docs\\research-github\\followup\\brepjs-CHANGELOG.md",
+    "sha256": "70ce550c84256f5d61915df4fcb18eba91325b2ed990d7671dce63d383a8a751",
+    "bytes": 295430
+  }
+]

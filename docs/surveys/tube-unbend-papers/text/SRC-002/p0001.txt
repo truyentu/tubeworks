@@ -1,0 +1,82 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                 Computer-AidedDesign41(2009)719–729              
+                                                                                  
+                                ContentslistsavailableatScienceDirect             
+                                                                                  
+                               Computer-Aided  Design                             
+                                                                                  
+                             journalhomepage:www.elsevier.com/locate/cad          
+                                                                                  
+                                                                                  
+                                                                                  
+      Generating parametric models of tubes from laser scans                      
+      UlrichBauera,∗ ,KonradPolthierb                                             
+                                                                                  
+      aUniversitätGöttingen,Lotzestraße16–18,37083Göttingen,Germany               
+      bFreieUniversitätBerlin,Arnimallee6,14195Berlin,Germany                     
+                                                                                  
+      a r t i c l e i n f o a b s t r a c t                                       
+                                                                                  
+      Articlehistory:       Wepresentanautomaticmethodforcomputinganaccurateparametricmodelofapiecewisedefinedpipe
+      Received30September2008 surface,consistingofcylinderandtorussegments,fromanunorganizedpointset.Ourmaincontributions
+      Accepted5January2009  arereconstructionofthespinecurveofapipesurfacefromsurfacesamples,andapproximationofthe
+                            spine curve by G1 continuous circular arcs and line segments. Our algorithm accurately outputs the
+      Keywords:             parametricdatarequiredforbendingmachinestocreatethereconstructedtube.
+      Pipesurfaces                                         ©2009ElsevierLtd.Allrightsreserved.
+      Tubes                                                                       
+      Surfacereconstruction                                                       
+      Curveapproximation                                                          
+      Movingleastsquares                                                          
+      1. Introduction                      withconstantradiusr movingalongacurve(calledspinecurve);
+                                           inourcase,thespinecurveisapiecewisedefinedG1 continuous
+        Theconceptofparametricmodelinghasgainedmuchattention curveconsistingofcirculararcandlinesegments,calledarc-line
+      in the CAD community in recent years. Instead of describing a spline.       
+      CAD model by a standard surface description such as polygonal Parametricmodelsofbenttubesurfacesareofspecialinterest
+      meshesorNURBSsurfaces,amodelisdescribedusinghigher-level since industrial tubes produced by bending machines have a
+      entities that can be modified using a few intuitive parameters, shape of this type. Reconstructing the parametric description of
+      reflecting the design process instead of only the result. In the the individual segments allows us to derive the data required
+      case of bent tubes, a parametric model could have the lengths by bending machines to reproduce the scanned tube. Often, the
+      andanglesofthesegmentsasparameters.Thesefeaturesarenot                      
+                                           circulararcsofthecurveshaveonecommonradiusduetotheway
+      explicitlydeduciblefromapolygonaloraNURBSrepresentationof                   
+                                           mosttubebendingmachineswork.           
+      thesurface.                                                                 
+                                             The parametric model is generated from 3D laser scan data,
+        Another relevant problem that attracted a lot of interest in              
+                                           whichcanbeacquiredfromasingleview:utilizingthesymmetry
+      recent years is reconstruction of surfaces from point clouds.               
+                                           of the cross section of a pipe surface, the scan does not have to
+      Numerousalgorithmshavebeenproposedforeitherinterpolating                    
+                                           coverthewholesurface.Thegoalistoextractasmallnumberof
+      orapproximatinganunorganized,possiblynoisysetofpointson                     
+                                           meaningfulparametersfromaverylarge,unorganized,andnoisy
+      a surface. A common approach is to find a triangulation of the              
+                                           data set. One important aspect is that the number of segments
+      point set as a subset of its Delaunay complex [1]. Another class            
+                                           is correctly identified; a model containing more segments than
+      ofmethodsdescribesthesurfaceasthezerolevelsetofasigned                      
+                                           necessarytofaithfullydescribethepointcloudwouldsurelynot
+      distance function, an example being [2]. Common to all these                
+                                           beconsideredagoodreconstruction.Onetheotherhand,theinput
+      approaches is that they aim at reconstructing a general smooth              
+                                           samples should be metrically close to the surface model, a few
+      surface.                                                                    
+                                           possibleoutliersexcluded.Tocombinethesetworequirements,we
+        Combiningthesetwoideas,wepresentamethodforparametric                      
+      reconstructionofaspecialclassofshapes,whichwecallbenttube roughlytakethefollowingapproach:wefixthemaximaltolerance
+      surfaces.Thesesurfacesarepipesurfacesconsistingofalternating andthentrytofindthemodelwiththeleastnumberofsegments
+      cylinderandtorussegmentsjoinedG1continuously(seeFig.1for insidethistolerance.
+      anexample).Apipesurfaceisdefinedastheenvelopeofasphere An important application for our algorithm is inspection, i.e.,
+                                           comparisonofCADdataofatubewithresultsafterbending,and
+                                           possiblecorrectionofthedatatocompensateforerrorsinduced
+      ∗                                    inthebendingprocess.Theseerrorsmaystemfromspring-back
+        Correspondingauthor.                                                      
+                                           ofthetube.Anotherapplicationisreverseengineeringoftubesfor
+        URLs:http://ddg.math.uni-goettingen.de/(U.Bauer),                         
+                                           whichnobendingdataisavailable.         
+      http://geom.mi.fu-berlin.de/(K.Polthier).                                   
+      0010-4485/$–seefrontmatter©2009ElsevierLtd.Allrightsreserved.               
+      doi:10.1016/j.cad.2009.01.002                                               

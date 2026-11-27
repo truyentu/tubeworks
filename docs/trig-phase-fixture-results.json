@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "stage": "P11E-bounded-circle-phase",
+  "status": "Partial",
+  "methodVersion": "p11-representation-6",
+  "scope": "Circle phase bounds only; nonidentical material domains remain unresolved",
+  "build": {
+    "startedUtc": "2026-11-17T02:14:02.8450456Z",
+    "finishedUtc": "2026-11-17T02:14:16.1033222Z",
+    "exit": 0
+  },
+  "all": {
+    "startedUtc": "2026-11-17T02:14:16.9194304Z",
+    "finishedUtc": "2026-11-17T02:37:16.7455138Z",
+    "exit": 2
+  },
+  "summary": {
+    "path": "debug_output/checks/20261117T021417295-4e56bca4cf64472cb2a3fc23199bc2f5/summary.json",
+    "sha256": "d28166e93b24ea68282e50a136b2fb6800c32263195957ba2f95151b1a19cc62"
+  },
+  "passedExecutions": 200,
+  "failures": 0,
+  "validationCases": 61,
+  "newCases": [
+    "Validation.CirclePhaseRationalAnchors",
+    "Validation.CirclePhaseIntervalsAndGuards",
+    "Validation.CylinderPhaseSuppliedB90"
+  ],
+  "unopenedSuites": [
+    "RoundTrip",
+    "Recovery"
+  ],
+  "testedSource": {
+    "path": "debug_output/environment/p11e-phase-final-tested-source.json",
+    "sha256": "c684810590f5538d01e4cb53a19ba7e40dd8645b882bce5381cee4bf61eaaa9e"
+  },
+  "sourceFiles": 121,
+  "binaries": 25,
+  "preservedHistoricalFiles": 45,
+  "processingAndFinalGeometryUnchanged": true,
+  "nativeDirectory": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b",
+  "jobs": [
+    {
+      "input": "3dtube_cut.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/cut.p11e.json",
+        "sha256": "bbc098df985ac8a9b3e00ce78313a002b9865bec5e6ab52cc09e92d7249ffb1e"
+      },
+      "diagnostics": {
+        "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/3dtube_cut.STEP.cylinder-rejections.json",
+        "sha256": "266ebb9f1646ef904ace2f0dd6a0655bf72d9f43a0b8281ce8a4320705a88fee"
+      },
+      "metrics": {
+        "Verified": 365,
+        "Unverified": 127
+      },
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "status": "Unverified",
+      "maximumErrorUpperBoundMm": null
+    },
+    {
+      "input": "3dtube_ori.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/3dtube_ori.STEP.bounded.json",
+        "sha256": "1e6badc9ed035ec0b32bd52ad9e2c815f48ada6f7e6fb07b29629ce1a1cd1309"
+      },
+      "diagnostics": {
+        "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/3dtube_ori.STEP.cylinder-rejections.json",
+        "sha256": "67baf9b49e47627876f7f2a6b11c44c715e68e93a3c6740fd0b29f10c32c778e"
+      },
+      "metrics": {
+        "Verified": 138,
+        "Unverified": 99
+      },
+      "trimPairs": 42,
+      "verifiedTrimPairs": 14,
+      "unverifiedTrimPairs": 28,
+      "status": "Unverified",
+      "maximumErrorUpperBoundMm": null
+    }
+  ],
+  "nativeB90": {
+    "geometryUnchanged": true,
+    "newCompleteComparisons": 4,
+    "metrics": {
+      "Verified": 250,
+      "Unverified": 93
+    },
+    "triplets": [
+      {
+        "region": "piece-6/final-35/assembly",
+        "metrics": [
+          {
+            "Kind": "Correspondence",
+            "Region": "piece-6/final-35/assembly/trim",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 0,
+            "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-35/assembly/surface",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 7.944109290391283e-15,
+            "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-35/assembly/3d-trims",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 2.713070702561655e-10,
+            "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          }
+        ]
+      },
+      {
+        "region": "piece-6/final-35/source-15",
+        "metrics": [
+          {
+            "Kind": "Correspondence",
+            "Region": "piece-6/final-35/source-15/trim",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 0,
+            "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-35/source-15/surface",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 2.738075326921967e-13,
+            "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-35/source-15/3d-trims",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 2.8062025324587656e-10,
+            "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          }
+        ]
+      },
+      {
+        "region": "piece-6/final-1/assembly",
+        "metrics": [
+          {
+            "Kind": "Correspondence",
+            "Region": "piece-6/final-1/assembly/trim",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 0,
+            "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-1/assembly/surface",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 1.4648213755271176e-14,
+            "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-1/assembly/3d-trims",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 5.935825818474825e-11,
+            "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          }
+        ]
+      },
+      {
+        "region": "piece-6/final-1/source-16",
+        "metrics": [
+          {
+            "Kind": "Correspondence",
+            "Region": "piece-6/final-1/source-16/trim",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 0,
+            "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-1/source-16/surface",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 2.80352806053173e-13,
+            "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          },
+          {
+            "Kind": "Boundary",
+            "Region": "piece-6/final-1/source-16/3d-trims",
+            "LowerBoundMm": 0,
+            "UpperBoundMm": 5.958308386488063e-11,
+            "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+            "Reason": null,
+            "Status": "Verified"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/cut.phase-b90.json",
+      "sha256": "c5d1f0ebbad9e45eb7f72cdda463e53cf7351f058c4cc66a4dc93c5c3dc59450"
+    }
+  },
+  "ipc": [
+    {
+      "runtime": "net10",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-5105408302804fd28b9a12d81388f0a3/a85b9389320d4949a1148387e6c49727/diagnostic-manifest.json",
+        "sha256": "3461dd430bd4934614e34a312111c28f3d622339235f869939951cdb42d870cf"
+      },
+      "jobId": "a85b9389320d4949a1148387e6c49727",
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-5105408302804fd28b9a12d81388f0a3/a85b9389320d4949a1148387e6c49727/geometry-verification.json",
+        "sha256": "c4985c3b09edfc5bd8df3528b8ee9e3a694dfb545456e396bbc2f01fd902bbea"
+      },
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "artifactsChecked": 7,
+      "geometryUnchanged": true,
+      "newCompleteComparisons": 4,
+      "metrics": {
+        "Verified": 365,
+        "Unverified": 127
+      },
+      "triplets": [
+        {
+          "region": "piece-6/final-35/assembly",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-35/assembly/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/assembly/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 7.944109290391283e-15,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/assembly/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.713070702561655e-10,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-35/source-15",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-35/source-15/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/source-15/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.738075326921967e-13,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/source-15/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.8062025324587656e-10,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-1/assembly",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-1/assembly/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/assembly/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 1.4648213755271176e-14,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/assembly/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 5.935825818474825e-11,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-1/source-16",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-1/source-16/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/source-16/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.80352806053173e-13,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/source-16/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 5.958308386488063e-11,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runtime": "net481-x86",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-927e2e0de5ea41cebb9f22d64d607b3c/61b32295e8894122a7256c582f7db532/diagnostic-manifest.json",
+        "sha256": "75b573b2d7c3daad404ddb84a1cb30047980f1b4e8b843736228c1328c581f57"
+      },
+      "jobId": "61b32295e8894122a7256c582f7db532",
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-927e2e0de5ea41cebb9f22d64d607b3c/61b32295e8894122a7256c582f7db532/geometry-verification.json",
+        "sha256": "c4985c3b09edfc5bd8df3528b8ee9e3a694dfb545456e396bbc2f01fd902bbea"
+      },
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "artifactsChecked": 7,
+      "geometryUnchanged": true,
+      "newCompleteComparisons": 4,
+      "metrics": {
+        "Verified": 365,
+        "Unverified": 127
+      },
+      "triplets": [
+        {
+          "region": "piece-6/final-35/assembly",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-35/assembly/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/assembly/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 7.944109290391283e-15,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/assembly/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.713070702561655e-10,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-35/source-15",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-35/source-15/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/source-15/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.738075326921967e-13,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/source-15/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.8062025324587656e-10,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-1/assembly",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-1/assembly/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/assembly/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 1.4648213755271176e-14,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/assembly/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 5.935825818474825e-11,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-1/source-16",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-1/source-16/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/source-16/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.80352806053173e-13,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/source-16/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 5.958308386488063e-11,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runtime": "net481-x64",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-f80f051b58d8405bbe69b30a8d8d3421/e1efc33e6cd8402ba013d7ee3137586a/diagnostic-manifest.json",
+        "sha256": "2fe33315e9a32a6e46ce6e27b560c50ebac5a559fe019548dab1451d4fb4b275"
+      },
+      "jobId": "e1efc33e6cd8402ba013d7ee3137586a",
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-f80f051b58d8405bbe69b30a8d8d3421/e1efc33e6cd8402ba013d7ee3137586a/geometry-verification.json",
+        "sha256": "c4985c3b09edfc5bd8df3528b8ee9e3a694dfb545456e396bbc2f01fd902bbea"
+      },
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedTrimPairs": 26,
+      "artifactsChecked": 7,
+      "geometryUnchanged": true,
+      "newCompleteComparisons": 4,
+      "metrics": {
+        "Verified": 365,
+        "Unverified": 127
+      },
+      "triplets": [
+        {
+          "region": "piece-6/final-35/assembly",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-35/assembly/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/assembly/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 7.944109290391283e-15,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/assembly/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.713070702561655e-10,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-35/source-15",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-35/source-15/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/source-15/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.738075326921967e-13,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-35/source-15/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.8062025324587656e-10,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-1/assembly",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-1/assembly/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/assembly/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 1.4648213755271176e-14,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/assembly/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 5.935825818474825e-11,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        },
+        {
+          "region": "piece-6/final-1/source-16",
+          "metrics": [
+            {
+              "Kind": "Correspondence",
+              "Region": "piece-6/final-1/source-16/trim",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 0,
+              "Method": "Exact dyadic axis-line coordinate coverage and effective orientation; unchanged bases elsewhere; same UV chart and unique outer/inner loops",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/source-16/surface",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 2.80352806053173e-13,
+              "Method": "Two-way matched-domain analytic/positive control-net bound; outward binary64 arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            },
+            {
+              "Kind": "Boundary",
+              "Region": "piece-6/final-1/source-16/3d-trims",
+              "LowerBoundMm": 0,
+              "UpperBoundMm": 5.958308386488063e-11,
+              "Method": "Exact coordinate-mapped3Dline/circle coefficients and both-way stored split-endpoint bounds; unchanged restrictions elsewhere; outward arithmetic",
+              "Reason": null,
+              "Status": "Verified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "red": {
+    "path": "debug_output/checks/20261117T020826527-48efb511f4184df5a8b357c4f4478d20/summary.json",
+    "sha256": "039c89029b87cbd7cb5fabfcd65fd99a05e3310a02916d1260befd408730fb7d"
+  },
+  "redNative": {
+    "path": "debug_output/kernel-checks/20261117T020827199-a07fe5e2ac3e4018bbbcfda2a6485267/cut.phase-b90.json",
+    "sha256": "a23612db4423a19fec24c444c5df7f029b3167bbd72290bbc63abd79f9c760b8"
+  },
+  "anchorResults": {
+    "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/phase-rational-anchors.json",
+    "sha256": "bcd8de6137154108c7c7f479b567eda0193153126836a434e0502201531cf287"
+  },
+  "normalization": {
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T023020136-93e81478205b4c9c9ee14ed8e7900a0b/cut.normalization-reference.json",
+      "sha256": "273acee747325d2db79d43a34785a0c2e7c6c208d19cf446da8ec4dfbc0f22c8"
+    },
+    "pcurveRebuilds": 45,
+    "verifiedTrimDomains": 16,
+    "unverifiedTrimDomains": 33,
+    "materialUpperMm": null
+  },
+  "all16PlanarPairsVerified": true,
+  "productStepPublished": false,
+  "geometryCertified": false,
+  "evidenceChecks": 3296
+}

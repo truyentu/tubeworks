@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "reviewed_at_utc": "2026-11-15T13:02:41.705122+00:00",
+  "scope": "Design document consistency/source-integrity QA only; implementation-plan findings resolved at document level. No application/native/runtime/geometry/accuracy gate passed.",
+  "spec": "docs\\superpowers\\specs\\2026-11-15-step-tube-unbend-design.md",
+  "spec_sha256": "7a59ddf1af8d024cd413a1ad3dab8fad859183b1fded2ee7268194d5c37389c6",
+  "checks": {
+    "local_links_resolve": true,
+    "requirements_R01_R07_present": true,
+    "runtime_net481_recorded": true,
+    "target_005_recorded": true,
+    "native_runtime_isolation_explicit": true,
+    "single_file_input_explicit": true,
+    "spline_cut_support_explicit": true,
+    "datum_full_geometry_extrema_explicit": true,
+    "end_to_end_tolerance_explicit": true,
+    "unverified_not_success_explicit": true,
+    "round_trip_validation_state_explicit": true,
+    "draft_status_explicit": true,
+    "no_placeholders": true,
+    "sample_sources_unchanged": true,
+    "clocking_equivalent_calculation": true,
+    "environment_gate_linked": true,
+    "bootstrap_tasks_E00_E06_present": true,
+    "compatibility_precedes_installation": true,
+    "matching_occt_restore_recorded": true,
+    "setup_not_claimed_executed": true,
+    "implementation_plan_linked": true,
+    "no_root_git_repository_created": true,
+    "implementation_review_R01_R07_resolved_in_plan": true,
+    "runtime_execution_slice_linked": true
+  },
+  "git_commit": "Not performed; no Git repository in workspace root.",
+  "review_method_note": "Manual scope/runtime/setup-order review plus ASCII-normalized textual anchors, relative-link resolution and fresh source SHA-256 checks.",
+  "bootstrap_documents": [
+    {
+      "path": "docs\\plan-environment-bootstrap.md",
+      "sha256": "3527170fa4a509b7a5450f46924fc718dfb0094d66267be749c29889740ce35f"
+    },
+    {
+      "path": "docs\\environment-baseline.md",
+      "sha256": "1b8fcf7cc4a6a129634f28d4904e42d1418443e173aaa8eee140f414f6ae8ead"
+    },
+    {
+      "path": "docs\\PROJECT_STATUS.md",
+      "sha256": "5e7e354b26bbcfb6b6d0d090b7d89cb65f46683c1854288dd717cbc6093d824a"
+    }
+  ],
+  "sample_source_hashes": {
+    "docs/3dtube_ori.STEP": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+    "docs/3dtube_cut.STEP": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882"
+  },
+  "implementation_plan": {
+    "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-implementation.md",
+    "sha256": "1923cc6edd172e1ed730857337d31479143b897c281db847acfb84faec70e448",
+    "version": "0.2"
+  },
+  "runtime_slice": {
+    "path": "docs\\superpowers\\plans\\2026-11-15-step-tube-unbend-runtime-slice.md",
+    "sha256": "61ab8903bf6c6518a16c9d3fb0de1cfcaefb3b3909cb24ed624cb9ebcbf67b5a"
+  }
+}

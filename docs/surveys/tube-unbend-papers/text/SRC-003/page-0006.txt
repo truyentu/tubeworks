@@ -1,0 +1,60 @@
+//' 
+@ 
+1 
+Figure Z Type 2 feature interaction 
+• the two faces have the same equation and 
+• the two faces have one face to which both are adjacent 
+In such cases the subgraph obtained after deleting the nodes 
+does not correspond to a single feature. To recognise the 
+constituent features, the subgraph needs to be decomposed 
+into its constituent primitive elements. The procedure 
+Split_Edges is used to separate the features. This proce- 
+dure comprises 
+• identify all nodes with number of 1 incident arcs > 1 
+• delete all 1 arcs that emanate from such nodes 
+• form components of the graph 
+• add back 1 arcs deleted within each component 
+A problem with this heuristic procedure is that it may 
+cause separation of features where no separation is desired. 
+For example, in the part shown in Figure 6(b) the desired 
+recognition would be the two features Slot {F1, F2, Fs, 
+F4, Fs, F6, FT} and Pocket {Fs, Fg, F10, Fll, F12}. 
+Applying the heuristic to the feature subgraph results in 
+the formation of three components, recognised as follows 
+• Step {FI, F2} 
+• Slot {F3, F4, Fs, F6, FT) 
+• Pocket {F8, Fg, Flo, Fu, Fl2 } 
+Such problems are corrected at the end by the procedure 
+Join_ Features. 
+10 
+11 9 
+1 
+(F1 / ', / IF10) 
+Figure 8. Virtual pocket 
+Procedure Join_Features evaluates pairs of features 
+to determine if they can be merged into a single feature, 
+thereby refining the results of the feature recognition 
+module. Only local considerations such as adjacencies and 
+split face information is used to merge the features. Global 
+relationships are not included. The process merges features 
+by merging the list of faces that comprise the features, 
+reconstructing the adjacencies for the merged list, and 
+applies the Recognizer to determine if the merged features 
+can be recognised as a single feature. 
+Type 2 
+Features intersect such that they share a common face, 
+and interaction between the features splits a face of the 
+feature. An example is shown in Figure 7, where the two 
+slots Sl, S2 share a common face F 2 and the split faces 
+F3, F4 belong to feature Sl. This class of features can be 
+separated by the procedure Split_Nodes. This procedure 
+comprises the following steps. 
+• Find the nodes that correspond to the pair of split faces 
+in the graph and assign to set A. This is done by check- 
+ing the face equations from the B-rep information. If set 
+A is empty: Stop. 
+• Find the nodes adjacent to A with 0 arcs and assign to 
+set B. If set B is empty goto 8. 
+• Find the nodes that correspond to faces that cause the 
+split and assign to set C. These nodes are adjacent to A 
+volume 20 number 2 march 1988 63 

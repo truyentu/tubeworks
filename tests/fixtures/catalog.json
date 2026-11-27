@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "path": "docs/3dtube_ori.STEP",
+      "sha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8"
+    },
+    {
+      "path": "docs/3dtube_cut.STEP",
+      "sha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882"
+    }
+  ],
+  "syntheticFixturesState": "GateA/P06/P07 core/P08 partition/P09 NonPlanarMarked fixtures generated and verified for their supported slices; full master P07 unsupported-scope and certification breadth remains partial",
+  "generator": {
+    "facts": "actual schema, SHA256, recipe, products, native solid inspection",
+    "artifactPattern": "debug_output/kernel-checks/<run>/*.step.facts.json",
+    "file": "tests/Tube.Checks/KernelChecks.cs",
+    "release": "Macad4.4.2193/OCCT7.9.1"
+  },
+  "externalReference": {
+    "root": "tests/fixtures/external-reference/external-root.step",
+    "linked": "tests/fixtures/external-reference/linked_SOLID.stp",
+    "provenance": "tests/fixtures/external-reference/provenance.json",
+    "schema": "CONFIG_CONTROL_DESIGN",
+    "expected": "UnsupportedExternalReference",
+    "generator": "OCCT7.9.1 official native DRAW/XDE multifile writer",
+    "sha256": "20fea2e6a5813aed5af402a772e24a98ede7f569fd3a3f0015981880fc8b817b"
+  },
+  "geometryGenerators": {
+    "release": "Macad4.4.2193/OCCT7.9.1",
+    "generatorFiles": [
+      "tests/Tube.Checks/CarrierFixtureBuilder.cs",
+      "tests/Tube.Checks/ScopeChecks.cs",
+      "tests/Tube.Checks/DatumChecks.cs",
+      "tests/Tube.Checks/ComparatorChecks.cs"
+    ],
+    "cases": [
+      {
+        "id": "NativeQuarterHalfLarge",
+        "recipe": "Hollow CLR100, OD34/ID32; sweeps90/180/225deg; terminal lines100mm",
+        "oracle": "pi*33*(200+100*abs(angle))mm3; centerline200+100*abs(angle)"
+      },
+      {
+        "id": "NonplanarTwoBends",
+        "recipe": "Two perpendicular CLR100 quarter bends; three100mm lines",
+        "oracle": "developed length300+100*pi mm"
+      },
+      {
+        "id": "RoundedTerminal",
+        "recipe": "Hollow cylinder OD34/ID32 length100; fuse full torus major16.5/minor0.5 centered atz100",
+        "oracle": "one exact-valid solid; endpointz100.5 while all vertices<=100"
+      },
+      {
+        "id": "BezierInteriorPeak",
+        "recipe": "3x3 quadratic poles(x,y)=(5*i,5*j), only center polez40",
+        "oracle": "z=160*u*(1-u)*v*(1-v), max10 at0.5/0.5; trim[0,0.25]^2 max5.625"
+      },
+      {
+        "id": "SplineContinuation",
+        "recipe": "Bilinear Bezier->B-spline, x=z=10*u,y=10*v, faceU[-0.1,1.1],V[0,1]",
+        "oracle": "projectionZ extrema[-1,11]"
+      },
+      {
+        "id": "InterfaceClearance",
+        "recipe": "Quarter-bend tube; radius3 cross-drill atz=-3.02 or-3.002, explicit input-quality policy0.001mm",
+        "oracle": "clearance0.02 passes;0.002 rejects with0.008mm policy clearance"
+      },
+      {
+        "id": "LocalizedSplinePeak",
+        "recipe": "Degree8x8Bezier, only pole(1,1) elevated by0.06/((7/8)^7)^2",
+        "oracle": "peak0.06mm at0.125/0.125; coarse probes may miss; never certify"
+      },
+      {
+        "id": "ComparisonPlanes",
+        "recipe": "Bounded20x20planes displacedZ0/0.02/0.06 and explicit nonidentity proper pose",
+        "oracle": "known normal displacement; inverse(output) convention; upper error bound null"
+      }
+    ],
+    "provenance": "Native analytical geometry/Boolean recipes; no external user sample geometry is modified",
+    "artifacts": "Unique debug_output/kernel-checks/<run> directories, evidence indexed in docs/p07-verification.md"
+  },
+  "partitionValidation": {
+    "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-partition.md",
+    "testSource": "tests/Tube.Checks/PartitionChecks.cs",
+    "generatedArtifactPolicy": "Per-run debug_output/kernel-checks only; source STEP/PDF immutable",
+    "recipes": [
+      {
+        "name": "SuppliedOriginalAndCut",
+        "expectedRegions": 7,
+        "expectedInterfaces": 6,
+        "cutSourceFaces": 49,
+        "cutSplinePayloadFaces": 5,
+        "originalSourceFaces": 30
+      },
+      {
+        "name": "CloseLegNotCaptured",
+        "carrierRecipe": "CarrierFixtureBuilder.BentTube(20,pi)",
+        "outerGapMm": 6,
+        "expectedRegions": 3,
+        "lineVolumeMm3": "33*pi*100"
+      },
+      {
+        "name": "Bend180",
+        "carrierRecipe": "CarrierFixtureBuilder.BentTube(100,pi)",
+        "expectedRegions": 3,
+        "bendVolumeMm3": "33*pi*100*pi"
+      },
+      {
+        "name": "MajorBend225",
+        "carrierRecipe": "CarrierFixtureBuilder.BentTube(100,1.25*pi)",
+        "expectedRegions": 3,
+        "bendVolumeMm3": "33*pi*100*1.25*pi"
+      },
+      {
+        "name": "Nonplanar",
+        "carrierRecipe": "CarrierFixtureBuilder.Nonplanar()",
+        "expectedRegions": 5
+      },
+      {
+        "name": "SameAxisEnds",
+        "carrierRecipe": "CarrierFixtureBuilder.SameAxisEnds()",
+        "expectedRegions": 9
+      },
+      {
+        "name": "StraightTrim",
+        "recipe": "OD34/ID32 length200; transverse radius3 cylinder from(-30,0,100),axis+X,length60",
+        "expectedRegions": 1
+      },
+      {
+        "name": "InterfaceCut",
+        "recipe": "BentTube(100,pi/2), transverse radius3 cylinder at source z0 interface",
+        "expectedDiagnostic": "DamagedAnnularInterface"
+      }
+    ],
+    "mutations": [
+      "Delete complete payload face",
+      "Delete actual hole wire",
+      "Replace cap by reversed occurrence",
+      "Delete cap",
+      "Add face from a different source segment",
+      "Change newly cached planar circle pcurve radius by0.02mm"
+    ],
+    "mutationDiagnostic": "PartitionCorrespondenceFailure",
+    "volumeMethod": "Default/adaptive and common-plane Gauss-Kronrod diagnostics, never geometry certification",
+    "geometryStatus": "Unverified",
+    "remaining": "P08 checkpoint historical; current P09 pre-fuse acceptance is recorded under unbendFixtures. Assembly/certification/product round-trip remain open."
+  },
+  "unbendFixtures": {
+    "runtime": "Macad4.4.2193/OCCT7.9.1",
+    "testSource": "tests/Tube.Checks/UnbendChecks.cs",
+    "builder": "tests/Tube.Checks/UnbendFixtureBuilder.cs",
+    "generatedArtifactPolicy": "Per-run debug_output/kernel-checks only; original STEP/PDF immutable",
+    "NonPlanarMarked": {
+      "lineLengthsMm": [
+        100,
+        200,
+        100
+      ],
+      "clrsMm": [
+        100,
+        100
+      ],
+      "signedAnglesRad": [
+        1.5707963267948966,
+        1.5707963267948966
+      ],
+      "expectedDevelopedLengthMm": 714.1592653589793,
+      "expectedPieces": 5,
+      "odMm": 34,
+      "idMm": 32,
+      "sourceOuterMarkerCenters": [
+        [
+          130,
+          0,
+          183
+        ],
+        [
+          160,
+          17,
+          200
+        ],
+        [
+          400,
+          130,
+          183
+        ],
+        [
+          383,
+          160,
+          200
+        ]
+      ],
+      "forwardMarkers": [
+        [
+          17,
+          0,
+          287.07963267948963
+        ],
+        [
+          0,
+          17,
+          317.07963267948963
+        ],
+        [
+          17,
+          0,
+          644.1592653589793
+        ],
+        [
+          0,
+          17,
+          674.1592653589793
+        ]
+      ],
+      "reverseMarkers": [
+        [
+          -17,
+          0,
+          427.07963267948963
+        ],
+        [
+          0,
+          17,
+          397.07963267948963
+        ],
+        [
+          -17,
+          0,
+          70
+        ],
+        [
+          0,
+          17,
+          40
+        ]
+      ],
+      "markerRadiiMm": [
+        2,
+        1.5,
+        2,
+        1.5
+      ],
+      "radialCutterIntervalMm": [
+        15,
+        40
+      ],
+      "fullWallCuts": "Rational cubic slots and 30-degree bevels after each bend, master section7; control-net oracle uses constant coordinate tables",
+      "offsetConvention": "x'=cos(a)*x+sin(a)*y; y'=-sin(a)*x+cos(a)*y; station unchanged"
+    },
+    "otherCases": [
+      "SuppliedCutOnly",
+      "SuppliedOriginalIndependent",
+      "Bend90/180/225",
+      "ModifiedOutputRejected",
+      "RationalExtrusionEnvelopeAndContinuationRejection"
+    ],
+    "mutations": [
+      "reset-frame",
+      "second-bend-sign",
+      "transpose-native"
+    ],
+    "geometryStatus": "Unverified",
+    "joined": false
+  },
+  "joinFixtures": {
+    "builder": "tests/Tube.Checks/JoinChecks.cs",
+    "base": "UnbendFixtureBuilder.Marked and CarrierFixtureBuilder.BentTube",
+    "supplied": {
+      "cut": {
+        "sourceStraightFaces": 37,
+        "payloadFaces": 21,
+        "splineWalls": 5,
+        "finalFaces": 43
+      },
+      "original": {
+        "sourceStraightFaces": 18,
+        "finalFaces": 24
+      },
+      "removedInternalCaps": 12
+    },
+    "positiveBendsDegrees": [
+      90,
+      180,
+      225
+    ],
+    "markedEnds": [
+      "A",
+      "B"
+    ],
+    "angularOffsetRad": 1.5707963267948966,
+    "negativeCases": [
+      "ModifiedP09Piece",
+      "FinalFaceRemoval",
+      "SourceMutation",
+      "Tolerance0.006Mm",
+      "DisposedP09Parent",
+      "UnknownProcessingMode",
+      "HashMismatch",
+      "DiagnosticCancellation"
+    ],
+    "geometryStatus": "Unverified",
+    "straightStepExists": false,
+    "results": "docs/join-fixture-results.json"
+  }
+}

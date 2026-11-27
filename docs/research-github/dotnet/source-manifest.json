@@ -1,0 +1,108 @@
+[
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "README.md",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "LICENSE",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Occt/Macad.Occt.vcxproj",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Occt/Macad.Occt.vcxproj",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Occt\\Macad.Occt.vcxproj",
+    "sha256": "a496c052f749a789bb201d283dd043b717e8c73ddd969cd66e49f568744ddacf",
+    "bytes": 18596
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Core/Macad.Core.csproj",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Core/Macad.Core.csproj",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Core\\Macad.Core.csproj",
+    "sha256": "7552a642580848da5925669dac96f31161c8effa73bf545eb6d479114b54e7cf",
+    "bytes": 1168
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Presentation/Macad.Presentation.csproj",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Presentation/Macad.Presentation.csproj",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Presentation\\Macad.Presentation.csproj",
+    "sha256": "197955a12fd21a8c8a8979cb43c5551647245f3281633a35fbccf71fe40a0e2e",
+    "bytes": 1369
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Interaction/Macad.Interaction.csproj",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Interaction/Macad.Interaction.csproj",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Interaction\\Macad.Interaction.csproj",
+    "sha256": "e4ece4c866832e7cc16b9396061e157993f14ef1188a75db3369f62388569ffa",
+    "bytes": 1593
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Window/Macad.Window.csproj",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Directory.Build.props",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Directory.Build.props",
+    "local": "sources\\Macad3D\\Macad3D\\Directory.Build.props",
+    "sha256": "a549f29893596008c9261ba560120f590be51c99fbed643d222faf9cb2a657ae",
+    "bytes": 341
+  },
+  {
+    "repo": "FriendsOfCADability/CADability",
+    "path": "README.md",
+    "ref": "9a91199429233423a935e0e73f1f423de62b957f",
+    "url": "https://raw.githubusercontent.com/FriendsOfCADability/CADability/9a91199429233423a935e0e73f1f423de62b957f/README.md",
+    "local": "sources\\FriendsOfCADability\\CADability\\README.md",
+    "sha256": "0ce6f763dd9d389c35e2bfa999814574c8dee3d27aae36a331ac8c06e0fbfcd9",
+    "bytes": 2648
+  },
+  {
+    "repo": "FriendsOfCADability/CADability",
+    "path": "LICENSE",
+    "ref": "9a91199429233423a935e0e73f1f423de62b957f",
+    "url": "https://raw.githubusercontent.com/FriendsOfCADability/CADability/9a91199429233423a935e0e73f1f423de62b957f/LICENSE",
+    "local": "sources\\FriendsOfCADability\\CADability\\LICENSE",
+    "sha256": "b75f4d5bcdce0d9cff54124fab97816532fa37ed2647c3e36df819147dfdec8f",
+    "bytes": 1052
+  },
+  {
+    "repo": "FriendsOfCADability/CADability",
+    "path": "CADability/CADability.csproj",
+    "ref": "9a91199429233423a935e0e73f1f423de62b957f",
+    "url": "https://raw.githubusercontent.com/FriendsOfCADability/CADability/9a91199429233423a935e0e73f1f423de62b957f/CADability/CADability.csproj",
+    "local": "sources\\FriendsOfCADability\\CADability\\CADability\\CADability.csproj",
+    "sha256": "a44fa27733c191a590f0d1191cc7bcb44a74aba3a6639e035e1979739678a744",
+    "bytes": 6474
+  },
+  {
+    "repo": "FriendsOfCADability/CADability",
+    "path": "CADability/ExportStep.cs",
+    "ref": "9a91199429233423a935e0e73f1f423de62b957f",
+    "url": "https://raw.githubusercontent.com/FriendsOfCADability/CADability/9a91199429233423a935e0e73f1f423de62b957f/CADability/ExportStep.cs",
+    "local": "sources\\FriendsOfCADability\\CADability\\CADability\\ExportStep.cs",
+    "sha256": "1c293a91d15747e3e8f77627433ab7990c385c1e6dc5927371483290cd602796",
+    "bytes": 25886
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "README.md",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "LICENSE",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

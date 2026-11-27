@@ -1,0 +1,177 @@
+﻿[
+    {
+        "sha256":  "b776f555aee475b72fec39ea33c66e2a94139f40e4464aee9c84b8da31e250bf",
+        "file":  "freetype.dll",
+        "bytes":  699392
+    },
+    {
+        "sha256":  "4f2f43ce18d0c8689785bbe9c1c7257a852da0160a4a9a380f9acf2555687159",
+        "file":  "Ijwhost.dll",
+        "bytes":  130312
+    },
+    {
+        "sha256":  "daaa9bdb820c662777e422a9c72aa1ab59e13f18337f017a6b496fa050f37d6c",
+        "file":  "Macad.Managed.dll",
+        "bytes":  507904
+    },
+    {
+        "sha256":  "ff2a554cdb83168101a68546b9a1aae8ab00e8cb9802a45d64307d536359b27c",
+        "file":  "Macad.Occt.dll",
+        "bytes":  8572416
+    },
+    {
+        "sha256":  "3bda7c5458d7f43bcd49f0dead5114eac1ea14f573aafc736f833089b1d2cd79",
+        "file":  "tbb12.dll",
+        "bytes":  286928
+    },
+    {
+        "sha256":  "27d20387e4a21fd1208e8b3f587fb42aed5dd35e2b1d3419c0f7a05ca6b4f5bf",
+        "file":  "tbbmalloc.dll",
+        "bytes":  127696
+    },
+    {
+        "sha256":  "044e169be04cc05f66a003058af62a0910dcae1d1a2f9ac749915783b2a9d1a9",
+        "file":  "TKBO.dll",
+        "bytes":  1915904
+    },
+    {
+        "sha256":  "864dce5145a06b54663cfccf3f1ae43284a9089e218731c96050c04bc81d1315",
+        "file":  "TKBool.dll",
+        "bytes":  3385856
+    },
+    {
+        "sha256":  "d5babeaab433106e8ced8f501b0ee395bd4021009ffef9c53e47ab563e9ab0f7",
+        "file":  "TKBRep.dll",
+        "bytes":  838144
+    },
+    {
+        "sha256":  "1dfab285f0c600b0fb2d0ce3171e3bc492c065ed9084faa219f7b108de619468",
+        "file":  "TKCAF.dll",
+        "bytes":  476672
+    },
+    {
+        "sha256":  "46ff48e9f931d31bb097f3143df13f3a48961bd39b353cdc2f87c1f036cc2e97",
+        "file":  "TKCDF.dll",
+        "bytes":  264192
+    },
+    {
+        "sha256":  "7bffdf1066a4cf017d726f71833ec441c1948569e69932971728998eaa72c7c6",
+        "file":  "TKDE.dll",
+        "bytes":  135680
+    },
+    {
+        "sha256":  "a690fe031969c4d50c1218100a53285209bbb1a4154a42252d7cbcec075538cd",
+        "file":  "TKDEIGES.dll",
+        "bytes":  2796544
+    },
+    {
+        "sha256":  "2d085c037db560475cc48f84d209dbdf049afc4aa1c2d4403744c055eeb34b39",
+        "file":  "TKDESTEP.dll",
+        "bytes":  5526528
+    },
+    {
+        "sha256":  "6d0501ea44073b06f0fb561ad84a609c8c47b0baaff04d011736143b82855ca0",
+        "file":  "TKernel.dll",
+        "bytes":  1582080
+    },
+    {
+        "sha256":  "fdc4c8299cc7eb9fa8958a3577b61c4bed51640c26ce86d5868dc367cfc4daab",
+        "file":  "TKFeat.dll",
+        "bytes":  1046016
+    },
+    {
+        "sha256":  "15bbd51b4b1d8bd2fc3d8130a05e72dbe9d52327039f58e87f0ff951c16863d9",
+        "file":  "TKFillet.dll",
+        "bytes":  2131968
+    },
+    {
+        "sha256":  "66e61e5cd71eb2b8386b4163d49a35371fca33fc7c6890432b95e1c5f767be87",
+        "file":  "TKG2d.dll",
+        "bytes":  270848
+    },
+    {
+        "sha256":  "d5e9723667fa5463c4677113f275ee37c4a6be70b1f6f081afb13a88265afbe7",
+        "file":  "TKG3d.dll",
+        "bytes":  867328
+    },
+    {
+        "sha256":  "43815390734999e4ed90fbee953b2539afed4a5163742b972ac52a960ee18b47",
+        "file":  "TKGeomAlgo.dll",
+        "bytes":  3752448
+    },
+    {
+        "sha256":  "3348d4fb44fe15a6f2ca491afeb3a842cf4a295cdca9a8e43f92dc0244a4bf9d",
+        "file":  "TKGeomBase.dll",
+        "bytes":  3834368
+    },
+    {
+        "sha256":  "ce72dde112bb330a8ff352312ec7505099321c8c298c8046f3ca4b1334bb330a",
+        "file":  "TKHLR.dll",
+        "bytes":  879616
+    },
+    {
+        "sha256":  "817ec1a1b865f3fa8c73e755d70ed98d3299b00c6bdca41261911c4fc0474197",
+        "file":  "TKLCAF.dll",
+        "bytes":  630272
+    },
+    {
+        "sha256":  "c83747330abaf60705f9d3a845569dcf1a8b863ecf6f290b399df3a861c28b74",
+        "file":  "TKMath.dll",
+        "bytes":  1311744
+    },
+    {
+        "sha256":  "112a61a60a00126325fd741e96084b1ef8248e10900cb5cf4943808031187da4",
+        "file":  "TKMesh.dll",
+        "bytes":  587776
+    },
+    {
+        "sha256":  "4900f61442a8644569c5cc4912f5b363af6367a33aeb196612b76567500a6b4e",
+        "file":  "TKOffset.dll",
+        "bytes":  1818624
+    },
+    {
+        "sha256":  "4c61c9055a470d25937df0b6e03c44bab328c89ccfb2ca32d79d7c426cd67e4e",
+        "file":  "TKOpenGl.dll",
+        "bytes":  1270784
+    },
+    {
+        "sha256":  "84c3e164e2f2fc58d403a9206035097ca4721a1baef7a2c38af7ff35944d12ea",
+        "file":  "TKPrim.dll",
+        "bytes":  287232
+    },
+    {
+        "sha256":  "99b915847c28833485adf60928da67d2d8a0b7199344c4ce2110b39c7a9dbfd0",
+        "file":  "TKService.dll",
+        "bytes":  991232
+    },
+    {
+        "sha256":  "2664d31f9e515d9b20ca5e9d1758c68e06a032061e1fb8b3719433b70db52aa3",
+        "file":  "TKShHealing.dll",
+        "bytes":  2440704
+    },
+    {
+        "sha256":  "91b4f4ff433a7393eca331906c619d65efd14c2967a0efca901886e62c11dcfb",
+        "file":  "TKTopAlgo.dll",
+        "bytes":  2247168
+    },
+    {
+        "sha256":  "2be2f840a40f6edb311c630c85d205da27efe514f5341804f1d5a825921bb615",
+        "file":  "TKV3d.dll",
+        "bytes":  2473984
+    },
+    {
+        "sha256":  "ceff98702c71885d4007bdb00dc819fe862c712620fc521b8901a0d59af9a4f4",
+        "file":  "TKVCAF.dll",
+        "bytes":  186368
+    },
+    {
+        "sha256":  "aac6d9e792f54dd10420f2fe232e16cc3dfbadb3027429ba7da5ce247449a3d2",
+        "file":  "TKXCAF.dll",
+        "bytes":  768000
+    },
+    {
+        "sha256":  "bc22fc9c376de44dce1f5c9545396b0b08d1e8a584555d9bc4627614a0156580",
+        "file":  "TKXSBase.dll",
+        "bytes":  1493504
+    }
+]

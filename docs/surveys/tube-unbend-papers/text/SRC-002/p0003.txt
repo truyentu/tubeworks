@@ -1,0 +1,66 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                             U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 721
+      arc spline using a minimum number of segments is still open.                
+      Moreover,allofthementionedalgorithmsareeithernotsuitedfor                   
+                                             a                                    
+      certainprobleminstancessuchasarcsegmentswithanapexangle                     
+             π                                                                    
+      greaterthan ,oronlyproducearcsplinesconsistingofbiarcs.                     
+      1.2. Contributions                                                          
+        Weproposeacompletemethodforparametricreconstruction                       
+      ofbenttubesurfaces.Ourmaincontributionsare:                                 
+      Spinecurvereconstruction                                                    
+                                             b                                    
+        Wepresentanoveltechniquetoreconstructthespinecurveof                      
+      apipesurface.Weuseamovingleastsquaresbasedtechniqueto                       
+      findlocallybestfittingcylindersapproximatingtheinputsamples,                
+      anddefineaprojectionofthesurfacesamplesontotheestimated                     
+      spinecurve.Comparedtoapreviousapproach,ourmethodpro-                        
+      duceshigh-quality,thinandsmoothpointcloudsofthespinecurve                   
+      withoutadditionalpost-processing.Moreover,themethodonlyre-                  
+      quiresapartialscanofthepipesurface,e.g.fromasingleviewscan.                 
+                                             c                                    
+      Curveapproximationbyarc-linesplines                                         
+        We propose an algorithm to compute an approximation of a                  
+      polygonalcurvebyanarc-linesplinewithinagivendistancebound                   
+      distance. The method uses estimated tangent lines of the input              
+      curve and computes an approximation with minimum segment                    
+      countfortheseestimates.Incontrasttomanyothercurveapprox-                    
+      imation algorithms using circular arc segments, it can also cope            
+                                       π                                          
+      witharcsegmentshavinganapexangleequaltoorgreaterthan .                      
+                                             d                                    
+      1.3. Algorithmoverview                                                      
+        Our algorithm for parametric reconstruction of bent tube                  
+      surfacesperformsthefollowingsteps,depictedinFig.3.                          
+      – First, the samples of the surface, shown in Fig. 3(b), are                
+        projectedontothespinecurve.Thisprocedureisdescribedin                     
+        Section3.TheresultofthisstepisshowninFig.3(c).                            
+      – Next, we reconstruct a polygonal curve from the spine point               
+        cloudusingtheNN-CrustalgorithmofDeyandKumar[10],as e                      
+        showninFig.3(d).                                                          
+      – The polygonal curve is optionally simplified using Eu and                 
+        Toussaint’salgorithm[12]toreducetheproblemcomplexityfor                   
+        furthercomputations.                                                      
+      – This polygonal curve is then approximated using an arc-line               
+        splineasdescribedinSection4,seeFig.3(e).                                  
+      – Finally, the parametric description of the bent tube surface              
+        (see Section 5) is optimized with regard to the least squares             
+        distance of the surface to the input samples using the Lev- f             
+        enberg–Marquardtnonlinearoptimizationmethod(Section6).                    
+        ThefinaloutputofourreconstructionisshowninFig.3(f).                       
+      2. Reviewofestimateddifferentialquantitiesonpointclouds                     
+        Inthissection,wewillbrieflyrecallthemethodsusedinour                      
+      algorithm for estimation of curvature of a surface given a noisy            
+                                           Fig.3. Reconstructionofatube.(a)Aphotographoftheoriginaltube.(b)Asingle-
+      pointcloudofthesurface.              view,irregularscanofthetubesurface.(c)Projectionofthepointcloudontothe
+                                           MLSspineapproximation.(d)Reconstructionofthespinecurve.(e)Approximation
+                                           ofthespinecurvebyaG1continuousarc-linespline.(f)Thereconstructedtube
+      2.1. Localpolynomialsurfaceapproximation surface.                           
+        Toobtainrobustlocalinformationaboutthesurfacedescribed                    
+      byapointcloud,weuseanapproximationbya(weighted)best- curvatures; Pouget [22] gives a detailed analysis of this popular
+      fittingpolynomialoveranestimatedtangentplaneofthesurface. technique, and Lukácz [23] compares it to other methods for
+      This technique is commonly used for estimating normals and estimatingcurvatureinpointclouds.Localfittingofpolynomialsis

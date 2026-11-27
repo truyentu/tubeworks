@@ -1,0 +1,68 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                3                                                 
+                                                                 i )              
+                                                                                  
+                                                                                  
+                                                  1                               
+                        /                                                         
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                 s   /                                            
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                              ii,       o                         
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+            b                                                                     
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                  10                                                              
+                                 y                                                
+                                                                                  
+                                                                                  
+                                                                                  
+                      Y                                                           
+                                                                                  
+                                                                                  
+            C                                                                     
+      Figure 6. Type feature interaction                                          
+                                                                                  
+        else (graph is cyclic) then       interactions cannot be predefined using rules. Two types of
+         check if Pocket, Blind Step, Blind Slot, or Hole feature interactions are considered.
+          if (recognized) then                                                    
+           return (feature_type)          Type 1                                  
+           else                                                                   
+                                          Features intersect such that they only have common edges
+           return (not_recognized)                                                
+                                          between them. Examples of such cases are shown in Figure 6.
+          endif                                                                   
+                                          Interaction of features may cause faces of one feature to
+        endif                                                                     
+       End                                be split up. In Figure 6(¢) faces {Fi, F2} and (F3, F4~}
+                                          (referred to as split faces) are split by a feature formed by
+                                          faces (Fi0, F11, F12 ~. Faces that cause the split are faces
+      INTERACTING FEATURES                                                        
+                                          Fio and Fi2. During the recognition process the split faces
+      Sometimes primitive features may not exist by themselves may have to be merged into a single node. The recognition
+      but may intersect with each other. Several interactions procedure requires that the split face pairs satisfy two
+      may be possible between the features, and all the possible conditions       
+      62                                                       computer-aided design

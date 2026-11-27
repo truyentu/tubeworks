@@ -1,0 +1,168 @@
+{
+  "source_id": "SRC-002",
+  "sha256": "ce28d9e239203400b796390e0d817e91783f71239a6534ac0e95120b12ce847b",
+  "page_count": 11,
+  "bookmarks": [
+    {
+      "level": 1,
+      "title": "Generating parametric models of tubes from laser scans",
+      "pdf_page": 1
+    },
+    {
+      "level": 2,
+      "title": "Introduction",
+      "pdf_page": 1
+    },
+    {
+      "level": 3,
+      "title": "Related work",
+      "pdf_page": 2
+    },
+    {
+      "level": 3,
+      "title": "Contributions",
+      "pdf_page": 3
+    },
+    {
+      "level": 3,
+      "title": "Algorithm overview",
+      "pdf_page": 3
+    },
+    {
+      "level": 2,
+      "title": "Review of estimated differential quantities on point clouds",
+      "pdf_page": 3
+    },
+    {
+      "level": 3,
+      "title": "Local polynomial surface approximation",
+      "pdf_page": 3
+    },
+    {
+      "level": 3,
+      "title": "Shape operator estimation",
+      "pdf_page": 4
+    },
+    {
+      "level": 2,
+      "title": "Spine curve reconstruction from samples of a pipe surface",
+      "pdf_page": 4
+    },
+    {
+      "level": 3,
+      "title": "Estimating the pipe radius",
+      "pdf_page": 5
+    },
+    {
+      "level": 3,
+      "title": "Choosing a neighborhood size",
+      "pdf_page": 5
+    },
+    {
+      "level": 3,
+      "title": "Tangent direction estimation",
+      "pdf_page": 5
+    },
+    {
+      "level": 3,
+      "title": "A starting point for cylinder fitting",
+      "pdf_page": 5
+    },
+    {
+      "level": 2,
+      "title": "Curve approximation by arc-line splines",
+      "pdf_page": 5
+    },
+    {
+      "level": 3,
+      "title": "Algorithmic framework",
+      "pdf_page": 5
+    },
+    {
+      "level": 3,
+      "title": "Building the graph",
+      "pdf_page": 6
+    },
+    {
+      "level": 3,
+      "title": "Constructions",
+      "pdf_page": 6
+    },
+    {
+      "level": 3,
+      "title": "Complexity",
+      "pdf_page": 7
+    },
+    {
+      "level": 3,
+      "title": "Preprocessing",
+      "pdf_page": 7
+    },
+    {
+      "level": 2,
+      "title": "Representation of arc-line splines",
+      "pdf_page": 7
+    },
+    {
+      "level": 3,
+      "title": "Local control of arc-line splines",
+      "pdf_page": 7
+    },
+    {
+      "level": 3,
+      "title": "Control polygon representation",
+      "pdf_page": 8
+    },
+    {
+      "level": 3,
+      "title": "LRA (length, rotation, angle) representation",
+      "pdf_page": 8
+    },
+    {
+      "level": 2,
+      "title": "Least-squares distance fitting",
+      "pdf_page": 8
+    },
+    {
+      "level": 2,
+      "title": "Outlier classification",
+      "pdf_page": 8
+    },
+    {
+      "level": 2,
+      "title": "Results",
+      "pdf_page": 9
+    },
+    {
+      "level": 2,
+      "title": "Future work",
+      "pdf_page": 11
+    },
+    {
+      "level": 2,
+      "title": "Conclusion",
+      "pdf_page": 11
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgments",
+      "pdf_page": 11
+    },
+    {
+      "level": 2,
+      "title": "References",
+      "pdf_page": 11
+    }
+  ],
+  "metadata": {
+    "/Trapped": "/False",
+    "/Producer": "pdfTeX-1.40.3",
+    "/GTS_PDFA1Version": "PDF/A-1b:2005",
+    "/CreationDate": "D:20090907142700+05'30'",
+    "/ModDate": "D:20090907142700+05'30'",
+    "/PTEX.Fullbanner": "This is pdfTeX, Version 3.1415926-1.40.9-2.2 (Web2C 7.5.7) kpathsea version 3.5.7",
+    "/Creator": "Elsevier"
+  },
+  "extraction_method": "pypdf; metadata only",
+  "created_at": "2026-11-15T09:49:08.162002+00:00"
+}

@@ -1,0 +1,123 @@
+﻿{
+    "schemaVersion":  1,
+    "stage":  "P11C",
+    "status":  "Partial",
+    "methodVersion":  "p11-representation-3",
+    "scope":  "Scoped generated planar residual and conditional terminal directional bounds; full trim/source/section/error-budget acceptance remains unresolved",
+    "allSummary":  "debug_output/checks/20261116T142500002-d0ddf1b041de4e46859115fd46fce583/summary.json",
+    "allSummarySha256":  "81523061c7460d5aecd70b8b3b44a10f82e48ad2659b2ef0bc7c830c8c3cd34b",
+    "allStatus":  "Incomplete",
+    "passedExecutions":  180,
+    "failures":  0,
+    "validationCases":  41,
+    "newP11CCases":  [
+                         "Validation.PlanarProjectionResiduals",
+                         "Validation.DirectionalEnclosures",
+                         "Validation.EnvelopeHiddenPeak",
+                         "Validation.EnvelopeTrimmedMaximum",
+                         "Validation.EnvelopeUnsupported",
+                         "Validation.ProjectionConicRadiusChange",
+                         "Validation.EnvelopeBoundedConicWitness",
+                         "Validation.ExactPlanarConicProjection",
+                         "Validation.ProjectionRangeAndLocation",
+                         "Validation.EnvelopeSplineCurveWitness",
+                         "Validation.SingleLineEnvelopeBounds",
+                         "Validation.EnvelopeTrimmedRuledSurface",
+                         "Validation.EnvelopeSuppliedTerminals",
+                         "Validation.EnvelopeInteriorCrease",
+                         "Validation.SplineSpanCentering",
+                         "Validation.TrimEnvelopeSupplied"
+                     ],
+    "unopenedSuites":  [
+                           "RoundTrip",
+                           "Recovery"
+                       ],
+    "build":  {
+                  "finishedUtc":  "2026-11-16T14:23:39.3526082Z",
+                  "startedUtc":  "2026-11-16T14:23:14.5379080Z",
+                  "exit":  0
+              },
+    "exitCapture":  {
+                        "outerProcessExit":  2,
+                        "finishedUtc":  "2026-11-16T14:43:17.3269736Z",
+                        "startedUtc":  "2026-11-16T14:24:59.3830900Z"
+                    },
+    "sourceSnapshot":  "debug_output/environment/p11c-tested-source.json",
+    "sourceSnapshotSha256":  "1bbd6f870716a9b60c32232187f9dadd509dc1c2e09b922edb025c40a41bf271",
+    "jobs":  [
+                 {
+                     "input":  "3dtube_cut.STEP",
+                     "report":  "debug_output/kernel-checks/20261116T144014785-644c98fbc32b49ca99a191cb22faea92/3dtube_cut.STEP.p11c.json",
+                     "reportSha256":  "dc89efbce1cc198526aaaf425a21c63e2712792b25a01c1df552ef3d5005a0b5",
+                     "status":  "Unverified",
+                     "maximumErrorUpperBoundMm":  null,
+                     "geometryCertified":  false,
+                     "metricCount":  346,
+                     "verifiedMetrics":  213,
+                     "unverifiedMetrics":  133,
+                     "failedMetrics":  0,
+                     "terminalMetrics":  [
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/A",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  0.0027763768613340294,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[236.6938557736787,236.69663289786172]mm; nominal=236.69385652100038mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             },
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/B",
+                                                 "LowerBoundMm":  1.6188826634788709E-06,
+                                                 "UpperBoundMm":  0.0010013316442609723,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[139.57676111402552,139.5777608267871]mm; nominal=139.57675949514285mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             }
+                                         ],
+                     "generatedAssemblyProjectionCount":  36,
+                     "generatedProjectionUpperMm":  3.5581274423088036E-13,
+                     "trimPairs":  80,
+                     "verifiedTrimPairs":  39
+                 },
+                 {
+                     "input":  "3dtube_ori.STEP",
+                     "report":  "debug_output/kernel-checks/20261116T144014785-644c98fbc32b49ca99a191cb22faea92/3dtube_ori.STEP.p11c.json",
+                     "reportSha256":  "fcc071c12dbfdaabcf52d764a5c2aec2546661b211068e4f40565fcf969408e3",
+                     "status":  "Unverified",
+                     "maximumErrorUpperBoundMm":  null,
+                     "geometryCertified":  false,
+                     "metricCount":  212,
+                     "verifiedMetrics":  112,
+                     "unverifiedMetrics":  100,
+                     "failedMetrics":  0,
+                     "terminalMetrics":  [
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/A",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  1.9895196601282808E-13,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[255.02415930563518,255.02415930563546]mm; nominal=255.02415930563527mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             },
+                                             {
+                                                 "Kind":  "EndEnvelope",
+                                                 "Region":  "terminal/B",
+                                                 "LowerBoundMm":  0,
+                                                 "UpperBoundMm":  4.2632564145606016E-13,
+                                                 "Method":  "Conditional stored-axis scalar maximum of actual source portion: enclosure=[151.9263375798095,151.92633757981005]mm; nominal=151.92633757980963mm; all selected surfaces, 3D curves and vertices enclosed with bounded curve/vertex witnesses; source axis/ownership/normalization remain separate",
+                                                 "Reason":  null,
+                                                 "Status":  "Verified"
+                                             }
+                                         ],
+                     "generatedAssemblyProjectionCount":  8,
+                     "generatedProjectionUpperMm":  4.7628947830042922E-13,
+                     "trimPairs":  42,
+                     "verifiedTrimPairs":  12
+                 }
+             ],
+    "noStraightStepPublication":  true,
+    "endToEndCertified":  false
+}

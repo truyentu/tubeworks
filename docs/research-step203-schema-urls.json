@@ -1,0 +1,38 @@
+[
+  {
+    "key": "stepcode-ap203-schema",
+    "url": "https://raw.githubusercontent.com/stepcode/stepcode/24783b448511b8f6bce2829286a3f00015430236/data/ap203/ap203.exp"
+  },
+  {
+    "key": "stepcode-ap203e2-schema",
+    "url": "https://raw.githubusercontent.com/stepcode/stepcode/24783b448511b8f6bce2829286a3f00015430236/data/ap203e2/ap203e2_mim_lf.exp"
+  },
+  {
+    "key": "stepcode-part21-bnf",
+    "url": "https://raw.githubusercontent.com/stepcode/stepcode/24783b448511b8f6bce2829286a3f00015430236/doc/iso-10303-21--2002.bnf"
+  },
+  {
+    "key": "occt-793-step-writer",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/STEPControl/STEPControl_Writer.cxx"
+  },
+  {
+    "key": "occt-793-step-controller",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/STEPControl/STEPControl_Controller.cxx"
+  },
+  {
+    "key": "occt-793-rwstep-header",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_9_3/src/RWStepAP214/RWStepAP214_ReadWriteModule.cxx"
+  },
+  {
+    "key": "sw-step-2019",
+    "url": "https://help.solidworks.com/2019/english/SolidWorks/sldworks/HIDD_EXPORT_OPTIONS_STEP.htm"
+  },
+  {
+    "key": "sw-api-step-ap",
+    "url": "https://help.solidworks.com/2026/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swUserPreferenceIntegerValue_e.html"
+  },
+  {
+    "key": "search-sw-bspline",
+    "url": "https://www.bing.com/search?q=site%3Ahelp.solidworks.com+STEP+%22B-spline%22+export"
+  }
+]

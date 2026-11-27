@@ -1,0 +1,5197 @@
+{
+  "scope": "Read-only declaration/reference inspection; no kernel, schema conformance or solid validity certification.",
+  "samples": [
+    {
+      "file": "docs\\3dtube_ori.STEP",
+      "bytes": 72318,
+      "sha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+      "header": {
+        "description": [
+          [
+            "STEP AP203"
+          ],
+          "1"
+        ],
+        "schema": [
+          [
+            "CONFIG_CONTROL_DESIGN"
+          ]
+        ],
+        "originating_system": "SolidWorks 2025",
+        "preprocessor": "SwSTEP 2.0"
+      },
+      "entity_count": 981,
+      "type_counts": {
+        "ADVANCED_BREP_SHAPE_REPRESENTATION": 1,
+        "ADVANCED_FACE": 30,
+        "APPLICATION_CONTEXT": 2,
+        "APPLICATION_PROTOCOL_DEFINITION": 2,
+        "APPROVAL": 3,
+        "APPROVAL_DATE_TIME": 3,
+        "APPROVAL_PERSON_ORGANIZATION": 3,
+        "APPROVAL_ROLE": 3,
+        "APPROVAL_STATUS": 3,
+        "AXIS2_PLACEMENT_3D": 87,
+        "CALENDAR_DATE": 5,
+        "CARTESIAN_POINT": 147,
+        "CC_DESIGN_APPROVAL": 3,
+        "CC_DESIGN_DATE_AND_TIME_ASSIGNMENT": 2,
+        "CC_DESIGN_PERSON_AND_ORGANIZATION_ASSIGNMENT": 5,
+        "CC_DESIGN_SECURITY_CLASSIFICATION": 1,
+        "CIRCLE": 56,
+        "CLOSED_SHELL": 1,
+        "COORDINATED_UNIVERSAL_TIME_OFFSET": 5,
+        "CYLINDRICAL_SURFACE": 16,
+        "DATE_AND_TIME": 5,
+        "DATE_TIME_ROLE": 2,
+        "DESIGN_CONTEXT": 1,
+        "DIRECTION": 190,
+        "EDGE_CURVE": 72,
+        "EDGE_LOOP": 32,
+        "FACE_BOUND": 2,
+        "FACE_OUTER_BOUND": 30,
+        "GEOMETRIC_REPRESENTATION_CONTEXT": 1,
+        "GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT": 1,
+        "GLOBAL_UNIT_ASSIGNED_CONTEXT": 1,
+        "LENGTH_UNIT": 1,
+        "LINE": 16,
+        "LOCAL_TIME": 5,
+        "MANIFOLD_SOLID_BREP": 1,
+        "MECHANICAL_CONTEXT": 1,
+        "NAMED_UNIT": 3,
+        "ORGANIZATION": 1,
+        "ORIENTED_EDGE": 144,
+        "PERSON": 1,
+        "PERSON_AND_ORGANIZATION": 8,
+        "PERSON_AND_ORGANIZATION_ROLE": 5,
+        "PLANE": 2,
+        "PLANE_ANGLE_UNIT": 1,
+        "PRODUCT": 1,
+        "PRODUCT_DEFINITION": 1,
+        "PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE": 1,
+        "PRODUCT_DEFINITION_SHAPE": 1,
+        "PRODUCT_RELATED_PRODUCT_CATEGORY": 1,
+        "REPRESENTATION_CONTEXT": 1,
+        "SECURITY_CLASSIFICATION": 1,
+        "SECURITY_CLASSIFICATION_LEVEL": 1,
+        "SHAPE_DEFINITION_REPRESENTATION": 1,
+        "SI_UNIT": 3,
+        "SOLID_ANGLE_UNIT": 1,
+        "TOROIDAL_SURFACE": 12,
+        "UNCERTAINTY_MEASURE_WITH_UNIT": 1,
+        "VECTOR": 16,
+        "VERTEX_POINT": 44
+      },
+      "missing_references": [],
+      "edge_occurrence_histogram": {
+        "2": 72
+      },
+      "loop_vertex_reference_mismatches": [],
+      "face_component_sizes": [
+        30
+      ],
+      "surface_groups": [
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              53.50217178682996,
+              119.41638032608047,
+              434.0238269761974
+            ],
+            "axis": [
+              0.11802284889310144,
+              0.2634259683278027,
+              0.9574326954672666
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#50"
+          ],
+          "surfaces": [
+            "#834"
+          ],
+          "boundary_vertices": {
+            "#660": [
+              1158.7987626031033,
+              174.12978838283001,
+              282.7200479182518
+            ],
+            "#668": [
+              1158.7987626031033,
+              173.16561697738953,
+              282.98532796071805
+            ],
+            "#869": [
+              1158.7987626031033,
+              141.347960597853,
+              291.73956936210465
+            ],
+            "#970": [
+              1158.7987626031033,
+              142.31213200329347,
+              291.47428931963844
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              1105.296590816273,
+              38.32249416426106,
+              -146.7940183360199
+            ],
+            "axis": [
+              0.11802284889310209,
+              0.2634259683278022,
+              0.9574326954672666
+            ],
+            "radii": [
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#81",
+            "#519"
+          ],
+          "surfaces": [
+            "#229",
+            "#29"
+          ],
+          "boundary_vertices": {
+            "#591": [
+              1125.0828530849335,
+              124.02509867156523,
+              141.98095041465513
+            ],
+            "#658": [
+              1140.867983420039,
+              101.3266180063951,
+              146.28032646059773
+            ],
+            "#660": [
+              1158.7987626031033,
+              174.12978838283001,
+              282.7200479182518
+            ],
+            "#869": [
+              1158.7987626031033,
+              141.347960597853,
+              291.73956936210465
+            ],
+            "#888": [
+              1140.867983420039,
+              134.10844579137216,
+              137.2608050167449
+            ],
+            "#943": [
+              1156.6531137551451,
+              111.4099651262018,
+              141.56018106268755
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              255.02415930563527,
+              100.0,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              100.0,
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#186",
+            "#894"
+          ],
+          "surfaces": [
+            "#111",
+            "#836"
+          ],
+          "boundary_vertices": {
+            "#274": [
+              255.0241593056351,
+              17.0000000000001,
+              -2.0818995585505125e-15
+            ],
+            "#53": [
+              317.122616044508,
+              44.9293029765345,
+              -4.595607811531864e-44
+            ],
+            "#576": [
+              255.0241593056351,
+              0.0,
+              -17.0000000000001
+            ],
+            "#649": [
+              342.5605380821187,
+              22.37022226812676,
+              2.081899558550513e-15
+            ],
+            "#654": [
+              255.0241593056351,
+              -17.0000000000001,
+              0.0
+            ],
+            "#797": [
+              255.0241593056351,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              607.9386715864227,
+              121.16273510924148,
+              -4.42558907731057e-13
+            ],
+            "axis": [
+              2.220446049250313e-15,
+              -1.942890293094024e-15,
+              1.0
+            ],
+            "radii": [
+              150.0,
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#192",
+            "#259"
+          ],
+          "surfaces": [
+            "#514",
+            "#489"
+          ],
+          "boundary_vertices": {
+            "#267": [
+              668.9598806671329,
+              275.5402336066855,
+              2.341973548253378e-28
+            ],
+            "#410": [
+              507.683331791134,
+              210.0720531953182,
+              1.9594348786355983e-15
+            ],
+            "#876": [
+              483.7417581086769,
+              231.30412915617254,
+              -1.7899416634253791e-28
+            ],
+            "#938": [
+              657.1967560250682,
+              245.78071582404553,
+              1.9594348786361e-15
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              167.92937999780787,
+              -148.92460284618593,
+              1.7472218980625783e-28
+            ],
+            "axis": [
+              0.6635023737766934,
+              0.7481741775767814,
+              -7.159966314397697e-31
+            ],
+            "radii": [
+              16.000000000000114
+            ]
+          },
+          "faces": [
+            "#235",
+            "#685"
+          ],
+          "surfaces": [
+            "#250",
+            "#741"
+          ],
+          "boundary_vertices": {
+            "#334": [
+              317.8707902220847,
+              44.26580060275777,
+              -4.9682246611155266e-45
+            ],
+            "#410": [
+              507.683331791134,
+              210.0720531953182,
+              1.9594348786355983e-15
+            ],
+            "#727": [
+              341.8123639045419,
+              23.03372464190344,
+              1.9594348786357774e-15
+            ],
+            "#876": [
+              483.7417581086769,
+              231.30412915617254,
+              -1.7899416634253791e-28
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              607.9386715864227,
+              121.16273510924148,
+              -4.42558907731057e-13
+            ],
+            "axis": [
+              2.220446049250313e-15,
+              -1.942890293094024e-15,
+              1.0
+            ],
+            "radii": [
+              150.0,
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#261",
+            "#367"
+          ],
+          "surfaces": [
+            "#94",
+            "#368"
+          ],
+          "boundary_vertices": {
+            "#313": [
+              669.3274783121974,
+              276.470218537393,
+              2.9582283945787943e-28
+            ],
+            "#400": [
+              656.8291583800037,
+              244.85073089333804,
+              2.081899558550656e-15
+            ],
+            "#584": [
+              482.99358393110015,
+              231.9676315299493,
+              -1.7899416634253793e-28
+            ],
+            "#65": [
+              508.4315059687109,
+              209.40855082154155,
+              2.081899558550334e-15
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              1001.5874216396954,
+              173.37253283431008,
+              143.62690111499882
+            ],
+            "axis": [
+              0.35197940411859063,
+              0.8904723578744349,
+              -0.2883911908118316
+            ],
+            "radii": [
+              149.99999999999986,
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#289",
+            "#681"
+          ],
+          "surfaces": [
+            "#238",
+            "#151"
+          ],
+          "boundary_vertices": {
+            "#277": [
+              991.9347932158247,
+              148.95235741576886,
+              -9.366557952382142e-13
+            ],
+            "#591": [
+              1125.0828530849335,
+              124.02509867156523,
+              141.98095041465513
+            ],
+            "#639": [
+              979.4364732836308,
+              117.33286977171392,
+              -9.345738956796635e-13
+            ],
+            "#658": [
+              1140.867983420039,
+              101.3266180063951,
+              146.28032646059773
+            ],
+            "#728": [
+              987.4878359339241,
+              137.70200444100595,
+              16.277715459699046
+            ],
+            "#829": [
+              983.8834305655314,
+              128.58322274647702,
+              -16.277715459701152
+            ],
+            "#888": [
+              1140.867983420039,
+              134.10844579137216,
+              137.2608050167449
+            ],
+            "#943": [
+              1156.6531137551451,
+              111.4099651262018,
+              141.56018106268755
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              1105.296590816273,
+              38.32249416426106,
+              -146.7940183360199
+            ],
+            "axis": [
+              0.11802284889310209,
+              0.2634259683278022,
+              0.9574326954672666
+            ],
+            "radii": [
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#328",
+            "#515"
+          ],
+          "surfaces": [
+            "#40",
+            "#97"
+          ],
+          "boundary_vertices": {
+            "#183": [
+              1155.7245766766093,
+              111.78099846577135,
+              141.57255663186305
+            ],
+            "#425": [
+              1126.011390163469,
+              123.65406533199577,
+              141.96857484547954
+            ],
+            "#599": [
+              1140.867983420039,
+              133.14427438593162,
+              137.52608505921114
+            ],
+            "#668": [
+              1158.7987626031033,
+              173.16561697738953,
+              282.98532796071805
+            ],
+            "#736": [
+              1140.867983420039,
+              102.29078941183559,
+              146.01504641813145
+            ],
+            "#970": [
+              1158.7987626031033,
+              142.31213200329347,
+              291.47428931963844
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radii": [
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#385",
+            "#818"
+          ],
+          "surfaces": [
+            "#772",
+            "#846"
+          ],
+          "boundary_vertices": {
+            "#274": [
+              255.0241593056351,
+              17.0000000000001,
+              -2.0818995585505125e-15
+            ],
+            "#483": [
+              -1.7832957333041585e-13,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#576": [
+              255.0241593056351,
+              0.0,
+              -17.0000000000001
+            ],
+            "#654": [
+              255.0241593056351,
+              -17.0000000000001,
+              0.0
+            ],
+            "#797": [
+              255.0241593056351,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#826": [
+              -1.5473733405713112e-13,
+              9.167426535283297e-30,
+              -17.0000000000001
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              1001.5874216396954,
+              173.37253283431008,
+              143.62690111499882
+            ],
+            "axis": [
+              0.35197940411859063,
+              0.8904723578744349,
+              -0.2883911908118316
+            ],
+            "radii": [
+              149.99999999999986,
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#431",
+            "#546"
+          ],
+          "surfaces": [
+            "#459",
+            "#598"
+          ],
+          "boundary_vertices": {
+            "#183": [
+              1155.7245766766093,
+              111.78099846577135,
+              141.57255663186305
+            ],
+            "#41": [
+              979.8040709286954,
+              118.2628547024214,
+              -9.346963603595782e-13
+            ],
+            "#425": [
+              1126.011390163469,
+              123.65406533199577,
+              141.96857484547954
+            ],
+            "#599": [
+              1140.867983420039,
+              133.14427438593162,
+              137.52608505921114
+            ],
+            "#736": [
+              1140.867983420039,
+              102.29078941183559,
+              146.01504641813145
+            ],
+            "#737": [
+              991.5671955707601,
+              148.02237248506137,
+              -9.366557952382142e-13
+            ],
+            "#802": [
+              987.3818240113244,
+              137.4338049794021,
+              15.320202785598969
+            ],
+            "#862": [
+              983.9894424881312,
+              128.85142220808072,
+              -15.320202785601236
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              178.70992639125683,
+              452.11807187323984,
+              1.4063117616854087e-12
+            ],
+            "axis": [
+              0.9299849307074924,
+              -0.36759764506451964,
+              -2.7001116670017212e-15
+            ],
+            "radii": [
+              16.0000000000001
+            ]
+          },
+          "faces": [
+            "#462",
+            "#969"
+          ],
+          "surfaces": [
+            "#617",
+            "#565"
+          ],
+          "boundary_vertices": {
+            "#267": [
+              668.9598806671329,
+              275.5402336066855,
+              2.341973548253378e-28
+            ],
+            "#41": [
+              979.8040709286954,
+              118.2628547024214,
+              -9.346963603595782e-13
+            ],
+            "#737": [
+              991.5671955707601,
+              148.02237248506137,
+              -9.366557952382142e-13
+            ],
+            "#802": [
+              987.3818240113244,
+              137.4338049794021,
+              15.320202785598969
+            ],
+            "#862": [
+              983.9894424881312,
+              128.85142220808072,
+              -15.320202785601236
+            ],
+            "#938": [
+              657.1967560250682,
+              245.78071582404553,
+              1.9594348786361e-15
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radii": [
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#569",
+            "#616"
+          ],
+          "surfaces": [
+            "#507",
+            "#513"
+          ],
+          "boundary_vertices": {
+            "#149": [
+              255.0241593056351,
+              4.314083075427435e-30,
+              -16.000000000000096
+            ],
+            "#217": [
+              255.0241593056351,
+              1.9594348786357726e-15,
+              16.000000000000096
+            ],
+            "#260": [
+              -1.5543122344752184e-13,
+              8.110476181803578e-30,
+              -16.000000000000096
+            ],
+            "#432": [
+              -1.776356839400251e-13,
+              1.9594348786357766e-15,
+              16.000000000000096
+            ],
+            "#445": [
+              255.0241593056351,
+              -16.000000000000096,
+              -1.0842021724855044e-16
+            ],
+            "#729": [
+              255.0241593056351,
+              16.000000000000096,
+              -1.9594348786357813e-15
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              178.70992639125683,
+              452.11807187323984,
+              1.4063117616854087e-12
+            ],
+            "axis": [
+              0.9299849307074924,
+              -0.36759764506451964,
+              -2.7001116670017212e-15
+            ],
+            "radii": [
+              17.000000000000124
+            ]
+          },
+          "faces": [
+            "#633",
+            "#815"
+          ],
+          "surfaces": [
+            "#109",
+            "#842"
+          ],
+          "boundary_vertices": {
+            "#277": [
+              991.9347932158247,
+              148.95235741576886,
+              -9.366557952382142e-13
+            ],
+            "#313": [
+              669.3274783121974,
+              276.470218537393,
+              2.9582283945787943e-28
+            ],
+            "#400": [
+              656.8291583800037,
+              244.85073089333804,
+              2.081899558550656e-15
+            ],
+            "#639": [
+              979.4364732836308,
+              117.33286977171392,
+              -9.345738956796635e-13
+            ],
+            "#728": [
+              987.4878359339241,
+              137.70200444100595,
+              16.277715459699046
+            ],
+            "#829": [
+              983.8834305655314,
+              128.58322274647702,
+              -16.277715459701152
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              -1.6653345369377348e-13,
+              -9.371811080447858e-29,
+              -1.1758338591557662e-28
+            ],
+            "axis": [
+              1.0,
+              5.627584651958887e-16,
+              7.060646573258028e-16
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#667"
+          ],
+          "surfaces": [
+            "#440"
+          ],
+          "boundary_vertices": {
+            "#260": [
+              -1.5543122344752184e-13,
+              8.110476181803578e-30,
+              -16.000000000000096
+            ],
+            "#432": [
+              -1.776356839400251e-13,
+              1.9594348786357766e-15,
+              16.000000000000096
+            ],
+            "#483": [
+              -1.7832957333041585e-13,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#826": [
+              -1.5473733405713112e-13,
+              9.167426535283297e-30,
+              -17.0000000000001
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              167.92937999780787,
+              -148.92460284618593,
+              1.7472218980625783e-28
+            ],
+            "axis": [
+              0.6635023737766934,
+              0.7481741775767814,
+              -7.159966314397697e-31
+            ],
+            "radii": [
+              17.000000000000114
+            ]
+          },
+          "faces": [
+            "#687",
+            "#754"
+          ],
+          "surfaces": [
+            "#373",
+            "#221"
+          ],
+          "boundary_vertices": {
+            "#53": [
+              317.122616044508,
+              44.9293029765345,
+              -4.595607811531864e-44
+            ],
+            "#584": [
+              482.99358393110015,
+              231.9676315299493,
+              -1.7899416634253793e-28
+            ],
+            "#649": [
+              342.5605380821187,
+              22.37022226812676,
+              2.081899558550513e-15
+            ],
+            "#65": [
+              508.4315059687109,
+              209.40855082154155,
+              2.081899558550334e-15
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              255.02415930563527,
+              100.0,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              100.0,
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#860",
+            "#968"
+          ],
+          "surfaces": [
+            "#140",
+            "#401"
+          ],
+          "boundary_vertices": {
+            "#149": [
+              255.0241593056351,
+              4.314083075427435e-30,
+              -16.000000000000096
+            ],
+            "#217": [
+              255.0241593056351,
+              1.9594348786357726e-15,
+              16.000000000000096
+            ],
+            "#334": [
+              317.8707902220847,
+              44.26580060275777,
+              -4.9682246611155266e-45
+            ],
+            "#445": [
+              255.0241593056351,
+              -16.000000000000096,
+              -1.0842021724855044e-16
+            ],
+            "#727": [
+              341.8123639045419,
+              23.03372464190344,
+              1.9594348786357774e-15
+            ],
+            "#729": [
+              255.0241593056351,
+              16.000000000000096,
+              -1.9594348786357813e-15
+            ]
+          }
+        }
+      ],
+      "face_summaries": [
+        {
+          "face": "#50",
+          "surface": "#834",
+          "surface_type": "PLANE",
+          "bounds": 2,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#328",
+            "#515",
+            "#519",
+            "#81"
+          ]
+        },
+        {
+          "face": "#81",
+          "surface": "#229",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#289",
+            "#50",
+            "#519",
+            "#681"
+          ]
+        },
+        {
+          "face": "#186",
+          "surface": "#111",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#385",
+            "#687",
+            "#818",
+            "#894"
+          ]
+        },
+        {
+          "face": "#192",
+          "surface": "#514",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#259",
+            "#685",
+            "#969"
+          ]
+        },
+        {
+          "face": "#235",
+          "surface": "#250",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#259",
+            "#685",
+            "#968"
+          ]
+        },
+        {
+          "face": "#259",
+          "surface": "#489",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#192",
+            "#235",
+            "#462"
+          ]
+        },
+        {
+          "face": "#261",
+          "surface": "#94",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#367",
+            "#633",
+            "#754"
+          ]
+        },
+        {
+          "face": "#289",
+          "surface": "#238",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#519",
+            "#633",
+            "#681",
+            "#81",
+            "#815"
+          ]
+        },
+        {
+          "face": "#328",
+          "surface": "#40",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#431",
+            "#50",
+            "#515",
+            "#546"
+          ]
+        },
+        {
+          "face": "#367",
+          "surface": "#368",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#261",
+            "#687",
+            "#815"
+          ]
+        },
+        {
+          "face": "#385",
+          "surface": "#772",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#186",
+            "#667",
+            "#818",
+            "#894"
+          ]
+        },
+        {
+          "face": "#431",
+          "surface": "#459",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#328",
+            "#462",
+            "#515",
+            "#546",
+            "#969"
+          ]
+        },
+        {
+          "face": "#462",
+          "surface": "#617",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#259",
+            "#431",
+            "#546",
+            "#969"
+          ]
+        },
+        {
+          "face": "#515",
+          "surface": "#97",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#328",
+            "#431",
+            "#50",
+            "#546"
+          ]
+        },
+        {
+          "face": "#519",
+          "surface": "#29",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#289",
+            "#50",
+            "#681",
+            "#81"
+          ]
+        },
+        {
+          "face": "#546",
+          "surface": "#598",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#328",
+            "#431",
+            "#462",
+            "#515",
+            "#969"
+          ]
+        },
+        {
+          "face": "#569",
+          "surface": "#507",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#616",
+            "#667",
+            "#860",
+            "#968"
+          ]
+        },
+        {
+          "face": "#616",
+          "surface": "#513",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#569",
+            "#667",
+            "#860",
+            "#968"
+          ]
+        },
+        {
+          "face": "#633",
+          "surface": "#109",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#261",
+            "#289",
+            "#681",
+            "#815"
+          ]
+        },
+        {
+          "face": "#667",
+          "surface": "#440",
+          "surface_type": "PLANE",
+          "bounds": 2,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#385",
+            "#569",
+            "#616",
+            "#818"
+          ]
+        },
+        {
+          "face": "#681",
+          "surface": "#151",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#289",
+            "#519",
+            "#633",
+            "#81",
+            "#815"
+          ]
+        },
+        {
+          "face": "#685",
+          "surface": "#741",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#192",
+            "#235",
+            "#860"
+          ]
+        },
+        {
+          "face": "#687",
+          "surface": "#373",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#186",
+            "#367",
+            "#754"
+          ]
+        },
+        {
+          "face": "#754",
+          "surface": "#221",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#261",
+            "#687",
+            "#894"
+          ]
+        },
+        {
+          "face": "#815",
+          "surface": "#842",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#289",
+            "#367",
+            "#633",
+            "#681"
+          ]
+        },
+        {
+          "face": "#818",
+          "surface": "#846",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#186",
+            "#385",
+            "#667",
+            "#894"
+          ]
+        },
+        {
+          "face": "#860",
+          "surface": "#140",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#569",
+            "#616",
+            "#685",
+            "#968"
+          ]
+        },
+        {
+          "face": "#894",
+          "surface": "#836",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#186",
+            "#385",
+            "#754",
+            "#818"
+          ]
+        },
+        {
+          "face": "#968",
+          "surface": "#401",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#235",
+            "#569",
+            "#616",
+            "#860"
+          ]
+        },
+        {
+          "face": "#969",
+          "surface": "#565",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#192",
+            "#431",
+            "#462",
+            "#546"
+          ]
+        }
+      ],
+      "solid_declarations": {
+        "#786": [
+          "Sweep-Thin1",
+          "#178"
+        ]
+      },
+      "unit_contexts": {
+        "#174": [
+          {
+            "type": "GEOMETRIC_REPRESENTATION_CONTEXT",
+            "args": [
+              3.0
+            ]
+          },
+          {
+            "type": "GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT",
+            "args": [
+              [
+                "#215"
+              ]
+            ]
+          },
+          {
+            "type": "GLOBAL_UNIT_ASSIGNED_CONTEXT",
+            "args": [
+              [
+                "#176",
+                "#839",
+                "#15"
+              ]
+            ]
+          },
+          {
+            "type": "REPRESENTATION_CONTEXT",
+            "args": [
+              "NONE",
+              "WORKASPACE"
+            ]
+          }
+        ],
+        "#215": [
+          {
+            "type": "UNCERTAINTY_MEASURE_WITH_UNIT",
+            "args": [
+              {
+                "type": "LENGTH_MEASURE",
+                "args": [
+                  1e-05
+                ]
+              },
+              "#176",
+              "distance_accuracy_value",
+              "NONE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs\\3dtube_cut.STEP",
+      "bytes": 294480,
+      "sha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+      "header": {
+        "description": [
+          [
+            "STEP AP203"
+          ],
+          "1"
+        ],
+        "schema": [
+          [
+            "CONFIG_CONTROL_DESIGN"
+          ]
+        ],
+        "originating_system": "SolidWorks 2025",
+        "preprocessor": "SwSTEP 2.0"
+      },
+      "entity_count": 2917,
+      "type_counts": {
+        "ADVANCED_BREP_SHAPE_REPRESENTATION": 1,
+        "ADVANCED_FACE": 49,
+        "APPLICATION_CONTEXT": 2,
+        "APPLICATION_PROTOCOL_DEFINITION": 2,
+        "APPROVAL": 3,
+        "APPROVAL_DATE_TIME": 3,
+        "APPROVAL_PERSON_ORGANIZATION": 3,
+        "APPROVAL_ROLE": 3,
+        "APPROVAL_STATUS": 3,
+        "AXIS2_PLACEMENT_3D": 101,
+        "BOUNDED_CURVE": 8,
+        "BOUNDED_SURFACE": 4,
+        "B_SPLINE_CURVE": 8,
+        "B_SPLINE_CURVE_WITH_KNOTS": 36,
+        "B_SPLINE_SURFACE": 4,
+        "B_SPLINE_SURFACE_WITH_KNOTS": 5,
+        "CALENDAR_DATE": 5,
+        "CARTESIAN_POINT": 1595,
+        "CC_DESIGN_APPROVAL": 3,
+        "CC_DESIGN_DATE_AND_TIME_ASSIGNMENT": 2,
+        "CC_DESIGN_PERSON_AND_ORGANIZATION_ASSIGNMENT": 5,
+        "CC_DESIGN_SECURITY_CLASSIFICATION": 1,
+        "CIRCLE": 56,
+        "CLOSED_SHELL": 1,
+        "COORDINATED_UNIVERSAL_TIME_OFFSET": 5,
+        "CURVE": 8,
+        "CYLINDRICAL_SURFACE": 24,
+        "DATE_AND_TIME": 5,
+        "DATE_TIME_ROLE": 2,
+        "DESIGN_CONTEXT": 1,
+        "DIRECTION": 248,
+        "EDGE_CURVE": 138,
+        "EDGE_LOOP": 54,
+        "FACE_BOUND": 5,
+        "FACE_OUTER_BOUND": 49,
+        "GEOMETRIC_REPRESENTATION_CONTEXT": 1,
+        "GEOMETRIC_REPRESENTATION_ITEM": 12,
+        "GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT": 1,
+        "GLOBAL_UNIT_ASSIGNED_CONTEXT": 1,
+        "LENGTH_UNIT": 1,
+        "LINE": 46,
+        "LOCAL_TIME": 5,
+        "MANIFOLD_SOLID_BREP": 1,
+        "MECHANICAL_CONTEXT": 1,
+        "NAMED_UNIT": 3,
+        "ORGANIZATION": 1,
+        "ORIENTED_EDGE": 276,
+        "PERSON": 1,
+        "PERSON_AND_ORGANIZATION": 8,
+        "PERSON_AND_ORGANIZATION_ROLE": 5,
+        "PLANE": 8,
+        "PLANE_ANGLE_UNIT": 1,
+        "PRODUCT": 1,
+        "PRODUCT_DEFINITION": 1,
+        "PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE": 1,
+        "PRODUCT_DEFINITION_SHAPE": 1,
+        "PRODUCT_RELATED_PRODUCT_CATEGORY": 1,
+        "RATIONAL_B_SPLINE_CURVE": 8,
+        "RATIONAL_B_SPLINE_SURFACE": 4,
+        "REPRESENTATION_CONTEXT": 1,
+        "REPRESENTATION_ITEM": 12,
+        "SECURITY_CLASSIFICATION": 1,
+        "SECURITY_CLASSIFICATION_LEVEL": 1,
+        "SHAPE_DEFINITION_REPRESENTATION": 1,
+        "SI_UNIT": 3,
+        "SOLID_ANGLE_UNIT": 1,
+        "SURFACE": 4,
+        "TOROIDAL_SURFACE": 12,
+        "UNCERTAINTY_MEASURE_WITH_UNIT": 1,
+        "VECTOR": 46,
+        "VERTEX_POINT": 84
+      },
+      "missing_references": [],
+      "edge_occurrence_histogram": {
+        "2": 138
+      },
+      "loop_vertex_reference_mismatches": [],
+      "face_component_sizes": [
+        49
+      ],
+      "surface_groups": [
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radii": [
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#19",
+            "#202"
+          ],
+          "surfaces": [
+            "#384",
+            "#2109"
+          ],
+          "boundary_vertices": {
+            "#1054": [
+              255.0241593056351,
+              17.0000000000001,
+              -2.0818995585505125e-15
+            ],
+            "#1107": [
+              25.0,
+              2.0818655393945753e-15,
+              17.0000000000001
+            ],
+            "#1159": [
+              178.40199914979522,
+              7.710974827659247,
+              15.150606166329073
+            ],
+            "#1537": [
+              255.0241593056351,
+              0.0,
+              -17.0000000000001
+            ],
+            "#2490": [
+              88.13407506388066,
+              7.710974827659247,
+              15.150606166329082
+            ],
+            "#2578": [
+              178.40199914979522,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#2672": [
+              178.40199914979522,
+              -7.710974827659247,
+              15.150606166329073
+            ],
+            "#2733": [
+              255.0241593056351,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#2747": [
+              88.13407506388066,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#2806": [
+              88.13407506388066,
+              -7.710974827659247,
+              15.150606166329082
+            ],
+            "#2855": [
+              255.0241593056351,
+              -17.0000000000001,
+              0.0
+            ],
+            "#53": [
+              25.0,
+              0.0,
+              -17.0000000000001
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              686.4730563621896,
+              250.8358516778008,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              7.7589299066309625
+            ]
+          },
+          "faces": [
+            "#28",
+            "#1664"
+          ],
+          "surfaces": [
+            "#1519",
+            "#2291"
+          ],
+          "boundary_vertices": {
+            "#1592": [
+              689.0404573103931,
+              258.15769882638136,
+              -14.280344136405466
+            ],
+            "#1625": [
+              683.9056554139861,
+              243.51400452922027,
+              13.684951918200964
+            ],
+            "#1718": [
+              683.9056554139861,
+              243.51400452922027,
+              -14.841762328088826
+            ],
+            "#1746": [
+              689.0404573103931,
+              258.15769882638136,
+              14.280344136405319
+            ],
+            "#2530": [
+              689.0404573103931,
+              258.15769882638136,
+              15.392473116889494
+            ],
+            "#2587": [
+              689.0404573103931,
+              258.15769882638136,
+              -15.392473116889638
+            ],
+            "#595": [
+              683.9056554139861,
+              243.51400452922027,
+              14.841762328088683
+            ],
+            "#677": [
+              683.9056554139861,
+              243.51400452922027,
+              -13.684951918201113
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              788.3515481390951,
+              215.11222469109364,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              7.7589299066309625
+            ]
+          },
+          "faces": [
+            "#243",
+            "#450",
+            "#592",
+            "#2254"
+          ],
+          "surfaces": [
+            "#1514",
+            "#2525",
+            "#2807",
+            "#1538"
+          ],
+          "boundary_vertices": {
+            "#1081": [
+              785.7841471908916,
+              207.7903775425131,
+              16.507573838495144
+            ],
+            "#1271": [
+              790.9189490872986,
+              222.43407183967417,
+              -12.571249931268676
+            ],
+            "#1338": [
+              796.1104780457262,
+              215.11222469109364,
+              15.690364820544218
+            ],
+            "#1540": [
+              790.9189490872986,
+              222.43407183967417,
+              12.571249931267962
+            ],
+            "#2086": [
+              796.1104780457262,
+              215.11222469109364,
+              -14.600943401088658
+            ],
+            "#2284": [
+              785.7841471908916,
+              207.7903775425131,
+              -15.475787347769819
+            ],
+            "#2448": [
+              785.7841471908916,
+              207.7903775425131,
+              15.475787347769089
+            ],
+            "#2489": [
+              790.9189490872986,
+              222.43407183967417,
+              11.181964265477042
+            ],
+            "#382": [
+              796.1104780457262,
+              215.11222469109364,
+              14.6009434010879
+            ],
+            "#582": [
+              796.1104780457263,
+              215.11222469109364,
+              -15.69036482054498
+            ],
+            "#712": [
+              790.9189490872986,
+              222.43407183967417,
+              -11.181964265477758
+            ],
+            "#812": [
+              785.7841471908916,
+              207.7903775425131,
+              -16.507573838495873
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              156.05592508851367,
+              445.04837895613133,
+              0.0
+            ],
+            "axis": [
+              0.330896267797107,
+              0.9436671340880455,
+              0.0
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#317",
+            "#2048"
+          ],
+          "surfaces": [
+            "#1729",
+            "#653"
+          ],
+          "boundary_vertices": {
+            "#1271": [
+              790.9189490872986,
+              222.43407183967417,
+              -12.571249931268676
+            ],
+            "#1540": [
+              790.9189490872986,
+              222.43407183967417,
+              12.571249931267962
+            ],
+            "#1592": [
+              689.0404573103931,
+              258.15769882638136,
+              -14.280344136405466
+            ],
+            "#1746": [
+              689.0404573103931,
+              258.15769882638136,
+              14.280344136405319
+            ],
+            "#2489": [
+              790.9189490872986,
+              222.43407183967417,
+              11.181964265477042
+            ],
+            "#2530": [
+              689.0404573103931,
+              258.15769882638136,
+              15.392473116889494
+            ],
+            "#2587": [
+              689.0404573103931,
+              258.15769882638136,
+              -15.392473116889638
+            ],
+            "#712": [
+              790.9189490872986,
+              222.43407183967417,
+              -11.181964265477758
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              1001.5874216396954,
+              173.37253283431008,
+              143.62690111499882
+            ],
+            "axis": [
+              0.35197940411859063,
+              0.8904723578744349,
+              -0.2883911908118316
+            ],
+            "radii": [
+              149.99999999999986,
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#409",
+            "#1658"
+          ],
+          "surfaces": [
+            "#2698",
+            "#849"
+          ],
+          "boundary_vertices": {
+            "#1038": [
+              1156.6531137551451,
+              111.4099651262018,
+              141.56018106268755
+            ],
+            "#1124": [
+              991.9347932158247,
+              148.95235741576886,
+              -9.366557952382142e-13
+            ],
+            "#1401": [
+              1125.0828530849335,
+              124.02509867156523,
+              141.98095041465513
+            ],
+            "#1825": [
+              1140.867983420039,
+              101.3266180063951,
+              146.28032646059773
+            ],
+            "#2154": [
+              979.4364732836308,
+              117.33286977171392,
+              -9.345738956796635e-13
+            ],
+            "#2493": [
+              1140.867983420039,
+              134.10844579137216,
+              137.2608050167449
+            ],
+            "#440": [
+              983.8834305655314,
+              128.58322274647702,
+              -16.277715459701152
+            ],
+            "#953": [
+              987.4878359339241,
+              137.70200444100595,
+              16.277715459699046
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              88.13407506388066,
+              -0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#413"
+          ],
+          "surfaces": [
+            "#2711"
+          ],
+          "boundary_vertices": {
+            "#1305": [
+              88.13407506388066,
+              7.710974827659247,
+              14.01930337810009
+            ],
+            "#2377": [
+              88.13407506388066,
+              1.959434878635777e-15,
+              16.000000000000096
+            ],
+            "#2490": [
+              88.13407506388066,
+              7.710974827659247,
+              15.150606166329082
+            ],
+            "#2747": [
+              88.13407506388066,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#2806": [
+              88.13407506388066,
+              -7.710974827659247,
+              15.150606166329082
+            ],
+            "#535": [
+              88.13407506388066,
+              -7.710974827659247,
+              14.01930337810009
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              25.0
+            ]
+          },
+          "faces": [
+            "#449",
+            "#1432"
+          ],
+          "surfaces": [
+            "#2275",
+            "#2585"
+          ],
+          "boundary_vertices": {
+            "#1107": [
+              25.0,
+              2.0818655393945753e-15,
+              17.0000000000001
+            ],
+            "#2107": [
+              25.0,
+              0.0,
+              -16.000000000000096
+            ],
+            "#2630": [
+              25.0,
+              1.959365370767635e-15,
+              16.000000000000096
+            ],
+            "#53": [
+              25.0,
+              0.0,
+              -17.0000000000001
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "B_SPLINE_SURFACE_WITH_KNOTS"
+          },
+          "faces": [
+            "#494"
+          ],
+          "surfaces": [
+            "#1623"
+          ],
+          "boundary_vertices": {
+            "#1505": [
+              1156.6590076731884,
+              168.3897026550355,
+              265.6270676798562
+            ],
+            "#1669": [
+              1155.5760659914552,
+              135.11910130193277,
+              265.33091850202527
+            ],
+            "#2432": [
+              1155.5422542801984,
+              134.07946245216144,
+              265.3219089628515
+            ],
+            "#489": [
+              1156.6928798646234,
+              169.42947649602783,
+              265.63656785026575
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              178.40199914979522,
+              -0.0,
+              -0.0
+            ],
+            "axis": [
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#522"
+          ],
+          "surfaces": [
+            "#2552"
+          ],
+          "boundary_vertices": {
+            "#1159": [
+              178.40199914979522,
+              7.710974827659247,
+              15.150606166329073
+            ],
+            "#2069": [
+              178.40199914979522,
+              1.959434878635777e-15,
+              16.000000000000096
+            ],
+            "#2167": [
+              178.40199914979522,
+              -7.710974827659247,
+              14.01930337810009
+            ],
+            "#2578": [
+              178.40199914979522,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#2672": [
+              178.40199914979522,
+              -7.710974827659247,
+              15.150606166329073
+            ],
+            "#941": [
+              178.40199914979522,
+              7.710974827659247,
+              14.01930337810009
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              1105.296590816273,
+              38.32249416426106,
+              -146.7940183360199
+            ],
+            "axis": [
+              0.11802284889310209,
+              0.2634259683278022,
+              0.9574326954672666
+            ],
+            "radii": [
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#556",
+            "#2502"
+          ],
+          "surfaces": [
+            "#1207",
+            "#187"
+          ],
+          "boundary_vertices": {
+            "#1270": [
+              1126.011390163469,
+              123.65406533199577,
+              141.96857484547954
+            ],
+            "#1286": [
+              1140.867983420039,
+              102.29078941183559,
+              146.01504641813145
+            ],
+            "#1505": [
+              1156.6590076731884,
+              168.3897026550355,
+              265.6270676798562
+            ],
+            "#1669": [
+              1155.5760659914552,
+              135.11910130193277,
+              265.33091850202527
+            ],
+            "#2393": [
+              1140.867983420039,
+              133.14427438593162,
+              137.52608505921114
+            ],
+            "#2706": [
+              1155.7245766766093,
+              111.78099846577135,
+              141.57255663186305
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "RATIONAL_B_SPLINE_SURFACE"
+          },
+          "faces": [
+            "#598"
+          ],
+          "surfaces": [
+            "#2410"
+          ],
+          "boundary_vertices": {
+            "#1561": [
+              429.6373692191122,
+              122.06637880994984,
+              1.9606542228594414e-14
+            ],
+            "#2195": [
+              429.6373692191122,
+              120.55922519675636,
+              1.554241902586712e-14
+            ],
+            "#2447": [
+              360.03809056642467,
+              43.585298524565495,
+              1.5364847686755264e-11
+            ],
+            "#797": [
+              360.03809056642467,
+              42.078144911372014,
+              1.503586768231646e-11
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              255.02415930563527,
+              100.0,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              100.0,
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#626",
+            "#745"
+          ],
+          "surfaces": [
+            "#1029",
+            "#2374"
+          ],
+          "boundary_vertices": {
+            "#1100": [
+              255.0241593056351,
+              -16.000000000000096,
+              -1.0842021724855044e-16
+            ],
+            "#1133": [
+              341.8123639045419,
+              23.03372464190344,
+              1.9594348786357774e-15
+            ],
+            "#1794": [
+              255.0241593056351,
+              16.000000000000096,
+              -1.9594348786357813e-15
+            ],
+            "#2270": [
+              255.0241593056351,
+              4.314083075427435e-30,
+              -16.000000000000096
+            ],
+            "#2495": [
+              255.0241593056351,
+              1.9594348786357726e-15,
+              16.000000000000096
+            ],
+            "#476": [
+              317.8707902220847,
+              44.26580060275777,
+              -4.9682246611155266e-45
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              1001.5874216396954,
+              173.37253283431008,
+              143.62690111499882
+            ],
+            "axis": [
+              0.35197940411859063,
+              0.8904723578744349,
+              -0.2883911908118316
+            ],
+            "radii": [
+              149.99999999999986,
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#740",
+            "#1266"
+          ],
+          "surfaces": [
+            "#717",
+            "#2603"
+          ],
+          "boundary_vertices": {
+            "#1270": [
+              1126.011390163469,
+              123.65406533199577,
+              141.96857484547954
+            ],
+            "#1286": [
+              1140.867983420039,
+              102.29078941183559,
+              146.01504641813145
+            ],
+            "#1544": [
+              983.9894424881312,
+              128.85142220808072,
+              -15.320202785601236
+            ],
+            "#182": [
+              979.8040709286954,
+              118.2628547024214,
+              -9.346963603595782e-13
+            ],
+            "#1962": [
+              987.3818240113244,
+              137.4338049794021,
+              15.320202785598969
+            ],
+            "#2393": [
+              1140.867983420039,
+              133.14427438593162,
+              137.52608505921114
+            ],
+            "#2706": [
+              1155.7245766766093,
+              111.78099846577135,
+              141.57255663186305
+            ],
+            "#2748": [
+              991.5671955707601,
+              148.02237248506137,
+              -9.366557952382142e-13
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              178.70992639125683,
+              452.11807187323984,
+              1.4063117616854087e-12
+            ],
+            "axis": [
+              0.9299849307074924,
+              -0.36759764506451964,
+              -2.7001116670017212e-15
+            ],
+            "radii": [
+              17.000000000000124
+            ]
+          },
+          "faces": [
+            "#857",
+            "#1795"
+          ],
+          "surfaces": [
+            "#2128",
+            "#1906"
+          ],
+          "boundary_vertices": {
+            "#1081": [
+              785.7841471908916,
+              207.7903775425131,
+              16.507573838495144
+            ],
+            "#1124": [
+              991.9347932158247,
+              148.95235741576886,
+              -9.366557952382142e-13
+            ],
+            "#1271": [
+              790.9189490872986,
+              222.43407183967417,
+              -12.571249931268676
+            ],
+            "#1338": [
+              796.1104780457262,
+              215.11222469109364,
+              15.690364820544218
+            ],
+            "#1540": [
+              790.9189490872986,
+              222.43407183967417,
+              12.571249931267962
+            ],
+            "#1718": [
+              683.9056554139861,
+              243.51400452922027,
+              -14.841762328088826
+            ],
+            "#1804": [
+              656.8291583800037,
+              244.85073089333804,
+              2.081899558550656e-15
+            ],
+            "#2154": [
+              979.4364732836308,
+              117.33286977171392,
+              -9.345738956796635e-13
+            ],
+            "#2481": [
+              669.3274783121974,
+              276.470218537393,
+              2.9582283945787943e-28
+            ],
+            "#2530": [
+              689.0404573103931,
+              258.15769882638136,
+              15.392473116889494
+            ],
+            "#2587": [
+              689.0404573103931,
+              258.15769882638136,
+              -15.392473116889638
+            ],
+            "#440": [
+              983.8834305655314,
+              128.58322274647702,
+              -16.277715459701152
+            ],
+            "#582": [
+              796.1104780457263,
+              215.11222469109364,
+              -15.69036482054498
+            ],
+            "#595": [
+              683.9056554139861,
+              243.51400452922027,
+              14.841762328088683
+            ],
+            "#812": [
+              785.7841471908916,
+              207.7903775425131,
+              -16.507573838495873
+            ],
+            "#953": [
+              987.4878359339241,
+              137.70200444100595,
+              16.277715459699046
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              150.92112319210656,
+              430.4046846589703,
+              -0.0
+            ],
+            "axis": [
+              0.330896267797107,
+              0.9436671340880455,
+              -0.0
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#883",
+            "#1883"
+          ],
+          "surfaces": [
+            "#2115",
+            "#2172"
+          ],
+          "boundary_vertices": {
+            "#1081": [
+              785.7841471908916,
+              207.7903775425131,
+              16.507573838495144
+            ],
+            "#1625": [
+              683.9056554139861,
+              243.51400452922027,
+              13.684951918200964
+            ],
+            "#1718": [
+              683.9056554139861,
+              243.51400452922027,
+              -14.841762328088826
+            ],
+            "#2284": [
+              785.7841471908916,
+              207.7903775425131,
+              -15.475787347769819
+            ],
+            "#2448": [
+              785.7841471908916,
+              207.7903775425131,
+              15.475787347769089
+            ],
+            "#595": [
+              683.9056554139861,
+              243.51400452922027,
+              14.841762328088683
+            ],
+            "#677": [
+              683.9056554139861,
+              243.51400452922027,
+              -13.684951918201113
+            ],
+            "#812": [
+              785.7841471908916,
+              207.7903775425131,
+              -16.507573838495873
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "RATIONAL_B_SPLINE_SURFACE"
+          },
+          "faces": [
+            "#988"
+          ],
+          "surfaces": [
+            "#2904"
+          ],
+          "boundary_vertices": {
+            "#1240": [
+              429.6373692191122,
+              171.80244804533524,
+              -9.13833345663319e-15
+            ],
+            "#43": [
+              360.03809056642467,
+              93.32136775995096,
+              -1.2600205734547682e-15
+            ],
+            "#628": [
+              360.03809056642467,
+              91.81421414675745,
+              3.3091461548618303e-15
+            ],
+            "#886": [
+              429.6373692191122,
+              170.29529443214176,
+              1.9583392582955416e-11
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              607.9386715864227,
+              121.16273510924148,
+              -4.42558907731057e-13
+            ],
+            "axis": [
+              2.220446049250313e-15,
+              -1.942890293094024e-15,
+              1.0
+            ],
+            "radii": [
+              150.0,
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#1063",
+            "#1926"
+          ],
+          "surfaces": [
+            "#567",
+            "#1152"
+          ],
+          "boundary_vertices": {
+            "#1545": [
+              482.99358393110015,
+              231.9676315299493,
+              -1.7899416634253793e-28
+            ],
+            "#1804": [
+              656.8291583800037,
+              244.85073089333804,
+              2.081899558550656e-15
+            ],
+            "#2481": [
+              669.3274783121974,
+              276.470218537393,
+              2.9582283945787943e-28
+            ],
+            "#72": [
+              508.4315059687109,
+              209.40855082154155,
+              2.081899558550334e-15
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              167.92937999780787,
+              -148.92460284618593,
+              1.7472218980625783e-28
+            ],
+            "axis": [
+              0.6635023737766934,
+              0.7481741775767814,
+              -7.159966314397697e-31
+            ],
+            "radii": [
+              17.000000000000114
+            ]
+          },
+          "faces": [
+            "#1136",
+            "#1525"
+          ],
+          "surfaces": [
+            "#220",
+            "#1416"
+          ],
+          "boundary_vertices": {
+            "#1240": [
+              429.6373692191122,
+              171.80244804533524,
+              -9.13833345663319e-15
+            ],
+            "#1545": [
+              482.99358393110015,
+              231.9676315299493,
+              -1.7899416634253793e-28
+            ],
+            "#2001": [
+              317.122616044508,
+              44.9293029765345,
+              -4.595607811531864e-44
+            ],
+            "#2195": [
+              429.6373692191122,
+              120.55922519675636,
+              1.554241902586712e-14
+            ],
+            "#2689": [
+              342.5605380821187,
+              22.37022226812676,
+              2.081899558550513e-15
+            ],
+            "#43": [
+              360.03809056642467,
+              93.32136775995096,
+              -1.2600205734547682e-15
+            ],
+            "#72": [
+              508.4315059687109,
+              209.40855082154155,
+              2.081899558550334e-15
+            ],
+            "#797": [
+              360.03809056642467,
+              42.078144911372014,
+              1.503586768231646e-11
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              -0.0,
+              7.710974827659247,
+              -0.0
+            ],
+            "axis": [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#1169"
+          ],
+          "surfaces": [
+            "#688"
+          ],
+          "boundary_vertices": {
+            "#1159": [
+              178.40199914979522,
+              7.710974827659247,
+              15.150606166329073
+            ],
+            "#1305": [
+              88.13407506388066,
+              7.710974827659247,
+              14.01930337810009
+            ],
+            "#2490": [
+              88.13407506388066,
+              7.710974827659247,
+              15.150606166329082
+            ],
+            "#941": [
+              178.40199914979522,
+              7.710974827659247,
+              14.01930337810009
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              255.02415930563527,
+              100.0,
+              0.0
+            ],
+            "axis": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radii": [
+              100.0,
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#1393",
+            "#1668"
+          ],
+          "surfaces": [
+            "#1224",
+            "#2469"
+          ],
+          "boundary_vertices": {
+            "#1054": [
+              255.0241593056351,
+              17.0000000000001,
+              -2.0818995585505125e-15
+            ],
+            "#1537": [
+              255.0241593056351,
+              0.0,
+              -17.0000000000001
+            ],
+            "#2001": [
+              317.122616044508,
+              44.9293029765345,
+              -4.595607811531864e-44
+            ],
+            "#2689": [
+              342.5605380821187,
+              22.37022226812676,
+              2.081899558550513e-15
+            ],
+            "#2733": [
+              255.0241593056351,
+              2.0818995585505125e-15,
+              17.0000000000001
+            ],
+            "#2855": [
+              255.0241593056351,
+              -17.0000000000001,
+              0.0
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              167.92937999780787,
+              -148.92460284618593,
+              1.7472218980625783e-28
+            ],
+            "axis": [
+              0.6635023737766934,
+              0.7481741775767814,
+              -7.159966314397697e-31
+            ],
+            "radii": [
+              16.000000000000114
+            ]
+          },
+          "faces": [
+            "#1495",
+            "#2635"
+          ],
+          "surfaces": [
+            "#2306",
+            "#2155"
+          ],
+          "boundary_vertices": {
+            "#1133": [
+              341.8123639045419,
+              23.03372464190344,
+              1.9594348786357774e-15
+            ],
+            "#1319": [
+              483.7417581086769,
+              231.30412915617254,
+              -1.7899416634253791e-28
+            ],
+            "#1561": [
+              429.6373692191122,
+              122.06637880994984,
+              1.9606542228594414e-14
+            ],
+            "#1881": [
+              507.683331791134,
+              210.0720531953182,
+              1.9594348786355983e-15
+            ],
+            "#2447": [
+              360.03809056642467,
+              43.585298524565495,
+              1.5364847686755264e-11
+            ],
+            "#476": [
+              317.8707902220847,
+              44.26580060275777,
+              -4.9682246611155266e-45
+            ],
+            "#628": [
+              360.03809056642467,
+              91.81421414675745,
+              3.3091461548618303e-15
+            ],
+            "#886": [
+              429.6373692191122,
+              170.29529443214176,
+              1.9583392582955416e-11
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              1105.296590816273,
+              38.32249416426106,
+              -146.7940183360199
+            ],
+            "axis": [
+              0.11802284889310209,
+              0.2634259683278022,
+              0.9574326954672666
+            ],
+            "radii": [
+              17.0000000000001
+            ]
+          },
+          "faces": [
+            "#1627",
+            "#2110"
+          ],
+          "surfaces": [
+            "#2501",
+            "#2418"
+          ],
+          "boundary_vertices": {
+            "#1038": [
+              1156.6531137551451,
+              111.4099651262018,
+              141.56018106268755
+            ],
+            "#1401": [
+              1125.0828530849335,
+              124.02509867156523,
+              141.98095041465513
+            ],
+            "#1825": [
+              1140.867983420039,
+              101.3266180063951,
+              146.28032646059773
+            ],
+            "#2432": [
+              1155.5422542801984,
+              134.07946245216144,
+              265.3219089628515
+            ],
+            "#2493": [
+              1140.867983420039,
+              134.10844579137216,
+              137.2608050167449
+            ],
+            "#489": [
+              1156.6928798646234,
+              169.42947649602783,
+              265.63656785026575
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "PLANE",
+            "origin": [
+              0.0,
+              -7.710974827659247,
+              -0.0
+            ],
+            "axis": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "radii": []
+          },
+          "faces": [
+            "#1702"
+          ],
+          "surfaces": [
+            "#2786"
+          ],
+          "boundary_vertices": {
+            "#2167": [
+              178.40199914979522,
+              -7.710974827659247,
+              14.01930337810009
+            ],
+            "#2672": [
+              178.40199914979522,
+              -7.710974827659247,
+              15.150606166329073
+            ],
+            "#2806": [
+              88.13407506388066,
+              -7.710974827659247,
+              15.150606166329082
+            ],
+            "#535": [
+              88.13407506388066,
+              -7.710974827659247,
+              14.01930337810009
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "TOROIDAL_SURFACE",
+            "origin": [
+              607.9386715864227,
+              121.16273510924148,
+              -4.42558907731057e-13
+            ],
+            "axis": [
+              2.220446049250313e-15,
+              -1.942890293094024e-15,
+              1.0
+            ],
+            "radii": [
+              150.0,
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#1816",
+            "#2062"
+          ],
+          "surfaces": [
+            "#1471",
+            "#2248"
+          ],
+          "boundary_vertices": {
+            "#1319": [
+              483.7417581086769,
+              231.30412915617254,
+              -1.7899416634253791e-28
+            ],
+            "#1881": [
+              507.683331791134,
+              210.0720531953182,
+              1.9594348786355983e-15
+            ],
+            "#2135": [
+              657.1967560250682,
+              245.78071582404553,
+              1.9594348786361e-15
+            ],
+            "#894": [
+              668.9598806671329,
+              275.5402336066855,
+              2.341973548253378e-28
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              178.70992639125683,
+              452.11807187323984,
+              1.4063117616854087e-12
+            ],
+            "axis": [
+              0.9299849307074924,
+              -0.36759764506451964,
+              -2.7001116670017212e-15
+            ],
+            "radii": [
+              16.0000000000001
+            ]
+          },
+          "faces": [
+            "#1887",
+            "#2645"
+          ],
+          "surfaces": [
+            "#1436",
+            "#1025"
+          ],
+          "boundary_vertices": {
+            "#1544": [
+              983.9894424881312,
+              128.85142220808072,
+              -15.320202785601236
+            ],
+            "#1592": [
+              689.0404573103931,
+              258.15769882638136,
+              -14.280344136405466
+            ],
+            "#1625": [
+              683.9056554139861,
+              243.51400452922027,
+              13.684951918200964
+            ],
+            "#1746": [
+              689.0404573103931,
+              258.15769882638136,
+              14.280344136405319
+            ],
+            "#182": [
+              979.8040709286954,
+              118.2628547024214,
+              -9.346963603595782e-13
+            ],
+            "#1962": [
+              987.3818240113244,
+              137.4338049794021,
+              15.320202785598969
+            ],
+            "#2086": [
+              796.1104780457262,
+              215.11222469109364,
+              -14.600943401088658
+            ],
+            "#2135": [
+              657.1967560250682,
+              245.78071582404553,
+              1.9594348786361e-15
+            ],
+            "#2284": [
+              785.7841471908916,
+              207.7903775425131,
+              -15.475787347769819
+            ],
+            "#2448": [
+              785.7841471908916,
+              207.7903775425131,
+              15.475787347769089
+            ],
+            "#2489": [
+              790.9189490872986,
+              222.43407183967417,
+              11.181964265477042
+            ],
+            "#2748": [
+              991.5671955707601,
+              148.02237248506137,
+              -9.366557952382142e-13
+            ],
+            "#382": [
+              796.1104780457262,
+              215.11222469109364,
+              14.6009434010879
+            ],
+            "#677": [
+              683.9056554139861,
+              243.51400452922027,
+              -13.684951918201113
+            ],
+            "#712": [
+              790.9189490872986,
+              222.43407183967417,
+              -11.181964265477758
+            ],
+            "#894": [
+              668.9598806671329,
+              275.5402336066855,
+              2.341973548253378e-28
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "RATIONAL_B_SPLINE_SURFACE"
+          },
+          "faces": [
+            "#2043"
+          ],
+          "surfaces": [
+            "#684"
+          ],
+          "boundary_vertices": {
+            "#1561": [
+              429.6373692191122,
+              122.06637880994984,
+              1.9606542228594414e-14
+            ],
+            "#2195": [
+              429.6373692191122,
+              120.55922519675636,
+              1.554241902586712e-14
+            ],
+            "#2447": [
+              360.03809056642467,
+              43.585298524565495,
+              1.5364847686755264e-11
+            ],
+            "#797": [
+              360.03809056642467,
+              42.078144911372014,
+              1.503586768231646e-11
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "RATIONAL_B_SPLINE_SURFACE"
+          },
+          "faces": [
+            "#2331"
+          ],
+          "surfaces": [
+            "#1282"
+          ],
+          "boundary_vertices": {
+            "#1240": [
+              429.6373692191122,
+              171.80244804533524,
+              -9.13833345663319e-15
+            ],
+            "#43": [
+              360.03809056642467,
+              93.32136775995096,
+              -1.2600205734547682e-15
+            ],
+            "#628": [
+              360.03809056642467,
+              91.81421414675745,
+              3.3091461548618303e-15
+            ],
+            "#886": [
+              429.6373692191122,
+              170.29529443214176,
+              1.9583392582955416e-11
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "type": "CYLINDRICAL_SURFACE",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radii": [
+              16.000000000000096
+            ]
+          },
+          "faces": [
+            "#2739",
+            "#2856"
+          ],
+          "surfaces": [
+            "#1419",
+            "#1057"
+          ],
+          "boundary_vertices": {
+            "#1100": [
+              255.0241593056351,
+              -16.000000000000096,
+              -1.0842021724855044e-16
+            ],
+            "#1305": [
+              88.13407506388066,
+              7.710974827659247,
+              14.01930337810009
+            ],
+            "#1794": [
+              255.0241593056351,
+              16.000000000000096,
+              -1.9594348786357813e-15
+            ],
+            "#2069": [
+              178.40199914979522,
+              1.959434878635777e-15,
+              16.000000000000096
+            ],
+            "#2107": [
+              25.0,
+              0.0,
+              -16.000000000000096
+            ],
+            "#2167": [
+              178.40199914979522,
+              -7.710974827659247,
+              14.01930337810009
+            ],
+            "#2270": [
+              255.0241593056351,
+              4.314083075427435e-30,
+              -16.000000000000096
+            ],
+            "#2377": [
+              88.13407506388066,
+              1.959434878635777e-15,
+              16.000000000000096
+            ],
+            "#2495": [
+              255.0241593056351,
+              1.9594348786357726e-15,
+              16.000000000000096
+            ],
+            "#2630": [
+              25.0,
+              1.959365370767635e-15,
+              16.000000000000096
+            ],
+            "#535": [
+              88.13407506388066,
+              -7.710974827659247,
+              14.01930337810009
+            ],
+            "#941": [
+              178.40199914979522,
+              7.710974827659247,
+              14.01930337810009
+            ]
+          }
+        }
+      ],
+      "face_summaries": [
+        {
+          "face": "#19",
+          "surface": "#384",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 9,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1393",
+            "#1668",
+            "#1702",
+            "#202",
+            "#413",
+            "#449",
+            "#522"
+          ]
+        },
+        {
+          "face": "#28",
+          "surface": "#1519",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1887",
+            "#2048",
+            "#857",
+            "#883"
+          ]
+        },
+        {
+          "face": "#202",
+          "surface": "#2109",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 9,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1169",
+            "#1393",
+            "#1432",
+            "#1668",
+            "#19",
+            "#413",
+            "#522"
+          ]
+        },
+        {
+          "face": "#243",
+          "surface": "#1514",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1795",
+            "#2254",
+            "#2645",
+            "#317"
+          ]
+        },
+        {
+          "face": "#317",
+          "surface": "#1729",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1664",
+            "#1795",
+            "#243",
+            "#2645"
+          ]
+        },
+        {
+          "face": "#409",
+          "surface": "#2698",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1627",
+            "#1658",
+            "#1795",
+            "#2110",
+            "#857"
+          ]
+        },
+        {
+          "face": "#413",
+          "surface": "#2711",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1169",
+            "#1702",
+            "#19",
+            "#202",
+            "#2739",
+            "#2856"
+          ]
+        },
+        {
+          "face": "#449",
+          "surface": "#2275",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1432",
+            "#19",
+            "#2856"
+          ]
+        },
+        {
+          "face": "#450",
+          "surface": "#2525",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1887",
+            "#2048",
+            "#592",
+            "#857"
+          ]
+        },
+        {
+          "face": "#494",
+          "surface": "#1623",
+          "surface_type": "B_SPLINE_SURFACE_WITH_KNOTS",
+          "bounds": 2,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1627",
+            "#2110",
+            "#2502",
+            "#556"
+          ]
+        },
+        {
+          "face": "#522",
+          "surface": "#2552",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1169",
+            "#1702",
+            "#19",
+            "#202",
+            "#2739",
+            "#2856"
+          ]
+        },
+        {
+          "face": "#556",
+          "surface": "#1207",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1266",
+            "#2502",
+            "#494",
+            "#740"
+          ]
+        },
+        {
+          "face": "#592",
+          "surface": "#2807",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1887",
+            "#450",
+            "#857",
+            "#883"
+          ]
+        },
+        {
+          "face": "#598",
+          "surface": "#2410",
+          "surface_type": "RATIONAL_B_SPLINE_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1495",
+            "#1525",
+            "#2043"
+          ]
+        },
+        {
+          "face": "#626",
+          "surface": "#1029",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#2635",
+            "#2739",
+            "#2856",
+            "#745"
+          ]
+        },
+        {
+          "face": "#740",
+          "surface": "#717",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1266",
+            "#1887",
+            "#2502",
+            "#2645",
+            "#556"
+          ]
+        },
+        {
+          "face": "#745",
+          "surface": "#2374",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1495",
+            "#2739",
+            "#2856",
+            "#626"
+          ]
+        },
+        {
+          "face": "#857",
+          "surface": "#2128",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 2,
+          "edge_occurrences": 10,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1063",
+            "#1658",
+            "#1795",
+            "#2048",
+            "#28",
+            "#409",
+            "#450",
+            "#592",
+            "#883"
+          ]
+        },
+        {
+          "face": "#883",
+          "surface": "#2115",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1887",
+            "#28",
+            "#592",
+            "#857"
+          ]
+        },
+        {
+          "face": "#988",
+          "surface": "#2904",
+          "surface_type": "RATIONAL_B_SPLINE_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1136",
+            "#2331",
+            "#2635"
+          ]
+        },
+        {
+          "face": "#1063",
+          "surface": "#567",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1525",
+            "#1926",
+            "#857"
+          ]
+        },
+        {
+          "face": "#1136",
+          "surface": "#220",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 8,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1393",
+            "#1525",
+            "#1926",
+            "#2043",
+            "#988"
+          ]
+        },
+        {
+          "face": "#1169",
+          "surface": "#688",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#202",
+            "#2739",
+            "#413",
+            "#522"
+          ]
+        },
+        {
+          "face": "#1266",
+          "surface": "#2603",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1887",
+            "#2502",
+            "#2645",
+            "#556",
+            "#740"
+          ]
+        },
+        {
+          "face": "#1393",
+          "surface": "#1224",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1136",
+            "#1668",
+            "#19",
+            "#202"
+          ]
+        },
+        {
+          "face": "#1432",
+          "surface": "#2585",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#202",
+            "#2739",
+            "#449"
+          ]
+        },
+        {
+          "face": "#1495",
+          "surface": "#2306",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 8,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1816",
+            "#2331",
+            "#2635",
+            "#598",
+            "#745"
+          ]
+        },
+        {
+          "face": "#1525",
+          "surface": "#1416",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 8,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1063",
+            "#1136",
+            "#1668",
+            "#2331",
+            "#598"
+          ]
+        },
+        {
+          "face": "#1627",
+          "surface": "#2501",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1658",
+            "#2110",
+            "#409",
+            "#494"
+          ]
+        },
+        {
+          "face": "#1658",
+          "surface": "#849",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 6,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1627",
+            "#1795",
+            "#2110",
+            "#409",
+            "#857"
+          ]
+        },
+        {
+          "face": "#1664",
+          "surface": "#2291",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1795",
+            "#1883",
+            "#2645",
+            "#317"
+          ]
+        },
+        {
+          "face": "#1668",
+          "surface": "#2469",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1393",
+            "#1525",
+            "#19",
+            "#202"
+          ]
+        },
+        {
+          "face": "#1702",
+          "surface": "#2786",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#19",
+            "#2856",
+            "#413",
+            "#522"
+          ]
+        },
+        {
+          "face": "#1795",
+          "surface": "#1906",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 2,
+          "edge_occurrences": 10,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1658",
+            "#1664",
+            "#1883",
+            "#1926",
+            "#2254",
+            "#243",
+            "#317",
+            "#409",
+            "#857"
+          ]
+        },
+        {
+          "face": "#1816",
+          "surface": "#1471",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1495",
+            "#1887",
+            "#2062"
+          ]
+        },
+        {
+          "face": "#1883",
+          "surface": "#2172",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1664",
+            "#1795",
+            "#2254",
+            "#2645"
+          ]
+        },
+        {
+          "face": "#1887",
+          "surface": "#1436",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 2,
+          "edge_occurrences": 10,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1266",
+            "#1816",
+            "#2048",
+            "#2645",
+            "#28",
+            "#450",
+            "#592",
+            "#740",
+            "#883"
+          ]
+        },
+        {
+          "face": "#1926",
+          "surface": "#1152",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1063",
+            "#1136",
+            "#1795"
+          ]
+        },
+        {
+          "face": "#2043",
+          "surface": "#684",
+          "surface_type": "RATIONAL_B_SPLINE_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1136",
+            "#2635",
+            "#598"
+          ]
+        },
+        {
+          "face": "#2048",
+          "surface": "#653",
+          "surface_type": "PLANE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1887",
+            "#28",
+            "#450",
+            "#857"
+          ]
+        },
+        {
+          "face": "#2062",
+          "surface": "#2248",
+          "surface_type": "TOROIDAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1816",
+            "#2635",
+            "#2645"
+          ]
+        },
+        {
+          "face": "#2110",
+          "surface": "#2418",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1627",
+            "#1658",
+            "#409",
+            "#494"
+          ]
+        },
+        {
+          "face": "#2254",
+          "surface": "#1538",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1795",
+            "#1883",
+            "#243",
+            "#2645"
+          ]
+        },
+        {
+          "face": "#2331",
+          "surface": "#1282",
+          "surface_type": "RATIONAL_B_SPLINE_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 4,
+          "same_sense": ".T.",
+          "adjacent_faces": [
+            "#1495",
+            "#1525",
+            "#988"
+          ]
+        },
+        {
+          "face": "#2502",
+          "surface": "#187",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 5,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1266",
+            "#494",
+            "#556",
+            "#740"
+          ]
+        },
+        {
+          "face": "#2635",
+          "surface": "#2155",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 8,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1495",
+            "#2043",
+            "#2062",
+            "#626",
+            "#988"
+          ]
+        },
+        {
+          "face": "#2645",
+          "surface": "#1025",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 2,
+          "edge_occurrences": 10,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1266",
+            "#1664",
+            "#1883",
+            "#1887",
+            "#2062",
+            "#2254",
+            "#243",
+            "#317",
+            "#740"
+          ]
+        },
+        {
+          "face": "#2739",
+          "surface": "#1419",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 9,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1169",
+            "#1432",
+            "#2856",
+            "#413",
+            "#522",
+            "#626",
+            "#745"
+          ]
+        },
+        {
+          "face": "#2856",
+          "surface": "#1057",
+          "surface_type": "CYLINDRICAL_SURFACE",
+          "bounds": 1,
+          "edge_occurrences": 9,
+          "same_sense": ".F.",
+          "adjacent_faces": [
+            "#1702",
+            "#2739",
+            "#413",
+            "#449",
+            "#522",
+            "#626",
+            "#745"
+          ]
+        }
+      ],
+      "solid_declarations": {
+        "#480": [
+          "Cut-Extrude5",
+          "#627"
+        ]
+      },
+      "unit_contexts": {
+        "#1604": [
+          {
+            "type": "GEOMETRIC_REPRESENTATION_CONTEXT",
+            "args": [
+              3.0
+            ]
+          },
+          {
+            "type": "GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT",
+            "args": [
+              [
+                "#2650"
+              ]
+            ]
+          },
+          {
+            "type": "GLOBAL_UNIT_ASSIGNED_CONTEXT",
+            "args": [
+              [
+                "#2183",
+                "#1116",
+                "#1766"
+              ]
+            ]
+          },
+          {
+            "type": "REPRESENTATION_CONTEXT",
+            "args": [
+              "NONE",
+              "WORKASPACE"
+            ]
+          }
+        ],
+        "#2650": [
+          {
+            "type": "UNCERTAINTY_MEASURE_WITH_UNIT",
+            "args": [
+              {
+                "type": "LENGTH_MEASURE",
+                "args": [
+                  1e-05
+                ]
+              },
+              "#2183",
+              "distance_accuracy_value",
+              "NONE"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "recursive_comparison": [
+    {
+      "entity": "#1",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#19",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#22",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#28",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#79",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#90",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#106",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#113",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#144",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#148",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#187",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#195",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#202",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#203",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#220",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#238",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#243",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#250",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#302",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#317",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#323",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#324",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#349",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#352",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#384",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#389",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#404",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#409",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#413",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#443",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#449",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#450",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#491",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#494",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#522",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#529",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#534",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#556",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#563",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#567",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#584",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#592",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#598",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#616",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#623",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#626",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#636",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#653",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#660",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#682",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#688",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#705",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#713",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#717",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#740",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#745",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#747",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#776",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#809",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#821",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#829",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#839",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#849",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#857",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#864",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#883",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#900",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#914",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#922",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#960",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#962",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#988",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#993",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1014",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1018",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1025",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1029",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1048",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1056",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1057",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1063",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1078",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1109",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1136",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1139",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1143",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1152",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1169",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1207",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1221",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1224",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1226",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1228",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1259",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1263",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1266",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1275",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1294",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1299",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1343",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1359",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1364",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1367",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1386",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1393",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1416",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1419",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1432",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1436",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1445",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1451",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1452",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1471",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1485",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1494",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1495",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1514",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1519",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1525",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1538",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1542",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1546",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1556",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1577",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1585",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1588",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1612",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1627",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1643",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1658",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1664",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1668",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1693",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1697",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1702",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1722",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1729",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1751",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1756",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1759",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1795",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1799",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1809",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1816",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1855",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1862",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1870",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1883",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1887",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1889",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1898",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1906",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1921",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1926",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1944",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1959",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#1972",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1980",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#1981",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2016",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2032",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2043",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2048",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2062",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2071",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2102",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2109",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2110",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2115",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2120",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2128",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2146",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2155",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2172",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2189",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2193",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2198",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2237",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2248",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2254",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2267",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2275",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2282",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2288",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2291",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2306",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2331",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2336",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2374",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2379",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2382",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2413",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2417",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2418",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2420",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2469",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2472",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2501",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2502",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2507",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2509",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2517",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2525",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2538",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2542",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2552",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2583",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2585",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2591",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2603",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2626",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2635",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2636",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2645",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2698",
+      "type": "TOROIDAL_SURFACE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2707",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2711",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2723",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2739",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2786",
+      "type": "PLANE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2794",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2807",
+      "type": "CYLINDRICAL_SURFACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2811",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2816",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2846",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2853",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2856",
+      "type": "ADVANCED_FACE",
+      "same_recursive_fingerprint_as_original": false
+    },
+    {
+      "entity": "#2870",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2879",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2907",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": true
+    },
+    {
+      "entity": "#2910",
+      "type": "EDGE_CURVE",
+      "same_recursive_fingerprint_as_original": false
+    }
+  ]
+}

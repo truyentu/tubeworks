@@ -1,0 +1,78 @@
+Computation of Rotation Minimizing Frames • 2:15
+(a)
+ (b)
+ (c)
+ (d)
+(e)
+ (f)
+ (g)
+ (h)
+Fig. 13. Comparison in computing a closed moving frame. Minimization of total angular speed is shown in row one. Minimization of totalsquaredminimization
+is shown in row two. In each row, from left to right, the four ﬁgures are for the case of RMF computed by the double reﬂection method, the case of using the
+minimal twist to close the frame, the case of an additional twist of 2π, and the case of an additional twist of 4π.
+uses two reﬂections in a plane to compute a new frame from its pre-
+ceding frame, and is therefore called the double reﬂection method.
+This method is simple, fast, and more accurate than the projection
+method and the rotation method, which are currently often used
+in practice. We have shown that the global approximation error of
+the double reﬂection method is O(h4), while the global errors of
+the other two methods are O(h2), where h is the step size used to
+sample points on a spine curve of ﬁxed length.
+The double reﬂection method is also much superior to the direct
+application of the standard fourth-order Runge-Kutta method. Al-
+though the two methods have the same order of approximation error,
+the double reﬂection method is simpler and faster, and requires only
+C1 information of a spine curve, while the Runge-Kutta method
+needs C2 information. We have also discussed the applications of
+RMF in modeling moving frames meeting boundary conditions.
+We conjecture that O(h4) is the maximum accuracy that can be
+achieved in RMF computation using only the sampled position and
+tangent data (x0, t0; x1, t1) of a curve segment.
+APPENDIX
+PROOF OF THEOREM 4.4. There are two parts in this proof. In the
+ﬁrst part we derive an expression of the order O(h5) term of the
+one-step error. In the second part we show that coefﬁcient of this
+error term is bounded for a regular curve, thus yielding the claimed
+order of magnitude.
+We will obtain the error expression using the canonical Taylor
+expansion of the curve x(s)a t x(0), which can be derived from the
+Frenet formulas [Kreyszig 1991]. In a neighborhood ofx(0), x(s)i s
+approximated by the series
+x(s) =
+⎛
+⎜⎝
+s − 1 6 κ2 0 s3 − 1 8 κ0κ1s4 +···
+1
+2 κ0s2 + 1 6 κ1s3 + 1 24 (κ2 − κ3 0 − τ2 0 κ0)s4 +···
++ 1 6 κ0τ0s3 + 1 24 (κ0τ1 + 2κ1τ0)s4 +···
+⎞
+⎟⎠ ,
+(25)
+where the Frenet frame ats = 0 is aligned with the axes of the Carte-
+sian coordinates, and κi = (d/ds)i κ(s)|s=0, τi = (d/ds)i τ(s)|s=0.
+With the help of computer algebra tools, we generate Taylor series
+for all quantities needed for computing the variables listed in the
+procedure of the double reﬂection method (Table I). Due to space
+limitation, only an outline of the derivation will be given.
+Consider a segment of x(s) of length h starting at the origin; that
+is,
+(0, 0, 0)⊤= x0 = x(0), x1 = x(h), (1, 0, 0)⊤= t0 = ˙x(0), t1 = ˙x(h).
+(26)
+Let r0 = (0, C, S), where C2 + S2 = 1, be the reference vector of
+U0 at x0. We compute the new reference vectorr1 using steps from
+(1) to (7) of the algorithm Double Reﬂection (see Table I):
+v1 = (h + O(h3), 1 2 κ0h2 + O(h3), O(h3))⊤,
+c1 = h2 − 1 12 κ02h4 + O(h5),
+rL 0 = (−Cκ0h − 1 3 (Cκ1 + κ0τ0 S)h2 + O(h3),
+C − 1 2κ0 2Ch 2 + O(h3), S + O(h3))⊤,
+tL 0 = (−1 + 1 2 κ02h2 + O(h3), −κ0h − 1 3 κ1h2 + O(h3),
+− 1 3κ0τ0h2 + O(h3))⊤,
+v2 = (2 − κ02h2 + O(h3), 2κ0h + 5 6 κ1h2 + O(h3),
+5
+6κ0τ0h2 + O(h3))⊤,
+c2 = 4 − 1 36 (τ02κ02 + κ12)h4 + O(h5),
+r1 = (−Cκ0h − 1 2 (Cκ1 + κ0τ0 S)h2 + O(h3), C
+− 1 2κ0 2Ch 2 + O(h3), S + O(h3))⊤.
+On the other hand, using the angular velocity of the RMF (Equation
+(10)) we generate the Taylor expansion of the reference vectorr(h)
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

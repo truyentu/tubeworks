@@ -1,0 +1,84 @@
+U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 725
+l1
+c
+l1'
+l2'
+l2
+Fig. 5. TheApolloniusLLCproblemandcentersofapproximatingarcs.Thesolid
+circles(greenandyellow)aretangenttothelines l1andl2andthecircle c.The
+dottedlinesandcircleshowtheauxiliaryLLPconstruction.(Forinterpretationofthe
+referencestocolourinthisfigurelegend,thereaderisreferredtothewebversion
+ofthisarticle.)
+Fig. 6. TheApolloniusLLPproblem.Theyellowcirclestouchthetwobluelines l1
+andl2andthepoint P.(Forinterpretationofthereferencestocolourinthisfigure
+legend,thereaderisreferredtothewebversionofthisarticle.)
+4.4. Complexity
+Theworst-casecomplexityofouralgorithmoninputpolygons
+ofsize nis O(n3),becauseeachofthethreenestedloopscan
+have O(n)iterations.However,onreal-worlddata,theinnerloop
+oftendoesnothavetobeexecutedifthedistanceofoneofthe
+points{pi,pi+1,..., pj+1}totheplane Pislargerthan ϵ.Therefore,
+weobservedabetterrunningtimeinpractice,oftheorderof
+magnitudeofabout O(n2.5).
+4.5. Preprocessing
+Tospeedupthecomputationandtostabilizetheestimation
+ofthetangentlines,weapplyapolygonsimplificationalgorithm
+onthepolygonalspinecurveasapreprocessingstep.Weused
+thealgorithmfrom[ 25],whichcomputesaminimumsegment
+approximationusingasubsetoftheinputverticeswithdistance
+less than or equal toϵ in timeO(n3), using spaceO(n). We
+observedareal-worldrunningtimeoftheorderofmagnitudeof
+about O(n2).
+Additionally,wechoosefromallpossibleoptimalcurvesthe
+onewiththesmallestsumofsquarederrors.Thiscanbedoneina
+greedywaywithoutincreasingtheasymptoticrunningtimebound
+ofthealgorithm.
+5. Representation of arc-line splines
+Wenowinvestigatepropertiesandrepresentationsofarc-line
+splines,theclassofcurvesthatourcurveapproximationalgorithm
+shouldoutput.
+5.1. Localcontrolofarc-linesplines
+Weshowthatnoparametricrepresentationofarc-linesplines
+existswhichhasthe localcontrol property,i.e.,thepropertythat
+every parameter has only influence to a constant number of
+segmentsofthecurve.Forpolygonalchainsandotherpiecewise
+definedcurvessuchasB-splines,thecanonicalrepresentations
+fulfillthisproperty.Localcontrolwouldbeverydesirableasit
+would simplify construction and local modification of arc-line
+splines, especially in the context of least squares fitting (see
+Section6).
+Considertheconfigurationspaceofanarc-linesplinewithpoint
+andtangentconstraintsonbothendpoints;weassumealternating
+arcandlinesegments,andlinesegmentsatthebeginningandend
+ofthecurve.Thisspacecanbeconsideredasanalgebraicsetinthe
+cartesianproductoftheconfigurationspacesofthelineandarc
+segments
+S=L×A×···× L
+subjecttotheconditionthattheendpointsandendtangentsof
+twoconsecutivesegmentscoincide.Theconfigurationspace Lof
+linesegmentsembeddedin R3hasdimension6;thespace Aof
+arcsegmentsembeddedin R3is8-dimensional.Thecontinuity
+constraintscanbeexpressedusing5equations:3for G0continuity
+–sincethejunctionpointbetweentwoconsecutivesegmentsisan
+elementof R3–and2for G1continuity,sincetheunittangentat
+thispointcanbeidentifiedwithapointonthesphere S2.Therefore,
+thedimensionoftheconfigurationspaceofanarc-linesplineis
+d=6−5+8−5+···+ 6=4n+6
+wherenisthenumberofarcsegmentsofthecurve.
+Now consider the subspace of this configuration spaceSc
+obtainedbyadditionallyfixingtheendpointsandendtangentsof
+thecurve.Thissubspaceisanalgebraicsetofdimensionatleast
+d−10=4n−4for n>1.Toachievelocalcontrolofthecurve,
+wehavetofindaparameterizationofthecurvethathastheform
+Rd→(R3× S2)×Sc×(R3× S2).
+10parametersshoulddescribetheconstraintsattheendpoints,
+andtheremaining (d−10)parametersshouldbemappedontothe
+spaceScofallcurveswith nsegmentsfulfillingtheseconstraints.
+Inotherwords,werequirethatthetwoendsofthecurveare
+locallycontrolled.Anecessaryconditionfortheexistenceofsuch
+aparametrizationschemeisthatforanychoiceofconstraints,the
+subspaceScisa(d−10)-dimensionalmanifold.Thismeansthatall
+constraintequationsmustbeindependent.Thisishowevernotthe
+caseifthetwoconstraintsattheendpointarecollinear,i.e.,ifthe
+twoendpointscanbeconnectedbyalinewiththesamedirection
+asthetwoendtangents.

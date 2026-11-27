@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <MacadBinaryRoot>$(MSBuildThisFileDirectory)..\external\Macad4.4-prebuilt\app</MacadBinaryRoot>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+    <Reference Include="Macad.Occt"><HintPath>$(MacadBinaryRoot)/Macad.Occt.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Macad.Managed"><HintPath>$(MacadBinaryRoot)/Macad.Managed.dll</HintPath><Private>true</Private></Reference>
+    <Content Include="$(MacadBinaryRoot)/TK*.dll;$(MacadBinaryRoot)/tbb*.dll;$(MacadBinaryRoot)/freetype.dll;$(MacadBinaryRoot)/Ijwhost.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)../docs/native-dependencies.json" Link="native-dependencies.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

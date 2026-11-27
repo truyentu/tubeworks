@@ -1,0 +1,102 @@
+﻿{
+    "schemaVersion":  1,
+    "checkpoint":  "P11B",
+    "status":  "ConditionalDatumBoundsPassed/FullP11Unverified",
+    "methodVersion":  "p11-representation-2",
+    "summary":  "debug_output/checks/20261116T114701572-e6e6b1ef9e244703815865c5770c652f/summary.json",
+    "passedExecutions":  164,
+    "failures":  0,
+    "validationCases":  25,
+    "allStatus":  "Incomplete",
+    "exitSemantics":  {
+                          "observedAllCommandExit":  1,
+                          "checkScriptIncompleteBranchExit":  2,
+                          "capturedNotRunInnerExit":  2,
+                          "allSummary":  "debug_output/checks/20261116T114701572-e6e6b1ef9e244703815865c5770c652f/summary.json"
+                      },
+    "remaining":  [
+                      "RoundTrip",
+                      "Recovery"
+                  ],
+    "straightStepPublished":  false,
+    "geometryCertified":  false,
+    "maximumErrorUpperBoundMm":  null,
+    "sourceSnapshot":  "debug_output/environment/p11b-tested-source.json",
+    "fixtures":  [
+                     {
+                         "name":  "3dtube_cut.STEP",
+                         "path":  "debug_output\\kernel-checks\\20261116T120451472-0e6a4a55c3e140c2bd70b871425e97fa\\3dtube_cut.STEP.bounded.json",
+                         "sha256":  "5dd7122436797a9d1fb3f3027e40a2be2c05ebb0f8a9448e18dfb13d38f00895",
+                         "sourceSha256":  "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+                         "status":  "Unverified",
+                         "metrics":  309,
+                         "verified":  175,
+                         "unverified":  134,
+                         "conditionalDatum":  [
+                                                  {
+                                                      "kind":  "Stations",
+                                                      "count":  7,
+                                                      "upperMm":  1.5916157281026246E-12
+                                                  },
+                                                  {
+                                                      "kind":  "Clocking",
+                                                      "count":  14,
+                                                      "upperMm":  1.167927704152469E-12
+                                                  },
+                                                  {
+                                                      "kind":  "DatumPose",
+                                                      "count":  35,
+                                                      "upperMm":  2.8007051738450065E-11
+                                                  }
+                                              ]
+                     },
+                     {
+                         "name":  "3dtube_ori.STEP",
+                         "path":  "debug_output\\kernel-checks\\20261116T120451472-0e6a4a55c3e140c2bd70b871425e97fa\\3dtube_ori.STEP.bounded.json",
+                         "sha256":  "af12e17fbbed2108080221210f4c01ae1d29d42e1bb848c752dafcccbc517a45",
+                         "sourceSha256":  "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+                         "status":  "Unverified",
+                         "metrics":  195,
+                         "verified":  94,
+                         "unverified":  101,
+                         "conditionalDatum":  [
+                                                  {
+                                                      "kind":  "Stations",
+                                                      "count":  7,
+                                                      "upperMm":  1.8189894035458569E-12
+                                                  },
+                                                  {
+                                                      "kind":  "Clocking",
+                                                      "count":  14,
+                                                      "upperMm":  1.167927704152469E-12
+                                                  },
+                                                  {
+                                                      "kind":  "DatumPose",
+                                                      "count":  35,
+                                                      "upperMm":  2.8007051738450065E-11
+                                                  }
+                                              ]
+                     }
+                 ],
+    "workerArtifacts":  [
+                            {
+                                "jobId":  "4d38b09cf09e47a3be94c28723cb46e1",
+                                "geometry":  "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\debug_output\\client-checks\\kiểm tra-6d8a07fc75054d3bbf693b407f4f0879\\4d38b09cf09e47a3be94c28723cb46e1\\geometry-verification.json",
+                                "sha256":  "410da51d160607114d4fb52c9b8f06fd2365ba4a95806e157f7cf85653c03dd0",
+                                "manifest":  "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\debug_output\\client-checks\\kiểm tra-6d8a07fc75054d3bbf693b407f4f0879\\4d38b09cf09e47a3be94c28723cb46e1\\diagnostic-manifest.json"
+                            },
+                            {
+                                "jobId":  "7a75028029234f4584af44ed47435566",
+                                "geometry":  "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\debug_output\\client-checks\\kiểm tra-9113453aaf8e4e9691678707bee5f78e\\7a75028029234f4584af44ed47435566\\geometry-verification.json",
+                                "sha256":  "410da51d160607114d4fb52c9b8f06fd2365ba4a95806e157f7cf85653c03dd0",
+                                "manifest":  "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\debug_output\\client-checks\\kiểm tra-9113453aaf8e4e9691678707bee5f78e\\7a75028029234f4584af44ed47435566\\diagnostic-manifest.json"
+                            },
+                            {
+                                "jobId":  "2dfb5a075a554b3987c9ffeb2f77377e",
+                                "geometry":  "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\debug_output\\client-checks\\kiểm tra-76c6310fb38e4b369d42108fc59e8f82\\2dfb5a075a554b3987c9ffeb2f77377e\\geometry-verification.json",
+                                "sha256":  "410da51d160607114d4fb52c9b8f06fd2365ba4a95806e157f7cf85653c03dd0",
+                                "manifest":  "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\debug_output\\client-checks\\kiểm tra-76c6310fb38e4b369d42108fc59e8f82\\2dfb5a075a554b3987c9ffeb2f77377e\\diagnostic-manifest.json"
+                            }
+                        ],
+    "research":  "docs/research-p11c-trim-envelope.md"
+}

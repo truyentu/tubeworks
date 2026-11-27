@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "stage": "P11H-normalization-reference-homotopy",
+  "status": "Partial",
+  "scopeImplementationStatus": "Verified",
+  "methodVersion": "p11-representation-10",
+  "verificationMode": "PriorAllPlusFocusedRerun",
+  "freshAllRerun": false,
+  "build": {
+    "finishedUtc": "2026-11-17T17:49:14.3371675Z",
+    "startedUtc": "2026-11-17T17:48:40.3069755Z",
+    "exit": 0
+  },
+  "all": {
+    "finishedUtc": "2026-11-17T17:44:01.5925820Z",
+    "startedUtc": "2026-11-17T17:04:32.0102834Z",
+    "exit": 1
+  },
+  "summary": {
+    "path": "debug_output/checks/20261117T170432514-92b88c5ef44447d8a31d3a5e34783289/summary.json",
+    "sha256": "d4b1982c36d61b4d8d681508b894767fdb2c8971c1c5eb3b0d4288726ece66d9"
+  },
+  "focusedRerun": {
+    "exit": {
+      "finishedUtc": "2026-11-17T17:51:26.9161645Z",
+      "startedUtc": "2026-11-17T17:49:38.0548407Z",
+      "exit": 0
+    },
+    "summary": {
+      "path": "debug_output/checks/20261117T174938512-aa8819ec8b7f4642a0c6018ce58992c5/summary.json",
+      "sha256": "5440367d6b35239846fe7e14e1a7f765b0bd29daeebead9f4f240ceef34e2492"
+    },
+    "report": {
+      "path": "debug_output/checks/20261117T174938512-aa8819ec8b7f4642a0c6018ce58992c5/Validation.json",
+      "sha256": "bd937da2ec134709ce24a360e92f8e2f030cbbed618a745a531d6526820a3204"
+    }
+  },
+  "passedExecutions": 225,
+  "acceptedCaseCount": 225,
+  "rawExecutionCount": 226,
+  "priorAllPassedExecutions": 224,
+  "historicalFailures": [
+    "Validation.FinalSuppliedBounds"
+  ],
+  "failures": 1,
+  "unresolvedFailures": 0,
+  "validationCases": 86,
+  "unopenedSuites": [
+    "RoundTrip",
+    "Recovery"
+  ],
+  "normalizationReport": {
+    "path": "debug_output/kernel-checks/20261117T172728864-30006c2897534df49940b46cc9def310/normalization-homotopy.json",
+    "sha256": "f4e6aebd504201db31cc544ce0a283d5549b743b96824e266019e0a8b907138b"
+  },
+  "normalizationReferences": 33,
+  "boundedNormalizationReferences": 33,
+  "maximumNormalizationReferenceUpperMm": 0.03998685061907319,
+  "normalizationAuditSecondsObserved": 245.4641069,
+  "maximumNormalizationReferenceWork": 4133379,
+  "generatedPlanarReferences": [
+    "normalization/face-36",
+    "normalization/face-38",
+    "normalization/face-39",
+    "normalization/face-41",
+    "normalization/face-44",
+    "normalization/face-46"
+  ],
+  "legacyNormalizationMetricsUnchanged": 150,
+  "nativeReports": [
+    {
+      "path": "debug_output/kernel-checks/20261117T172728864-30006c2897534df49940b46cc9def310/cut.p11e.json",
+      "sha256": "c89772210820009bcd2aec73e028f38240e833602486772078056cddf0bfb593"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261117T174938884-5c9fce7bf3e04a65bd020eadb2d6b9ea/3dtube_ori.STEP.bounded.json",
+      "sha256": "b13f6db525813fb65fe310a4695e1215532b3278100bf8ba5c4b2d1b32bce375"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261117T172728864-30006c2897534df49940b46cc9def310/cut.phase-b90.json",
+      "sha256": "cb39bd4fa10065fb638795822b607c333331677b91756d5416aafc1d0c6d2841"
+    }
+  ],
+  "ipcManifests": [
+    {
+      "path": "debug_output/client-checks/kiểm tra-ec783607030b4f51867a84156ec04bf2/9fda314146b34c088b98b21b9b00c017/diagnostic-manifest.json",
+      "sha256": "b32565d0bf20182bc22d3fdfc25cdc553767c5560b4bab30ed2b5fb6bc51d902"
+    },
+    {
+      "path": "debug_output/client-checks/kiểm tra-05f52091917d4f4cb8e70dee820f603d/483e4b94410046359a176da9559877c7/diagnostic-manifest.json",
+      "sha256": "4a7d66d990ba04b61b2d62577bc8d280a851ed8f048cc5f8c39aaeff25061454"
+    },
+    {
+      "path": "debug_output/client-checks/kiểm tra-6cbef04b8cfc4ef6bf55b383e5d7280b/8f8a309dc9e7442a936607d36e41df17/diagnostic-manifest.json",
+      "sha256": "d4af63b458bd162c978eebe6e06417472ffa53e8a0a9a10be32d8965ee308d70"
+    }
+  ],
+  "frozenSourceFiles": 137,
+  "frozenBinaries": 43,
+  "archiveFiles": 250,
+  "independentRationalAudit": {
+    "path": "debug_output/environment/p11h-final-rational-audit.json",
+    "sha256": "48d5c509dc03aa2106afaf13878f107a977a8b0c583d20c616c32306fa54b120"
+  },
+  "independentRationalChecks": 8667,
+  "independentHullAnchorAudit": {
+    "path": "debug_output/environment/p11h-hull-rational-oracle.json",
+    "sha256": "403c76fa0163e62d41dc5d9a121832ede612bb43e46a1b35b8653f0650bb8f06"
+  },
+  "independentHullAnchorChecks": 900,
+  "evidenceChecks": 1246,
+  "nativeReferenceCostUpperMm": null,
+  "maximumErrorUpperBoundMm": null,
+  "geometryCertified": false,
+  "productStepPublished": false,
+  "defaultAuditEnabled": false,
+  "limits": [
+    "Native adoption and source/carrier/datum/STEP error budgets remain unproved",
+    "Historical AP203 diagnostic remains exact-invalid on 20 faces",
+    "Opt-in reference verification is expensive and resource bounded"
+  ]
+}

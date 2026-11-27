@@ -1,0 +1,86 @@
+2:14 • W. Wang et al.
+(a) Double reﬂection method.
+ (b) Rotation method.
+ (c) Frames computed by double reﬂection.
+(d) Error coding bar
+Fig. 12. The color coded sweep surfaces showing the errors of the double reﬂection method and the rotation method for the PH curve in Example 2, with 256
+segments.
+variations yields
+0 = Fα − d ds Fα′ =− κ (κ2 + α′2)3/2 (κα′′ − α′κ′)
+=− κ3
+(κ2 + α′2)3/2
+(α′
+κ
+)′
+, (22)
+assuming κ ⁄= 0. It follows that
+α′(s) = Cκ(s) (23)
+for some constant C, which can be determined from the boundary
+conditions and the total curvature. Hence, the angular speed of the
+additional rotation around the tangent is proportional to the curvature
+of the curve. Hence, minimizing (21) makes the additional rotation
+more concentrated where the curvature is higher.
+The preceding analysis is valid only for curved segments with
+κ(s) ⁄≡ 0. For straight line segments, the variational problem (21)
+does not have a unique solution. In fact, the integrand in this case
+simpliﬁes to |α′|, and any monotonic function α(s) which satisﬁes
+the boundary conditions is a solution. Because of this nonunique-
+ness, optimization methods as used by Hanson [1998] for minimiz-
+ing (21) will experience numerical problems with a spine curve that
+is close to a straight line. Based on our analysis, a more efﬁcient
+method is to compute the curvatures at sampled points of the spine
+curve, and then distribute the additional rotation proportional to the
+curvatures along the curve, with respect to the RMF.
+Minimal Total Squared Angular Speed.One may also choose
+α(s) that minimizes
+∫ L
+0
+||ωmodiﬁed||2ds =
+∫ L
+0
+(κ(s)2 + α′(s)2)ds → Min (24)
+and satisﬁes the boundary conditions (19). Now, withF = κ2 +α′2,
+Euler’s equation gives α′′ = 0, or α(s) = as for some constant a;
+that is, the rotation of M is linearly proportional to the arc length
+parameter s.
+This choice of the additional rotation is not only easy to imple-
+ment, but also free of the numerical problem with the method based
+on minimizing (21); so it is recommended over the ﬁrst one based
+on minimizing the total angular speed. This means of computing the
+additional rotation as proportional to arc-length has been suggested
+in the literature [Bloomenthal 1990; Wang and Joe 1997], but here
+we have provided a theoretical justiﬁcation from the viewpoint of
+the variational principle.
+Efﬁcient implementation of the above methods of computing a
+moving frame with boundary conditions is based on angle adjust-
+ment to the RMF, either according to curvature or arclength. When
+the RMF is computed approximately, the resulting solution is only
+an approximate one. In this regard, the higher accuracy of the double
+reﬂection method makes this solution more accurate than using the
+projection method or the rotation method.
+One may choose the integer k in (19) to minimize the rotation
+if the least deviation to the RMF is desired, or choose k to design
+a moving frame with a speciﬁed amount of total twist along the
+spine curve. Figure 13 shows comparison of the two methods above
+for computing frames meeting certain boundary conditions. The
+method based on total angular speed minimization (i.e., rotation
+proportional to curvature) and the method based in total squared
+angular speed minimization (i.e., rotation proportional to arclength)
+are shown in the ﬁrst row and the second row, respectively. In each
+row, the four ﬁgures are for the case of using RMF computed by the
+double reﬂection method with no twist adjustment, the case of using
+the minimal twist to close the frame, the case of a twist of 2π, and
+the case of a twist of 4π. We see that the twist is more concentrated
+in high curvature parts of the spine curve in the ﬁrst row, while it is
+distributed more evenly along the curve in the second row.
+In Figure 14, the support structure of a glass table, as a closed
+sweep surface, is modeled with a moving frame meeting six con-
+ditions to make the structure have proper contact (i.e., along a line
+segment) with the table at four locations and with the ground at
+the other four locations. These conditions are met by adjusting an
+RMF by a twist linearly proportional to arclength between every
+two consecutive contact locations.
+7. CONCLUSION
+We have presented a new discrete approximation method for com-
+puting the rotation minimizing frame of a space curve. The method
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

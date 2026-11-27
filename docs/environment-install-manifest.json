@@ -1,0 +1,55 @@
+﻿{
+    "createdAtUtc":  "2026-11-15T13:08:01.129236+00:00",
+    "items":  [
+                  {
+                      "id":  "sdk",
+                      "version":  "10.0.404",
+                      "url":  "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-win-x64.zip",
+                      "expectedSha512":  "330ddd2665b43cd2e428216a0d8ea1ac7bb19b5434fdc530e62010dc3b52823a620bf95489d628e1ed6f5122401793ee4887cca4a019122361a1231497f632ee",
+                      "target":  ".tools/dotnet",
+                      "scope":  "workspace-local",
+                      "installMethod":  "verify hash then extract zip; no global PATH change"
+                  },
+                  {
+                      "id":  "windowsdesktop",
+                      "version":  "10.0.15",
+                      "url":  "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.15/windowsdesktop-runtime-10.0.15-win-x64.zip",
+                      "expectedSha512":  "d82ee2e70f0c1ee7af3a908a944541993782aa80a3fd2b2e02a3fdf27edc81c0ad946f14a3fe34bae295f1b7a23f5d35a466239726e4457bb200de0344e077c4",
+                      "target":  ".tools/dotnet",
+                      "scope":  "workspace-local",
+                      "installMethod":  "verify hash then extract zip; no global PATH change"
+                  },
+                  {
+                      "id":  "net481-developer-pack",
+                      "version":  "4.8.1",
+                      "url":  "https://go.microsoft.com/fwlink/?linkid=2203306",
+                      "scope":  "system",
+                      "verification":  "Microsoft Authenticode signature, registry runtime and reference assemblies; no reboot",
+                      "installMethod":  "official offline installer /quiet /norestart /log workspace path; verify help before execute"
+                  },
+                  {
+                      "url":  "https://macad3d.net/download/Macad3D_4.4_Setup.exe",
+                      "id":  "macad-prebuilt",
+                      "installMethod":  "Extract only via innoextract1.9; Macad application installer not executed",
+                      "version":  "4.4.2193",
+                      "verification":  "Native primitive, both sources, actual AP203 export/reimport in net10 worker",
+                      "signature":  "NotSigned; official HTTPS origin, locked hash",
+                      "sha256":  "3ce13615aab20b150a24545585dac0b1158f536627438be415e9f140a55730a1",
+                      "target":  "external/Macad4.4-prebuilt",
+                      "restart":  "none",
+                      "scope":  "workspace-local"
+                  },
+                  {
+                      "verification":  "version/help and archive contents/extraction",
+                      "version":  "1.9",
+                      "id":  "innoextract",
+                      "url":  "https://github.com/dscharrer/innoextract/releases/download/1.9/innoextract-1.9-windows.zip",
+                      "restart":  "none",
+                      "target":  ".tools/innoextract",
+                      "scope":  "workspace-local",
+                      "sha256":  "6989342c9b026a00a72a38f23b62a8e6a22cc5de69805cf47d68ac2fec993065"
+                  }
+              ],
+    "vs2026Modification":  "Not performed: unsupported development OS; audit prebuilt alternative first",
+    "sourceRevision":  "7fb1f28535433d990cfbba1debc382acda8c59f8"
+}

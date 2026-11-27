@@ -1,0 +1,87 @@
+1 
+5 
+4.4 2.~ 
+4.3 sl I 
+3 
+a 
+J 
+0 
+J 
+0 0 
+0 
+I) 
+0 
+I) 
+b 
+Figure I O. Feature with combination of cylindrical and planar faces 
+0 0 
+F5 0 
+the form of a B-rep. Any other solid modeller capable of 
+providing a B-rep can be used instead. The feature recogni- 
+tion module is coded in Fortran 77 programming language 
+and implemented on a Sun 3/50 workstation. 
+Several parts with a varying number of features, with 
+and without interactions, were tested• Two sample results 
+are shown in Figure 9. Figure 9(a) shows a test part that 
+comprises 22 faces, 56 edges, and 40 vertices. The part has 
+three features, a Step FTI = {F18, F17}, a nested Slot 
+FT2 = {F15, F14, F13, F12, F10, F9, F~, Fo}, and a Slot 
+FT3 = {F3, F2, FI}. The features FTI and FT2 exhibit a 
+type I feature interaction. The execution time to recognise 
+the features was 2.5 s. As shown in the results, the nested 
+slot is recognised as a generic feature Slot. Inclined faces 
+can also be handled, as shown in the recognition of the Step. 
+Figure 9(b) shows another sample part that has 21 faces, 
+51 edges, and 36 vertices. The part has four elements, 
+a Pocket FT1 = {Fls, FzT, F16, F1s, F14), a Blind Slot 
+FT2 = {F13, F12, F11, F1o~, a Step FT3 = {Fs, F4, Fs}, 
+and another Blind Slot FT4 = (F3, F2, FI, F4}. Features 
+FTI and FT2 exhibit a type I interaction, and features 
+FT3 and F4 have a type 2 interaction. Execution time was 
+2.0 s. 
+COMMENTS AND CONCLUSIONS 
+The AAG-based heuristics discussed provide an effective 
+and efficient technique for recognising machined features 
+in a part. The expert system-based techniques use a back- 
+ward chaining procedure, where execution is performed 
+by invoking feature primitives one-by-one and performing 
+an exhaustive search for the presence of the feature. Com- 
+putational time grows exponentially with the number of 
+features. The AAG approach, on the other hand, is a data- 
+driven procedure and avoids the exhaustive search, hence 
+resulting in drastic reduction in execution times for recog- 
+nising the features. The range of features recognised and 
+the types of feature interactions permitted far exceed the 
+capabilities of the current existing systems. 
+The implementation of the AAG technique is currently 
+limited to polyhedral features and parts, but the concept 
+can be extended to features formed by combination of 
+planar and cylindrical faces. Extensions of the approach 
+to other types of faces used in solid modellers, such as 
+cone, sphere, and torus, needs further research. Two ap- 
+proaches can be used to adapt the technique for features 
+formed by combination of cylindrical and planar faces. 
+Modify the concept of concave and convex adjacencies 
+at edges common to planar and cylindrical faces. The 
+part shown in Figure 10 can be recognised as a Pocket 
+if the adjacencies between the cylindrical and planar 
+faces are ~dentified as concave. 
+Approximate the cylindrical faces by planar facets or 
+strips and use the same concept for concave and convex 
+adjacencies for each strip. Figure 10(b) shows the effect 
+of using this approach. The cylindrical faces F2 and F4 
+are approximated by four planar faces F2,1, F2,2, F2,3, 
+F2,4 and F4,1, F4,2, F4,3, F4,4 respectively. The AAG 
+created using this approximation will identify the 
+feature as a Pocket. 
+Further research needs to be conducted to incorporate 
+compound features such as T-slots and other types of 
+intersecting features not discussed here. The feature recog- 
+niser fails to recognise all types of holes and is limited to 
+all convex holes and some nonconvex holes. A hole is 
+convex if all cross-sections of the hole are convex. Non- 
+convex holes that have a hole face adjacent to other hole 
+faces with only convex angles cannot be recognised. The 
+feature recogniser is useful in a variety of manufacturing 
+applications. One such area is automated process planning, 
+volume 20 number 2 march 1988 65 

@@ -1,0 +1,66 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+            / / '                                          11       9             
+                                                                                  
+                                                                                  
+                                                              1                   
+                                                                                  
+                                                                                  
+                                          10                                      
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                         1                                                        
+                                                                                  
+                                                 (F1 /   ', /     IF10)           
+           @                                                                      
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+      Figure Z Type 2 feature interaction Figure 8. Virtual pocket                
+                                                                                  
+      • the two faces have the same equation and Procedure Join_Features evaluates pairs of features
+      • the two faces have one face to which both are adjacent to determine if they can be merged into a single feature,
+                                          thereby refining the results of the feature recognition
+      In such cases the subgraph obtained after deleting the nodes module. Only local considerations such as adjacencies and
+      does not correspond to a single feature. To recognise the split face information is used to merge the features. Global
+      constituent features, the subgraph needs to be decomposed relationships are not included. The process merges features
+      into its constituent primitive elements. The procedure by merging the list of faces that comprise the features,
+      Split_Edges is used to separate the features. This proce- reconstructing the adjacencies for the merged list, and
+      dure comprises                      applies the Recognizer to determine if the merged features
+                                          can be recognised as a single feature.  
+      • identify all nodes with number of 1 incident arcs > 1                     
+      • delete all 1 arcs that emanate from such nodes                            
+                                          Type 2                                  
+      • form components of the graph                                              
+      • add back 1 arcs deleted within each component Features intersect such that they share a common face,
+                                          and interaction between the features splits a face of the
+      A problem with this heuristic procedure is that it may feature. An example is shown in Figure 7, where the two
+      cause separation of features where no separation is desired. slots Sl, S2 share a common face F 2 and the split faces
+      For example, in the part shown in Figure 6(b) the desired F3, F4 belong to feature Sl. This class of features can be
+      recognition would be the two features Slot {F1, F2, Fs, separated by the procedure Split_Nodes. This procedure
+      F4, Fs, F6, FT} and Pocket {Fs, Fg, F10, Fll, F12}. comprises the following steps.
+      Applying the heuristic to the feature subgraph results in                   
+      the formation of three components, recognised as follows • Find the nodes that correspond to the pair of split faces
+                                            in the graph and assign to set A. This is done by check-
+      • Step {FI, F2}                       ing the face equations from the B-rep information. If set
+      • Slot {F3, F4, Fs, F6, FT)           A is empty: Stop.                     
+      • Pocket {F8, Fg, Flo, Fu, Fl2 }    • Find the nodes adjacent to A with 0 arcs and assign to
+                                            set B. If set B is empty goto 8.      
+      Such problems are corrected at the end by the procedure • Find the nodes that correspond to faces that cause the
+      Join_ Features.                       split and assign to set C. These nodes are adjacent to A
+      volume 20 number 2 march 1988                                      63       

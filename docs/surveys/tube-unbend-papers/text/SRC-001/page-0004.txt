@@ -1,0 +1,121 @@
+2:4 • W. Wang et al.
+method [Bloomenthal 1990] and the projection method [Klok 1986].
+The accuracy of the double reﬂection method matches that of using
+the standard 4-th order Runge-Kutta method to integrate the deﬁning
+differential equation of RMF, but is much simpler and faster than
+the latter.
+In the following we shall ﬁrst review related works in
+Section 2 and present necessary preliminaries in 3. The double
+reﬂection method is presented and analyzed in Section 4. Then we
+present experimental veriﬁcations in Section 5, discuss extensions in
+Section 6, and conclude the paper in Section 7.
+Readers interested only in implementation may skip to Section 4.1
+for a simple description of the double reﬂection method; the pseudo
+code is given in Table I in Section 4.
+2. RELATED WORK
+2.1 Discrete Approximation
+In discrete approximation an RMF is approximated by a sequence
+of orthogonal frames located at sampled pointsxi on the spine curve
+x(u). The projection method, as originally proposed in Klok [1986],
+computes an approximate RMF for modeling a sweep surface.
+Suppose that the the sampled points xi and the unit tangent vec-
+tors ti of x(u) at the sampled points xi are provided as input. For
+RMF computation, the projection method projects, along the direc-
+tion x1 − x0, an initial reference vector r0 in the normal plane of
+the spine curve at x0 to the next reference vector r1 on the normal
+plane at x1. Then this step is repeated to generate on the subsequent
+normal planes a sequence of reference vectors ri , which, together
+with the tangent vectorsti , deﬁne a sequence of orthonormal frames
+that approximates an exact RMF. The projection method is empir-
+ically demonstrated to have the second order of approximation er-
+ror [Chung and Wang 1996]. Note that the above projection between
+normal planes is not length preserving. Therefore the reference vec-
+tors ri need to be normalized to yield unit vectors.
+Another popular discrete approximation method is the rotation
+method [Bloomenthal 1990; Siltanen and Woodward 1992; Poston
+et al. 1995]. The rotation method also needs as input the sampled
+points xi on the spine curve and the unit tangent vectors ti of the
+spine curve at xi . Consider the ﬁrst two sampled points x0 and x1.
+Given the initial frame U0 at x0, suppose that we need to compute
+the next frame U1 at x1 from the boundary data (x0, t0; x1, t1). To
+minimize the rotation about the tangent of the spine curve, this
+method rotates U0 into U1 about an axis vector b0 perpendicular
+to t0 and t1, that is, b0 = t0 × t1; the rotation angle θ is such that
+the frame vector t0 of U0 is brought into alignment with the frame
+vector t1 of U1, i.e.,θ = arccos(t0 ·t1). Here, for frame computation,
+we ignore the translational difference between the origins ofU0 and
+U1. The rotation method has the second order global approximation
+error [Poston et al. 1995].
+A major problem with the rotation method is its lack of robust-
+ness for nearly collinear data. When the two consecutive tangent
+vectors t0 and t1 are collinear, the rotation axis becomes undeﬁned,
+since b0 = t0 × t1 = 0; but, since no rotation is needed in this case,
+we just need to set U1 := U0. However, numerical problems will
+be experienced when t0 and t1 approach each other, that is, becom-
+ing closer and closer to being collinear; this happens, for example,
+when the spine curve is densely sampled for high accuracy RMF
+computation. In this case some threshold value has to be used to
+avoid the degeneracy of the rotation vector b0 by treating nearly
+collinear data as collinear data. But if a spine curve is so densely
+sampled that all consecutive data segments are deemed as collinear
+due to thresholding, then there will be a large accumulated error
+in the computed RMF, because the spine curve will be treated as a
+straight line and all the frames Ui will be set to be identical to the
+initial frame U0. We remark that this numerical problem for nearly
+collinear data does not exist with the double reﬂection method we
+are going to propose.
+2.2 Methods Based on Spine Curve Approximation
+If a spine curve is ﬁrst approximated by some simple curves whose
+RMF can be computed exactly or more accurately, then the RMF
+of this simple approximating curve can be taken as an approxima-
+tion to the RMF of the original spine curve. An intuitive argument
+for this approach is that if two spine curves are close to each other,
+then their RMFs should also be. This type of intuition lacks rigor-
+ous justiﬁcation and could be erroneous for moving frames deﬁned
+by differential properties; recall that the Frenet frames of two spine
+curves close to each other can be radically different. However, for
+RMF it is proved by Poston et al. [1995] that the RMF of a spine
+curve ˜x(u) approaches the RMF of another spine x(u) if and only
+if the unit tangent vector ˜t(u)o f ˜x(u) approaches the unit tangent
+vector t(u)o f x(u).
+Discrete approximation methods, such as the projection method
+or the rotation method, can be regarded as the simplest methods
+based on spine curve approximation, using a polygon to approximate
+the spine curve. A G1 spline curve composed of circular arcs is
+used to approximate an input spine curve in Wang and Joe [1997]
+to compute an approximate RMF for modeling sweep surfaces in
+NURBS form. The spine curve is approximated by PH curves using
+Hermite interpolation by J¨uttler and M¨aurer [1999] for generating
+sweep surfaces in rational representation. Exact description of the
+RMF of a PH curve and its rational approximation are provided
+by J¨uttler [1999], Farouki [2002], Farouki and Han [2003], and
+Choi et al. [2004]. A closely related technique is to approximate the
+rotation minimizing motions (RMM) by afﬁne motions [Pottmann
+and Wagner 1998] and rational motions from the point of view of
+spherical kinematics [J¨uttler 1998].
+2.3 Numerical Integration
+Since the RMF is deﬁned by a vector-valued ODE of the type
+y′ = f(x, y) [Bishop 1975; Shani and Ballard 1984; Klok 1986;
+Pottmann and Wagner 1998], naturally one may consider com-
+puting the RMF using a numerical method to directly solve this
+ODE. Suppose that the classical fourth-order Runge-Kutta method
+is used. Then the RMF thus computed has the fourth-order global
+approximation error, which is the same as that of the double reﬂec-
+tion method that we are going to propose. However, this general
+approach to solving the ODE does not take into account the special
+geometric property of the problem of RMF computation and there-
+fore has severe drawbacks.
+Firstly, the Runge-Kutta method requires the spine curve x(u)t o
+be C2, since the right hand side f of the ODE is a function of the
+second derivative of x(u) (cf. Equation. (6) in Section 3). This
+requirement is unnecessarily restrictive, since the RMF is con-
+tinuously deﬁned for any C1 spine curve. Secondly, deriving and
+evaluating the second derivative of x(u) can be tedious and costly,
+rendering the method inefﬁcient. In the RMF computation problem
+under consideration, only the sampled pointsxi and the tangent vec-
+tors ti are available as input. But both ﬁrst and second derivatives of
+the spine x(u) are required by the Runge-Kutta method. This mis-
+match between the input data of the RMF computation problem and
+the data it requires makes the Runge-Kutta method not well suited
+for RMF computation.
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

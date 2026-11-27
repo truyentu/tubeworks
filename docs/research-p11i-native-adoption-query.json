@@ -1,0 +1,146 @@
+{
+  "status": "completed",
+  "query_id": "88caf2ce1ebe",
+  "result": {
+    "answer": "### 1. Phân biệt Mặt Đóng Hình học Tuyệt đối vs. Mặt Dung sai với Quỹ đạo Khe hở Bị bỏ ngỏ\n\nTrong mô hình B-rep của Open CASCADE Technology (OCCT), sự khác biệt giữa hai loại mặt này được quy định rõ tại tầng dữ liệu cấu trúc và cơ chế phân loại trạng thái:\n\n*   **Mặt đóng hình học tuyệt đối (Geometrically Closed Face):**\n    *   Tất cả các pcurve 2D (`Geom2d_Curve`) liên tiếp trên mặt tham số khớp nhau hoàn toàn tại các đầu mút: \\\\(\\|C_k(u_{\\max}) - C_{k+1}(u_{\\min})\\| = 0\\\\).\n    *   Vòng dây (`TopoDS_Wire`) hình thành một chu trình 1-cycle đóng liên tục \\\\(C: S^1 \\to \\mathbb{R}^2\\\\).\n    *   Theo *modata.pdf*, định hướng `TopAbs_FORWARD` phân định ranh giới rõ ràng: miền vật liệu (interior/material) nằm bên trái chiều chuyển động tự nhiên dọc theo tiếp tuyến của đường cong [1, 2]. Trạng thái topo `TopAbs_State` tại mọi điểm không nằm trên biên luôn phân định rõ là `TopAbs_IN` hoặc `TopAbs_OUT` [3, 4].\n*   **Mặt mang dung sai với khe hở đầu mút chưa xác định quỹ đạo (Toleranced Face with Undefined Endpoint Gaps):**\n    *   Các pcurve không gặp nhau trên không gian tham số, tạo ra khe hở metric \\\\(\\|p_{\\text{end}} - p_{\\text{start}}\\| = \\epsilon_{\\text{gap}} > 0\\\\).\n    *   Tài liệu *opencascade 7.2 manual.pdf* (trang 194, mục *Using tolerances of vertices to fix gaps*) xác nhận bản chất của mô hình dung sai:\n        > *\"The values of tolerances Tol(V1) and Tol(V2) are big enough to fix the gaps between the ends of the edges, but the vertices V1 and V2 do not contain any information about the trajectories connecting the corresponding ends of the edges. Thus, the trajectories are undefined.\"* [5]\n    *   Khi quỹ đạo thực sự nối các đầu mút bị bỏ ngỏ, *modata.pdf* (trang 28, mục *5.2.3 State*) ghi nhận trạng thái phân loại điểm:\n        > *\"The UNKNOWN term has been introduced because this enumeration is often used to express the result of a calculation, which can fail. This term can be used when it is impossible to know if a point is inside or outside, which is the case with an open wire or face.\"* [4]\n\n---\n\n### 2. Các đoạn nguồn chứng minh sự đồng nhất giữa Miền vật liệu gốc và Tham chiếu Winding (Consistently Oriented Simple Closed Wires)\n\nĐối với trường hợp **vòng đơn giản (simple loop), định hướng nhất quán, đóng kín liên tục**:\n\n1.  **Quy ước miền vật liệu của OCCT (*modata.pdf*, mục 5.2.2 Orientation, trang 26–27):**\n    *   *\"For a surface limited by an edge the default region is on the left of the edge following its natural direction... Based on this default region the orientation allows definition of the region to be kept, which is called the 'interior' or 'material'. FORWARD: The interior is the default region.\"* [1, 2]\n2.  **Định nghĩa Winding Number và tính chất miền trong của Freire (*WINDING NUMBER AND APPLICATIONS*):**\n    *   Winding number của chu trình phẳng đóng \\\\(c: [0, 2\\pi] \\to \\mathbb{R}^2 \\setminus \\{p\\}\\\\) được xác định qua tích phân đường:\n        \\\\[n(c, p) = \\frac{1}{2\\pi} \\int_c \\omega_p = \\frac{1}{2\\pi} \\int_c \\frac{(x-p_x)dy - (y-p_y)dx}{\\|x-p\\|^2}\\\\] [6, 7]\n    *   Freire chỉ ra tại *Problem 5 / Hint* (trang 6):\n        > *\"the winding number of a simple closed curve enclosing the origin, traversed once counterclockwise, is 1\"* [8].\n3.  **Sự đồng nhất toán học (Exact Adoption):**\n    *   Khi vòng dây đóng kín tuyệt đối, không tự cắt và định hướng `TopAbs_FORWARD` (ngược chiều kim đồng hồ, vật liệu bên trái), miền vật liệu `TopAbs_IN` theo định nghĩa của OCCT trùng khớp với tập điểm có winding number \\\\(n(c, p) = 1\\\\) theo Freire [1, 2, 8].\n\n---\n\n### 3. Các tiền đề KHÔNG ĐƯỢC CHỨNG MINH chỉ bằng Tính hợp lệ (Validity) hoặc Dung sai (Tolerance)\n\nViệc một shape vượt qua kiểm tra hợp lệ của OCCT (`BRepCheck_Analyzer`) hoặc có các quả cầu dung sai bao phủ các khe hở **hoàn toàn không bảo chứng** các tiền đề sau:\n\n1.  **Tính không tự cắt (Self-intersection):**\n    *   *opencascade 7.2 manual.pdf* (mục *Shape Healing*, trang 202) liệt kê việc kiểm tra `FixSelfIntersectionMode` và các cạnh tự cắt là một bước sửa chữa riêng biệt [9, 10]. Một face có thể mang cờ hợp lệ cục bộ nhưng wire 2D lại chứa các loop tự cắt nhỏ lọt trong bán kính dung sai của vertex.\n2.  **Lỗ trong và Tính lồng nhau (Holes / Multi-loop Nesting):**\n    *   *opencascade 7.2 manual.pdf* (trang 186, 202) thừa nhận rằng các wire bên trong cần phân tích hướng (`FixOrientationMode`) để đảm bảo không bị đảo lộn thành outer wire hoặc xung đột lẫn nhau [10-12]. Dung sai đỉnh hoàn toàn không chứng minh được khoảng cách phân tách giữa mép lỗ và mép ngoài lớn hơn tổng dung sai (tránh sụp đổ dải vật liệu).\n3.  **Đường nối chu kỳ (Periodic Seams on Cylinders):**\n    *   Trên mặt trụ \\\\(U \\in [0, 2\\pi]\\\\), *opencascade 7.2 manual.pdf* (trang 186, 192) ghi nhận lỗi thiếu seam (`FixMissingSeamMode`) hoặc pcurve bị dời chu kỳ (`FixShifted`) [11-13]. Dung sai đỉnh không thể chứng minh rằng một đường cắt không bị đứt đoạn hay trượt chu kỳ \\\\(2\\pi\\\\) khi đi qua đường sinh đóng.\n4.  **Thiếu pcurve 2D (Missing pcurves):**\n    *   *opencascade 7.2 manual.pdf* (trang 183, 196) chỉ ra rằng các edge có thể thiếu đường cong 2D hoặc 3D (`FixAddPCurveMode`, `HasCurve3d`) [14-17]. Dung sai không tạo ra pcurve; nếu thiếu pcurve, bộ phân loại UV hoàn toàn mất thông tin biên tham số.\n5.  **Tính nhất quán giữa đường cong 3D và pcurve trên mặt (3D Curve-on-Surface Consistency / SameParameter):**\n    *   *opencascade 7.2 manual.pdf* (trang 197–198, 218–219) chỉ rõ: khi độ lệch giữa đường cong 3D và pcurve vượt quá dung sai ban đầu, thuật toán `SameParameter` giải quyết bằng cách **tăng dung sai của cạnh (`BRep_Tool::Tolerance(edge)`) lên bằng độ lệch lớn nhất** thay vì ép hình học khớp nhau [18-20].\n    *   Hơn nữa, tài liệu cảnh báo tại trang 174 rằng một cạnh được xác nhận hợp lệ bởi `BRepCheck_Analyzer` (với 23 điểm kiểm tra rời rạc), sau khi bị cắt thành hai đoạn, các đoạn con có thể không còn hợp lệ do các điểm kiểm tra mới rơi vào vị trí có độ lệch lớn hơn [21].\n\n---\n\n### 4. Bản hợp đồng Sửa chữa Giới hạn Xác định (Bounded Deterministic Repair Contract)\n\n**Kết luận:** Hợp đồng sửa chữa giới hạn xác định (Bounded Deterministic Repair Contract) **chỉ có thể là giải pháp thay thế khi và chỉ khi ta minh thị thay đổi định nghĩa về miền vật liệu được chấp nhận (Explicitly Changing the Accepted Material Reference).**\n\n*   **Lý do:** \n    *   Mô hình B-rep nguyên bản mang dung sai có các quỹ đạo đầu mút không xác định (*\"trajectories are undefined\"*) [5], dẫn đến trạng thái phân loại miền trong/ngoài toán học tại các khe hở là `TopAbs_UNKNOWN` [4].\n    *   Nếu một thuật toán sửa chữa (repair) thực hiện chèn các đoạn thẳng ảo nối mút (virtual straight connectors) hoặc nội suy hình học để khép kín wire, thuật toán đó đã **đơn phương gán một quỹ đạo hình học cụ thể** vào nơi mà chuẩn B-rep ban đầu bỏ trống [5].\n    *   Việc này làm thay đổi định nghĩa miền vật liệu: từ *\"miền phân loại bất định phụ thuộc tia quét của nhân OCCT\"* sang *\"bao đóng của tập có winding number khác không của chu trình đóng ảo đã được hợp chuẩn\"*.\n    *   Không có bất kỳ định lý nào trong các nguồn OCCT chứng minh rằng phân loại gốc của nhân CAD sẽ đồng nhất hoặc bị chặn khoảng cách Hausdorff đối với miền sau sửa chữa. Vì vậy, để đảm bảo tính chặt chẽ, hợp đồng kiểm tra (verification contract) phải tuyên bố rõ ràng: **kết quả kiểm chứng được cam kết trên chu trình khép kín xác định (repaired/virtual reference cycle), chứ không đại diện cho hành vi tùy tiện của bộ phân loại OCCT trên các pcurve hở nguyên bản.**",
+    "question": "For a CAD bent-to-straight verifier, distinguish an unchanged geometrically closed face from a toleranced face with undefined endpoint-gap trajectories. Which source passages justify an exact native-material-to-winding-reference adoption for simple consistently oriented closed wires, and which prerequisites (self intersection, holes, periodic seams, missing pcurves, 3D curve-on-surface consistency) are NOT proved by validity or tolerance alone? Is a bounded deterministic repair contract an alternative only by explicitly changing the accepted material reference? Cite primary passages; do not infer a Hausdorff bound or claim anything about OCCT 7.9.1 classifier internals absent direct sources.",
+    "conversation_id": "10dc5f93-70e6-43b2-bb61-03156fe9ae0a",
+    "sources_used": [
+      "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "92f26c71-38b9-4728-96f8-421d494fae69",
+      "cb3ad97c-ad0e-4d42-abc7-687e87283010"
+    ],
+    "citations": {
+      "1": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "2": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "3": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "4": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+      "5": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "6": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "7": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "8": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+      "9": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "10": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "11": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "12": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "13": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "14": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "15": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "16": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "17": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "18": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "19": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "20": "92f26c71-38b9-4728-96f8-421d494fae69",
+      "21": "92f26c71-38b9-4728-96f8-421d494fae69"
+    },
+    "references": [
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 1,
+        "cited_text": "5. Topology       26 For a surface limited by an edge the default region is on the left of the edge following its natural direction. More precisely it is the region pointed to by the vector product of the normal vector to the surface and the vector tangent to the curve.   For a space limited by a face the default region is found on the negative side of the normal to the surface.   Based on this default region the orientation allows definition of the region to be kept, which is called the “interior” or “material”. There are four orientations defining the interior."
+      },
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 2,
+        "cited_text": "FORWARD The interior is the default region. REVERSED The interior is the region complementary to the default. INTERNAL The interior includes both regions. The boundary lies inside the material. For example a surface inside a solid. EXTERNAL The interior includes neither region. The boundary lies outside the material. For example an edge in a wire-frame model. Figure 5. The four orientations  The notion of orientation is a very general one, and it can be used in any context where regions or boundaries appear. Thus, for example, when describing the intersection of an edge and a contour it is possible to describe not only the vertex of intersection but also how the edge crosses the contour considering it as a boundary. The edge would therefore be divided into two regions - exterior and interior - with the intersection vertex as the boundary. Thus an orientation can be associated with an intersection vertex as in the following figure:"
+      },
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 3,
+        "cited_text": "Complement Reverses the interior/exterior status of each side. To take the complement of an object means to carry out this operation on its boundary. Forward and Reversed are exchanged. Interior and Exterior are exchanged. Print The name of the orientation is sent to an output stream. 5. 2. 3 State 5. Topology       28 The TopAbs_State enumeration described the position of a vertex or a set of vertices with respect to a region. There are four terms: IN  The point is interior. OUT  The point is exterior."
+      },
+      {
+        "source_id": "6984c971-0bad-4f08-a84b-beaa6012c76e",
+        "citation_number": 4,
+        "cited_text": "ON  The point is on the boundary (within tolerance). UNKNOWN The state of the point is indeterminate. The UNKNOWN term has been introduced because this enumeration is often used to express the result of a calculation, which can fail. This term can be used when it is impossible to know if a point is inside or outside, which is the case with an open wire or face. Figure 7. The four states  The State enumeration can also be used to specify the various parts of an object. The following figure shows the parts of an edge intersecting a face."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 5,
+        "cited_text": "The\tvalues\tof\ttolerances\tTol(V1)\tand\tTol(V2)\tare\tbig\tenough\tto\tfix\tthe gaps\tbetween\tthe\tends\tof\tthe\tedges,\tbut\tthe\tvertices\tV1\tand\tV2\tdo\tnot contain\tany\tinformation\tabout\tthe\ttrajectories\tconnecting\tthe corresponding\tends\tof\tthe\tedges.\tThus,\tthe\ttrajectories\tare\tundefined. This\twill\tcause\tfailure\tof\tsome\tsub-algorithms\tof\tBP.\tFor\texample,\tthe sub-algorithms\tfor\tbuilding\tfaces\tfrom\ta\tset\tof\tedges\tuse\tthe\tinformation about\tall\tedges\tconnected\tin\ta\tvertex.\tThe\tsituation\twhen\ta\tvertex\thas several\tpairs\tof\tedges\tsuch\tas\tabove\twill\tnot\tbe\tsolved\tin\ta\tright\tway."
+      },
+      {
+        "source_id": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+        "citation_number": 6,
+        "cited_text": "n(c) = 1 / 2π[ ϕ( 2π) − ϕ( 0)]. Note that since c is closed, n(c) is necessarily an integer (positive or nega-\ntive). If c(t) = (a(t),b(t)) takes values in R2 \\ {0}, we write c(t) = r(t)γ(t) √ with r = a2 + b2 > 0 and γ(t) taking values in the unit circle, and define n(c) = n(γ), using an angle function ϕ(t) for γ. In fact the winding number can be expressed as the line integral of a\nclosed 1-form on R2 \\ {0}. Let: ω0 = (xdy − ydx) / (x2 +y2) 1 Problem 1. Prove that, for a parametrized curve c taking values in the\nplane minus the origin: ∫"
+      },
+      {
+        "source_id": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+        "citation_number": 7,
+        "cited_text": "1 n(c) = ω0. 2π c Hint. Use the definition of line integral and the fact c(t) = (r(t) cos ϕ(t),r(t) sin ϕ(t)) and the corresponding expression for c ′ (t). Properties of the winding number. Recall two closed plane curves c0,c1 not meeting the origin (parametrized over [0, 2π]) are said to befreely homotopic if there exists a continuous map H : [ 0, 1] × [0, 2π] → R2 \\ {0} so that: For each fixed s ∈ [ 0, 1] : H(s, 0) = H(s, 2π); F ( 0, t) = c0( t),F ( 1, t) = c1( t). Thus the closed curves cs(t) = F (s,t) deform c0 to c1, without hitting the origin. If c ,c are freely homotopic closed curves in R2 \\ {0}, then n(c ) ="
+      },
+      {
+        "source_id": "cb3ad97c-ad0e-4d42-abc7-687e87283010",
+        "citation_number": 8,
+        "cited_text": "Index of a planar vector field on the boundary of a disk. ( See\n[dC], p.24–26.) Let X : U ⊂ R2 be a smooth vector field on an open set U ⊂ R2 . A closed orbit of X is a simple closed curve c ( bounding a region homeomorphic\nto the disk) satisfying: c ′ (t) = X(c(t). ( In particular X does not vanish at\npoints of c.). 6 Problem 5. Show that the region D bounded by c must contain a zero\nof X. Hint. Prove first that n(X,D) ( the index of X along c = ∂D) equals 1.\n(Note that the winding number of a simple closed curve enclosing the origin,\ntraversed once counterclockwise, is 1–why?)"
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 9,
+        "cited_text": "The\tflag\tClosedWireMode\tspecifies\twhether\tthe\twire\tis\t(or\tshould\tbe) closed\tor\tnot.\tIf\tthat\tflag\tis\tTrue\t(by\tdefault),\tfixes\tthat\trequire\tor\tforce connection\tbetween\tedges\tare\talso\texecuted\tfor\tthe\tlast\tand\tthe\tfirst edges. The\tfixing\tmethods\tcan\tbe\tturned\ton/off\tby\tusing\ttheir\tcorresponding control\tflags: FixReorderMode, FixSmallMode, FixConnectedMode, FixEdgeCurvesMode, FixDegeneratedMode, FixSelfIntersectionMode Some\tfixes\tcan\tbe\tmade\tin\tthree\tways: Increasing\tthe\ttolerance\tof\tan\tedge\tor\ta\tvertex. Changing\ttopology\t(adding/removing/replacing\tan\tedge\tin\tthe\twire and/or\treplacing\tthe\tvertex\tin\tthe\tedge,\tcopying\tthe\tedge\tetc.). Changing\tgeometry\t(shifting\ta\tvertex\tor\tadjusting\tends\tof\tan\tedge curve\tto\tvertices,\tor\trecomputing\ta\t3D\tcurve\tor\t2D\tcurves\tof\tthe edge)."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 10,
+        "cited_text": "It\tis\tpossible\tto\tcheck\twhether\ta\tface\thas\tan\touter\tboundary\twith\tthe\thelp of\tmethod\tShapeAnalysis::IsOuterBound. TopoDS_Face\tface\t…\t//analyzed\tface if(!ShapeAnalysis::IsOuterBound(face))\t{ cout<<\"Face\thas\tnot\touter\tboundary\"<<endl; } Analysis\tof\twire\tvalidity Class\tShapeAnalysis_Wire\tis\tintended\tto\tanalyze\ta\twire.\tIt\tprovides functionalities\tboth\tto\texplore\twire\tproperties\tand\tto\tcheck\tits conformance\tto\tOpen\tCASCADE\tTechnology\trequirements.\tThese functionalities\tinclude: checking\tthe\torder\tof\tedges\tin\tthe\twire, checking\tfor\tthe\tpresence\tof\tsmall\tedges\t(with\ta\tlength\tless\tthan\tthe given\tvalue), checking\tfor\tthe\tpresence\tof\tdisconnected\tedges\t(adjacent\tedges having\tdifferent\tvertices), checking\tthe\tconsistency\tof\tedge\tcurves, checking\tfor\tthe\tpresence\tor\tmissing\tof\tdegenerated\tedges, checking\tfor\tthe\tpresence\tof\tself-intersecting\tedges\tand\tintersecting edges\t(edges\tintersection\tis\tunderstood\tas\tintersection\tof\ttheir\t2D curves), checking\tfor\tlacking\tedges\tto\tfill\tgaps\tin\tthe\tsurface\tparametric space, analyzing\tthe\twire\torientation\t(to\tdefine\tthe\touter\tor\tthe\tinner\tbound on\tthe\tface), analyzing\tthe\torientation\tof\tthe\tshape\t(edge\tor\twire)\tbeing\tadded\tto an\talready\texisting\twire."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 11,
+        "cited_text": "fixing\tof\twires\torientation\ton\tthe\tface.\tIf\tthe\tface\thas\tno\twire,\tthe natural\tbounds\tare\tcomputed.\tIf\tthe\tface\tis\ton\ta\tspherical\tsurface and\thas\ttwo\tor\tmore\twires\ton\tit\tdescribing\tholes,\tthe\tnatural\tbounds are\tadded.\tIn\tcase\tof\ta\tsingle\twire,\tit\tis\tmade\tto\tbe\tan\touter\tone.\tIf the\tface\thas\tseveral\twires,\tthey\tare\toriented\tto\tlay\tone\toutside another\t(if\tpossible).\tIf\tthe\tsupporting\tsurface\tis\tperiodic,\t2D\tcurves of\tinternal\twires\tcan\tbe\tshifted\ton\tinteger\tnumber\tof\tperiods\tto\tput them\tinside\tthe\touter\twire. fixing\tthe\tcase\twhen\tthe\tface\ton\tthe\tclosed\tsurface\tis\tdefined\tby\ta set\tof\tclosed\twires,\tand\tthe\tseam\tis\tmissing\t(this\tis\tnot\tvalid\tin OCCT).\tIn\tthat\tcase,\tthese\twires\tare\tconnected\tby\tmeans\tof\tseam edges\tinto\tthe\tsame\twire."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 12,
+        "cited_text": "This\ttool\thas\tthe\tfollowing\tcontrol\tflags: FixWireMode\t–\tmode\tfor\tapplying\tfixes\tof\ta\twire,\tTrue\tby\tdefault. FixOrientationMode\t–\tmode\tfor\torienting\ta\twire\tto\tborder\ta\tlimited square,\tTrue\tby\tdefault. FixAddNaturalBoundMode\t–\tmode\tfor\tadding\tnatural\tbounds\tto\ta face,\tFalse\tby\tdefault. FixMissingSeamMode\t–\tmode\tto\tfix\ta\tmissing\tseam,\tTrue\tby default.\tIf\tTrue,\ttries\tto\tinsert\ta\tseam. FixSmallAreaWireMode\t–\tmode\tto\tfix\ta\tsmall-area\twire,\tFalse\tby default.\tIf\tTrue,\tdrops\twires\tbounding\tsmall\tareas. TopoDS_Face\tface\t=\t...;"
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 13,
+        "cited_text": "This\tfix\tis\trequired\tif\t2D\tcurves\tof\tsome\tedges\tin\ta\twire\tlying\ton\ta\tclosed surface\twere\trecomputed\tfrom\t3D\tcurves.\tIn\tthat\tcase,\tthe\t2D\tcurve\tfor the\tedge,\twhich\tgoes\talong\tthe\tseam\tof\tthe\tsurface,\tcan\tbe\tincorrectly shifted\tat\tan\tinteger\tnumber\tof\tperiods.\tThe\tmethod\tFixShifted\tdetects such\tcases\tand\tshifts\twrong\t2D\tcurves\tback,\tensuring\tthat\tthe\t2D\tcurves of\tthe\tedges\tin\tthe\twire\tare\tconnected. fixing\tthe\tSameParameter\tproblem\tby\tcall\tto ShapeFix_Edge::FixSameParameter\t–\tif\tnot\tforbidden\tby\tflag FixSameParameterMode."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 14,
+        "cited_text": "The\tShapeFix\tpackage\tcurrently\tincludes\tfunctions\tthat: add\ta\t2D\tcurve\tor\ta\t3D\tcurve\twhere\tone\tis\tmissing, correct\ta\tdeviation\tof\ta\t2D\tcurve\tfrom\ta\t3D\tcurve\twhen\tit\texceeds\ta given\ttolerance\tvalue, limit\tthe\ttolerance\tvalue\tof\tshapes\twithin\ta\tgiven\trange, set\ta\tgiven\ttolerance\tvalue\tfor\tshapes, repair\tthe\tconnections\tbetween\tadjacent\tedges\tof\ta\twire, correct\tself-intersecting\twires, add\tseam\tedges, correct\tgaps\tbetween\t3D\tand\t2D\tcurves, merge\tand\tremove\tsmall\tedges, correct\torientation\tof\tshells\tand\tsolids."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 15,
+        "cited_text": "missing\t3D\tcurve\tor\t2D\tcurve, mismatching\torientation\tof\ta\t3D\tcurve\tand\ta\t2D\tcurve, incorrect\tSameParameter\tflag\t(curve\tdeviation\tis\tgreater\tthan\tthe edge\ttolerance).\tEach\tfixing\tmethod\tfirst\tchecks\twhether\tthe problem\texists\tusing\tmethods\tof\tthe\tShapeAnalysis_Edge\tclass.\tIf the\tproblem\tis\tnot\tdetected,\tnothing\tis\tdone.\tThis\ttool\tdoes\tnot\thave the\tmethod\tPerform(). To\tsee\thow\tthis\ttool\tworks,\tit\tis\tpossible\tto\ttake\tan\tedge,\twhere\tthe maximum\tdeviation\tbetween\tthe\t3D\tcurve\tand\t2D\tcurve\tP1\tis\tgreater than\tthe\tedge\ttolerance."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 16,
+        "cited_text": "TopoDS_Face\tface\t=\t...; ShapeAnalysis_Edge\tsae; //Creates\ta\ttool\tfor\tanalyzing\tan\tedge for(TopExp_Explorer Exp(face,TopAbs_EDGE);Exp.More();Exp.Next())\t{ TopoDS_Edge\tedge\t=\tTopoDS::Edge\t(Exp.Current()); if\t(!sae.HasCurve3d\t(edge))\t{ cout\t<<\t\"Edge\thas\tno\t3D\tcurve\"\t<<\t\tendl; } Handle(Geom2d_Curve)\tpcurve; Standard_Real\tcf,\tcl; if\t(sae.PCurve\t(edge,\tface,\tpcurve,\tcf,\tcl, Standard_False))\t{ //Returns\tthe\tpcurve\tand\tits\trange\ton\tthe\tgiven face cout<<\"Pcurve\trange\t[\"<<cf<<\",\t\"<<cl<<\"]\"<<\tendl;"
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 17,
+        "cited_text": "and\tTrue\tif\tit\tcan\tbe\tmodified. Boolean\t(not\tchecked)\t:\tClosedWireMode\tspecifies\tthe\tmode\tfor wires.\tShould\tbe\tTrue\tfor\twires\ton\tfaces\tand\tFalse\tfor\tfree\twires. Boolean\t(not\tchecked)\t:\tPreferencePCurveMode\t(not\tused)\tspecifies the\tpreference\tof\t3d\tor\t2d\trepresentations\tfor\tan\tedge Boolean\t:\tFixReorderMode Boolean\t:\tFixSmallMode Boolean\t:\tFixConnectedMode Boolean\t:\tFixEdgeCurvesMode Boolean\t:\tFixDegeneratedMode Boolean\t:\tFixLackingMode Boolean\t:\tFixSelfIntersectionMode Boolean\t:\tFixGaps3dMode Boolean\t:\tFixGaps2dMode Boolean\t:\tFixReversed2dMode Boolean\t:\tFixRemovePCurveMode Boolean\t:\tFixRemoveCurve3dMode Boolean\t:\tFixAddPCurveMode Boolean\t:\tFixAddCurve3dMode Boolean\t:\tFixSeamMode Boolean\t:\tFixShiftedMode Boolean\t:\tFixEdgeSameParameterMode Boolean\t:\tFixSelfIntersectingEdgeMode Boolean\t:\tFixIntersectingEdgesMode Boolean\t:\tFixNonAdjacentIntersectingEdgesMode"
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 18,
+        "cited_text": "Initial\tshape First\tit\tis\tnecessary\tto\tapply\tthe\ttool\tfor\tchecking\tthe\tedge\tvalidity\tto find\tthat\tthe\tmaximum\tdeviation\tbetween\tpcurve\tand\t3D\tcurve\tis\tgreater than\ttolerance.\tThen\twe\tcan\tuse\tthe\trepairing\ttool\tto\tincrease\tthe tolerance\tand\tmake\tthe\tdeviation\tacceptable. ShapeAnalysis_Edge\tsae; TopoDS_Face\tface\t=\t...; TopoDS_Wire\twire\t=\t...; Standard_Real\tprecision\t=\t1e-04; ShapeFix_Edge\tsfe; Standard_Real\tmaxdev; if\t(sae.CheckSameParameter\t(edge,\tmaxdev))\t{ cout<<“Incorrect\tSameParameter\tflag”<<endl;"
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 19,
+        "cited_text": "cout<<“Maximum\tdeviation\t“<<maxdev<<\t“,\ttolerance\t“ <<BRep_Tool::Tolerance(edge)<<endl; sfe.FixSameParameter(); cout<<“New\ttolerance\t“<<BRep_Tool::Tolerance(edge) <<endl; } Resulting\tshape As\tthe\tresult,\tthe\tedge\ttolerance\thas\tbeen\tincreased. Repairing\ttool\tfor\tthe\twireframe\tof\ta\tshape Class\tShapeFix_Wireframe\tprovides\tmethods\tfor\tgeometrical\tfixing\tof gaps\tand\tmerging\tsmall\tedges\tin\ta\tshape.\tThis\tclass\tperforms\tthe following\toperations: fills\tgaps\tin\tthe\t2D\tand\t3D\twireframe\tof\ta\tshape. merges\tand\tremoves\tsmall\tedges."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 20,
+        "cited_text": "For\teach\tedge\tcoded\tas\tsame\tparameter,\tdeviation\tof\tcurve representation\tis\tcomputed\tand\tif\tthe\tedge\ttolerance\tis\tless\tthan that\tdeviation,\tthe\ttolerance\tis\tincreased\tso\tthat\tit\tsatisfies\tthe deviation.\tNo\tgeometry\tmodification,\tonly\tan\tincrease\tof\ttolerance\tis possible. For\teach\tedge\tcoded\tas\tnot\tsame\tparameter\tthe\tdeviation\tis computed\tas\tin\tthe\tfirst\tcase.\tThen\tan\tattempt\tis\tmade\tto\tachieve the\tedge\tequality\tto\tsame\tparameter\tby\tmeans\tof\tmodification\tof\t2d curves.\tIf\tthe\tdeviation\tof\tthis\tmodified\tedge\tis\tless\tthan\tthe\toriginal deviation\tthen\tthis\tedge\tis\treturned,\totherwise\tthe\toriginal\tedge\t(with non-modified\t2d\tcurves)\tis\treturned\twith\tan\tincreased\t(if\tnecessary) tolerance.\tComputation\tis\tdone\tby\tcall\tto\tthe\tstandard\talgorithm BRepLib::SameParameter."
+      },
+      {
+        "source_id": "92f26c71-38b9-4728-96f8-421d494fae69",
+        "citation_number": 21,
+        "cited_text": "Let\tus\tconsider\tthe\tcase\twhen\tedge\tE\tis\trecognized\tvalid\t(in\tterms\tof BRepCheck_Analyzer). Further,\tafter\tsome\toperation,\tedge\tE\tis\tsplit\tinto\ttwo\tedges\tE1\tand\tE2. Each\tsplit\tedge\thas\tthe\tsame\t3D\tcurve\tand\t2D\tcurve\tas\tthe\toriginal edge\tE. Let\tus\tcheck\tE1\t(or\tE2).\tThe\tAnalyzer\tagain\tchecks\tthe\tdistances between\tthe\tcouples\tof\tcheck-points\tpoints\t(Pi,\tPSi).\tThe\tnumber\tof these\tcheck-points\tis\tthe\tsame\tconstant\tvalue\t(23),\tbut\tthere\tis\tno guarantee\tthat\tthe\tdistances\twill\tbe\tless\tthan\tTol(E),\tbecause\tthe\tpoints chosen\tfor\tE1\tare\tnot\tthe\tsame\tas\tfor\tE."
+      }
+    ]
+  },
+  "error": null,
+  "error_details": null
+}

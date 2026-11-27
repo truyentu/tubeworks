@@ -1,0 +1,116 @@
+Computation of Rotation Minimizing Frames • 2:17
+curve segment with curvature bounded from zero. First take the os-
+culating plane ofx(s)a ts = 0. With a rigid motion we take this plane
+to be the x-y plane and have the point x(0) positioned at the origin
+(0, 0, 0). Let Cs denote the inversion with respect to the sphereS1 of
+radius 1 and centered at (0, 0, 1). Then the plane x-y is mapped by
+Cs to the sphere S2 of radius 1/2 and centered at (0, 0, 1/2). Clearly,
+Cs is conformal, and the point x(0) = (0, 0, 0) is ﬁxed by Cs .
+Let κ0 be the curvature of x(s)a t s = 0. Let xc(s) denote the
+transformed curve Cs (x(s)). With a bit abuse of notation, we use
+xc(t), t ∈ [0, hc], to denote arclength parameterization of the seg-
+ment xc(s). At t = 0, the curve xc(t) has the normal curvature equal
+to 2, which is the reciprocal of the radius of S2, and the geodesic
+curvature equal to κ0, which is the curvature of x(s)a t s = 0. (The
+curve xc(s) has the same normal curvature and geodesic curvature at
+xc(0) as any spherical curve on S2 that has the second order contact
+with xc(s)a t xc(0).) It follows that the curvature of xc(u)a t xc(0) is
+κc = (κ2 0 + 4)1/2.
+Clearly, κc is bounded away from zero. Hence, if we apply the
+double reﬂection method to the transformed curve segment xc(t),
+t ∈ [0, hc], according to the preceding analysis, the ﬁfth order term
+of the approximation error takes the form 1 720 Kch5 c ; here Kc is ﬁnite, since κc is bounded away from zero. On the other hand, because the
+approximation error produced by the double reﬂection method is
+invariant under a conformal mapping (cf. Section 4.6), in the limit
+we have
+K
+720 h5 = Kc 720 h5 c.
+When h is sufﬁciently small, due to the regular nature of the mapping
+Cs in the neighborhood of x(0), there exists a constant d > 0 such
+that hc < dh . It follows that
+K = h5 c
+h5 Kc < d5 Kc.
+Hence, K is also ﬁnite. This completes the proof that the local
+one-step error of the double reﬂection method is of the order of
+O(h5). □
+ACKNOWLEDGMENTS
+The authors would like to thank the reviewers for their constructive
+comments and also Professor Rida Farouki for discussions which
+helped to improve the article.
+REFERENCES
+BANKS,D .C . AND SINGER, B. A. 1995. A predictor-corrector tech-
+nique for visualizing unsteady ﬂows. IEEE Trans. on Visualiz. Comput.
+Graph. 1, 2, 151–163.
+BARZEL, R. 1997. Faking dynamics of ropes and springs. IEEE Comput.
+Graph. Appl. 17, 3, 31–39.
+BECHMANN,D . AND GERBER, D. 2003. Arbitrary shaped deformation
+with dogme. Visual Comput. 19, 2–3, 175–186.
+BISHOP, R. L. 1975. There is more than one way to frame a curve. Amer.
+Math. Monthly 82, 3, 246–251.
+BLOOMENTHAL, J. 1985. Modeling the mighty maple. In Proceedings
+of SIGGRAPH. 305–311.
+BLOOMENTHAL, J. 1990. Calculation of reference frames along a space
+curve. In A. Glassner Ed. Graphics Gems, Academic Press. New York,
+NY .
+BLOOMENTHAL,M . AND RIESENFELD, R. F. 1991. Approximation of
+sweep surfaces by tensor product NURBS. In SPIE Proceedings Curves
+and Surfaces in Computer Vision and Graphics II . V ol. 1610. 132–
+154.
+BRONSVOORT,W .F .AND FLOK, F. 1985. Ray tracing generalized cylin-
+ders. ACM Trans. Graph. 4, 4, 291–302.
+CHOI, H. I., K WON, S.-H., AND WEE, N.-S. 2004. Almost rotation-
+minimizing rational parametrization of canal surfaces. Comput. Aid. Ge-
+omet. Des. 21, 9, 859–881.
+CHUNG,T .L . AND WANG, W. 1996. Discrete moving frames for sweep
+surface modeling. In Proceedings of Paciﬁc Graphics. 159–173.
+FAROUKI, R. 2002. Exact rotation-minimizing frames for spatial
+Pythagorean-hodograph curves. Graphic. Models 64, 382–395.
+FAROUKI,R . AND HAN, C. Y . 2003. Rational approximation schemes for
+rotation-minimizing frames on Pythagorean-hodograph curves. Comput.
+Aid. Geomet. Des. 20, 7, 435–454.
+GOEMANS,O . AND OVERMARS, M. 2004. Automatic generation of cam-
+era motion to track a moving guide. In Proceedings of Workshop on the
+Algorithmic Foundations of Robotics. (W AFR) 201–216.
+GUGGENHEIMER, H. W. 1989. Computing frames along a trajectory.
+Comput. Aid. Geomet. Des. 6, 77–78.
+HANSON, A. 1998. Constrained optimal framing of curves and surfaces
+using quaternion gauss map. In Proceedings of Visulization. 375–382.
+HANSON, A. 2005. Visualizing Quaternions. Morgan Kaufmann.
+HANSON,A .J . AND MA, H. 1995. A quaternion approach to streamline
+visualization. IEEE Trans. Visualiz. Comput. Graph. 1, 2, 164–174.
+J¨UTTLER, B. 1998. Rotational minimizing spherical motions. In Advac-
+nes in Robotics: Analysis and Control. Kluwer, 413–422.
+J¨UTTLER, B. 1999. Rational approximation of rotation minimizing
+frames using Pythagorean-hodograph cubics. J. Geom. Graph. 3 , 141–
+159.
+J¨UTTLER,B . AND M¨AURER, C. 1999. Cubic Pythagorean hodograph
+spline curves and applications to sweep surface modeling. Comput.-Aid.
+Des. 31, 73–83.
+KLOK, F. 1986. Two moving frames for sweeping along a 3D trajectory.
+Comput. Aid. Geomet. Des. 3, 1, 217–229.
+KREYSZIG, E. 1991. Differential Geometry. Dover.
+LAZARUS, F., COQUILLART, S., AND JANC`ENE, P. 1993. Interactive axial
+deformations. In Modeling in Computer Graphics. Springer Verlag, 241–
+254.
+LAZARUS,F . AND VERROUST, A. 1994. Feature-based shape transfor-
+mation for polyhedral objects. In Proceedings of the 5th Eurographics
+Workshop on Animation and Simulation. 1–14.
+LAZARUS,S .C . AND JANCENE, P. 1994. Axial deformation: an intuitive
+technique. Comput.-Aid. Des. 26, 8, 607–613.
+LLAMAS, I., POWELL, A., ROSSIGNAC, J., AND SHAW, C. 2005. Bender:
+a virtual ribbon for deforming 3d shapes in biomedical and styling appli-
+cations. In Proceedings of Symposium on Solid and Physical Modeling .
+89–99.
+PENG, Q., J IN, X., AND FENG, J. 1997. Arc-length-based axial defor-
+mation and length preserving deformation. In Proceedings of Computer
+Animation. 86–92.
+POSTON, T., F ANG, S., AND LAWTON, W. 1995. Computing and ap-
+proximating sweeping surfaces based on rotation minimizing frames. In
+Proceedings of the 4th International Conference on CAD/CG . Wuhan,
+China.
+POTTMANN,H . AND WAGNER, M. 1998. Contributions to motion based
+surface design. Int. J. Shape Model. 4, 3&4, 183–196.
+SEMWAL,S .K . AND HALLAUER, J. 1994. Biomedical modeling: im-
+plementing line-of-action algorithm for human muscles and bones using
+generalized cylinders. Comput. Graph. 18, 1, 105–112.
+ACM Transactions on Graphics, V ol. 27, No. 1, Article 2, Publication date: March 2008.

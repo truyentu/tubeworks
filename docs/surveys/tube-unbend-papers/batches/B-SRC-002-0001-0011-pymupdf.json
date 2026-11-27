@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "skill_version": "manual-survey/0.2.0",
+  "source_id": "SRC-002",
+  "source_sha256": "ce28d9e239203400b796390e0d817e91783f71239a6534ac0e95120b12ce847b",
+  "backend": "pymupdf",
+  "dpi": 110,
+  "processed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "contact_sheet": "contact_sheets/B-SRC-002-0001-0011-pymupdf.png",
+  "pages": [
+    {
+      "pdf_page": 1,
+      "image": "rendered_pages/SRC-002/p0001.png",
+      "text": "text/SRC-002/p0001.txt",
+      "characters": 7272,
+      "ocr": false
+    },
+    {
+      "pdf_page": 2,
+      "image": "rendered_pages/SRC-002/p0002.png",
+      "text": "text/SRC-002/p0002.txt",
+      "characters": 7720,
+      "ocr": false
+    },
+    {
+      "pdf_page": 3,
+      "image": "rendered_pages/SRC-002/p0003.png",
+      "text": "text/SRC-002/p0003.txt",
+      "characters": 5372,
+      "ocr": false
+    },
+    {
+      "pdf_page": 4,
+      "image": "rendered_pages/SRC-002/p0004.png",
+      "text": "text/SRC-002/p0004.txt",
+      "characters": 13113,
+      "ocr": false
+    },
+    {
+      "pdf_page": 5,
+      "image": "rendered_pages/SRC-002/p0005.png",
+      "text": "text/SRC-002/p0005.txt",
+      "characters": 9288,
+      "ocr": false
+    },
+    {
+      "pdf_page": 6,
+      "image": "rendered_pages/SRC-002/p0006.png",
+      "text": "text/SRC-002/p0006.txt",
+      "characters": 16362,
+      "ocr": false
+    },
+    {
+      "pdf_page": 7,
+      "image": "rendered_pages/SRC-002/p0007.png",
+      "text": "text/SRC-002/p0007.txt",
+      "characters": 8022,
+      "ocr": false
+    },
+    {
+      "pdf_page": 8,
+      "image": "rendered_pages/SRC-002/p0008.png",
+      "text": "text/SRC-002/p0008.txt",
+      "characters": 8466,
+      "ocr": false
+    },
+    {
+      "pdf_page": 9,
+      "image": "rendered_pages/SRC-002/p0009.png",
+      "text": "text/SRC-002/p0009.txt",
+      "characters": 5442,
+      "ocr": false
+    },
+    {
+      "pdf_page": 10,
+      "image": "rendered_pages/SRC-002/p0010.png",
+      "text": "text/SRC-002/p0010.txt",
+      "characters": 4786,
+      "ocr": false
+    },
+    {
+      "pdf_page": 11,
+      "image": "rendered_pages/SRC-002/p0011.png",
+      "text": "text/SRC-002/p0011.txt",
+      "characters": 8411,
+      "ocr": false
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-11-15T09:50:34.122290+00:00",
+  "visual_review": "NOT_PERFORMED_BY_ADAPTER"
+}

@@ -1,0 +1,123 @@
+724 U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729
+Algorithm 1Computinganapproximatingarc-linespline
+Require: Apolygonalchain C=[p1,p2,..., pn]andatolerance
+valueϵ
+Ensure: AG1arc-linespline{l1,a1,l2,a2,..., lm}approximating
+Pwithdistanceatmost ϵtoeachvertex pi∈P
+for all1≤i<(n−1) do
+for allj>i do
+letPbetheplanespannedby {pi,pi+1,pj+1}
+for allpk∈{pi,pi+1,..., pj+1} do
+letp′ kbethevertex pkprojectedontoP
+ϵ′ k=
+√
+ϵ2− ‖‖pk−p′ k ‖‖2
+end for
+l1=p′ ip′ i+1;l2=p′ jp′ j+1;L=l1∩l2
+for allp′ k∈{p′ i+1,p′ i+2,..., p′ j} do
+computeallcirclestangentialto:
+l1,l2,andthecirclearound p′ kwithradius ϵ′ k
+iftherearefoursolutions then
+letC1,C2bethecirclecentersfarthestfrom L
+Vk=C1C2
+else iftherearetwosolutions then
+letC1bethecirclecenterfarthestfrom L
+Vk=C1L
+else
+Vk=∅
+end if
+V=V∩Vk
+end for
+ifV⁄=∅ anddj>di+1 then
+dj=di+1
+prev(j)=i
+chooseanyCj∈V
+letBjandEjbeprojectionsof Cjontol1andl2
+pj=p′ j
+end if
+end for
+end for
+{i1,i2,..., im}={ 1,..., prev(prev(n−1)),prev(n−1),n−1}
+for all1≤k<m do
+letlkbethelinesegment Eik−1Bik
+(withEi0=p1andBim=pn)
+letakbethearcstartingat Bikandendingat Eik
+withcenterCik
+end for
+return{l1,a1,l2,a2,..., lm}
+verticesfromtheinputcurve.Anapproximatingpolygonwith
+fewerverticesmayexistiftheverticesarenotrestrictedtothisset.
+In the case of polygon simplification, the set of allowed
+solutionsisrestrictedtoacanonicalsubsetofallpossiblesolutions.
+Becauseofthe G1continuityconstraintsinourproblem,sucha
+canonical subset does not exist: the tangent directions can, in
+general,notbechosenfromthepolygonalinputcurve.
+4.2. Buildingthegraph
+Wewillnowdescribehowtocomputetheedges eij ofthe
+shortcut graph. Given two lines on a common planeP, we
+havetodecideifapolygonalchain [pi,pi+1,..., pj,pj+1]canbe
+approximatedbytwolinesegmentsontheselines,andacircular
+arctouchingbothlinesandsmoothlyjoiningthelinesegments(see
+Fig.4).Theerrorcriterionisthatallverticesofthechainmusthave
+distancelessthanorequalto ϵtooneofthelinesegmentsortothe
+arc.Thiscanbedecidedasfollows:
+Foranyvertex pk,let p′ kbeitsprojectionontotheplane P.If‖‖pk−p′ k ‖‖ > ϵ,thenthechaincannotbeapproximated.Else,let
+ϵ′ k=
+√
+ϵ2− ‖‖pk−p′ k ‖‖2 .Thisisthemaximumalloweddistancefor
+thevertexpktothecurveintheplane,since ϵ′ k 2+ ‖‖pk−p′ k ‖‖2 =ϵ2.
+Next,wecalculateforeach pkthesetofapproximatingarcs.
+Weassumethatthefirstlinesegmentstartsat piandthesecond
+linesegmentendsat pj+1.Thecenterofthearcjoiningtheline
+segmentsmustlieonthebisectorof l1andl2separatingpiandpj+1.
+Thelocusofthecentersofvalidcirclesconsistsofzero,one,or
+twolinesegments.Theendpointsoftheselinesegmentscanbe
+obtainedbyconstructingtheclassicalApolloniusline-line-circle
+(LLC)problem( Fig.5,greenandyellow).Thisproblemasksfor
+thecirclestouchingtwolinesandonecircle,inourcaseacircle
+withradius ϵ′ karoundthevertex p′ k.Itiseasytoseethatallcircles
+touchingthetwolinesandhavingdistancelessthan ϵ′ kfromp′ k
+havetheircentersbetweenapairofcentersofApolloniuscircles.
+Notethatweareonlyinterestedinoneofthepossiblytwopairs
+ofsolutions:thetwocirclecentersthatarefurthestawayfromthe
+intersectionofthetwolines l1andl2(greenin Fig.5).Ifthe ϵ′ k-
+diskaround p′ kintersectsoneofthetwolines,say l1,thenthere
+isonlyonepairofsolutionstotheLLCproblem.Inthiscase,only
+thelowersolutionisofinterestforus:anyarcwithcenterbeyond
+theuppersolutionisvalid,since p′ khasdistancelessthan ϵtoa
+linesegmenton l1.Intersectingtherangesofvalidarccentersfor
+allp′ k∈{p′ i,p′ i+1,..., p′ j,p′ j+1}givestherangeofvalidcentersfor
+thewholechain [pi,pi+1,..., pj,pj+1].Ifthisintersectionisnon-
+empty,thenweknowthereexistsacurveoftwolinesegmentsand
+acirculararcapproximatingthechain.
+4.3. Constructions
+The Apollonius circles for the line-line-circle (LLC) problem
+(Fig.5)areconstructedasfollows.Thesolutioncircles(tangential
+totwolines l1,l2andacircle ccenteredat Pwithradius r)have
+thesamecentersasthesolutioncirclesofaderivedline-line-point
+(LLP)problem(thecirclesgoingthrough Pandtangentialtotwo
+linesl′ 1,l′ 2atdistancerfromtheoriginallines l1,l2,shiftedtowards
+P).Therefore,theLLCproblemcanbereducedtotheLLPproblem
+(Fig.6).Theotherpairofsolutionsisobtainedbyshiftingthelines
+intheotherdirection.
+TosolvetheLLPproblemfortwolines l1,l2 andapoint P,
+constructanycircle ctangentialtol1andl2,withcenter M.Theline
+OPjoiningO,theintersectionof l1andl2,andthepoint P,intersects
+cintwopoints IandJ.Thelinesthrough Pparallelto IMandJM
+intersectthebisector bofl1andl2inC1andC2,thecentersofthe
+solutioncircles.
+Thecentersofthesetwocirclescanbecalculatedbysolvingone
+singlequadraticequation.Let Lbethepointwhereasolutioncircle
+withcenter Citouchesline l1.Nowwehave
+r=‖Ci−L‖=‖Ci−P‖.
+Lets,tandu,vbepointsandtangentvectorsof l1andthebisector
+bofl1 andl2,respectively.With Ci = s+ λt andL = u+
+⟨Ci−u,v⟩v,weget
+‖λ(t−⟨t,v⟩v)+(s−u−⟨s−u,v⟩v)‖=‖λt+s−P‖.
+Setting w := (t−⟨t,v⟩v),y := (s−u−⟨s−u,v⟩v),and
+z:=(s−P),weobtain
+‖λw+y‖=‖λt+z‖
+whichcanbewrittenas
+(‖w‖2−‖t‖2)λ2+2(⟨w,y⟩−⟨t,z⟩)λ+(‖y‖2−‖z‖2)=0.
+Solvingthisequationgivesusthetwopossiblecentersofthecircles
+solvingtheLLPproblem.

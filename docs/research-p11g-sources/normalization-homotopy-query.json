@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\":\"error\",\"error\":\"Query ID '924b75c0c8e8' not found. It may have expired (queries are kept for 10 minutes) or was never started.\"}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "error": "Query ID '924b75c0c8e8' not found. It may have expired (queries are kept for 10 minutes) or was never started."
+  },
+  "isError": false
+}

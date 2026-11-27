@@ -1,0 +1,119 @@
+[
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Readme.md",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Readme.md",
+    "local": "sources\\Macad3D\\Macad3D\\Readme.md",
+    "sha256": "efe3547e2843b900c1a208358d9c0a8e27e1c0226ed34a079e112d46c07b343b",
+    "bytes": 3059
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "License.txt",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/License.txt",
+    "local": "sources\\Macad3D\\Macad3D\\License.txt",
+    "sha256": "08236d9af900bcaca4e2f611ed8c7901165f89b49647650595756c9b43a32f8a",
+    "bytes": 1110
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Build/MSBuild/Macad.Common.props",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Build/MSBuild/Macad.Common.props",
+    "local": "sources\\Macad3D\\Macad3D\\Build\\MSBuild\\Macad.Common.props",
+    "sha256": "d4664b189c3e5128dfeb1fe18a92229e9bd048bcf9c45e69b62ae974b827b760",
+    "bytes": 1603
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Occt/Macad.Occt.vcxproj",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Occt/Macad.Occt.vcxproj",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Occt\\Macad.Occt.vcxproj",
+    "sha256": "a496c052f749a789bb201d283dd043b717e8c73ddd969cd66e49f568744ddacf",
+    "bytes": 18596
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Exchange/Step/StepExchanger.cs",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Exchange/Step/StepExchanger.cs",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Exchange\\Step\\StepExchanger.cs",
+    "sha256": "daab250912f185f01a1b254f1bd3b9a8854b9857199f8e6966c7ef9954c383d8",
+    "bytes": 6266
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Managed/OcctHelper/StepExchange.cpp",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Managed/OcctHelper/StepExchange.cpp",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Managed\\OcctHelper\\StepExchange.cpp",
+    "sha256": "a5fe133985a4a0a7148bf1e70e5f4c5d7a3217e17ba21633a1a5b61bda42eb7b",
+    "bytes": 3171
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Interaction/Panels/Viewport/ViewportPanel.xaml.cs",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Interaction/Panels/Viewport/ViewportPanel.xaml.cs",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Interaction\\Panels\\Viewport\\ViewportPanel.xaml.cs",
+    "sha256": "2a019b775277b9d22c508a0b22a85c53d81d66429cadcc6393bdff9a2653549c",
+    "bytes": 17412
+  },
+  {
+    "repo": "Macad3D/Macad3D",
+    "path": "Source/Macad.Resources/Licenses.txt",
+    "ref": "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "url": "https://raw.githubusercontent.com/Macad3D/Macad3D/7fb1f28535433d990cfbba1debc382acda8c59f8/Source/Macad.Resources/Licenses.txt",
+    "local": "sources\\Macad3D\\Macad3D\\Source\\Macad.Resources\\Licenses.txt",
+    "sha256": "4cba858350916bb32ce52c7c8a455fd1108cf4f6ef260818f9cfcd2bff8b8be8",
+    "bytes": 756
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "ReadMe.md",
+    "ref": "6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT-samples-csharp/6f928731640ea7a0c06330e170a6f56ea6a5ca11/ReadMe.md",
+    "local": "sources\\Open-Cascade-SAS\\OCCT-samples-csharp\\ReadMe.md",
+    "sha256": "aaa10ee9714eb0a1b0c6849602921efa8893c51126bfa441f5ed312ee595dea0",
+    "bytes": 3578
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "LICENSE.md",
+    "ref": "6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT-samples-csharp/6f928731640ea7a0c06330e170a6f56ea6a5ca11/LICENSE.md",
+    "local": "sources\\Open-Cascade-SAS\\OCCT-samples-csharp\\LICENSE.md",
+    "sha256": "55fb5a924da3bef0fa1f56275eb4e7e88cd9838900a889c1d0e737f8272c15dd",
+    "bytes": 1176
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "OCCTProxy/OCCTProxy.vcxproj",
+    "ref": "6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT-samples-csharp/6f928731640ea7a0c06330e170a6f56ea6a5ca11/OCCTProxy/OCCTProxy.vcxproj",
+    "local": "sources\\Open-Cascade-SAS\\OCCT-samples-csharp\\OCCTProxy\\OCCTProxy.vcxproj",
+    "sha256": "f230eabf589b3815a0841fba3588f480aabaf0811ca2dba4dec7ef5db55a4a25",
+    "bytes": 10612
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "WPF_WinForms/IE_WPF_WinForms.csproj",
+    "ref": "6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT-samples-csharp/6f928731640ea7a0c06330e170a6f56ea6a5ca11/WPF_WinForms/IE_WPF_WinForms.csproj",
+    "local": "sources\\Open-Cascade-SAS\\OCCT-samples-csharp\\WPF_WinForms\\IE_WPF_WinForms.csproj",
+    "sha256": "4a3a248c3cd077f16910bf995fb0ac6af0cb914267f988d28880d628ed8a08f1",
+    "bytes": 10579
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT-samples-csharp",
+    "path": "WPF_D3D/IE_WPF_D3D.csproj",
+    "ref": "6f928731640ea7a0c06330e170a6f56ea6a5ca11",
+    "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT-samples-csharp/6f928731640ea7a0c06330e170a6f56ea6a5ca11/WPF_D3D/IE_WPF_D3D.csproj",
+    "local": "sources\\Open-Cascade-SAS\\OCCT-samples-csharp\\WPF_D3D\\IE_WPF_D3D.csproj",
+    "sha256": "e57af84dec292a8b19dd9da58a5ee1399988cd7addd073dc9466f37453d8f145",
+    "bytes": 10820
+  }
+]

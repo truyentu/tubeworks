@@ -1,0 +1,165 @@
+722 U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729
+alsousedfordefiningadistancefunctiontothevariousdefinitions
+ofmovingleastsquares surfaces,see[7,2].
+Toobtainanestimateofthetangentplane,let θ : R+ →
+R+ beamonotonicallydecreasingdistanceweightingfunction
+withsupport [0,ϵ].Weconsiderthelocalneighborhood Np =
+{p1,..., pn}ofapoint pconsistingofallsamplepointsinsidea
+ballofradius ϵcenteredat p.Aprincipalcomponentanalysisof
+thissetofpointsprovidesafirstorderestimateofthetangential
+planeat pandthereferencedomainforthepolynomialfitting[ 2]
+inthefollowingway.Weusetheweights θk= θ(‖pk−p‖),and
+assumethattheweightedbarycenter
+¯p=
+∑
+k
+θkpk
+∑
+k
+θk
+liesattheoriginofthecoordinatesystem.Thentheestimated
+normal ν of this tangent plane top is the solution of the
+optimizationproblem
+min
+‖ν‖=1
+∑
+k
+⟨ν,pk⟩2θk
+whichistheeigenvectorwiththesmallestcorrespondingeigen-
+valueoftheweightedcovariancematrix W(p)=(wij)with
+wij=
+∑
+k
+⟨ei,pk⟩⟨ej,pk⟩θk.
+This estimated tangent plane is only used as the reference
+domaintocomputeabivariatepolynomialapproximationtothe
+neighborhoodNpwiththeestimatedtangentplaneasreference
+domain.Let Π2 2denotethebivariatepolynomialsofdegree2.The
+paraboloidπ(x,y)=ax2+by2+cxy+dx+ey+fminimizing
+min
+π∈Π2 2
+∑
+k
+(π(xk,yk)−zk)2θk
+canbefoundbysolvingthelinearequationsystem
+AT
+
+
+θ1 0
+...
+0 θn
+
+A
+
+
+a
+b
+...
+f
+
+=AT
+
+
+θ1z1
+θ2z2
+...
+θkzn
+
+
+with
+A=
+
+
+x2 1 y2 1 x1y1 x1 y1 1
+...
+x2 n y2 n xnyn xn yn 1
+
+.
+In the presence of noise, the normal to the graph of the
+polynomial at the origin(x,y) = (0,0) also provides a
+substantiallybetterapproximationofthesurfacenormalthanour
+previouslycomputedfirstorderestimateofthetangentplane.
+2.2. Shapeoperatorestimation
+Considertheparaboloidembeddedin R3parameterizedby
+π(x,y)=(x,y,(ax2+by2+cxy+dx+ey+f))
+atthepoint (x,y)=(0,0).Thematrixrepresentationsofthefirst
+andsecondfundamentalformsatthispointforthecanonicalbasis
+∂
+∂x, ∂ ∂yare
+G=
+(
+d2+1 de
+de e2+1
+)
+and
+H=
+1
+√
+1+d2+e2
+(
+2a c
+c 2b
+)
+.
+The shape operatorS has the matrix representationG−1H.
+Theeigenvectorsofthismatrixrepresenttheprincipalcurvature
+directionsinthebasis ∂ ∂x, ∂ ∂y (notethatthisisgenerallynotan
+orthogonalbasis).Theeigenvaluesarethecorrespondingprincipal
+curvatures κmin and κmax. These values therefore provide the
+estimatesfortheprincipalcurvaturesofthesurfaceatthepoint p.
+3. Spine curve reconstruction from samples of a pipe surface
+Wepresentamethodtoreconstructthespinecurveofapipe
+surface from an unorganized, noisy set of points on the pipe
+surface.Weuseamovingleastsquarestechniquetoprojecteach
+surfacepointtoitsclosestpointonthespinecurve.Thisspine
+curvepointcloudcanthenbesmoothedandusedforcomputing
+apolygonalcurveusinganycurvereconstructionalgorithm.Our
+MLSprojectionisbasedontheprojectionproceduredescribed
+in[7].Ataglance,thismethodconsistsoffindingaweighted
+localpolynomialapproximationtothepointsintheneighborhood
+ofapoint p,similartothemethoddescribedinSection 2.1,and
+projectingthepoint pontothispolynomial.
+Weextendthisconceptbyfittingothergeometricprimitives
+thanbivariatepolynomialstothelocalneighborhood.Werecon-
+structthespinecurveofapipesurfacebyweightedleast-squares
+distancefittingofacylinder[ 24]topointsintheneighborhoodof
+apoint pcclosetothespinecurve,andprojectingthispointonto
+theaxisofthebest-fittingcylinder.
+Wefirstdefineadistancefunctionofapoint ptoitslocally
+best-fittingcylinder.Foreachpoint p∈ R3,wecantrytofindthe
+cylinderC∈Cylrminimizingtheweightedleast-squaresdistance
+to the samples, using a locally supported distance weighting
+functionθ:
+min
+C∈Cylr
+∑
+i
+d(C,pi)2θi
+∑
+i
+θi
+whered(C,pi)isthe(signedorunsigned)distancefunctionofa
+pointpitothecylinder C,aC istheaxisofthecylinder C,and
+θi = θ(
+‖‖˜p−pi ‖‖),where ˜pistheprojectionof pontotheaxis.
+Notethat ˜pcanbeconsideredasthecenterofaradialweighting
+function.Thename movingleastsquares hintsatthefactthatthis
+centerisnotfixedforagiven p,butalsodependsonthecylinder C
+tobeoptimized.
+Letaminbetheaxisoftheoptimalcylinder Cmin.ThespineMLS
+distancefunctionisnowdefinedas
+dS(p)=d(amin,p).
+OurMLSspineisdefinedasthezerolevelsetofthisdistance
+function. We can now use a simple projection procedure to
+generateapointcloudofthespinecurvefromapointcloudofthe
+surface.
+(i)Findaninitialestimateforapoint xandatangentdirection t
+ofthespinecurve.
+(ii)Findthebest-fittingcylinder Cminwithradialweightscentered
+atP(x,amin),using(x,t)asinitialestimates.
+(iii)Letx′betheprojectionof xontotheaxis aminofCmin.
+Wewanttonotethat,justasforMLSsurfaces,itisimportant
+toavoidrunningintoalocalbutnotglobalminimumoftheerror
+functionforcylinderfitting.Properinitialvaluesfor xandtare
+thereforecrucialforobtaininggoodresults.Howtofindtheseis
+describedinthefollowingsubsections.

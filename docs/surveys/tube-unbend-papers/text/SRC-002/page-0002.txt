@@ -1,0 +1,92 @@
+720 U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729
+Fig. 1. Parametricmodelofabenttube–apipesurface,consistingofcylinder(redspine)andtorus(greenspine)segments–automaticallyreconstructedusingouralgorithm
+fromalaserscan(samplesingrey).(Forinterpretationofthereferencestocolourinthisfigurelegend,thereaderisreferredtothewebversionofthisarticle.)
+1.1. Relatedwork
+Simplemethodsforgeneratingparametricmodelsofbenttubes
+from range data and for inspection based on given reference
+models have been proposed in [3,4]. These methods use local
+estimates of principal curvatures to segment the point cloud
+into cylindrical and toroidal parts. While this approach works
+forabroadrangeofwell-behavedshapes,ithasafewserious
+drawbacks.First,theestimationofdifferentialquantitiesisprone
+tonoiseandrequiressomeaveragingorotherrobustmethodsto
+avoidover-segmentation.Moreover,usinglocalestimatesalone,
+itissometimesverydifficulttorecognizeveryshortcylindrical
+ortoroidalsegmentsthatareclearlyrecognizablefromtheglobal
+shape;examplesofthistypecanbeseenin Fig.9.Anotherproblem
+isthatthesegmentationofthepointcloudalonedoesnotyield
+cylinderandtorussegmentsthatfulfilthe G1continuityconstraint.
+Enforcingtheconstraintscanleadtosignificantdeviationfrom
+theinputdata.Theseproblemsmotivatedtheresearchthatledto
+thisarticle.Ourapproachavoidsboththeseproblemsbysearching
+onlyinsideasetsatisfyingboththe G1continuityconstraintanda
+distanceconstraint.
+Reconstructionofpipesurfacesfromunorganizedpointshas
+beeninvestigatedbyLeein[ 5]andlaterextendedtocanalsurfaces
+in[6].Themethodstherearebasedontranslatingsurfacesamples
+alongtheestimatednormaldirection.Thismethodissusceptible
+to deviations from the exact normals and therefore requires
+smoothingofthespinecurvepointcloudafterwards.See Fig.2for
+acomparisonwithournewmethod.
+Intheaforementionedarticle,Lee[ 5]alsoproposedtheuseof
+themovingleastsquares approximationtechniqueforsmoothinga
+noisypointcloudofacurve.Thismethodhaslatergainedmuch
+attention in the context of computing surfaces approximating
+a point cloud, and several variants are proposed in [7,2] and
+referencestherein.Wewilladaptthismethodtocomputeapoint
+cloudapproximatingthespinecurveofapipesurface,givenapoint
+cloudofthesurfaceitself.
+Several methods have been proposed for computing an
+approximatemedialaxis[ 1]oracurveskeleton[ 8]derivedfrom
+themedialaxis.Assumingadense,noise-freesamplingofthetube,
+oneofthesemethodscouldbeusedtoobtainthespinecurveofa
+pipesurface.Therearehoweverseveralseriousdrawbackstothese
+approaches.Mostimportantly,thementionedmethodsarenot
+robusttonoiseandoutliersintheinputdata.Moreover,theyare
+computationallyquiteexpensive.Third,weseekforamethodthat
+workswithpartialscansthatcoveronlyonesideofthetube.All
+ofthementionedalgorithmswouldrequireinputsamplesaround
+thetubesurface.Analgorithmforthereconstructionofplanar
+curvesfromunorganizedpointsets,basedonVoronoidiagrams
+andDelaunaytriangulations,hasbeenpresentedintheseminal
+paperbyAmentaetal.[ 9].Anothersimplebutprovablycorrect
+a
+b
+Fig. 2. Spinepointcloudobtainedusing(a)Lee’smethod(beforesmoothing)and
+(b)ourmethod.Whilein(a)thenoiseisconsiderable,in(b)theresultissharpand
+doesnotrequiresmoothing.
+method,whichalsoworksforcurvesinhigherdimensions,isthe
+NN-Crustalgorithm,proposedbyDeyandKumar[ 10].Thisisthe
+algorithmweusedinourimplementationforreconstructinga
+polygonalcurvefromapointcloud.
+The problem of approximating a given curve by another
+curvewithasimplerdescriptionhasalonghistory.Commonly
+consideredistheproblemof simplificationofpolygonalchains,
+wherethedistancebetweeninputandoutputisboundedby ϵin
+somedistancemeasure.TheheuristicbyDouglasandPeucker[ 11]
+isthestandardtechniqueforthisproblem,althoughithasno
+optimalityguaranteeandaworst-caserunningtimeof O(n2).For
+theproblemofsimplificationofaspacecurve,withthevertices
+oftheoutputpolygonbeingasubsetoftheinputvertices,Eu
+andToussaint[ 12]presentanalgorithmwhichfindsanoptimal
+solution within a running time ofO(n3). Agarwal et al. [13]
+describe an efficient greedy approximation algorithm running
+in O(nlogn)and requiring at most as many line segments as
+the optimal 2ϵ approximating polygonal chain. For theweak
+simplificationproblem,wheretheoutputverticescanbechosen
+freely,Guibasetal.[ 14]proposeanexactalgorithmforplanar
+curves with a running time ofO(n2); the weak simplification
+problemforspacecurvesisstillunsolved.
+Segmentationandapproximationofplanarandspacecurves
+by G0 and G1 continuous circular arcs and line segments has
+beeninvestigatedbyseveralauthors,inmostcaseswithoutany
+guaranteeabouttheoptimalityofthesolution.Hoschek[ 15]finds
+aG1planarapproximation;Rossignac[ 16]approximatesaspace
+curveby G0continuouscirculararcs.Drysdaleetal.[ 17]compute
+aminimumsegmentcount G0planarapproximationwithjunction
+point chosen from the input vertices. Several authors [18–20]
+describetheapproximationofplanarcurvesusing G1continuous
+biarcs(pairsofcirculararcsjoined G1continuously).Biarcs,first
+introducedin[ 21],areeasiertohandlethanregulararcs,because
+bothendpointtangentsofabiarccanbechosenindependently.
+Theproblemofapproximatingapolygonalchainwitha G1smooth

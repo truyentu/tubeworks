@@ -1,0 +1,3175 @@
+{
+  "schemaVersion": 1,
+  "slices": [
+    {
+      "sliceId": "foundation",
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-15-step-tube-unbend-runtime-slice.md",
+      "evidence": [
+        "debug_output/environment/foundation-red.json",
+        "debug_output/checks"
+      ],
+      "scope": "managed runner only",
+      "planSha256": "9285bf7875f62524152d42103f3908cc87ae7e9146d7e33036e06ad7037c9aea"
+    },
+    {
+      "sliceId": "native-gatea",
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-15-step-tube-unbend-native-gatea.md",
+      "sourceRevision": "f67b25223fe9f35219e1d1f43d8eb19284f79be9",
+      "evidence": [
+        "docs/implementation-api-map.md",
+        "docs/native-build-probe.md",
+        "debug_output/environment/native-probe.txt"
+      ],
+      "limits": [
+        "Raw cut remains exact-invalid; explicit normalized processing round-trip verified without geometric certificate",
+        "Prebuilt bridge facade version warnings",
+        "GateA is import/export/IPC acceptance, not unbend or controller deployment"
+      ],
+      "planSha256": "c23fcc0b0b8e62d44bcde56a3178df29272401ec10aa359d99192243bc8f9c5c",
+      "verification": {
+        "fullGate": "Passed",
+        "status": "Passed",
+        "summary": "debug_output/checks/20261115T165318577-f7474868d40547d09c4db90193a81138/summary.json",
+        "availableCaseCount": 37,
+        "summarySha256": "98a98f136fcc775e2d6c43b1a2fecf2b15e7c2657bac3b57af61ac484a37f28d"
+      },
+      "requiredEvidenceHashes": [
+        {
+          "sha256": "8a006ff53051dbdb29694897a8e1f59cb081ba9650a5855294cee46abcc812a2",
+          "path": "docs/implementation-api-map.md"
+        },
+        {
+          "sha256": "e0988aa101e2e819934b2ecb542d465f7047e6bdadcf9b856ff984b9586b1247",
+          "path": "docs/native-build-probe.md"
+        },
+        {
+          "sha256": "b34150b98a6b406843e55dd20b45cda95d88f91492747e3d57f1987d22dfbe7a",
+          "path": "debug_output/environment/native-probe.txt"
+        }
+      ]
+    },
+    {
+      "sliceId": "geometry",
+      "status": "Partial",
+      "reason": "All33 cut normalization references bounded; native adoption/source/composed budget unresolved; full P11 Partial",
+      "currentPlan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-normalization-homotopy.md",
+      "methodVersion": "p11-representation-10"
+    },
+    {
+      "sliceId": "net481-post-reboot",
+      "evidenceHashes": [
+        {
+          "sha256": "4f3a21c1d7f8d0dbffc941e529765a1a489bf129dceb885afba68fa9c8fdeb56",
+          "path": "debug_output/environment/post-reboot-runtime.json"
+        },
+        {
+          "sha256": "ebfa6eeed58191cc4391efe3ec78fc24210f850c339379f722cbafeed5088cae",
+          "path": "debug_output/checks/20261115T145114169-44d79d59141f4a4d8962f261f9d9f93e/summary.json"
+        }
+      ],
+      "frameworkRelease": 533325,
+      "status": "Verified",
+      "architectures": [
+        "x86",
+        "x64"
+      ],
+      "testExecutions": 8,
+      "scope": "Actual net481 x86/x64 client IPC only; no controller/UI deployment",
+      "evidence": [
+        "debug_output/environment/post-reboot-runtime.json",
+        "debug_output/checks/20261115T145114169-44d79d59141f4a4d8962f261f9d9f93e/summary.json"
+      ]
+    },
+    {
+      "sliceId": "geometry-support-inventory",
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-15-step-tube-unbend-geometry-execution.md",
+      "planSha256": "24da6b893cc5460c4179fe9a54c326fab0246d03e11655d88873b12df754b9fa",
+      "apiMap": "docs/geometry-support-api-map.md",
+      "apiMapSha256": "3545fd7ff224635f0704b5960e66f484e2b7f98000944b1ac2551953bac2b2e1",
+      "suite": "Support",
+      "cases": 7,
+      "summary": "debug_output/checks/20261115T170712927-12dc2d1572f64c97a907f1fe0de60a2f/summary.json",
+      "summarySha256": "b5e42e7ed1e1b60dc680269d72b941c30c096c1e3e30e8862d2802d137228c81",
+      "scope": "Infinite analytic support inventory and ambiguity-safe grouping only; not carrier recognition/unbend/certificate",
+      "previousPlanSha256": "e66a7da2371d49e2bebf9294f4db07fbdff038ba07f639e79a0100363d23c262"
+    },
+    {
+      "sliceId": "geometry-topology-inventory",
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-topology-inventory.md",
+      "planSha256": "0f1887d90a3251598dc5f7220eb362616d75f6584a618e2a6e35cd0b3e21c5cb",
+      "suite": "Support",
+      "cases": 11,
+      "summary": "debug_output/checks/20261115T171615853-c9fa8f25b5ef4921967d7a46ddd90170/summary.json",
+      "summarySha256": "c40de5da561ce9aed92ae978b165dd32dcdb813166d13b0349050a61ff508846",
+      "scope": "Bounded native edge identity, oriented occurrence and circular boundary snapshot; not ordered carrier"
+    },
+    {
+      "sliceId": "geometry-carrier-chain",
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-carrier-chain.md",
+      "planSha256": "fb570a47f22e508c7263b24eff86cab159e1f71199e969b96f6e55c1b37ae5c8",
+      "apiMap": "docs/carrier-chain-api-map.md",
+      "apiMapSha256": "953151566e5c054c0d425b3230d33d4d2d2cd6a0a4ddd6b4130cd611f813e4a9",
+      "verificationReport": "docs/carrier-chain-verification.md",
+      "verificationReportSha256": "3226ca3617429868a0a1c7af3a55095c231f3b8e5bb0b1832774e1f951b8a739",
+      "suite": "Carrier",
+      "cases": 16,
+      "failures": 0,
+      "summary": "debug_output/checks/20261115T180221090-91dab49267734ded9357138413856be5/summary.json",
+      "summarySha256": "934d6d0e82c2490a3719ae34586b7d6c1330ec84e1be4f4bd9585f2d8e1c335b",
+      "chainArtifact": "debug_output/kernel-checks/20261115T180331514-d47d10059d1849b5af0365a28095dcc8/3dtube_cut.STEP.carrier.json",
+      "chainArtifactSha256": "6f4a5da3b9b5f142543f6403ce2c1d5ef42e2059b981f63ca7295464fd939140",
+      "scope": "Unique paired bounded line/arc recognition, physical interface evidence and source/payload face ownership only",
+      "limits": [
+        "Conservative bounded UV ranges are not full trim/material coverage",
+        "P06 recognition snapshot leaves terminal endpoints/lengths, developed length and CutEnvelope unresolved; separate P07 DatumResult now resolves them",
+        "P06 CarrierChain remains immutable with ScopeValidated/TerminalDatumResolved/GeometryCertified false; separate P07 results expose resolved stages without geometry certification",
+        "Raw exact-invalid cut facts retained by explicit independent processing normalization",
+        "Worker IPC still import/inspect only; no straight STEP, unbend or 0.05mm certificate"
+      ]
+    },
+    {
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-scope-datum-comparator.md",
+      "planSha256": "1615d39a0935a205aa878bca610a4792a31ad2fd37d9ee9b8b2c3fc588fd826f",
+      "apiMap": "docs/p07-api-map.md",
+      "apiMapSha256": "26844513f9d6a3c3d8f0f00f33cdc83a29724ff8322c522686e2819b7864b7dc",
+      "verificationReport": "docs/p07-verification.md",
+      "verificationReportSha256": "cd9d633b8c667d87d20a12a6e23e4ade6729651e0ce3bd0632a0ca69102cf25d",
+      "summary": "debug_output/checks/20261116T050646816-f2855ba6f16c47ba8153da4b45c1c44c/summary.json",
+      "summarySha256": "de8b6c6827d47ff8927537e2622b026b43038a698276094c0673de29ac82ff42",
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "sliceId": "geometry-scope-datum-core",
+      "suites": [
+        {
+          "suite": "Scope",
+          "cases": 6
+        },
+        {
+          "suite": "Datum",
+          "cases": 8
+        }
+      ],
+      "cases": 14,
+      "scope": "Core source scope validation and numerical full-terminal CutEnvelope, A/B, stations and proper frames; no partition or geometry certificate",
+      "evidenceHashes": [
+        {
+          "path": "docs/research-p07-directional-extrema.md",
+          "sha256": "e2f3c99ce4cd04e63ccf056db8adb7b22908ea17417373fbb1fc75e557555c1a"
+        },
+        {
+          "path": "docs/geometry-fixture-results.json",
+          "sha256": "6b91b0246154c25100ba37b92a8e8fdc1fbc8c68a51abd9db69ce72f2c222780"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050912731-79d1116a2d8d4b36b4a51b7f471e907f/3dtube_cut.STEP.scope.json",
+          "sha256": "1cbbbccfd8a7cde6a7414624095ede9a89947c6d1f8b1080929888e97ff794bd"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/3dtube_cut.STEP.datum.json",
+          "sha256": "0dcaf8f4be451a89f2539c64cdec9c6a10d280c03a8388fa79dd3507e2ae6da3"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/3dtube_ori.STEP.datum.json",
+          "sha256": "7598b0c8afcd29f05aa2c740f2e7969d6a0a44615c35ca9f6102139bf6c82a11"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/quarter.datum.json",
+          "sha256": "7b6fc2f2b37fe914876dc5afd53216eb005c541de3c2d9296050d73c4540759c"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/rounded-terminal.datum.json",
+          "sha256": "fb015aba028a8abb05ec26a631904c8d1127173dd6ab37a3e2077dd02a630c3a"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050924808-616455c2d5804637828e9f66d5fe94b3/bezier-extrema-diagnostic.json",
+          "sha256": "862d43263520c6f0839c04654bd337a2321afacfc94946a58a542a72b34a82c5"
+        }
+      ],
+      "limits": [
+        "Full master P07 unsupported-input classification and fixture breadth remain partial",
+        "Kernel-computed extrema have no formal global error bound; source UV, geometry and tolerance are unchanged",
+        "Source face ownership does not establish future Boolean output region/trim/cut-wall correspondence",
+        "Raw exact-invalid facts and explicit independent processing normalization remain visible",
+        "Worker IPC remains import/inspect only; no straight STEP or 0.05mm certificate"
+      ]
+    },
+    {
+      "status": "Verified",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-scope-datum-comparator.md",
+      "planSha256": "1615d39a0935a205aa878bca610a4792a31ad2fd37d9ee9b8b2c3fc588fd826f",
+      "apiMap": "docs/p07-api-map.md",
+      "apiMapSha256": "26844513f9d6a3c3d8f0f00f33cdc83a29724ff8322c522686e2819b7864b7dc",
+      "verificationReport": "docs/p07-verification.md",
+      "verificationReportSha256": "cd9d633b8c667d87d20a12a6e23e4ade6729651e0ce3bd0632a0ca69102cf25d",
+      "summary": "debug_output/checks/20261116T050646816-f2855ba6f16c47ba8153da4b45c1c44c/summary.json",
+      "summarySha256": "de8b6c6827d47ff8927537e2622b026b43038a698276094c0673de29ac82ff42",
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "sliceId": "geometry-provisional-comparator",
+      "suite": "Comparator",
+      "cases": 5,
+      "provisional": true,
+      "scope": "Verified implementation of bidirectional inverse(output)-to-source trimmed-face probes; numerical diagnostic only, never Verified geometry",
+      "evidenceHashes": [
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "bc636f1baa77ee0445b43f078942c6abefa021beaebe9afa89f454f01db04aa7"
+        },
+        {
+          "path": "docs/geometry-fixture-results.json",
+          "sha256": "6b91b0246154c25100ba37b92a8e8fdc1fbc8c68a51abd9db69ce72f2c222780"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050946687-5fbd4190caba45b4b38e4a65e137be1d/bent-cut-ap203.comparison.json",
+          "sha256": "5bff938e9bd78e07a40f808ab6dc2a868da487a989d016d92e936359a89069e3"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T050946687-5fbd4190caba45b4b38e4a65e137be1d/localized-spline.comparison.json",
+          "sha256": "09e0675d8f3bf2b06e5c21ea6fea8b9cda8fc8556b582ebd5585b0270835b0b5"
+        }
+      ],
+      "limits": [
+        "Measured errors may reject output; passing probes always remain Unverified with a null maximum-error upper bound",
+        "Finite sampling does not prove continuous geometry, trim-loop equivalence or covered area",
+        "Caller must independently establish corresponding source/output regions before P08 acceptance",
+        "AP203 round-trip evidence is bent geometry, not a straight STEP"
+      ]
+    },
+    {
+      "sliceId": "geometry-local-partition",
+      "status": "Verified",
+      "geometryStatus": "Unverified",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-partition.md",
+      "planSha256": "0e2b18ed8506a4b92fe77bc8e2f34698a30cbc78d937410eea0733ce7a5d3a40",
+      "apiMap": "docs/p08-api-map.md",
+      "apiMapSha256": "0f75491576a80a7931e89ab2ddbf85972e25e04dcbb8181398014a41c7c03bd3",
+      "verificationReport": "docs/p08-verification.md",
+      "verificationReportSha256": "8b42a92754de6b464d3792d03ddd25e3b311a331d60b8351038c1102d4828e9f",
+      "summary": "debug_output/checks/20261116T060028512-60200fcf81ca49539750833c3499684a/summary.json",
+      "summarySha256": "6cf4ace231cb219b5184d432457a9556b1985c8689a328d6ad0770a4fbfd2b7d",
+      "suite": "Partition",
+      "cases": 13,
+      "failures": 0,
+      "scope": "Supported topology-local native-ring extraction/capping into exact-valid bent local solids; full source face/ordered trim/cut-wall copy lineage and paired-cap/exterior coverage verified",
+      "evidenceHashes": [
+        {
+          "path": "docs/research-p08-local-partition.md",
+          "sha256": "67f4dfecddf9bd358393f451a0c0510dfb056b6fe421f195049584dee5428962"
+        },
+        {
+          "path": "docs/partition-fixture-results.json",
+          "sha256": "a41a02f7e43fb8d20046ebb9202f550795000d5d0f04b9c56e821fb878f67474"
+        },
+        {
+          "path": "debug_output/environment/p08-source-manifest.json",
+          "sha256": "4477bcbe54cd0a38a90ecc0cabbd6bbcf31a90e077a5ee6e33af8f5f6ea87b88"
+        },
+        {
+          "path": "debug_output/environment/p08-gk-diagnostic-build.txt",
+          "sha256": "6070ff2e844a9f656e4e5f4c5016744cc7dfeb74c91a8577251b7bdc457193c2"
+        },
+        {
+          "path": "debug_output/environment/p08-all-verification.txt",
+          "sha256": "05ccf0b27ed5e9f200a897bbe2a4c41bc8163fe83a5d87a1a42dee0ec0c68430"
+        },
+        {
+          "path": "debug_output/checks/20261116T060028512-60200fcf81ca49539750833c3499684a/Partition.json",
+          "sha256": "321300319d657d22828c76c7bd66fa9474347fc0e9b8c9bfc6cc798d85b2ab17"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_cut.STEP.partition.json",
+          "sha256": "895f7a72b3a4c7453b0f759d18b02058dd6f94e68d903b141a7cb9b84e720a58"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_ori.STEP.partition.json",
+          "sha256": "762afcf5786dcfed68628bd10138df5ce0ce962143326d09717c2512514a3c37"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_cut.STEP.volume-diagnostic.json",
+          "sha256": "26a385163dbfd917d6d8558465d6edf8833123c05ec8cadec11f7006182acdfb"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261116T060324107-de7e1cf5fa3041158e1800619ba1ceb3/3dtube_ori.STEP.volume-diagnostic.json",
+          "sha256": "e9711bd35c0feedb1889cc4348f646898255d0f65df5a1b9926b22a6993a47f2"
+        },
+        {
+          "path": "src/Tube.Cad/bin/Release/net10.0-windows/Tube.Cad.dll",
+          "sha256": "ac684d6fe9eee3eac32ce1b41e2b3df74af9b88243a956fe057978011926e1c0"
+        },
+        {
+          "path": "tests/Tube.Checks/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+          "sha256": "8fd72d7838dff80691ea62765cc9c6c6b02c5a4fa61090a5b761ce950749c26a"
+        }
+      ],
+      "implementationHashes": [
+        {
+          "path": "src/Tube.Domain/PartitionModel.cs",
+          "sha256": "e739b27045886e4d364bf24ca9a45d721281584451ab8fe49a5c349c8bc2782c"
+        },
+        {
+          "path": "src/Tube.Cad/RegionPartitioner.cs",
+          "sha256": "e8b592c84cb6b4d1b31f21a9ff79e6accad2cd69a31db8cff07d0cd330ca68d6"
+        },
+        {
+          "path": "src/Tube.Cad/PartitionTopology.cs",
+          "sha256": "7343dff4c41370582a4cbc1a1f47949a59a54bf3b25f8efd87740b40b9fa2bf7"
+        },
+        {
+          "path": "src/Tube.Cad/PartitionVerifier.cs",
+          "sha256": "faaf6440721c982a4b36da06ed131da89fab3082d6cd34e2b0ef3b4c973b847b"
+        },
+        {
+          "path": "src/Tube.Cad/PartitionCurveIdentity.cs",
+          "sha256": "19a62a308afd02818efa703d2f147b79d78c970a1c378abbd3f734ea90f3960c"
+        },
+        {
+          "path": "tests/Tube.Checks/PartitionChecks.cs",
+          "sha256": "6a0b90c5f994a5fe757ced4ef46665a308437f13c4e1abcf4a4dad48cc9d810a"
+        },
+        {
+          "path": "tests/Tube.Checks/Program.cs",
+          "sha256": "2bc8c88d2a75ed35af0c23b6c0c8e9352cee6d5e6bf8a162f99aa57fccdeba38"
+        },
+        {
+          "path": "scripts/Check.ps1",
+          "sha256": "87257b0c65f1e676fcc390c82deba997c508dbcd99faab61f0e4b800b1fdb26d"
+        },
+        {
+          "path": "tests/fixtures/catalog.json",
+          "sha256": "99f9189fd267abfabaae36235573d49e1e5248842379dac7106e4de7c5cb9e13"
+        }
+      ],
+      "limits": [
+        "Requires complete existing native interface-ring topology; missing/ambiguous boundaries reject with no general Boolean fallback",
+        "Geometry is shared read-only through independent copied topology; all downstream mutations must use copy-producing operations",
+        "All source supports/3D curves and stored pcurves retain native identity; cached generated plane pcurves require full exact representation equality",
+        "Default/per-shell volume diagnostics disagree; fixed-plane Gauss-Kronrod flux cancellation does not prove absolute-volume accuracy or integration convergence",
+        "Numerical comparator observations remain Unverified with null maximum-error upper bounds",
+        "Full master P07 fixture breadth partial; no unbend/assembly/straight STEP/0.05mm certificate or worker/controller integration"
+      ]
+    },
+    {
+      "sliceId": "geometry-rigid-unbend",
+      "status": "VerifiedSupportedSlice",
+      "geometryStatus": "Unverified",
+      "joined": false,
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-rigid-pieces.md",
+      "planSha256": "6b467d6d050c9c2d3d123b30e63aa7e434fb85744d621e5a85ec7559c9832d11",
+      "verification": {
+        "summary": "debug_output/checks/20261116T064644595-691fc09425704ff2aba0b8f1af8b68e6/summary.json",
+        "sha256": "37d02883c4129c410e8aee7d3506ce501359c3bb65a7fab2ba57511a8561246a",
+        "caseCount": 8,
+        "allImplementedExecutions": 121,
+        "failures": 0
+      },
+      "implementationHashes": [
+        {
+          "path": "src/Tube.Domain/UnbendModel.cs",
+          "sha256": "a16db6be111b7f24162937b3aa52df3d010dc228cd96fee820c0a70983242760"
+        },
+        {
+          "path": "src/Tube.Cad/TubeUnbender.cs",
+          "sha256": "5cc39f2996a777e2de61dd4af94e03ecdf0bc686af7eb20ea7b92df667e2ff8d"
+        },
+        {
+          "path": "src/Tube.Cad/UnbendVerifier.cs",
+          "sha256": "bf0d7ae70db05804e87cbcf7cfa995368c8a8ebfc1a7dac92c9f0d46b5cf2f60"
+        },
+        {
+          "path": "src/Tube.Cad/BoundedGeometry.cs",
+          "sha256": "cb75ad85ba91f6ba92844ae31627acb28ef288939af98a308d9dc33ea90300a0"
+        },
+        {
+          "path": "tests/Tube.Checks/UnbendChecks.cs",
+          "sha256": "ef789a0e1705892a897e21d51b899f34835c141f21eba86e5205570daf74b364"
+        },
+        {
+          "path": "tests/Tube.Checks/UnbendFixtureBuilder.cs",
+          "sha256": "d668f07141d0a3c23a289d7b91add8bb6d253a937c979299dcaac10056321461"
+        },
+        {
+          "path": "tests/Tube.Checks/Program.cs",
+          "sha256": "2bc8c88d2a75ed35af0c23b6c0c8e9352cee6d5e6bf8a162f99aa57fccdeba38"
+        },
+        {
+          "path": "scripts/Check.ps1",
+          "sha256": "87257b0c65f1e676fcc390c82deba997c508dbcd99faab61f0e4b800b1fdb26d"
+        },
+        {
+          "path": "tests/fixtures/catalog.json",
+          "sha256": "99f9189fd267abfabaae36235573d49e1e5248842379dac7106e4de7c5cb9e13"
+        }
+      ],
+      "evidenceHashes": [
+        {
+          "path": "docs/p09-verification.md",
+          "sha256": "c5d6debf00777db9ef857a94504f75f589485522281fb7919a14683ebfe04c1b"
+        },
+        {
+          "path": "docs/p09-api-map.md",
+          "sha256": "fad121a341872d22f116c95eea65fcd5694d226af2152b3dd87bae267f656aa7"
+        },
+        {
+          "path": "docs/research-p09-rigid-transform.md",
+          "sha256": "98b5ec9554810b572c7bdd4de89889e77a0f9cb7c157b45d31a3fc5dfbfc4c3a"
+        },
+        {
+          "path": "docs/p09-inline-review.md",
+          "sha256": "e6ee756cdc259a550546d177fbf4c5923f7257505bfde29c129e4785e3fc6513"
+        },
+        {
+          "path": "docs/unbend-fixture-results.json",
+          "sha256": "7d4d805491dbd3475346e767cb4267ec23a4458cc1b2dd71b06d608938ec1f52"
+        },
+        {
+          "path": "debug_output/environment/p09-source-manifest.json",
+          "sha256": "155e9a2465e0743ade3b657a749ac5682bb98295ceb73f8d72624371e4d565c9"
+        },
+        {
+          "path": "debug_output/environment/p09-release-build.txt",
+          "sha256": "bff8cf7542611b59df67cf8af5f98391be17b2907386c53552cdf012c51bf9f3"
+        },
+        {
+          "path": "debug_output/environment/p09-release-targeted.txt",
+          "sha256": "9d4589e0638be4623d4367da20dc8d656308ae1cacaa897dc8e6bf3189c1f024"
+        },
+        {
+          "path": "debug_output/environment/p09-all-verification.txt",
+          "sha256": "e4323a19d477efee4040eb93f24eb3d96322efdc6662470b31d7ba3d11bf5f0a"
+        },
+        {
+          "path": "debug_output/environment/p09-mutations-20261116T063739145/summary.json",
+          "sha256": "c68a85c86d4f6c795668976452a3bacfbb3a962a5d6d00edb4563a27c0d0ea16"
+        }
+      ],
+      "runtimeHashes": [
+        {
+          "path": "src/Tube.Cad/bin/Release/net10.0-windows/Tube.Cad.dll",
+          "sha256": "ac684d6fe9eee3eac32ce1b41e2b3df74af9b88243a956fe057978011926e1c0"
+        },
+        {
+          "path": "src/Tube.Domain/bin/Release/netstandard2.0/Tube.Domain.dll",
+          "sha256": "54ccc7f687384df0957a445f034e6b115d1ad6ed28ef18a1678ced2ea1a55175"
+        },
+        {
+          "path": "tests/Tube.Checks/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+          "sha256": "8fd72d7838dff80691ea62765cc9c6c6b02c5a4fa61090a5b761ce950749c26a"
+        }
+      ],
+      "limits": [
+        "Pre-fuse pieces only; P10 join and product STEP publication unopened",
+        "All numerical comparisons Unverified; continuous upper error bound null",
+        "Only audited line/BSpline/Bezier extrusion bases with positive control weights and no nonperiodic U continuation",
+        "P07 master fixture breadth partial; B004 absolute volume accuracy unresolved",
+        "Worker/controller integration unchanged; no hardware commands"
+      ]
+    },
+    {
+      "sliceId": "geometry-join-p10",
+      "status": "VerifiedProvisional",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-join.md",
+      "planSha256": "c98782699a722ccf0c7b4beb6ee3b7b4a290e2eba7209d43ff724a8e10f979bb",
+      "apiMap": "docs/p10-api-map.md",
+      "apiMapSha256": "486c60eb5a1f621c9738661748a96e345e485f3d181fd4dc1353675a08fb95b3",
+      "summary": "debug_output/checks/20261116T095620919-b2d5a1a4c25240a1b47cdc8018ac660c/summary.json",
+      "summarySha256": "f232bc3d1b1f265b74e6b1289e4b1675b716f8eb6cd05675251a6d3b096a1b6a",
+      "nativeCases": 9,
+      "clientExecutions": 9,
+      "scope": "Supported one-to-one retained face assembly; exact-valid diagnostic solid; geometry Unverified",
+      "evidenceHashes": [
+        {
+          "path": "src/Tube.Cad/SolidAssembler.cs",
+          "sha256": "dbb8ae5950596333a472db3e176c7de6ba7598647f63d8c23c3beeb425b12a69"
+        },
+        {
+          "path": "src/Tube.Cad/AssemblyVerifier.cs",
+          "sha256": "95b70997edf132b2581911da9703ab0dbb7e99ab8beb997ef30f286b2e942b08"
+        },
+        {
+          "path": "src/Tube.Cad/TubeUnbender.cs",
+          "sha256": "5cc39f2996a777e2de61dd4af94e03ecdf0bc686af7eb20ea7b92df667e2ff8d"
+        },
+        {
+          "path": "src/Tube.Domain/AssemblyModel.cs",
+          "sha256": "198e173a1736768b5062d7ae981adc8cbd34488fd7bba350b87a990aaeb39899"
+        },
+        {
+          "path": "src/Tube.Worker/JobCoordinator.cs",
+          "sha256": "45c239abc12fbf7f4e40b8f781afc91c9c322c87618be9ebf2761898a086362d"
+        },
+        {
+          "path": "src/Tube.Worker/JobArtifacts.cs",
+          "sha256": "109c4764f32b436f5c626283cfcab4f0030de946101cb63bddfc684fc1b1ec4b"
+        },
+        {
+          "path": "src/Tube.Contracts/JobContracts.cs",
+          "sha256": "9882b5fdf72a8972663e3e3378b4d78ecae18b7ca0b23a2f4d3a72c5125b4f9c"
+        },
+        {
+          "path": "src/Tube.Contracts/Protocol.cs",
+          "sha256": "92ff58867a53de62a0fb12535f74c652819720d7510f28b23573adb7a38df196"
+        },
+        {
+          "path": "src/Tube.Worker/Program.cs",
+          "sha256": "6ab09b585f73ce6a0a3f1b599162b02fa045879b63969009a24a8dcc6a2fbe86"
+        },
+        {
+          "path": "tests/Tube.Checks/JoinChecks.cs",
+          "sha256": "e67d71ac4f4228d5fdb0be2e575ad5ac76308df9758f49df7f12bde4250c196d"
+        },
+        {
+          "path": "tests/Tube.ClientChecks/Program.cs",
+          "sha256": "b82f8a3d397cbbce8be1b849794f2cc321f817ec2abaff642ce16460339af9c3"
+        },
+        {
+          "path": "scripts/Check.ps1",
+          "sha256": "87257b0c65f1e676fcc390c82deba997c508dbcd99faab61f0e4b800b1fdb26d"
+        },
+        {
+          "path": "tests/Tube.Checks/Program.cs",
+          "sha256": "2bc8c88d2a75ed35af0c23b6c0c8e9352cee6d5e6bf8a162f99aa57fccdeba38"
+        },
+        {
+          "path": "tests/fixtures/catalog.json",
+          "sha256": "99f9189fd267abfabaae36235573d49e1e5248842379dac7106e4de7c5cb9e13"
+        },
+        {
+          "path": "docs/p10-verification.md",
+          "sha256": "af28b421819e63afa751949cf8a320d77fa4988ad15e98c78356634a7c78c6e8"
+        },
+        {
+          "path": "docs/join-fixture-results.json",
+          "sha256": "d6e8cff230a7b2f93ef4c372abf0b76810091429a6bf453f5c0a1aa5989e25ef"
+        },
+        {
+          "path": "docs/p10-inline-review.md",
+          "sha256": "cab78a5fb70c635e71fdf7677f0ef326d1122ec2030af4ec5a9ef07f5c9ece3a"
+        },
+        {
+          "path": "docs/research-p10-solid-assembly.md",
+          "sha256": "2dec51e338853c549a04c4a09a266f41ead15a24bf928517a203271bf96d259c"
+        },
+        {
+          "path": "docs/geometry-fixture-results.json",
+          "sha256": "6b91b0246154c25100ba37b92a8e8fdc1fbc8c68a51abd9db69ce72f2c222780"
+        },
+        {
+          "path": "docs/integration-guide.md",
+          "sha256": "062d875c2b309541cadfc5bcc097566fe96a0dcf69cdd86fe396a1afbcfc4a45"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "4e0258ddde5c45a2ec633443ef03840a4d4bdc855671b3d4715448e233532b87"
+        },
+        {
+          "path": "README.md",
+          "sha256": "fa84aabf21a5c547d4c3f7afff17557d78c83884873c0ff1bb7feb3b07f035be"
+        },
+        {
+          "path": "debug_output/environment/p10-source-manifest.json",
+          "sha256": "99ec19df5434606ba83f7faa01348508739bd66c806fae7a3deacb616bf5cdb2"
+        },
+        {
+          "path": "debug_output/environment/p10-code-snapshot.json",
+          "sha256": "adde1d86e017afe4aee2e6d5641963afc2b043da7c2dea3911bb6a917c121666"
+        },
+        {
+          "path": "debug_output/environment/p10-finalize.mjs",
+          "sha256": "b0e54248cdce1fdf6915a5cd1cc584ac634910a26572667c8eb154387f959216"
+        },
+        {
+          "path": "debug_output/environment/p10-delivery-audit.mjs",
+          "sha256": "5121b53bda570f5cad2405e191664dd13d0447679f756902ead882dfe6b4e9bc"
+        },
+        {
+          "path": "debug_output/environment/p10-release-build.txt",
+          "sha256": "a34fcc0a1a1e54c9537a26a0e83b48bfcd800cd5cbbc06e57547c36b25ffbd0c"
+        },
+        {
+          "path": "debug_output/environment/p10-all-verification.txt",
+          "sha256": "fce0df40ec1f9f92da089bccfea2edf0f3362016537145ba7a3881e6ae91477d"
+        },
+        {
+          "path": "src/Tube.Cad/bin/Release/net10.0-windows/Tube.Cad.dll",
+          "sha256": "ac684d6fe9eee3eac32ce1b41e2b3df74af9b88243a956fe057978011926e1c0"
+        },
+        {
+          "path": "src/Tube.Worker/bin/Release/net10.0-windows/win-x64/Tube.Worker.dll",
+          "sha256": "e37ea2269c40467a10fd921df4be9593d84c66e271a9b1a59550ac40d4302b1a"
+        },
+        {
+          "path": "tests/Tube.Checks/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+          "sha256": "8fd72d7838dff80691ea62765cc9c6c6b02c5a4fa61090a5b761ce950749c26a"
+        }
+      ],
+      "limits": [
+        "No continuous deviation bound; finite native distance observations remain Unverified",
+        "Serialized 3D/support signatures use native writer precision; direct supported pcurve representation checks are separate",
+        "One-to-one retained faces required; arbitrary face split/merge unsupported",
+        "P07 full master fixture breadth remains partial; B004 absolute-volume uncertainty open",
+        "No product STEP, WPF/controller deployment, hardware operation or manufacturing compensation"
+      ]
+    },
+    {
+      "sliceId": "geometry-bounded-verification",
+      "status": "Partial",
+      "implementationStatus": "SupportedBoundChecksPassed",
+      "suite": "Validation",
+      "cases": 15,
+      "summary": "debug_output/environment/p11-final-summary.json",
+      "summarySha256": "bcab78bb929a1aa15dd57e2257533c6093f41964726d9b522fc0b09d9d44f798",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-bounded-verification.md",
+      "planSha256": "1f3b8754c8e58e01c7ac21dad7aca2275d1df25634535f206bfa80e2c0cf6f40",
+      "apiMap": "docs/p11-api-map.md",
+      "apiMapSha256": "4aa92e01b53b0757b92c18551ecfb28dfc394b3234142bb0268f4ca30a7518ba",
+      "evidence": [
+        "docs/p11-verification.md",
+        "docs/bounded-fixture-results.json",
+        "docs/geometry-validation-method.md"
+      ],
+      "limits": [
+        "Full job stays Unverified; no whole-job continuous upper bound",
+        "Station/recognition, section/axis, CutEnvelope, transported clocking and InputReference remain unresolved",
+        "Some sewing trim reparameterizations, generated projections and native placements are unsupported",
+        "Reference is processing-imported pre-export geometry; raw normalization and P12 end-to-end STEP remain open",
+        "No product STEP, controller deployment or machine operation; P07 full breadth and B004 remain open"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11-verification.md",
+          "sha256": "60fdb77523eb741c30db5a853f87be34779ea4c3ff5021aa71c9e0d7217608b3"
+        },
+        {
+          "path": "docs/bounded-fixture-results.json",
+          "sha256": "b6a46f2c67c9116b7ad33eba8bcf67206da81dda956c24809720c188a071014a"
+        },
+        {
+          "path": "docs/p11-inline-review.md",
+          "sha256": "114ce361e2a06219829db58b848fa7ed353bc46ab83df395fb2f218a2b47b554"
+        },
+        {
+          "path": "docs/research-p11-continuous-bounds.md",
+          "sha256": "f1142019696c27326a941b819446764190d87b5fb689007b5608c8660139aa88"
+        },
+        {
+          "path": "debug_output/environment/p11-source-manifest.json",
+          "sha256": "68f6b99db1ec44c877bee37f5471d7655979cd8dcb15c8b77483e55c9db7706f"
+        },
+        {
+          "path": "debug_output/environment/p11-code-snapshot.json",
+          "sha256": "d0f9f924d88b4d779b721dabae5c1ccdb88c09023ffa70d7797b8f948da5a404"
+        },
+        {
+          "path": "debug_output/environment/p11-finalize.mjs",
+          "sha256": "e4613a57e2e25c502a53003a1620a260665b1c43a6f92fbf245509d6fcc9c0ed"
+        },
+        {
+          "path": "debug_output/environment/p11-delivery-audit.mjs",
+          "sha256": "e5d62beb4a81659f8979e0aa1746669640f6a196949cd925afce246f5f7aed2d"
+        },
+        {
+          "path": "debug_output/environment/p11-release-build.txt",
+          "sha256": "6bda8ce5c24969ef76975de04aafea8ce6e8e84edbc49294b3b588f0ad340ad8"
+        },
+        {
+          "path": "debug_output/environment/p11-all-verification.txt",
+          "sha256": "034fea6984f13b13e6da0eff4d5e937a163e8e856f1008641c4cc9601832b2a7"
+        },
+        {
+          "path": "debug_output/environment/p11-validation.txt",
+          "sha256": "1329ef5d0541f4701574e09b497a09838b07cd94dd0b35f24d84f564b41fe67d"
+        },
+        {
+          "path": "debug_output/environment/p11-client-verification.txt",
+          "sha256": "efe3639053bffade127c6558728f533bdbd883834c9271d461827a5b56098479"
+        },
+        {
+          "path": "debug_output/environment/p11-red-reference.txt",
+          "sha256": "af5e3e503dac5d5d5f40e99dd07c4dc4803f0d0c6388469b19273da618d3c410"
+        }
+      ],
+      "checkpointNote": "Historical P11 baseline; current scoped progress is geometry-trim-envelope-bounds"
+    },
+    {
+      "sliceId": "geometry-datum-arithmetic-bounds",
+      "status": "Verified",
+      "scope": "Conditional stored-carrier/terminal station/frame/nominal clocking arithmetic only; not source B-rep or full P11 accuracy",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-datum-bounds.md",
+      "planSha256": "27b9f15f0d9d0f6505e7a178a25090a1841fb59d3fbd425560815d95f636de25",
+      "verificationReport": "docs/p11b-verification.md",
+      "verificationReportSha256": "199cc948e07dfa57443a2682349a04195ded39696dc9a109c835ee4de475e1c0",
+      "summary": "debug_output/environment/p11b-final-summary.json",
+      "summarySha256": "63d798c104dada2fab613cdada9f9dd792b9ab6382ad2d739202db34e9464ef0",
+      "validationCases": 25,
+      "fullRunExecutions": 164,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "evidence": [
+        "docs/p11b-verification.md",
+        "docs/p11b-inline-review.md",
+        "docs/research-p11b-datum-intervals.md",
+        "docs/research-p11c-trim-envelope.md",
+        "docs/datum-bound-fixture-results.json",
+        "debug_output/environment/p11b-tested-source.json",
+        "debug_output/environment/p11b-final-summary.json",
+        "debug_output/environment/p11b-delivery-audit.json",
+        "debug_output/environment/p11b-finalize.ps1"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11b-verification.md",
+          "sha256": "199cc948e07dfa57443a2682349a04195ded39696dc9a109c835ee4de475e1c0"
+        },
+        {
+          "path": "docs/p11b-inline-review.md",
+          "sha256": "d677a83b88c36715820db063dd0c318e66684e0fabe0bfa4e83112729c47d285"
+        },
+        {
+          "path": "docs/research-p11b-datum-intervals.md",
+          "sha256": "31d55f5829305e4809dd8291064ef39df9f7a440b075247f69ae2e571d536210"
+        },
+        {
+          "path": "docs/research-p11c-trim-envelope.md",
+          "sha256": "1a259acd052b4a19dda6c706f6ae8c56393d5e1f9abdaaa8f9737191c0afe892"
+        },
+        {
+          "path": "docs/datum-bound-fixture-results.json",
+          "sha256": "63d798c104dada2fab613cdada9f9dd792b9ab6382ad2d739202db34e9464ef0"
+        },
+        {
+          "path": "debug_output/environment/p11b-tested-source.json",
+          "sha256": "dd0d3c2f5f193d6167cab114319c313856d6c9c83add9c63c00d85dcdcecf12f"
+        },
+        {
+          "path": "debug_output/environment/p11b-final-summary.json",
+          "sha256": "63d798c104dada2fab613cdada9f9dd792b9ab6382ad2d739202db34e9464ef0"
+        },
+        {
+          "path": "debug_output/environment/p11b-delivery-audit.json",
+          "sha256": "5c598abe0d64b46d9763ff6b7b2f91eb26ac1248521e41652cabc8530103b31c"
+        },
+        {
+          "path": "debug_output/environment/p11b-finalize.ps1",
+          "sha256": "45a9f9ffb9c66e0e041dc10adc1c0e66b9e8428eea3b59cd0c1ce9bf35aeba1e"
+        }
+      ]
+    },
+    {
+      "sliceId": "geometry-trim-envelope-discovery",
+      "status": "DiscoveryOnly",
+      "scope": "Native survey39exact/41unresolved trim pairs; no new production bound",
+      "research": "docs/research-p11c-trim-envelope.md",
+      "evidence": [
+        "debug_output/p11c-trim-survey/cut-trims.json",
+        "debug_output/p11c-trim-survey/unresolved-summary.json"
+      ]
+    },
+    {
+      "sliceId": "geometry-trim-envelope-bounds",
+      "status": "Partial",
+      "implementationStatus": "ScopedBoundChecksPassed",
+      "scope": "Scoped generated planar residual and conditional terminal directional bounds; full trim/source/section/error-budget acceptance remains unresolved",
+      "methodVersion": "p11-representation-3",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-envelope-bounds.md",
+      "planSha256": "2dd8c1c2cdcef12052c83965638503fe9ac3027a2706da12978164881d8d0156",
+      "verificationReport": "docs/p11c-verification.md",
+      "verificationReportSha256": "5d88db27696d0a441da55528cd6b1f1137e06dee52434d3d68955a6297108a8b",
+      "summary": "debug_output/environment/p11c-final-summary.json",
+      "summarySha256": "82cad97d38d1e60c8f2b3fab3604efe6502373569a2422dd59d7a4a32068ee5a",
+      "suite": "Validation",
+      "validationCases": 41,
+      "newP11CCases": 16,
+      "fullRunExecutions": 180,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "evidence": [
+        "docs/p11c-verification.md",
+        "docs/p11c-inline-review.md",
+        "docs/research-p11c-directional-bounds.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-envelope-bounds.md",
+        "docs/trim-envelope-bound-fixture-results.json",
+        "debug_output/environment/p11c-final-summary.json",
+        "debug_output/environment/p11c-tested-source.json",
+        "debug_output/environment/p11c-release-build.txt",
+        "debug_output/environment/p11c-build-exit.json",
+        "debug_output/environment/p11c-all-verification.txt",
+        "debug_output/environment/p11c-all-exit.json",
+        "debug_output/environment/p11c-delivery-audit.json",
+        "debug_output/environment/p11c-collect-evidence.ps1",
+        "debug_output/environment/p11c-finalize-checkpoint.ps1"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11c-verification.md",
+          "sha256": "5d88db27696d0a441da55528cd6b1f1137e06dee52434d3d68955a6297108a8b"
+        },
+        {
+          "path": "docs/p11c-inline-review.md",
+          "sha256": "a876fa457d26ba632d6e363cb73f3b2044a0d2ebe6658ce53d7131b3bcc5aa63"
+        },
+        {
+          "path": "docs/research-p11c-directional-bounds.md",
+          "sha256": "f74cb70588d7dff2dc3b336ff9b71af6dbc2d2bb48501d9f8a7dc48fc4c73ca5"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-envelope-bounds.md",
+          "sha256": "2dd8c1c2cdcef12052c83965638503fe9ac3027a2706da12978164881d8d0156"
+        },
+        {
+          "path": "docs/trim-envelope-bound-fixture-results.json",
+          "sha256": "82cad97d38d1e60c8f2b3fab3604efe6502373569a2422dd59d7a4a32068ee5a"
+        },
+        {
+          "path": "debug_output/environment/p11c-final-summary.json",
+          "sha256": "82cad97d38d1e60c8f2b3fab3604efe6502373569a2422dd59d7a4a32068ee5a"
+        },
+        {
+          "path": "debug_output/environment/p11c-tested-source.json",
+          "sha256": "1bbd6f870716a9b60c32232187f9dadd509dc1c2e09b922edb025c40a41bf271"
+        },
+        {
+          "path": "debug_output/environment/p11c-release-build.txt",
+          "sha256": "67f8e6065b36abac02514e0af90ddb841c98f5b3333e3408df8fcee59a7d7c45"
+        },
+        {
+          "path": "debug_output/environment/p11c-build-exit.json",
+          "sha256": "fa17d957e57f634cea1cb23be28ee0c64c39914ecfaf25ff5e98e10bc84ec14f"
+        },
+        {
+          "path": "debug_output/environment/p11c-all-verification.txt",
+          "sha256": "ff80008ca717118ff983c1177cb78d41ef06e150e5979ce1bd3d3a372d7ad585"
+        },
+        {
+          "path": "debug_output/environment/p11c-all-exit.json",
+          "sha256": "65b17402a3d30698dd5cf5d80b89351982b46da6e31865f87d865ba5757c0825"
+        },
+        {
+          "path": "debug_output/environment/p11c-delivery-audit.json",
+          "sha256": "98d232b925515ad67661d7a2c4705e6d86b3a92b9aa6160e2f4dd237fe9f748e"
+        },
+        {
+          "path": "debug_output/environment/p11c-collect-evidence.ps1",
+          "sha256": "3afadf5454bf3f9626d47a9ad395206270f6fe9b2f7237e9e9bbfe109e93faeb"
+        },
+        {
+          "path": "debug_output/environment/p11c-finalize-checkpoint.ps1",
+          "sha256": "e1195b00550cf13b51361223fdfe0aa8cdf4305e0e82e19928790848ab98aee3"
+        }
+      ],
+      "limits": [
+        "Finite generated projection residuals do not establish equal material domains; cut strict trim matching remains 39/80",
+        "EndEnvelope metrics bound source scalar extrema conditional on stored axis/ownership/processing import only",
+        "Section, CarrierReference, InputReference and composed ErrorBudget remain mandatory Unverified",
+        "Whole jobs Unverified/null upper/uncertified; P12 AP203 round-trip and Recovery unopened",
+        "No product straight STEP, controller deployment or machine operation; P07 breadth/B004 remain open"
+      ]
+    },
+    {
+      "sliceId": "geometry-trim-reference-budget",
+      "status": "Partial",
+      "implementationStatus": "ScopedBoundChecksPassed",
+      "methodVersion": "p11-representation-4",
+      "scope": "Exact trim restrictions/segmentation, conditional source-support and native normalization evidence, and explicit composition obligations; no new supplied-cut trim matches or full certificate",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-reference-budget.md",
+      "planSha256": "a61de4b099409ae0bb8ac01a7766f92d6e0a90e324a5715deed5129665aa56ba",
+      "verificationReport": "docs/p11d-verification.md",
+      "verificationReportSha256": "b19f1a1a196b58a653d09c51734dbecf07dcca2763246ac4a8ecbe2a0e5ac610",
+      "summary": "debug_output/environment/p11d-final-summary.json",
+      "summarySha256": "91ccc5d8951b6f004c4f3125ec9273474ed04df2066c91a208a538b42ae08e0e",
+      "suite": "Validation",
+      "validationCases": 51,
+      "newCases": 10,
+      "fullRunExecutions": 190,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "evidence": [
+        "docs/p11d-verification.md",
+        "docs/p11d-inline-review.md",
+        "docs/research-p11d-trim-reference-budget.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-reference-budget.md",
+        "docs/trim-reference-budget-fixture-results.json",
+        "debug_output/environment/p11d-final-summary.json",
+        "debug_output/environment/p11d-tested-source.json",
+        "debug_output/environment/p11d-before-verification-source.json",
+        "debug_output/environment/p11d-build-exit.json",
+        "debug_output/environment/p11d-release-build.txt",
+        "debug_output/environment/p11d-all-exit.json",
+        "debug_output/environment/p11d-all-verification.txt",
+        "debug_output/environment/p11d-delivery-audit.json",
+        "debug_output/environment/p11d-collect-evidence.ps1",
+        "debug_output/environment/p11d-finalize-checkpoint.ps1"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11d-verification.md",
+          "sha256": "b19f1a1a196b58a653d09c51734dbecf07dcca2763246ac4a8ecbe2a0e5ac610"
+        },
+        {
+          "path": "docs/p11d-inline-review.md",
+          "sha256": "b4536b7f89a73281045104b0325f1750997f0012c19ca64d81e5bdad9988e190"
+        },
+        {
+          "path": "docs/research-p11d-trim-reference-budget.md",
+          "sha256": "88aa85b9934c49e0abcd1502d95bbf0f8f150c6c085d81729e557c54a90015d3"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-reference-budget.md",
+          "sha256": "a61de4b099409ae0bb8ac01a7766f92d6e0a90e324a5715deed5129665aa56ba"
+        },
+        {
+          "path": "docs/trim-reference-budget-fixture-results.json",
+          "sha256": "91ccc5d8951b6f004c4f3125ec9273474ed04df2066c91a208a538b42ae08e0e"
+        },
+        {
+          "path": "debug_output/environment/p11d-final-summary.json",
+          "sha256": "91ccc5d8951b6f004c4f3125ec9273474ed04df2066c91a208a538b42ae08e0e"
+        },
+        {
+          "path": "debug_output/environment/p11d-tested-source.json",
+          "sha256": "7db2adc1edd5f4210523304eb1567ef4df8ced327f7dde7f2544578a70b51a2c"
+        },
+        {
+          "path": "debug_output/environment/p11d-before-verification-source.json",
+          "sha256": "a6044d4db518cc0f9154897b021b3f103ccb0aec711b49384f1d4a7e2e3da32e"
+        },
+        {
+          "path": "debug_output/environment/p11d-build-exit.json",
+          "sha256": "765c6447aacc04272d67b16a7e2eada82f06ecb408979266ef6e03bb0003ad5d"
+        },
+        {
+          "path": "debug_output/environment/p11d-release-build.txt",
+          "sha256": "82e46a11df9a0427fbcabb7e758d5fdad9e7d94f8da83e801b5f685a7b88d973"
+        },
+        {
+          "path": "debug_output/environment/p11d-all-exit.json",
+          "sha256": "e1dcb5a3260101210874340ce9eb02fb7930f363da2c4d4536f314adcf6262b9"
+        },
+        {
+          "path": "debug_output/environment/p11d-all-verification.txt",
+          "sha256": "2ae1a35d38ce9121ddd5e5f6994fe80217869a2e8ef26eef1d6b671f4eeec3e2"
+        },
+        {
+          "path": "debug_output/environment/p11d-delivery-audit.json",
+          "sha256": "cd1539c6a50147d29d3ff408fe89099287343f1377f38a41e0e17061a58ef48c"
+        },
+        {
+          "path": "debug_output/environment/p11d-collect-evidence.ps1",
+          "sha256": "3882e715ab5d30bf0603548447f17441658b2717283d95fcd8a1fdebea6a3dbf"
+        },
+        {
+          "path": "debug_output/environment/p11d-finalize-checkpoint.ps1",
+          "sha256": "4f63100c7e42af58eefa27ac6957ed6b0fed5f63269acc4c7bf3ca4a00ddc91c"
+        }
+      ],
+      "limits": [
+        "Exact segmentation/wrappers pass synthetic fixtures; actual cut trim correspondence remains39of80, no new matches",
+        "All49normalization supports and49curve/vertex groups bounded;33of49material trims unresolved and raw cut exact-invalid",
+        "28native carrier support maps bounded conditionally; full section/sweep/interface/marker/source-reference uncertainty remains",
+        "Budget composer proves supplied arithmetic only; actual five-stage job ledger and complete-path bound remain null",
+        "P12 STEP transfer/round-trip and Recovery unopened; no straight product STEP or0.05mm end-to-end certificate"
+      ]
+    },
+    {
+      "sliceId": "geometry-planar-trim-transport",
+      "status": "Partial",
+      "implementationStatus": "PlanarTransportChecksPassed",
+      "methodVersion": "p11-representation-4",
+      "scope": "Preserve independent exact planar UV trims through rigid transformation;15real cut trim pairs resolved;26cylindrical/33normalization domains remain unresolved",
+      "plan": "docs/superpowers/plans/2026-11-16-step-tube-unbend-planar-trim-transport.md",
+      "planSha256": "9295e5c215f186e85b24f51f3f0877c193628ebf169032638d0bfe3cbae0c581",
+      "verificationReport": "docs/p11e-verification.md",
+      "verificationReportSha256": "811e938b228e21848b365e6034df130f27855ef4a83733ea328b3932b32c3705",
+      "summary": "debug_output/environment/p11e-final-summary.json",
+      "summarySha256": "950b61f825cfb64ecad38d3d7bd9f2756c19fd2f9840e7685096456d39dd61fa",
+      "suite": "Validation",
+      "validationCases": 54,
+      "newCases": 3,
+      "fullRunExecutions": 193,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "evidence": [
+        "docs/p11e-verification.md",
+        "docs/p11e-inline-review.md",
+        "docs/research-p11e-planar-trim-transport.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-16-step-tube-unbend-planar-trim-transport.md",
+        "docs/planar-trim-transport-fixture-results.json",
+        "debug_output/environment/p11e-final-summary.json",
+        "debug_output/environment/p11e-tested-source.json",
+        "debug_output/environment/p11e-final-before-verification-source.json",
+        "debug_output/environment/p11e-final-build-exit.json",
+        "debug_output/environment/p11e-final-release-build.txt",
+        "debug_output/environment/p11e-final-all-exit.json",
+        "debug_output/environment/p11e-final-all-verification.txt",
+        "debug_output/environment/p11e-delivery-audit.json",
+        "debug_output/environment/p11e-collect-evidence.ps1",
+        "debug_output/environment/p11e-finalize-checkpoint.ps1",
+        "debug_output/environment/p11e-verify.ps1"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11e-verification.md",
+          "sha256": "811e938b228e21848b365e6034df130f27855ef4a83733ea328b3932b32c3705"
+        },
+        {
+          "path": "docs/p11e-inline-review.md",
+          "sha256": "4c4f0ba62d15934cc789e9fa26a3c44d8dafef40919554a03d6209efd0b3af4d"
+        },
+        {
+          "path": "docs/research-p11e-planar-trim-transport.md",
+          "sha256": "202ca8421ce93d0e1186ece60fd351b7456d253b0f7eba12c0524154fa35a8cd"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-16-step-tube-unbend-planar-trim-transport.md",
+          "sha256": "9295e5c215f186e85b24f51f3f0877c193628ebf169032638d0bfe3cbae0c581"
+        },
+        {
+          "path": "docs/planar-trim-transport-fixture-results.json",
+          "sha256": "950b61f825cfb64ecad38d3d7bd9f2756c19fd2f9840e7685096456d39dd61fa"
+        },
+        {
+          "path": "debug_output/environment/p11e-final-summary.json",
+          "sha256": "950b61f825cfb64ecad38d3d7bd9f2756c19fd2f9840e7685096456d39dd61fa"
+        },
+        {
+          "path": "debug_output/environment/p11e-tested-source.json",
+          "sha256": "968e6b74d6acab95e9661f62c0c4b9a9f09e985353ad59f8fe6117916527f2ab"
+        },
+        {
+          "path": "debug_output/environment/p11e-final-before-verification-source.json",
+          "sha256": "8e9657b418510e1417791843fec42b17b210cec8eee96d4c30daa5a2c6262655"
+        },
+        {
+          "path": "debug_output/environment/p11e-final-build-exit.json",
+          "sha256": "21222721e359e05b2c73b78f9d31c231be9f7f6a4bfdbc846b17e7dd98eadc55"
+        },
+        {
+          "path": "debug_output/environment/p11e-final-release-build.txt",
+          "sha256": "ea3820ff49cea288585ac242cc4aea4de1fb194072f16f54feb5306d5c0ecdfe"
+        },
+        {
+          "path": "debug_output/environment/p11e-final-all-exit.json",
+          "sha256": "1c2124fce0393b80ae9e3ddd01f595718fafac92a702dc500708f470857cce74"
+        },
+        {
+          "path": "debug_output/environment/p11e-final-all-verification.txt",
+          "sha256": "a5e71ce0a31408070cf935286c5b83e9f4b2201cd650fc4a6095de164bba977b"
+        },
+        {
+          "path": "debug_output/environment/p11e-delivery-audit.json",
+          "sha256": "cddeb3c40b1f184f69feee0de3cb215ab626a334e854554a9e64408a6fff29c6"
+        },
+        {
+          "path": "debug_output/environment/p11e-collect-evidence.ps1",
+          "sha256": "475989c4456f0a243b3126c0096fffefa2fc23e4a4e90264ee4d2345989d297e"
+        },
+        {
+          "path": "debug_output/environment/p11e-finalize-checkpoint.ps1",
+          "sha256": "562214f61a80031d58a450388d8cba0140c64afa7a48ea6ee2aea909aad76802"
+        },
+        {
+          "path": "debug_output/environment/p11e-verify.ps1",
+          "sha256": "38b103e04647517c452db283af43655377e2eea5c644520049bec15570dc9567"
+        }
+      ],
+      "limits": [
+        "A/0cut54of80trim pairs proven,26cylindrical unresolved; B/90IPC50of80,30cylindrical unresolved; all16planar pairs verified in each setting",
+        "33of49normalization material domains unresolved and raw cut exact-invalid",
+        "Full source section/carrier/reference and composed job bound remain unresolved",
+        "RoundTrip/Recovery and P12/GUI unopened; no straight product STEP or0.05mm certificate"
+      ]
+    },
+    {
+      "sliceId": "geometry-cylindrical-exact-restrictions",
+      "status": "Partial",
+      "implementationStatus": "ExactAffineChecksPassed",
+      "methodVersion": "p11-representation-5",
+      "plan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-cylinder-trims.md",
+      "planSha256": "a1d1cad62387fb66d45393d8598c62c6d660eb93918672d5d16c03b8eda2e4fc",
+      "verificationReport": "docs/p11e-cylinder-verification.md",
+      "verificationReportSha256": "5c24af9c0811187246b43b62494ed6c36ef31af4e90223137c09f6b16c025719",
+      "summary": "debug_output/environment/p11e-cylinder-final-summary.json",
+      "summarySha256": "3cb94cd02fdd40d34cebf0aeda06c8d9d3c8a6f87bdf3255bdf57b99f8006690",
+      "suite": "Validation",
+      "validationCases": 58,
+      "newCases": 4,
+      "fullRunExecutions": 197,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "evidence": [
+        "docs/p11e-cylinder-verification.md",
+        "docs/p11e-cylinder-inline-review.md",
+        "docs/research-p11e-cylinder-trims.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-17-step-tube-unbend-cylinder-trims.md",
+        "docs/cylindrical-trim-fixture-results.json",
+        "debug_output/environment/p11e-cylinder-final-summary.json",
+        "debug_output/environment/p11e-cylinder-final-tested-source.json",
+        "debug_output/environment/p11e-cylinder-final-before-source.json",
+        "debug_output/environment/p11e-cylinder-final-build.txt",
+        "debug_output/environment/p11e-cylinder-final-build-exit.json",
+        "debug_output/environment/p11e-cylinder-final-all.txt",
+        "debug_output/environment/p11e-cylinder-final-all-exit.json",
+        "debug_output/environment/p11e-cylinder-final-immutability.json",
+        "debug_output/environment/p11e-cylinder-ipc-readback.json"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11e-cylinder-verification.md",
+          "sha256": "5c24af9c0811187246b43b62494ed6c36ef31af4e90223137c09f6b16c025719"
+        },
+        {
+          "path": "docs/p11e-cylinder-inline-review.md",
+          "sha256": "5d6011d462e4216a0c993989939a706cfff8767b1527aff1e80c42cde7cae72e"
+        },
+        {
+          "path": "docs/research-p11e-cylinder-trims.md",
+          "sha256": "46df3a9d88f9272316e943f3b350fb4f47e9731377c9db2439c178549e8df8eb"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-cylinder-trims.md",
+          "sha256": "a1d1cad62387fb66d45393d8598c62c6d660eb93918672d5d16c03b8eda2e4fc"
+        },
+        {
+          "path": "docs/cylindrical-trim-fixture-results.json",
+          "sha256": "3cb94cd02fdd40d34cebf0aeda06c8d9d3c8a6f87bdf3255bdf57b99f8006690"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-summary.json",
+          "sha256": "3cb94cd02fdd40d34cebf0aeda06c8d9d3c8a6f87bdf3255bdf57b99f8006690"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-tested-source.json",
+          "sha256": "19eb2ac6851f8369397ac7e6a2bb8a1c33f6355baa9b299d90da8337881fceca"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-before-source.json",
+          "sha256": "0663a548a16e7f3c715dc51f3b799ab96b1549ba2ca263b5b5df360ca16049c4"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-build.txt",
+          "sha256": "6a0b43fd90fb1f1becaffa7fa2f52688334a3b200fc31ec20875f4d48a0949e2"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-build-exit.json",
+          "sha256": "efd87e38ec4d38af769fbe71109373313d07eb1eb7c8a86c99738a19e287dcfb"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-all.txt",
+          "sha256": "ed176db7cfb6add7604b20234424ba364b88ac952d74819cda117bac80e0d1a1"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-all-exit.json",
+          "sha256": "eff1c9975232b899a256c92d2c4692d4d98016fb5feb48dfa4106047cf98a91e"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-final-immutability.json",
+          "sha256": "d58979458d93cab45c7768da7f735698a329cacea478570c7b2a3567b51024c1"
+        },
+        {
+          "path": "debug_output/environment/p11e-cylinder-ipc-readback.json",
+          "sha256": "db521f0b26fa846a72db9b53e3bdc0ddbc52d55f9b4df7e2a5b040a1ecc1019d"
+        }
+      ],
+      "limits": [
+        "Real trim domains54/80A0and54/80B90;26remain in each;4newB90domains lack3Dboundary phase reduction",
+        "No general perturbed/toleranced or periodic-chart domain proof",
+        "33normalization domains,full source/reference and sequential budget unresolved",
+        "RoundTrip/Recovery/P12/GUI unopened;no product STEP or0.05mmcertificate"
+      ]
+    },
+    {
+      "sliceId": "geometry-bounded-circle-phase",
+      "status": "Partial",
+      "implementationStatus": "PhaseBoundsChecksPassed",
+      "methodVersion": "p11-representation-6",
+      "plan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-trig-phase.md",
+      "planSha256": "22eb7bc38f2f16eeb7f8b402e3f4813a1f059e082e0f70d08941362fbb3ae409",
+      "verificationReport": "docs/p11e-phase-verification.md",
+      "verificationReportSha256": "37ac62632a8be066c551cdc87501810d6cf7fc0645d80e1b289d3c02186b98dc",
+      "summary": "debug_output/environment/p11e-phase-final-summary.json",
+      "summarySha256": "5e82b9fd02f5c347331916c603bc3ba06a1f57fd946c3aef47295af29f83cec0",
+      "suite": "Validation",
+      "validationCases": 61,
+      "newCases": 3,
+      "fullRunExecutions": 200,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "evidence": [
+        "docs/p11e-phase-verification.md",
+        "docs/p11e-phase-inline-review.md",
+        "docs/research-p11e-trig-phase.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-17-step-tube-unbend-trig-phase.md",
+        "docs/trig-phase-fixture-results.json",
+        "docs/trig-phase-anchors.json",
+        "debug_output/environment/p11e-phase-final-summary.json",
+        "debug_output/environment/p11e-phase-final-tested-source.json",
+        "debug_output/environment/p11e-phase-final-before-source.json",
+        "debug_output/environment/p11e-phase-final-build.txt",
+        "debug_output/environment/p11e-phase-final-build-exit.json",
+        "debug_output/environment/p11e-phase-final-all.txt",
+        "debug_output/environment/p11e-phase-final-all-exit.json",
+        "debug_output/environment/p11e-phase-final-immutability.json",
+        "debug_output/environment/p11e-phase-collect.py",
+        "debug_output/environment/p11e-phase-before-readiness.json",
+        "debug_output/environment/p11e-phase-before-project-status.md",
+        "debug_output/environment/p11e-phase-before-geometry-method.md"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11e-phase-verification.md",
+          "sha256": "37ac62632a8be066c551cdc87501810d6cf7fc0645d80e1b289d3c02186b98dc"
+        },
+        {
+          "path": "docs/p11e-phase-inline-review.md",
+          "sha256": "198d48cf43553d69743a1eaed1fbc56cf9c31a066afa97e3a41648ab86ee0943"
+        },
+        {
+          "path": "docs/research-p11e-trig-phase.md",
+          "sha256": "ecfdf204059f072a1a95c8e16baaee6d54aca90cffb5d91c06cec9c46e5b11a2"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-trig-phase.md",
+          "sha256": "22eb7bc38f2f16eeb7f8b402e3f4813a1f059e082e0f70d08941362fbb3ae409"
+        },
+        {
+          "path": "docs/trig-phase-fixture-results.json",
+          "sha256": "5e82b9fd02f5c347331916c603bc3ba06a1f57fd946c3aef47295af29f83cec0"
+        },
+        {
+          "path": "docs/trig-phase-anchors.json",
+          "sha256": "6f31055bf50b4e3c5c6496a8ef5747a8470c3cd0152d023ecb9ba526acfbea81"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-summary.json",
+          "sha256": "5e82b9fd02f5c347331916c603bc3ba06a1f57fd946c3aef47295af29f83cec0"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-tested-source.json",
+          "sha256": "c684810590f5538d01e4cb53a19ba7e40dd8645b882bce5381cee4bf61eaaa9e"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-before-source.json",
+          "sha256": "776398bc16736689ea63c81183fdd7b0b79387bd21a9090b782d1d0e9e9e56b3"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-build.txt",
+          "sha256": "8959687dab4313c120eed96f41d16e0676607a47bc294a3bae567375d1fc69dd"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-build-exit.json",
+          "sha256": "68faa02f9f851e183d83a4d4c5a3327fd9bbc2df19cbf28a6df4fe13d1b2a09d"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-all.txt",
+          "sha256": "36f9964faa39395b8ff04420c8db8949b6f0dbf8db1ab982d3977b4b1034413d"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-all-exit.json",
+          "sha256": "e9eb26f0894e50683926d7642aa31555077477940c6b0ee6d8a3580c1adcc370"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-final-immutability.json",
+          "sha256": "477fdd38a2e01429f764cb70ffaba6c556d4a9cc06dcc43353416e005ca61fd5"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-collect.py",
+          "sha256": "3fb3fb7a28adfff08abcb9f6b229176d91067d44734db0e7e26ebcc68c6f4c80"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-before-readiness.json",
+          "sha256": "1080ed029e7b8821a2b82eeb29a15b9cbac6e4b0b1b19f8beb75594d38f13ed5"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-before-project-status.md",
+          "sha256": "76ba17080cf139daf11f35d6585d6070c2e6f18fe71160c94ab97ece49edd1f8"
+        },
+        {
+          "path": "debug_output/environment/p11e-phase-before-geometry-method.md",
+          "sha256": "06a479e6d2dcb5e8f07a71694bd9a21745d48ae9dbefde82c686998985c873b9"
+        }
+      ],
+      "limits": [
+        "Four local B90 comparisons bounded; no general perturbed/toleranced periodic material-domain proof",
+        "26cut and33normalization domains,source/reference/sequential budget unresolved",
+        "RoundTrip/Recovery/P12/GUI unopened;no product STEP or0.05mmcertificate"
+      ]
+    },
+    {
+      "sliceId": "geometry-closure-reference-audit",
+      "status": "Partial",
+      "implementationStatus": "ClosureAuditAndDiagnosticChecksPassed",
+      "methodVersion": "p11-representation-7",
+      "plan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-closure-reference-audit.md",
+      "planSha256": "7d9ba36e1fcf202e65f4a68983a7fa3f44b3f506887086275ec27e6873643c42",
+      "verificationReport": "docs/p11f-closure-verification.md",
+      "verificationReportSha256": "0d6417cca98c7d50848c8edfd3a97369c3517eba368bfa1050d4c00a1028fb84",
+      "summary": "debug_output/environment/p11f-closure-final-summary.json",
+      "summarySha256": "3b0fcaa9ca128e6c18f71ba4c441074d6a2aa6275cdc6c6356c03358d5a1cc0c",
+      "suite": "Validation",
+      "validationCases": 65,
+      "newCases": 4,
+      "fullRunExecutions": 204,
+      "failures": 0,
+      "geometryStatus": "Unverified",
+      "maximumErrorUpperBoundMm": null,
+      "diagnosticStep": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+      "diagnosticExactValid": false,
+      "evidence": [
+        "docs/p11f-closure-verification.md",
+        "docs/p11f-closure-inline-review.md",
+        "docs/research-p11f-closure-reference.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-17-step-tube-unbend-closure-reference-audit.md",
+        "docs/closure-reference-fixture-results.json",
+        "debug_output/environment/p11f-closure-final-summary.json",
+        "debug_output/environment/p11f-closure-final-tested-source.json",
+        "debug_output/environment/p11f-closure-final-before-source.json",
+        "debug_output/environment/p11f-closure-final-build.txt",
+        "debug_output/environment/p11f-closure-final-build-exit.json",
+        "debug_output/environment/p11f-closure-final-all.txt",
+        "debug_output/environment/p11f-closure-final-all-exit.json",
+        "debug_output/environment/p11f-closure-final-immutability.json",
+        "debug_output/environment/p11f-closure-collect.py",
+        "debug_output/environment/p11f-closure-before-status.md",
+        "debug_output/environment/p11f-closure-before-method.md",
+        "debug_output/environment/p11f-closure-before-readiness.json",
+        "debug_output/environment/p11f-closure-diagnostic-readback.py",
+        "debug_output/p11f-closure-probe/actual-closure-survey.json",
+        "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+        "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+        "debug_output/p11f-closure-torus-oracle/result-v2.json",
+        "debug_output/p11f-closure-raw-diagnostics/result.json"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11f-closure-verification.md",
+          "sha256": "0d6417cca98c7d50848c8edfd3a97369c3517eba368bfa1050d4c00a1028fb84"
+        },
+        {
+          "path": "docs/p11f-closure-inline-review.md",
+          "sha256": "40f8226479b442626283f3c165d73c9c8cb7be21ed94ed091190060ed57eb540"
+        },
+        {
+          "path": "docs/research-p11f-closure-reference.md",
+          "sha256": "b1e81a7a4b70b12c2e065510dce097531d8f39c96e27d3d415c28fd6e4a546de"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-closure-reference-audit.md",
+          "sha256": "7d9ba36e1fcf202e65f4a68983a7fa3f44b3f506887086275ec27e6873643c42"
+        },
+        {
+          "path": "docs/closure-reference-fixture-results.json",
+          "sha256": "3b0fcaa9ca128e6c18f71ba4c441074d6a2aa6275cdc6c6356c03358d5a1cc0c"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-summary.json",
+          "sha256": "3b0fcaa9ca128e6c18f71ba4c441074d6a2aa6275cdc6c6356c03358d5a1cc0c"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-tested-source.json",
+          "sha256": "df2bbd2576969602dd5380e000f726fb44dd70e7d218c61332f7aeb361d9e629"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-before-source.json",
+          "sha256": "a8a80b7745114b3c211dc635acd36c1b60ea397ab7ba4ef615feb91f87c2efc3"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-build.txt",
+          "sha256": "97772d6cc41a07a19a3519ff922cd927b975daf845669c9f597112c4e19c3b93"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-build-exit.json",
+          "sha256": "1a02b737492eb3a9cadc666f4a81f51cfee1d55c498dd69d45ce40c6dd122255"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-all.txt",
+          "sha256": "c4a35ecd8d5e8fa0458f1820eac99eb1bb9b7a7aec1f56f29b9ae27fae024d9b"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-all-exit.json",
+          "sha256": "0c15ea37d27014ecaf256d9012d04909ad8bfebac1fc2260987e7d29de370250"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-final-immutability.json",
+          "sha256": "85253c22eb07e28604b1795c0b9a929f426d45e25b011b570f594406194e8b38"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-collect.py",
+          "sha256": "5722859dbf263fdcbbee1212df4da65ce452bd933415ac24d2a41b57a58f5302"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-before-status.md",
+          "sha256": "ec5594156a45bf4604376bf0df190c0aa375cf8a1ba2dbb9a4bb5444f07a4819"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-before-method.md",
+          "sha256": "a8690c2919dcdf06cee2bf18ec6eb1834cce054e71b0ec5cdf2b05ea42c77892"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-before-readiness.json",
+          "sha256": "3339b394c70bf165b4807b4d5cbc673fe9881dfa1245775443d613aa83caae23"
+        },
+        {
+          "path": "debug_output/environment/p11f-closure-diagnostic-readback.py",
+          "sha256": "6c2467608dcd515aea090c41224b44a0b73d8f6836e8f24626213b38f784e050"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/actual-closure-survey.json",
+          "sha256": "0a26b2ab4e872b6c3908ef89f8336e09e23f06bd3ca911c1fcee378d0976ae7b"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+          "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+          "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+        },
+        {
+          "path": "debug_output/p11f-closure-torus-oracle/result-v2.json",
+          "sha256": "85082e10c1f299e97d4d79040fa750c9728b34cd7d0a2b7d71208ccf1aa0d06d"
+        },
+        {
+          "path": "debug_output/p11f-closure-raw-diagnostics/result.json",
+          "sha256": "93d245ccaac2eaf2f856db69f61376d76e5f23a5f7cb97eb5512d9af6f5e6290"
+        }
+      ],
+      "limits": [
+        "Closure is not material/reference cost;26cut and33normalization material domains unresolved",
+        "Raw AP203 diagnostic standard-valid,exact-invalid on20faces;no continuous round-trip bound",
+        "P12 product acceptance/GUI unopened;no product STEP/0.05mmcertificate"
+      ]
+    },
+    {
+      "sliceId": "geometry-exact-reference-cycles",
+      "status": "Partial",
+      "implementationStatus": "ExactReferenceCycleSliceVerified",
+      "methodVersion": "p11-representation-8",
+      "plan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-exact-reference-cycles.md",
+      "planSha256": "f1ec6a08f64292a48150f93440e943ab9affa93770780f22c63b830012dcb05c",
+      "verificationReport": "docs/p11g-cycle-verification.md",
+      "verificationReportSha256": "cde3a5d7144d796201ee8aa7cebc6ee95d807a8b6b2486b01f1bbbc68b504dfe",
+      "summary": "debug_output/environment/p11g-cycle-final-summary.json",
+      "summarySha256": "ebdfb1814e611bb486237fbeae7e3661dc3bbd317d265fd0311c97c8d8168e27",
+      "validationCases": 71,
+      "newCases": 6,
+      "fullRunExecutions": 210,
+      "failures": 0,
+      "exactCutReferencePairs": 8,
+      "exactNormalizationReferencePairs": 0,
+      "nativeReferenceCostUpperMm": null,
+      "maximumErrorUpperBoundMm": null,
+      "geometryCertified": false,
+      "evidence": [
+        "docs/p11g-cycle-verification.md",
+        "docs/p11g-cycle-inline-review.md",
+        "docs/research-p11g-exact-reference-cycles.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/superpowers/plans/2026-11-17-step-tube-unbend-exact-reference-cycles.md",
+        "docs/exact-reference-cycle-fixture-results.json",
+        "debug_output/environment/p11g-cycle-final-summary.json",
+        "debug_output/environment/p11g-cycle-final-tested-source.json",
+        "debug_output/environment/p11g-cycle-final-before-source.json",
+        "debug_output/environment/p11g-cycle-final-build.txt",
+        "debug_output/environment/p11g-cycle-final-build-exit.json",
+        "debug_output/environment/p11g-cycle-final-all.txt",
+        "debug_output/environment/p11g-cycle-final-all-exit.json",
+        "debug_output/environment/p11g-cycle-final-survey-exit.json",
+        "debug_output/environment/p11g-cycle-final-immutability.json",
+        "debug_output/environment/p11g-cycle-collect.py",
+        "debug_output/environment/p11g-cycle-finalize-docs.py",
+        "debug_output/environment/p11g-cycle-independent-readback.py",
+        "debug_output/environment/p11g-cycle-baseline.json",
+        "debug_output/environment/p11g-cycle-before-status.md",
+        "debug_output/environment/p11g-cycle-before-method.md",
+        "debug_output/environment/p11g-cycle-before-readiness.json",
+        "debug_output/p11g-cycle-probe/final-survey.json",
+        "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-cycle-supplied.json",
+        "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-rational-anchors.json",
+        "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-spline-anchors.json",
+        "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+        "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+        "docs/research-p11g-sources/winding-number-indexed.txt",
+        "docs/research-p11g-sources/occt-modeling-data-indexed.txt",
+        "docs/research-p11g-sources/conditional-homotopy-query.json",
+        "docs/BUG_TRACKER.md",
+        "debug_output/environment/p11g-cycle-remainder-survey.py",
+        "debug_output/p11g-cycle-probe/remainder-discovery.json"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11g-cycle-verification.md",
+          "sha256": "cde3a5d7144d796201ee8aa7cebc6ee95d807a8b6b2486b01f1bbbc68b504dfe"
+        },
+        {
+          "path": "docs/p11g-cycle-inline-review.md",
+          "sha256": "4b2c281f06288bf3224feeae8b6d4c37a07c4a32708d9b259fa93501ef486f13"
+        },
+        {
+          "path": "docs/research-p11g-exact-reference-cycles.md",
+          "sha256": "609fd1f87764af14595ad149a981a602754d844d39efcf1e0f1bc413c599c2e9"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-exact-reference-cycles.md",
+          "sha256": "f1ec6a08f64292a48150f93440e943ab9affa93770780f22c63b830012dcb05c"
+        },
+        {
+          "path": "docs/exact-reference-cycle-fixture-results.json",
+          "sha256": "ebdfb1814e611bb486237fbeae7e3661dc3bbd317d265fd0311c97c8d8168e27"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-summary.json",
+          "sha256": "ebdfb1814e611bb486237fbeae7e3661dc3bbd317d265fd0311c97c8d8168e27"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-tested-source.json",
+          "sha256": "06ffb8aab816a0217dedd124026324fa638ae5de168321d2171fda9cd6973967"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-before-source.json",
+          "sha256": "90e563a40c74fdb30f267a7ec7ba60bbc48b4d23ee1b0c5b072d14f46db4ff78"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-build.txt",
+          "sha256": "85516d898affac224e2ad5d7a13b9d1fd99e619cd55ece025fb71efebbd12554"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-build-exit.json",
+          "sha256": "f864e7d86644ddc583f8e3c8abfb6fac0bf483eb94420468639e015e5f0a93b4"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-all.txt",
+          "sha256": "e6cb4525828e9ef962761e5321e0ac6b75e568aa9453f8b8744d3682b5f79192"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-all-exit.json",
+          "sha256": "0da3c88cd35371fdd7fa10a3fd308923f370aae9eb2e08b321f37bb451acb03c"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-survey-exit.json",
+          "sha256": "aba7ab6a7c4bf6f13e5349eea619b33e4a9b01551f64194690647f05d9b9dbd5"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-final-immutability.json",
+          "sha256": "f1dc009bfa7a02f3da88ad4fd80371397d1fd39bdd8dc58c2d9715cf0ee4310e"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-collect.py",
+          "sha256": "590c421359272da72d8a3732e23c339dc2444f2c1a48904f00e7c0fa52e6cbc2"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-finalize-docs.py",
+          "sha256": "6762dff57df3337d3ac22544355fa700f10f2e74fd81cb27d2b385ec35e97efb"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-independent-readback.py",
+          "sha256": "276875a2b86df34b310f40723f7226a847e76aae1d37cac14caa82aa58bf7434"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-baseline.json",
+          "sha256": "c06d4540cb55d85aaff1506218c589dc7a2f07192c709733a550a9d17180c7e0"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-before-status.md",
+          "sha256": "d70917e63aff119e90d3557153c37f51d7348139e8806ef09380c898fadd7d56"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-before-method.md",
+          "sha256": "4310158e3d476e272da4c6d4db84f2d5bae9a62dbc77c246063a041c130d9168"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-before-readiness.json",
+          "sha256": "51611bfbaa68cf6f1110ea958fd0606ca24e44681acceb84cf1366b6c1164105"
+        },
+        {
+          "path": "debug_output/p11g-cycle-probe/final-survey.json",
+          "sha256": "7b060abc9f87e64b8b9eace7c121f3c98154a82321d779bb758483fc07846148"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-cycle-supplied.json",
+          "sha256": "54162e31a89a885d772595fcec7286ba8811852e87b69f1a6c718d2651a18dcb"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-rational-anchors.json",
+          "sha256": "353ec6cde6904f0bd6f73340c379b26faa071b8d203803ee51bb6ec0a393b2db"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-spline-anchors.json",
+          "sha256": "447019ae3b84cc170ed8f680d97e90276a18334b962b579135041c669c82ec5a"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+          "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+          "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+        },
+        {
+          "path": "docs/research-p11g-sources/winding-number-indexed.txt",
+          "sha256": "5c4eb990756ceec0bc448a69ce8b16cf47c0581a1d83ae1d43d550ab71613e6b"
+        },
+        {
+          "path": "docs/research-p11g-sources/occt-modeling-data-indexed.txt",
+          "sha256": "3f583dce7987849eaef1011eab64af8aa67c746ea2b865499eff366e4c1778ac"
+        },
+        {
+          "path": "docs/research-p11g-sources/conditional-homotopy-query.json",
+          "sha256": "6c4ea2179ef46d961b4287b110d29ef16c41bf88a96a885d1f50b948d9b41603"
+        },
+        {
+          "path": "docs/BUG_TRACKER.md",
+          "sha256": "3c652bc91c0dfc2cb6b3e526c17dc76e5c48c45ab65f4c8d7738aba8788553d3"
+        },
+        {
+          "path": "debug_output/environment/p11g-cycle-remainder-survey.py",
+          "sha256": "dc5e06fc46ecd88d29ab00d2d43f4a05439cca17d68327f111740d0046d15eb3"
+        },
+        {
+          "path": "debug_output/p11g-cycle-probe/remainder-discovery.json",
+          "sha256": "395d0a72075ea834839742e0d09e99f0ecf870426716aede89c61c6b43611a4e"
+        }
+      ],
+      "limits": [
+        "Reference equality is not native material adoption;26cut/33normalization native domains unresolved",
+        "18nonidentical cut references and33normalization references need bounded correspondence",
+        "Source/reference/composed budget unresolved;AP203 diagnostic exact-invalid20faces;P12 product acceptance/GUI unopened"
+      ]
+    },
+    {
+      "sliceId": "geometry-residual-reference-bounds",
+      "status": "Partial",
+      "implementationStatus": "ResidualReferenceSliceVerified",
+      "methodVersion": "p11-representation-9",
+      "plan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-residual-reference-bounds.md",
+      "planSha256": "d8f0558c619d738137d4d6ef0061b5cc44783b67455bb7464e3cef541102e055",
+      "verificationReport": "docs/p11g-residual-verification.md",
+      "verificationReportSha256": "f1e85bc7109d04b4c084c750107cb29c92ce149198ed63282e4a104fe232a63c",
+      "summary": "debug_output/environment/p11g-residual-final-summary.json",
+      "summarySha256": "8e65d81ec4ede91a5b8a5fde5b7bac973664e5d7aa4ed37e9012159d51d45ac4",
+      "validationCases": 77,
+      "newCases": 6,
+      "fullRunExecutions": 216,
+      "failures": 0,
+      "boundedCutReferencePairs": 26,
+      "boundedNormalizationReferencePairs": 0,
+      "nativeReferenceCostUpperMm": null,
+      "maximumErrorUpperBoundMm": null,
+      "geometryCertified": false,
+      "evidence": [
+        "docs/p11g-residual-verification.md",
+        "docs/p11g-residual-inline-review.md",
+        "docs/research-p11g-residual-reference-bounds.md",
+        "docs/geometry-validation-method.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/BUG_TRACKER.md",
+        "docs/bug-patterns.md",
+        "docs/superpowers/plans/2026-11-17-step-tube-unbend-residual-reference-bounds.md",
+        "docs/residual-reference-bound-fixture-results.json",
+        "debug_output/environment/p11g-residual-final-summary.json",
+        "debug_output/environment/p11g-residual-final-tested-source.json",
+        "debug_output/environment/p11g-residual-final-before-source.json",
+        "debug_output/environment/p11g-residual-final-build.txt",
+        "debug_output/environment/p11g-residual-final-build-exit.json",
+        "debug_output/environment/p11g-residual-final-all.txt",
+        "debug_output/environment/p11g-residual-final-all-exit.json",
+        "debug_output/environment/p11g-residual-final-survey-exit.json",
+        "debug_output/environment/p11g-residual-final-immutability.json",
+        "debug_output/environment/p11g-residual-collect.py",
+        "debug_output/environment/p11g-residual-finalize-docs.py",
+        "debug_output/environment/p11g-residual-baseline.json",
+        "docs/research-p11g-sources/native-reference-cost-query.json",
+        "docs/research-p11g-sources/native-gap-indexed-excerpt.json",
+        "debug_output/p11g-residual-probe/final-survey.json",
+        "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/reference-residual-supplied.json",
+        "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+        "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json"
+      ],
+      "requiredEvidenceHashes": [
+        {
+          "path": "docs/p11g-residual-verification.md",
+          "sha256": "f1e85bc7109d04b4c084c750107cb29c92ce149198ed63282e4a104fe232a63c"
+        },
+        {
+          "path": "docs/p11g-residual-inline-review.md",
+          "sha256": "d2dd0e7f753e9401ff70095f944cb657a5d7de3e71481020959967904b76b097"
+        },
+        {
+          "path": "docs/research-p11g-residual-reference-bounds.md",
+          "sha256": "2bb91182e12e655e5e0b821415f0e3d962f9a96929d3099473983ebf14f2588f"
+        },
+        {
+          "path": "docs/geometry-validation-method.md",
+          "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+        },
+        {
+          "path": "docs/BUG_TRACKER.md",
+          "sha256": "3c652bc91c0dfc2cb6b3e526c17dc76e5c48c45ab65f4c8d7738aba8788553d3"
+        },
+        {
+          "path": "docs/bug-patterns.md",
+          "sha256": "4058f1a4df2490fa12a2877a2b821e3134aad7b47af98d7c089ebff4e0f97ac3"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-residual-reference-bounds.md",
+          "sha256": "d8f0558c619d738137d4d6ef0061b5cc44783b67455bb7464e3cef541102e055"
+        },
+        {
+          "path": "docs/residual-reference-bound-fixture-results.json",
+          "sha256": "8e65d81ec4ede91a5b8a5fde5b7bac973664e5d7aa4ed37e9012159d51d45ac4"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-summary.json",
+          "sha256": "8e65d81ec4ede91a5b8a5fde5b7bac973664e5d7aa4ed37e9012159d51d45ac4"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-tested-source.json",
+          "sha256": "bed96552c75577fffb4f191e93d7c4a1d5770b9bd93efeeb449edaadd56aad65"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-before-source.json",
+          "sha256": "2bae9647536e09fdad0685b5f62a4affffad09a7d4d48b7822626afa6bc7e16a"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-build.txt",
+          "sha256": "abbef5478b0849a300a55d51a041f9eb85ec19002b5e96ae07931ea8100a621d"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-build-exit.json",
+          "sha256": "6f2f5fff9a2c58e22d0de4fe2581cadb41e6f06fc1c11b070a496a5694d67d03"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-all.txt",
+          "sha256": "0715801fb3f5974f63c74ec8909cce63cb9b15e5c5fa2a878cb96782979f3ce2"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-all-exit.json",
+          "sha256": "509d59deb872bdc5fdffd6151c6b283d5f2b421f1aef54886c2722bf8a8af7eb"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-survey-exit.json",
+          "sha256": "0f198b85e5eafab8dcd4f662ebe9acdebc0f41d980d847b2abc435e36afcfb6e"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-final-immutability.json",
+          "sha256": "f02c6083e1dd631cd71fc55868f8ab051fb42e765ee68aaac307c867b8394bd8"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-collect.py",
+          "sha256": "7db725bda13badd0ef4521c72bcb50d0e8f16f6d3152756b35cd79d070f0ebee"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-finalize-docs.py",
+          "sha256": "f98b2137d8cc4410ce7582f34eaea44838d9af2826235351b1504921e25295d2"
+        },
+        {
+          "path": "debug_output/environment/p11g-residual-baseline.json",
+          "sha256": "7b72a042577c82d39448958cbd1616e717925413f49b64a39b3f05232374efc2"
+        },
+        {
+          "path": "docs/research-p11g-sources/native-reference-cost-query.json",
+          "sha256": "d6e86e1dcf22e00a9b4a0b8605bf4a27b30fffccc62b414b7a8b327c8747cbbe"
+        },
+        {
+          "path": "docs/research-p11g-sources/native-gap-indexed-excerpt.json",
+          "sha256": "ed8a5a5d6332130f6dafbf3183cd909f73dda0b5b09d836bfb4b4f594bda729b"
+        },
+        {
+          "path": "debug_output/p11g-residual-probe/final-survey.json",
+          "sha256": "840317bd434606a8ddeaf1878d4a34365b8ddbd9ac31a0ec045b35d2b8387abc"
+        },
+        {
+          "path": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/reference-residual-supplied.json",
+          "sha256": "32c808c6095ebff656bf96df8bbc301666e1f84bc4cdd51041c70ca86fc4d72c"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+          "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+        },
+        {
+          "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+          "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+        }
+      ],
+      "limits": [
+        "Reference-only bound;26cut/33normalization native material obligations remain",
+        "27nonlinear normalization references and6unstored projections require further certificates",
+        "Native adoption needs an explicit canonical material/bounded repair contract; source/composed budgets unresolved",
+        "AP203 diagnostic exact-invalid20faces;P12 product acceptance/GUI unopened"
+      ]
+    },
+    {
+      "sliceId": "geometry-normalization-reference-homotopy",
+      "status": "Partial",
+      "scopeImplementationStatus": "Verified",
+      "methodVersion": "p11-representation-10",
+      "plan": "docs/superpowers/plans/2026-11-17-step-tube-unbend-normalization-homotopy.md",
+      "planSha256": "a7c0b32ab8b8eebe3e12bd4b168797862a19ec8f1ac67890c9d10eea8867c082",
+      "verificationReport": "docs/p11h-normalization-verification.md",
+      "boundedNormalizationReferences": 33,
+      "maximumReferenceUpperMm": 0.03998685061907319,
+      "referenceScope": "Cut-input normalization closed references only; generated planes labelled",
+      "nativeReferenceCostUpperMm": null,
+      "maximumErrorUpperBoundMm": null,
+      "geometryCertified": false,
+      "defaultAuditEnabled": false,
+      "passedExecutions": 225,
+      "validationCases": 86,
+      "verificationMode": "PriorAllPlusFocusedRerun",
+      "freshAllRerun": false,
+      "historicalFailures": 1,
+      "unresolvedFailures": 0,
+      "evidence": [
+        "docs/normalization-homotopy-fixture-results.json",
+        "debug_output/environment/p11h-final-collected.json"
+      ]
+    }
+  ],
+  "latestVerification": {
+    "stage": "P11I-planar-AcceptedRepair",
+    "scopeStatus": "Verified",
+    "wholeP11Status": "Partial",
+    "suite": "Focused Validation",
+    "tests": {
+      "executions": 28,
+      "passed": 28,
+      "failed": 0,
+      "newRepairCases": 9,
+      "fullAllRerun": false,
+      "ipcRerun": false
+    },
+    "build": {
+      "solutionErrors": 0,
+      "solutionKnownWarnings": 6,
+      "net481x86Errors": 0,
+      "net481x64Errors": 0
+    },
+    "methodVersion": "p11-representation-10",
+    "verification": "docs/p11i-planar-repair-verification.md",
+    "results": "docs/planar-repair-fixture-results.json",
+    "sourceManifest": "debug_output/environment/p11i-binding-tested-source.json",
+    "binaryManifest": "debug_output/environment/p11i-binding-tested-binaries.json",
+    "geometryCertified": false,
+    "actualWholeJobUpperMm": null,
+    "p12Opened": false,
+    "guiOpened": false
+  },
+  "deliveryAudit": "debug_output/environment/p11i-binding-audit.json",
+  "hashSnapshotNote": "P11I planar AcceptedRepair verified. P11H baseline stays archived byte-identically. Current production/test hashes are frozen in p11i-binding-tested-source.json and p11i-binding-tested-binaries.json. The independent Python reader had one tuple/list comparison corrected after build; its before/after hashes are bound by p11i-binding-audit.json. Comparator method10/default worker behavior unchanged. Actual global costs null; full P11 Partial.",
+  "previousVerification": {
+    "summary": "debug_output/environment/p11-final-summary.json",
+    "sha256": "bcab78bb929a1aa15dd57e2257533c6093f41964726d9b522fc0b09d9d44f798",
+    "passedExecutions": 171,
+    "failures": 0,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "All implemented tests pass; whole-job P11 bounds remain Unverified, RoundTrip/Recovery unopened",
+    "next": "Continue P11 mandatory recognition/station/frame/section/envelope and reference bounds before P12",
+    "evidenceHashes": [
+      {
+        "path": "debug_output/environment/p11-release-build.txt",
+        "sha256": "6bda8ce5c24969ef76975de04aafea8ce6e8e84edbc49294b3b588f0ad340ad8"
+      },
+      {
+        "path": "debug_output/environment/p11-all-verification.txt",
+        "sha256": "034fea6984f13b13e6da0eff4d5e937a163e8e856f1008641c4cc9601832b2a7"
+      },
+      {
+        "path": "docs/p11-verification.md",
+        "sha256": "60fdb77523eb741c30db5a853f87be34779ea4c3ff5021aa71c9e0d7217608b3"
+      },
+      {
+        "path": "docs/bounded-fixture-results.json",
+        "sha256": "b6a46f2c67c9116b7ad33eba8bcf67206da81dda956c24809720c188a071014a"
+      }
+    ]
+  },
+  "previousP11BVerification": {
+    "summary": "debug_output/environment/p11b-final-summary.json",
+    "sha256": "63d798c104dada2fab613cdada9f9dd792b9ab6382ad2d739202db34e9464ef0",
+    "passedExecutions": 164,
+    "failures": 0,
+    "validationCases": 25,
+    "allStatus": "Incomplete",
+    "exitSemantics": "debug_output/environment/p11b-exit-semantics.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "All implemented cases pass; full P11 and Gate C remain Unverified",
+    "next": "P11C trim/envelope/reference/section proof before P12",
+    "evidenceHashes": [
+      {
+        "path": "docs/p11b-verification.md",
+        "sha256": "199cc948e07dfa57443a2682349a04195ded39696dc9a109c835ee4de475e1c0"
+      },
+      {
+        "path": "docs/p11b-inline-review.md",
+        "sha256": "d677a83b88c36715820db063dd0c318e66684e0fabe0bfa4e83112729c47d285"
+      },
+      {
+        "path": "docs/research-p11b-datum-intervals.md",
+        "sha256": "31d55f5829305e4809dd8291064ef39df9f7a440b075247f69ae2e571d536210"
+      },
+      {
+        "path": "docs/research-p11c-trim-envelope.md",
+        "sha256": "1a259acd052b4a19dda6c706f6ae8c56393d5e1f9abdaaa8f9737191c0afe892"
+      },
+      {
+        "path": "docs/datum-bound-fixture-results.json",
+        "sha256": "63d798c104dada2fab613cdada9f9dd792b9ab6382ad2d739202db34e9464ef0"
+      },
+      {
+        "path": "debug_output/environment/p11b-tested-source.json",
+        "sha256": "dd0d3c2f5f193d6167cab114319c313856d6c9c83add9c63c00d85dcdcecf12f"
+      },
+      {
+        "path": "debug_output/environment/p11b-final-summary.json",
+        "sha256": "63d798c104dada2fab613cdada9f9dd792b9ab6382ad2d739202db34e9464ef0"
+      },
+      {
+        "path": "debug_output/environment/p11b-delivery-audit.json",
+        "sha256": "5c598abe0d64b46d9763ff6b7b2f91eb26ac1248521e41652cabc8530103b31c"
+      },
+      {
+        "path": "debug_output/environment/p11b-finalize.ps1",
+        "sha256": "45a9f9ffb9c66e0e041dc10adc1c0e66b9e8428eea3b59cd0c1ce9bf35aeba1e"
+      }
+    ]
+  },
+  "previousP11CVerification": {
+    "summary": "debug_output/environment/p11c-final-summary.json",
+    "sha256": "82cad97d38d1e60c8f2b3fab3604efe6502373569a2422dd59d7a4a32068ee5a",
+    "passedExecutions": 180,
+    "failures": 0,
+    "validationCases": 41,
+    "newP11CCases": 16,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11c-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "All implemented cases pass; full P11/P11C and Gate C remain Partial/Unverified",
+    "next": "Complete trim-domain correspondence, source/section/reference and composed-error bounds before P12",
+    "evidenceHashes": [
+      {
+        "path": "docs/p11c-verification.md",
+        "sha256": "5d88db27696d0a441da55528cd6b1f1137e06dee52434d3d68955a6297108a8b"
+      },
+      {
+        "path": "docs/p11c-inline-review.md",
+        "sha256": "a876fa457d26ba632d6e363cb73f3b2044a0d2ebe6658ce53d7131b3bcc5aa63"
+      },
+      {
+        "path": "docs/research-p11c-directional-bounds.md",
+        "sha256": "f74cb70588d7dff2dc3b336ff9b71af6dbc2d2bb48501d9f8a7dc48fc4c73ca5"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "bc636f1baa77ee0445b43f078942c6abefa021beaebe9afa89f454f01db04aa7"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "4e0258ddde5c45a2ec633443ef03840a4d4bdc855671b3d4715448e233532b87"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-envelope-bounds.md",
+        "sha256": "2dd8c1c2cdcef12052c83965638503fe9ac3027a2706da12978164881d8d0156"
+      },
+      {
+        "path": "docs/trim-envelope-bound-fixture-results.json",
+        "sha256": "82cad97d38d1e60c8f2b3fab3604efe6502373569a2422dd59d7a4a32068ee5a"
+      },
+      {
+        "path": "debug_output/environment/p11c-final-summary.json",
+        "sha256": "82cad97d38d1e60c8f2b3fab3604efe6502373569a2422dd59d7a4a32068ee5a"
+      },
+      {
+        "path": "debug_output/environment/p11c-tested-source.json",
+        "sha256": "1bbd6f870716a9b60c32232187f9dadd509dc1c2e09b922edb025c40a41bf271"
+      },
+      {
+        "path": "debug_output/environment/p11c-release-build.txt",
+        "sha256": "67f8e6065b36abac02514e0af90ddb841c98f5b3333e3408df8fcee59a7d7c45"
+      },
+      {
+        "path": "debug_output/environment/p11c-build-exit.json",
+        "sha256": "fa17d957e57f634cea1cb23be28ee0c64c39914ecfaf25ff5e98e10bc84ec14f"
+      },
+      {
+        "path": "debug_output/environment/p11c-all-verification.txt",
+        "sha256": "ff80008ca717118ff983c1177cb78d41ef06e150e5979ce1bd3d3a372d7ad585"
+      },
+      {
+        "path": "debug_output/environment/p11c-all-exit.json",
+        "sha256": "65b17402a3d30698dd5cf5d80b89351982b46da6e31865f87d865ba5757c0825"
+      },
+      {
+        "path": "debug_output/environment/p11c-delivery-audit.json",
+        "sha256": "98d232b925515ad67661d7a2c4705e6d86b3a92b9aa6160e2f4dd237fe9f748e"
+      },
+      {
+        "path": "debug_output/environment/p11c-collect-evidence.ps1",
+        "sha256": "3afadf5454bf3f9626d47a9ad395206270f6fe9b2f7237e9e9bbfe109e93faeb"
+      },
+      {
+        "path": "debug_output/environment/p11c-finalize-checkpoint.ps1",
+        "sha256": "e1195b00550cf13b51361223fdfe0aa8cdf4305e0e82e19928790848ab98aee3"
+      }
+    ]
+  },
+  "previousP11DVerification": {
+    "summary": "debug_output/environment/p11d-final-summary.json",
+    "sha256": "91ccc5d8951b6f004c4f3125ec9273474ed04df2066c91a208a538b42ae08e0e",
+    "passedExecutions": 190,
+    "failures": 0,
+    "validationCases": 51,
+    "newCases": 10,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11d-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "Implemented P11D cases pass; full P11 acceptance remains Partial/Unverified with unchanged39of80supplied cut trim matches",
+    "next": "Prove perturbed/generated and reparameterized material domains, full section/source recognition, raw translation and complete error composition before P12",
+    "evidenceHashes": [
+      {
+        "path": "docs/p11d-verification.md",
+        "sha256": "b19f1a1a196b58a653d09c51734dbecf07dcca2763246ac4a8ecbe2a0e5ac610"
+      },
+      {
+        "path": "docs/p11d-inline-review.md",
+        "sha256": "b4536b7f89a73281045104b0325f1750997f0012c19ca64d81e5bdad9988e190"
+      },
+      {
+        "path": "docs/research-p11d-trim-reference-budget.md",
+        "sha256": "88aa85b9934c49e0abcd1502d95bbf0f8f150c6c085d81729e557c54a90015d3"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "bc636f1baa77ee0445b43f078942c6abefa021beaebe9afa89f454f01db04aa7"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "4e0258ddde5c45a2ec633443ef03840a4d4bdc855671b3d4715448e233532b87"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-16-step-tube-unbend-trim-reference-budget.md",
+        "sha256": "a61de4b099409ae0bb8ac01a7766f92d6e0a90e324a5715deed5129665aa56ba"
+      },
+      {
+        "path": "docs/trim-reference-budget-fixture-results.json",
+        "sha256": "91ccc5d8951b6f004c4f3125ec9273474ed04df2066c91a208a538b42ae08e0e"
+      },
+      {
+        "path": "debug_output/environment/p11d-final-summary.json",
+        "sha256": "91ccc5d8951b6f004c4f3125ec9273474ed04df2066c91a208a538b42ae08e0e"
+      },
+      {
+        "path": "debug_output/environment/p11d-tested-source.json",
+        "sha256": "7db2adc1edd5f4210523304eb1567ef4df8ced327f7dde7f2544578a70b51a2c"
+      },
+      {
+        "path": "debug_output/environment/p11d-before-verification-source.json",
+        "sha256": "a6044d4db518cc0f9154897b021b3f103ccb0aec711b49384f1d4a7e2e3da32e"
+      },
+      {
+        "path": "debug_output/environment/p11d-build-exit.json",
+        "sha256": "765c6447aacc04272d67b16a7e2eada82f06ecb408979266ef6e03bb0003ad5d"
+      },
+      {
+        "path": "debug_output/environment/p11d-release-build.txt",
+        "sha256": "82e46a11df9a0427fbcabb7e758d5fdad9e7d94f8da83e801b5f685a7b88d973"
+      },
+      {
+        "path": "debug_output/environment/p11d-all-exit.json",
+        "sha256": "e1dcb5a3260101210874340ce9eb02fb7930f363da2c4d4536f314adcf6262b9"
+      },
+      {
+        "path": "debug_output/environment/p11d-all-verification.txt",
+        "sha256": "2ae1a35d38ce9121ddd5e5f6994fe80217869a2e8ef26eef1d6b671f4eeec3e2"
+      },
+      {
+        "path": "debug_output/environment/p11d-delivery-audit.json",
+        "sha256": "cd1539c6a50147d29d3ff408fe89099287343f1377f38a41e0e17061a58ef48c"
+      },
+      {
+        "path": "debug_output/environment/p11d-collect-evidence.ps1",
+        "sha256": "3882e715ab5d30bf0603548447f17441658b2717283d95fcd8a1fdebea6a3dbf"
+      },
+      {
+        "path": "debug_output/environment/p11d-finalize-checkpoint.ps1",
+        "sha256": "4f63100c7e42af58eefa27ac6957ed6b0fed5f63269acc4c7bf3ca4a00ddc91c"
+      }
+    ]
+  },
+  "previousP11EVerification": {
+    "summary": "debug_output/environment/p11e-final-summary.json",
+    "sha256": "950b61f825cfb64ecad38d3d7bd9f2756c19fd2f9840e7685096456d39dd61fa",
+    "passedExecutions": 193,
+    "failures": 0,
+    "validationCases": 54,
+    "newCases": 3,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11e-final-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "P11E planar transport passes,15real cut planar pairs resolved; full P11 remains Partial/Unverified",
+    "next": "Prove26cylindrical split/reparameterized trim domains,33normalization material domains, full source section/reference and complete error budget before P12",
+    "evidenceHashes": [
+      {
+        "path": "docs/p11e-verification.md",
+        "sha256": "811e938b228e21848b365e6034df130f27855ef4a83733ea328b3932b32c3705"
+      },
+      {
+        "path": "docs/p11e-inline-review.md",
+        "sha256": "4c4f0ba62d15934cc789e9fa26a3c44d8dafef40919554a03d6209efd0b3af4d"
+      },
+      {
+        "path": "docs/research-p11e-planar-trim-transport.md",
+        "sha256": "202ca8421ce93d0e1186ece60fd351b7456d253b0f7eba12c0524154fa35a8cd"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "bc636f1baa77ee0445b43f078942c6abefa021beaebe9afa89f454f01db04aa7"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "4e0258ddde5c45a2ec633443ef03840a4d4bdc855671b3d4715448e233532b87"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-16-step-tube-unbend-planar-trim-transport.md",
+        "sha256": "9295e5c215f186e85b24f51f3f0877c193628ebf169032638d0bfe3cbae0c581"
+      },
+      {
+        "path": "docs/planar-trim-transport-fixture-results.json",
+        "sha256": "950b61f825cfb64ecad38d3d7bd9f2756c19fd2f9840e7685096456d39dd61fa"
+      },
+      {
+        "path": "debug_output/environment/p11e-final-summary.json",
+        "sha256": "950b61f825cfb64ecad38d3d7bd9f2756c19fd2f9840e7685096456d39dd61fa"
+      },
+      {
+        "path": "debug_output/environment/p11e-tested-source.json",
+        "sha256": "968e6b74d6acab95e9661f62c0c4b9a9f09e985353ad59f8fe6117916527f2ab"
+      },
+      {
+        "path": "debug_output/environment/p11e-final-before-verification-source.json",
+        "sha256": "8e9657b418510e1417791843fec42b17b210cec8eee96d4c30daa5a2c6262655"
+      },
+      {
+        "path": "debug_output/environment/p11e-final-build-exit.json",
+        "sha256": "21222721e359e05b2c73b78f9d31c231be9f7f6a4bfdbc846b17e7dd98eadc55"
+      },
+      {
+        "path": "debug_output/environment/p11e-final-release-build.txt",
+        "sha256": "ea3820ff49cea288585ac242cc4aea4de1fb194072f16f54feb5306d5c0ecdfe"
+      },
+      {
+        "path": "debug_output/environment/p11e-final-all-exit.json",
+        "sha256": "1c2124fce0393b80ae9e3ddd01f595718fafac92a702dc500708f470857cce74"
+      },
+      {
+        "path": "debug_output/environment/p11e-final-all-verification.txt",
+        "sha256": "a5e71ce0a31408070cf935286c5b83e9f4b2201cd650fc4a6095de164bba977b"
+      },
+      {
+        "path": "debug_output/environment/p11e-delivery-audit.json",
+        "sha256": "cddeb3c40b1f184f69feee0de3cb215ab626a334e854554a9e64408a6fff29c6"
+      },
+      {
+        "path": "debug_output/environment/p11e-collect-evidence.ps1",
+        "sha256": "475989c4456f0a243b3126c0096fffefa2fc23e4a4e90264ee4d2345989d297e"
+      },
+      {
+        "path": "debug_output/environment/p11e-finalize-checkpoint.ps1",
+        "sha256": "562214f61a80031d58a450388d8cba0140c64afa7a48ea6ee2aea909aad76802"
+      },
+      {
+        "path": "debug_output/environment/p11e-verify.ps1",
+        "sha256": "38b103e04647517c452db283af43655377e2eea5c644520049bec15570dc9567"
+      }
+    ]
+  },
+  "previousP11ECylinderVerification": {
+    "summary": "debug_output/environment/p11e-cylinder-final-summary.json",
+    "sha256": "3cb94cd02fdd40d34cebf0aeda06c8d9d3c8a6f87bdf3255bdf57b99f8006690",
+    "passedExecutions": 197,
+    "failures": 0,
+    "validationCases": 58,
+    "newCases": 4,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11e-cylinder-final-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "P11E exact affine cylinder slice passes; UV domains54/80A0and54/80B90;4newB90domains lack full3Dbounds;full acceptance Partial",
+    "next": "Audit circle phase reduction for4B90matched domains;bound perturbed trim domains/closure/seams,then normalization/source/reference/error before P12",
+    "evidenceHashes": [
+      {
+        "path": "docs/p11e-cylinder-verification.md",
+        "sha256": "5c24af9c0811187246b43b62494ed6c36ef31af4e90223137c09f6b16c025719"
+      },
+      {
+        "path": "docs/p11e-cylinder-inline-review.md",
+        "sha256": "5d6011d462e4216a0c993989939a706cfff8767b1527aff1e80c42cde7cae72e"
+      },
+      {
+        "path": "docs/research-p11e-cylinder-trims.md",
+        "sha256": "46df3a9d88f9272316e943f3b350fb4f47e9731377c9db2439c178549e8df8eb"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "06a479e6d2dcb5e8f07a71694bd9a21745d48ae9dbefde82c686998985c873b9"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "76ba17080cf139daf11f35d6585d6070c2e6f18fe71160c94ab97ece49edd1f8"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-cylinder-trims.md",
+        "sha256": "a1d1cad62387fb66d45393d8598c62c6d660eb93918672d5d16c03b8eda2e4fc"
+      },
+      {
+        "path": "docs/cylindrical-trim-fixture-results.json",
+        "sha256": "3cb94cd02fdd40d34cebf0aeda06c8d9d3c8a6f87bdf3255bdf57b99f8006690"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-summary.json",
+        "sha256": "3cb94cd02fdd40d34cebf0aeda06c8d9d3c8a6f87bdf3255bdf57b99f8006690"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-tested-source.json",
+        "sha256": "19eb2ac6851f8369397ac7e6a2bb8a1c33f6355baa9b299d90da8337881fceca"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-before-source.json",
+        "sha256": "0663a548a16e7f3c715dc51f3b799ab96b1549ba2ca263b5b5df360ca16049c4"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-build.txt",
+        "sha256": "6a0b43fd90fb1f1becaffa7fa2f52688334a3b200fc31ec20875f4d48a0949e2"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-build-exit.json",
+        "sha256": "efd87e38ec4d38af769fbe71109373313d07eb1eb7c8a86c99738a19e287dcfb"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-all.txt",
+        "sha256": "ed176db7cfb6add7604b20234424ba364b88ac952d74819cda117bac80e0d1a1"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-all-exit.json",
+        "sha256": "eff1c9975232b899a256c92d2c4692d4d98016fb5feb48dfa4106047cf98a91e"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-final-immutability.json",
+        "sha256": "d58979458d93cab45c7768da7f735698a329cacea478570c7b2a3567b51024c1"
+      },
+      {
+        "path": "debug_output/environment/p11e-cylinder-ipc-readback.json",
+        "sha256": "db521f0b26fa846a72db9b53e3bdc0ddbc52d55f9b4df7e2a5b040a1ecc1019d"
+      }
+    ]
+  },
+  "previousP11EPhaseVerification": {
+    "summary": "debug_output/environment/p11e-phase-final-summary.json",
+    "sha256": "5e82b9fd02f5c347331916c603bc3ba06a1f57fd946c3aef47295af29f83cec0",
+    "passedExecutions": 200,
+    "failures": 0,
+    "validationCases": 61,
+    "newCases": 3,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11e-phase-final-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "Four local B90 phase boundaries bounded in native/all3 IPC;full P11/GateC remains Partial",
+    "next": "Bound nonidentical trim domains with closure/holes/seams and explicit repair/reference cost;then source/reference/error before P12",
+    "evidenceHashes": [
+      {
+        "path": "docs/p11e-phase-verification.md",
+        "sha256": "37ac62632a8be066c551cdc87501810d6cf7fc0645d80e1b289d3c02186b98dc"
+      },
+      {
+        "path": "docs/p11e-phase-inline-review.md",
+        "sha256": "198d48cf43553d69743a1eaed1fbc56cf9c31a066afa97e3a41648ab86ee0943"
+      },
+      {
+        "path": "docs/research-p11e-trig-phase.md",
+        "sha256": "ecfdf204059f072a1a95c8e16baaee6d54aca90cffb5d91c06cec9c46e5b11a2"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "a8690c2919dcdf06cee2bf18ec6eb1834cce054e71b0ec5cdf2b05ea42c77892"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "ec5594156a45bf4604376bf0df190c0aa375cf8a1ba2dbb9a4bb5444f07a4819"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-trig-phase.md",
+        "sha256": "22eb7bc38f2f16eeb7f8b402e3f4813a1f059e082e0f70d08941362fbb3ae409"
+      },
+      {
+        "path": "docs/trig-phase-fixture-results.json",
+        "sha256": "5e82b9fd02f5c347331916c603bc3ba06a1f57fd946c3aef47295af29f83cec0"
+      },
+      {
+        "path": "docs/trig-phase-anchors.json",
+        "sha256": "6f31055bf50b4e3c5c6496a8ef5747a8470c3cd0152d023ecb9ba526acfbea81"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-summary.json",
+        "sha256": "5e82b9fd02f5c347331916c603bc3ba06a1f57fd946c3aef47295af29f83cec0"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-tested-source.json",
+        "sha256": "c684810590f5538d01e4cb53a19ba7e40dd8645b882bce5381cee4bf61eaaa9e"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-before-source.json",
+        "sha256": "776398bc16736689ea63c81183fdd7b0b79387bd21a9090b782d1d0e9e9e56b3"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-build.txt",
+        "sha256": "8959687dab4313c120eed96f41d16e0676607a47bc294a3bae567375d1fc69dd"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-build-exit.json",
+        "sha256": "68faa02f9f851e183d83a4d4c5a3327fd9bbc2df19cbf28a6df4fe13d1b2a09d"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-all.txt",
+        "sha256": "36f9964faa39395b8ff04420c8db8949b6f0dbf8db1ab982d3977b4b1034413d"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-all-exit.json",
+        "sha256": "e9eb26f0894e50683926d7642aa31555077477940c6b0ee6d8a3580c1adcc370"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-final-immutability.json",
+        "sha256": "477fdd38a2e01429f764cb70ffaba6c556d4a9cc06dcc43353416e005ca61fd5"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-collect.py",
+        "sha256": "3fb3fb7a28adfff08abcb9f6b229176d91067d44734db0e7e26ebcc68c6f4c80"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-before-readiness.json",
+        "sha256": "1080ed029e7b8821a2b82eeb29a15b9cbac6e4b0b1b19f8beb75594d38f13ed5"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-before-project-status.md",
+        "sha256": "76ba17080cf139daf11f35d6585d6070c2e6f18fe71160c94ab97ece49edd1f8"
+      },
+      {
+        "path": "debug_output/environment/p11e-phase-before-geometry-method.md",
+        "sha256": "06a479e6d2dcb5e8f07a71694bd9a21745d48ae9dbefde82c686998985c873b9"
+      }
+    ]
+  },
+  "previousP11FVerification": {
+    "summary": "debug_output/environment/p11f-closure-final-summary.json",
+    "sha256": "3b0fcaa9ca128e6c18f71ba4c441074d6a2aa6275cdc6c6356c03358d5a1cc0c",
+    "passedExecutions": 204,
+    "failures": 0,
+    "validationCases": 65,
+    "newCases": 4,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11f-closure-final-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "Scoped closure audit and diagnostic export/readback verified;full P11 Partial;raw diagnostic exact-invalid",
+    "next": "Prove regularized material correspondence/reference cost,then source/section/carrier/datum/composed budget;resolve exact STEP round-trip before P12 acceptance",
+    "diagnosticStep": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "diagnosticExactValid": false,
+    "evidenceHashes": [
+      {
+        "path": "docs/p11f-closure-verification.md",
+        "sha256": "0d6417cca98c7d50848c8edfd3a97369c3517eba368bfa1050d4c00a1028fb84"
+      },
+      {
+        "path": "docs/p11f-closure-inline-review.md",
+        "sha256": "40f8226479b442626283f3c165d73c9c8cb7be21ed94ed091190060ed57eb540"
+      },
+      {
+        "path": "docs/research-p11f-closure-reference.md",
+        "sha256": "b1e81a7a4b70b12c2e065510dce097531d8f39c96e27d3d415c28fd6e4a546de"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "4310158e3d476e272da4c6d4db84f2d5bae9a62dbc77c246063a041c130d9168"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "d70917e63aff119e90d3557153c37f51d7348139e8806ef09380c898fadd7d56"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-closure-reference-audit.md",
+        "sha256": "7d9ba36e1fcf202e65f4a68983a7fa3f44b3f506887086275ec27e6873643c42"
+      },
+      {
+        "path": "docs/closure-reference-fixture-results.json",
+        "sha256": "3b0fcaa9ca128e6c18f71ba4c441074d6a2aa6275cdc6c6356c03358d5a1cc0c"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-summary.json",
+        "sha256": "3b0fcaa9ca128e6c18f71ba4c441074d6a2aa6275cdc6c6356c03358d5a1cc0c"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-tested-source.json",
+        "sha256": "df2bbd2576969602dd5380e000f726fb44dd70e7d218c61332f7aeb361d9e629"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-before-source.json",
+        "sha256": "a8a80b7745114b3c211dc635acd36c1b60ea397ab7ba4ef615feb91f87c2efc3"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-build.txt",
+        "sha256": "97772d6cc41a07a19a3519ff922cd927b975daf845669c9f597112c4e19c3b93"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-build-exit.json",
+        "sha256": "1a02b737492eb3a9cadc666f4a81f51cfee1d55c498dd69d45ce40c6dd122255"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-all.txt",
+        "sha256": "c4a35ecd8d5e8fa0458f1820eac99eb1bb9b7a7aec1f56f29b9ae27fae024d9b"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-all-exit.json",
+        "sha256": "0c15ea37d27014ecaf256d9012d04909ad8bfebac1fc2260987e7d29de370250"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-final-immutability.json",
+        "sha256": "85253c22eb07e28604b1795c0b9a929f426d45e25b011b570f594406194e8b38"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-collect.py",
+        "sha256": "5722859dbf263fdcbbee1212df4da65ce452bd933415ac24d2a41b57a58f5302"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-before-status.md",
+        "sha256": "ec5594156a45bf4604376bf0df190c0aa375cf8a1ba2dbb9a4bb5444f07a4819"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-before-method.md",
+        "sha256": "a8690c2919dcdf06cee2bf18ec6eb1834cce054e71b0ec5cdf2b05ea42c77892"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-before-readiness.json",
+        "sha256": "3339b394c70bf165b4807b4d5cbc673fe9881dfa1245775443d613aa83caae23"
+      },
+      {
+        "path": "debug_output/environment/p11f-closure-diagnostic-readback.py",
+        "sha256": "6c2467608dcd515aea090c41224b44a0b73d8f6836e8f24626213b38f784e050"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/actual-closure-survey.json",
+        "sha256": "0a26b2ab4e872b6c3908ef89f8336e09e23f06bd3ca911c1fcee378d0976ae7b"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+        "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+        "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+      },
+      {
+        "path": "debug_output/p11f-closure-torus-oracle/result-v2.json",
+        "sha256": "85082e10c1f299e97d4d79040fa750c9728b34cd7d0a2b7d71208ccf1aa0d06d"
+      },
+      {
+        "path": "debug_output/p11f-closure-raw-diagnostics/result.json",
+        "sha256": "93d245ccaac2eaf2f856db69f61376d76e5f23a5f7cb97eb5512d9af6f5e6290"
+      }
+    ]
+  },
+  "previousP11GCycleVerification": {
+    "summary": "debug_output/environment/p11g-cycle-final-summary.json",
+    "sha256": "ebdfb1814e611bb486237fbeae7e3661dc3bbd317d265fd0311c97c8d8168e27",
+    "passedExecutions": 210,
+    "failures": 0,
+    "validationCases": 71,
+    "newCases": 6,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11g-cycle-final-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "Exact virtual reference slice verified;native costs/source/composed budgets remain unresolved;full P11G/P11 Partial",
+    "next": "Bound18nonidentical cut and33normalization references with cancellation guards;then native adoption/source/composed costs before P12",
+    "diagnosticStep": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "diagnosticExactValid": false,
+    "evidenceHashes": [
+      {
+        "path": "docs/p11g-cycle-verification.md",
+        "sha256": "cde3a5d7144d796201ee8aa7cebc6ee95d807a8b6b2486b01f1bbbc68b504dfe"
+      },
+      {
+        "path": "docs/p11g-cycle-inline-review.md",
+        "sha256": "4b2c281f06288bf3224feeae8b6d4c37a07c4a32708d9b259fa93501ef486f13"
+      },
+      {
+        "path": "docs/research-p11g-exact-reference-cycles.md",
+        "sha256": "609fd1f87764af14595ad149a981a602754d844d39efcf1e0f1bc413c599c2e9"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "55bcf96c14ec2f5cf000c0f853df90d3ade650dd58f250906c3bb96ff4e89d38"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "9d788f7bea40717d69769a7a0bc6e535a4bea2fe785e5cd4fd4b1219885b33b7"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-exact-reference-cycles.md",
+        "sha256": "f1ec6a08f64292a48150f93440e943ab9affa93770780f22c63b830012dcb05c"
+      },
+      {
+        "path": "docs/exact-reference-cycle-fixture-results.json",
+        "sha256": "ebdfb1814e611bb486237fbeae7e3661dc3bbd317d265fd0311c97c8d8168e27"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-summary.json",
+        "sha256": "ebdfb1814e611bb486237fbeae7e3661dc3bbd317d265fd0311c97c8d8168e27"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-tested-source.json",
+        "sha256": "06ffb8aab816a0217dedd124026324fa638ae5de168321d2171fda9cd6973967"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-before-source.json",
+        "sha256": "90e563a40c74fdb30f267a7ec7ba60bbc48b4d23ee1b0c5b072d14f46db4ff78"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-build.txt",
+        "sha256": "85516d898affac224e2ad5d7a13b9d1fd99e619cd55ece025fb71efebbd12554"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-build-exit.json",
+        "sha256": "f864e7d86644ddc583f8e3c8abfb6fac0bf483eb94420468639e015e5f0a93b4"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-all.txt",
+        "sha256": "e6cb4525828e9ef962761e5321e0ac6b75e568aa9453f8b8744d3682b5f79192"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-all-exit.json",
+        "sha256": "0da3c88cd35371fdd7fa10a3fd308923f370aae9eb2e08b321f37bb451acb03c"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-survey-exit.json",
+        "sha256": "aba7ab6a7c4bf6f13e5349eea619b33e4a9b01551f64194690647f05d9b9dbd5"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-final-immutability.json",
+        "sha256": "f1dc009bfa7a02f3da88ad4fd80371397d1fd39bdd8dc58c2d9715cf0ee4310e"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-collect.py",
+        "sha256": "590c421359272da72d8a3732e23c339dc2444f2c1a48904f00e7c0fa52e6cbc2"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-finalize-docs.py",
+        "sha256": "6762dff57df3337d3ac22544355fa700f10f2e74fd81cb27d2b385ec35e97efb"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-independent-readback.py",
+        "sha256": "276875a2b86df34b310f40723f7226a847e76aae1d37cac14caa82aa58bf7434"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-baseline.json",
+        "sha256": "c06d4540cb55d85aaff1506218c589dc7a2f07192c709733a550a9d17180c7e0"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-before-status.md",
+        "sha256": "d70917e63aff119e90d3557153c37f51d7348139e8806ef09380c898fadd7d56"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-before-method.md",
+        "sha256": "4310158e3d476e272da4c6d4db84f2d5bae9a62dbc77c246063a041c130d9168"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-before-readiness.json",
+        "sha256": "51611bfbaa68cf6f1110ea958fd0606ca24e44681acceb84cf1366b6c1164105"
+      },
+      {
+        "path": "debug_output/p11g-cycle-probe/final-survey.json",
+        "sha256": "7b060abc9f87e64b8b9eace7c121f3c98154a82321d779bb758483fc07846148"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-cycle-supplied.json",
+        "sha256": "54162e31a89a885d772595fcec7286ba8811852e87b69f1a6c718d2651a18dcb"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-rational-anchors.json",
+        "sha256": "353ec6cde6904f0bd6f73340c379b26faa071b8d203803ee51bb6ec0a393b2db"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-spline-anchors.json",
+        "sha256": "447019ae3b84cc170ed8f680d97e90276a18334b962b579135041c669c82ec5a"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+        "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+        "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+      },
+      {
+        "path": "docs/research-p11g-sources/winding-number-indexed.txt",
+        "sha256": "5c4eb990756ceec0bc448a69ce8b16cf47c0581a1d83ae1d43d550ab71613e6b"
+      },
+      {
+        "path": "docs/research-p11g-sources/occt-modeling-data-indexed.txt",
+        "sha256": "3f583dce7987849eaef1011eab64af8aa67c746ea2b865499eff366e4c1778ac"
+      },
+      {
+        "path": "docs/research-p11g-sources/conditional-homotopy-query.json",
+        "sha256": "6c4ea2179ef46d961b4287b110d29ef16c41bf88a96a885d1f50b948d9b41603"
+      },
+      {
+        "path": "docs/BUG_TRACKER.md",
+        "sha256": "cb5aaed4a28d440c8bc1f2234e8dd739c14ef5fbafff984d57192a153638ab8a"
+      },
+      {
+        "path": "debug_output/environment/p11g-cycle-remainder-survey.py",
+        "sha256": "dc5e06fc46ecd88d29ab00d2d43f4a05439cca17d68327f111740d0046d15eb3"
+      },
+      {
+        "path": "debug_output/p11g-cycle-probe/remainder-discovery.json",
+        "sha256": "395d0a72075ea834839742e0d09e99f0ecf870426716aede89c61c6b43611a4e"
+      }
+    ]
+  },
+  "activeWorkInProgress": {
+    "stage": "P11I-native-adoption-and-budget",
+    "planarSliceStatus": "Verified",
+    "wholeP11Status": "Partial",
+    "materialContract": "AcceptedRepairCanonicalPcurveClosure-1",
+    "materialContractApproved": true,
+    "requiredDecision": null,
+    "plan": "docs/superpowers/plans/2026-11-18-step-tube-unbend-planar-bounded-repair.md",
+    "verification": "docs/p11i-planar-repair-verification.md",
+    "results": "docs/planar-repair-fixture-results.json",
+    "next": "Nonlinear/periodic native construction and common interfaces, then complete actual job obligations",
+    "tests": {
+      "executions": 28,
+      "passed": 28,
+      "failed": 0,
+      "newRepairCases": 9,
+      "fullAllRerun": false,
+      "ipcRerun": false
+    },
+    "supplied": [
+      {
+        "name": "3dtube_cut.STEP",
+        "processing": false,
+        "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+        "sourceFingerprint": "b37075f97d79807e3524d623538f9b3dcbc542df33c5ffc4f372e20a0fd5b4a7",
+        "faces": 49,
+        "finiteFaces": [
+          36,
+          38
+        ],
+        "finiteUppersMm": [
+          1.302930799404028e-13,
+          6.674942990534286e-14
+        ],
+        "unavailable": {
+          "Initial bounded repair supports identity-placed planar polygon faces only.": 41,
+          "Exact UV endpoint supports line/positive clamped rational spline only.": 2,
+          "Initial planar construction requires complete affine line pcurves; nonlinear repair unavailable.": 4
+        }
+      },
+      {
+        "name": "3dtube_cut.STEP",
+        "processing": true,
+        "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+        "sourceFingerprint": "45e49bb1f8d7473e16057ed0d9f7ab9fc42786e8cbc84a94d3651c4b83e524f7",
+        "faces": 49,
+        "finiteFaces": [
+          36,
+          38
+        ],
+        "finiteUppersMm": [
+          1.302930799404028e-13,
+          6.674942990534286e-14
+        ],
+        "unavailable": {
+          "Initial bounded repair supports identity-placed planar polygon faces only.": 41,
+          "Exact UV endpoint supports line/positive clamped rational spline only.": 2,
+          "Initial planar construction requires complete affine line pcurves; nonlinear repair unavailable.": 4
+        }
+      },
+      {
+        "name": "3dtube_ori.STEP",
+        "processing": false,
+        "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+        "sourceFingerprint": "3811ee6f365f5f5bf4df79e90a3b9a9194e92496c52cbf8ccdc1afe3c3001cef",
+        "faces": 30,
+        "finiteFaces": [],
+        "finiteUppersMm": [],
+        "unavailable": {
+          "Initial bounded repair supports identity-placed planar polygon faces only.": 28,
+          "Exact UV endpoint supports line/positive clamped rational spline only.": 2
+        }
+      },
+      {
+        "name": "3dtube_ori.STEP",
+        "processing": true,
+        "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+        "sourceFingerprint": "3811ee6f365f5f5bf4df79e90a3b9a9194e92496c52cbf8ccdc1afe3c3001cef",
+        "faces": 30,
+        "finiteFaces": [],
+        "finiteUppersMm": [],
+        "unavailable": {
+          "Initial bounded repair supports identity-placed planar polygon faces only.": 28,
+          "Exact UV endpoint supports line/positive clamped rational spline only.": 2
+        }
+      }
+    ],
+    "actualPreExportUpperMm": null,
+    "actualWholeJobUpperMm": null,
+    "geometryCertified": false,
+    "p12Opened": false,
+    "guiOpened": false
+  },
+  "previousP11GResidualVerification": {
+    "summary": "debug_output/environment/p11g-residual-final-summary.json",
+    "sha256": "8e65d81ec4ede91a5b8a5fde5b7bac973664e5d7aa4ed37e9012159d51d45ac4",
+    "passedExecutions": 216,
+    "failures": 0,
+    "validationCases": 77,
+    "newCases": 6,
+    "allStatus": "Incomplete",
+    "scriptExit": 2,
+    "exitCapture": "debug_output/environment/p11g-residual-final-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "All cut closed references bounded;native adoption/normalization/source/composed budget remain unresolved;full P11G/P11 Partial",
+    "next": "General nonlinear/generated normalization certificates;canonical material/bounded repair contract;native/source/composed costs before P12",
+    "diagnosticStep": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "diagnosticExactValid": false,
+    "evidenceHashes": [
+      {
+        "path": "docs/p11g-residual-verification.md",
+        "sha256": "f1e85bc7109d04b4c084c750107cb29c92ce149198ed63282e4a104fe232a63c"
+      },
+      {
+        "path": "docs/p11g-residual-inline-review.md",
+        "sha256": "d2dd0e7f753e9401ff70095f944cb657a5d7de3e71481020959967904b76b097"
+      },
+      {
+        "path": "docs/research-p11g-residual-reference-bounds.md",
+        "sha256": "2bb91182e12e655e5e0b821415f0e3d962f9a96929d3099473983ebf14f2588f"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "210f1716c2029bc54dea0c5bdcd10cdd2c8343e24a6c97bf21b619b828214a26"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "54a0fb841f5442e0894960ae7746907712e90db979109a8e4e0c0389b43f5ef5"
+      },
+      {
+        "path": "docs/BUG_TRACKER.md",
+        "sha256": "3c652bc91c0dfc2cb6b3e526c17dc76e5c48c45ab65f4c8d7738aba8788553d3"
+      },
+      {
+        "path": "docs/bug-patterns.md",
+        "sha256": "4058f1a4df2490fa12a2877a2b821e3134aad7b47af98d7c089ebff4e0f97ac3"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-residual-reference-bounds.md",
+        "sha256": "d8f0558c619d738137d4d6ef0061b5cc44783b67455bb7464e3cef541102e055"
+      },
+      {
+        "path": "docs/residual-reference-bound-fixture-results.json",
+        "sha256": "8e65d81ec4ede91a5b8a5fde5b7bac973664e5d7aa4ed37e9012159d51d45ac4"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-summary.json",
+        "sha256": "8e65d81ec4ede91a5b8a5fde5b7bac973664e5d7aa4ed37e9012159d51d45ac4"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-tested-source.json",
+        "sha256": "bed96552c75577fffb4f191e93d7c4a1d5770b9bd93efeeb449edaadd56aad65"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-before-source.json",
+        "sha256": "2bae9647536e09fdad0685b5f62a4affffad09a7d4d48b7822626afa6bc7e16a"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-build.txt",
+        "sha256": "abbef5478b0849a300a55d51a041f9eb85ec19002b5e96ae07931ea8100a621d"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-build-exit.json",
+        "sha256": "6f2f5fff9a2c58e22d0de4fe2581cadb41e6f06fc1c11b070a496a5694d67d03"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-all.txt",
+        "sha256": "0715801fb3f5974f63c74ec8909cce63cb9b15e5c5fa2a878cb96782979f3ce2"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-all-exit.json",
+        "sha256": "509d59deb872bdc5fdffd6151c6b283d5f2b421f1aef54886c2722bf8a8af7eb"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-survey-exit.json",
+        "sha256": "0f198b85e5eafab8dcd4f662ebe9acdebc0f41d980d847b2abc435e36afcfb6e"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-final-immutability.json",
+        "sha256": "f02c6083e1dd631cd71fc55868f8ab051fb42e765ee68aaac307c867b8394bd8"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-collect.py",
+        "sha256": "7db725bda13badd0ef4521c72bcb50d0e8f16f6d3152756b35cd79d070f0ebee"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-finalize-docs.py",
+        "sha256": "f98b2137d8cc4410ce7582f34eaea44838d9af2826235351b1504921e25295d2"
+      },
+      {
+        "path": "debug_output/environment/p11g-residual-baseline.json",
+        "sha256": "7b72a042577c82d39448958cbd1616e717925413f49b64a39b3f05232374efc2"
+      },
+      {
+        "path": "docs/research-p11g-sources/native-reference-cost-query.json",
+        "sha256": "d6e86e1dcf22e00a9b4a0b8605bf4a27b30fffccc62b414b7a8b327c8747cbbe"
+      },
+      {
+        "path": "docs/research-p11g-sources/native-gap-indexed-excerpt.json",
+        "sha256": "ed8a5a5d6332130f6dafbf3183cd909f73dda0b5b09d836bfb4b4f594bda729b"
+      },
+      {
+        "path": "debug_output/p11g-residual-probe/final-survey.json",
+        "sha256": "840317bd434606a8ddeaf1878d4a34365b8ddbd9ac31a0ec045b35d2b8387abc"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T074614680-1f27463cdac949028981efd1a6b42406/reference-residual-supplied.json",
+        "sha256": "32c808c6095ebff656bf96df8bbc301666e1f84bc4cdd51041c70ca86fc4d72c"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+        "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+      },
+      {
+        "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+        "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+      }
+    ]
+  },
+  "previousP11HVerification": {
+    "summary": "debug_output/environment/p11h-final-collected.json",
+    "sha256": "22723e8f723956d8cc5c702b6ca780fc28bb129980e07f9ad9530e39db7103d2",
+    "testSummary": "debug_output/checks/20261117T170432514-92b88c5ef44447d8a31d3a5e34783289/summary.json",
+    "verificationMode": "PriorAllPlusFocusedRerun",
+    "freshAllRerun": false,
+    "passedExecutions": 225,
+    "acceptedCaseCount": 225,
+    "rawExecutionCount": 226,
+    "failures": 1,
+    "unresolvedFailures": 0,
+    "validationCases": 86,
+    "newCases": 9,
+    "allStatus": "Failed",
+    "scriptExit": 1,
+    "priorAllPassedExecutions": 224,
+    "focusedRerun": {
+      "exit": {
+        "finishedUtc": "2026-11-17T17:51:26.9161645Z",
+        "startedUtc": "2026-11-17T17:49:38.0548407Z",
+        "exit": 0
+      },
+      "summary": {
+        "path": "debug_output/checks/20261117T174938512-aa8819ec8b7f4642a0c6018ce58992c5/summary.json",
+        "sha256": "5440367d6b35239846fe7e14e1a7f765b0bd29daeebead9f4f240ceef34e2492"
+      },
+      "report": {
+        "path": "debug_output/checks/20261117T174938512-aa8819ec8b7f4642a0c6018ce58992c5/Validation.json",
+        "sha256": "bd937da2ec134709ce24a360e92f8e2f030cbbed618a745a531d6526820a3204"
+      }
+    },
+    "exitCapture": "debug_output/environment/p11h-accepted-all-exit.json",
+    "unopenedSuites": [
+      "RoundTrip",
+      "Recovery"
+    ],
+    "reason": "All33 cut normalization references bounded; native adoption/source/composed budget unresolved; full P11 Partial",
+    "next": "Native material/repair contract and costs, remaining uncut reference obligations, complete source/carrier/datum/STEP budget",
+    "diagnosticStep": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "diagnosticExactValid": false,
+    "geometryCertified": false,
+    "maximumErrorUpperBoundMm": null,
+    "evidenceHashes": [
+      {
+        "path": "docs/p11h-normalization-verification.md",
+        "sha256": "5787f63bd02dc2fd6581dc0ee862247b8871ee43613589eb8cca0c3c1e78f06a"
+      },
+      {
+        "path": "docs/p11h-inline-review.md",
+        "sha256": "928e7ea031b5539bcee9b4c2d85427484ff23728106b1b56738f5ab5b9b5a4f7"
+      },
+      {
+        "path": "docs/research-p11h-normalization-homotopy.md",
+        "sha256": "d2068353e88e78b0d7c0dc7530937be52d477a7490ce39fba35303871d9a8666"
+      },
+      {
+        "path": "docs/p11h-follow-on-obligations.md",
+        "sha256": "92b3f6a667d37cac0d8d6f06ed8558e7ca65297f6469a04a14582135019cc2b2"
+      },
+      {
+        "path": "docs/normalization-homotopy-fixture-results.json",
+        "sha256": "22723e8f723956d8cc5c702b6ca780fc28bb129980e07f9ad9530e39db7103d2"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "sha256": "cc343a5b5f944831746d2c5bbe3f462c696e0784940d38793e4fa182732088bd"
+      },
+      {
+        "path": "docs/BUG_TRACKER.md",
+        "sha256": "969fcc5ab3dc4e49db350ca2fdb325de3a46a3d10945d6681878444a6728eacb"
+      },
+      {
+        "path": "docs/geometry-validation-method.md",
+        "sha256": "141649b296e113140e57c4835ac789578bd148249a89eca13821af90d0d218e3"
+      },
+      {
+        "path": "docs/superpowers/plans/2026-11-17-step-tube-unbend-normalization-homotopy.md",
+        "sha256": "a7c0b32ab8b8eebe3e12bd4b168797862a19ec8f1ac67890c9d10eea8867c082"
+      },
+      {
+        "path": "docs/superpowers/specs/2026-11-17-step-tube-unbend-normalization-homotopy.md",
+        "sha256": "3e678d17806d373bfb39330c9eb8e530796d4424fcbe9a9263ba5bb6fb8ec763"
+      },
+      {
+        "path": "debug_output/environment/p11h-final-collected.json",
+        "sha256": "22723e8f723956d8cc5c702b6ca780fc28bb129980e07f9ad9530e39db7103d2"
+      },
+      {
+        "path": "debug_output/environment/p11h-final-tested-source.json",
+        "sha256": "1bf5db2127d8836fa561663f0b2e48c47dd2bb52221bd9d7e5d57f6871dc4b13"
+      },
+      {
+        "path": "debug_output/environment/p11h-final-tested-binaries.json",
+        "sha256": "0a413cc6d65a09945aa06fdb0ad15d41b87d4f3f8705b8dd00bc13f7c01c1f8e"
+      },
+      {
+        "path": "debug_output/environment/p11h-checkpoint-tested-source.json",
+        "sha256": "5a0b5f6a577e324f78b3a887dc0ad2b3d819c446cbdc4075d1ad828bd057f973"
+      },
+      {
+        "path": "debug_output/environment/p11h-checkpoint-tested-binaries.json",
+        "sha256": "8831cbf66a8e7d6f5966981af7e8fcf20984811826cb621ebe72f23e2f2b60fd"
+      },
+      {
+        "path": "debug_output/environment/p11h-checkpoint-build.txt",
+        "sha256": "43ab63dc4bd3ff5c13e1e244c2c57f00587d84c67f81744ef9ddbfa135ec9fe1"
+      },
+      {
+        "path": "debug_output/environment/p11h-checkpoint-build-exit.json",
+        "sha256": "483684b9cc965fac85ae51ace401ce16f75f393dc3558efc544d0dbcff311edc"
+      },
+      {
+        "path": "debug_output/environment/p11h-checkpoint-focused.txt",
+        "sha256": "0998e5f89f23ea034e7f042e977a4b86e35ddc735c63c1b18ddd96851fbcaf73"
+      },
+      {
+        "path": "debug_output/environment/p11h-checkpoint-focused-exit.json",
+        "sha256": "1be99ee4ab0237bcb6ea663e15f128818280c089e98a31890f3a88eee24371be"
+      },
+      {
+        "path": "debug_output/environment/p11h-accepted-all.txt",
+        "sha256": "56a4e7db7a86a5b1bb82bd7106ca377614479ed9724399da36142d14a1231e60"
+      },
+      {
+        "path": "debug_output/environment/p11h-accepted-all-exit.json",
+        "sha256": "838858bcbd5f29850d04484ee28be1c0f69203f4a4bdaf2373a4cad69386821b"
+      },
+      {
+        "path": "debug_output/environment/p11h-final-rational-audit.json",
+        "sha256": "48d5c509dc03aa2106afaf13878f107a977a8b0c583d20c616c32306fa54b120"
+      },
+      {
+        "path": "debug_output/environment/p11h-hull-rational-oracle.json",
+        "sha256": "403c76fa0163e62d41dc5d9a121832ede612bb43e46a1b35b8653f0650bb8f06"
+      },
+      {
+        "path": "debug_output/environment/p11h-hull-oracle-production-binding.json",
+        "sha256": "f38e477e8290577e11ca681330e16db1a171206e4908a486dec84a04b1891017"
+      },
+      {
+        "path": "debug_output/environment/p11h-collect-checkpoint.py",
+        "sha256": "4e91516c7e7a1f29237e68259d4bbf8a50fe8d5a45b893bc190ca6031ed825c0"
+      },
+      {
+        "path": "debug_output/environment/p11h-finalize-checkpoint.py",
+        "sha256": "46a5439a29fcf817704ac32a1085e8f007de2b82be64f695656b1b84346f496c"
+      },
+      {
+        "path": "debug_output/environment/p11h-rational-readback.py",
+        "sha256": "88b5d2bdfdb867de025ff40eb060a964191eeead0b4b4b8d88c878056b8070d5"
+      },
+      {
+        "path": "debug_output/environment/p11h-hull-rational-oracle.py",
+        "sha256": "33fb1668850d2980db6f985a3172770f7dce37b2acce5e468a4b85107f584fd6"
+      },
+      {
+        "path": "debug_output/environment/p11h-baseline.json",
+        "sha256": "935617a41155d1fc0c13c31dc25c055e35b9e6d0537514b45ca3bc933fb2eff6"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T172728864-30006c2897534df49940b46cc9def310/normalization-homotopy.json",
+        "sha256": "f4e6aebd504201db31cc544ce0a283d5549b743b96824e266019e0a8b907138b"
+      },
+      {
+        "path": "debug_output/checks/20261117T170432514-92b88c5ef44447d8a31d3a5e34783289/summary.json",
+        "sha256": "d4b1982c36d61b4d8d681508b894767fdb2c8971c1c5eb3b0d4288726ece66d9"
+      },
+      {
+        "path": "debug_output/checks/20261117T174938512-aa8819ec8b7f4642a0c6018ce58992c5/summary.json",
+        "sha256": "5440367d6b35239846fe7e14e1a7f765b0bd29daeebead9f4f240ceef34e2492"
+      },
+      {
+        "path": "debug_output/checks/20261117T174938512-aa8819ec8b7f4642a0c6018ce58992c5/Validation.json",
+        "sha256": "bd937da2ec134709ce24a360e92f8e2f030cbbed618a745a531d6526820a3204"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T172728864-30006c2897534df49940b46cc9def310/cut.p11e.json",
+        "sha256": "c89772210820009bcd2aec73e028f38240e833602486772078056cddf0bfb593"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T174938884-5c9fce7bf3e04a65bd020eadb2d6b9ea/3dtube_ori.STEP.bounded.json",
+        "sha256": "b13f6db525813fb65fe310a4695e1215532b3278100bf8ba5c4b2d1b32bce375"
+      },
+      {
+        "path": "debug_output/kernel-checks/20261117T172728864-30006c2897534df49940b46cc9def310/cut.phase-b90.json",
+        "sha256": "cb39bd4fa10065fb638795822b607c333331677b91756d5416aafc1d0c6d2841"
+      },
+      {
+        "path": "debug_output/client-checks/kiểm tra-ec783607030b4f51867a84156ec04bf2/9fda314146b34c088b98b21b9b00c017/diagnostic-manifest.json",
+        "sha256": "b32565d0bf20182bc22d3fdfc25cdc553767c5560b4bab30ed2b5fb6bc51d902"
+      },
+      {
+        "path": "debug_output/client-checks/kiểm tra-05f52091917d4f4cb8e70dee820f603d/483e4b94410046359a176da9559877c7/diagnostic-manifest.json",
+        "sha256": "4a7d66d990ba04b61b2d62577bc8d280a851ed8f048cc5f8c39aaeff25061454"
+      },
+      {
+        "path": "debug_output/client-checks/kiểm tra-6cbef04b8cfc4ef6bf55b383e5d7280b/8f8a309dc9e7442a936607d36e41df17/diagnostic-manifest.json",
+        "sha256": "d4af63b458bd162c978eebe6e06417472ffa53e8a0a9a10be32d8965ee308d70"
+      }
+    ]
+  }
+}

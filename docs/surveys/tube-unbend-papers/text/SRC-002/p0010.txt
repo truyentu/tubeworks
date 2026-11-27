@@ -1,0 +1,60 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+     728                   U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                             r = 16 mm                  r = 4 mm                  
+                        d                                 e                       
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                      r = 9 mm    
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                         r = 3 mm                                 
+                                                                                  
+                         f                                 g                      
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                  0 0.2 0.4 0.6 0.8 mm                                            
+                                                        r = 4 mm                  
+                  median = 0.073 mm                                               
+                                       h                                          
+                                    Fig.9. (continued)                            
+     Fig. 9(g) and (h) visualize the distances of the input samples to Runningtimeofthealgorithmpipelineisclearlydominatedby
+     the reconstructed surface. The measurement is accurate enough thespinecurvereconstructionandtheleastsquaresminimization.
+     tomakethedeformationofthetubecausedbythebendingvis- Foratypicalscanofatubewith4mmpiperadiusand268mm
+     ible. It is clearly recognizable that the most significant devia- length, consisting of 6005 samples, shown in Figs. 3 and 9(g),
+     tion of the samples from the model surface is caused by this reconstruction of the spine curve took about 16 s on a 2 GHz
+     deformation.                         PC, while least-squares fitting took 34 s. All other steps of the
+                                                                                  

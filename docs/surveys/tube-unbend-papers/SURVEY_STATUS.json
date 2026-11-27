@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "survey_id": "tube-unbend-papers",
+  "skill_version": "manual-survey/0.2.0",
+  "status": "COMPLETE",
+  "objective": "Evaluate three original papers for STEP tube centerline reconstruction, frame transport and B-rep feature recognition",
+  "scope": "Thematic text and full-page visual survey of all 38 pages; targeted verification of algorithm, equation and limitation claims recorded in evidence; no line-by-line proof audit, implementation or experimental replication",
+  "created_at": "2026-11-15T09:49:05.092006+00:00",
+  "updated_at": "2026-11-15T09:58:51.455301+00:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Computation of Rotation Minimizing Frames.pdf",
+      "type": "pdf",
+      "revision": "ACM TOG 27(1), Article 2, March 2008",
+      "path_or_url": "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\docs\\paper\\Computation of Rotation Minimizing Frames.pdf",
+      "resolved_path": "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\docs\\paper\\Computation of Rotation Minimizing Frames.pdf",
+      "sha256": "a36ec47bc140f0d62e22bbcefe0017c8edc1ebd97205a10b8a4cc8978b5997d2",
+      "page_count": 18,
+      "authority": "PAPER",
+      "role": "primary",
+      "exists": true
+    },
+    {
+      "source_id": "SRC-002",
+      "title": "Generating parametric models of tubes from laser scans.pdf",
+      "type": "pdf",
+      "revision": "Computer-Aided Design 41(10), 2009, pp.719-729",
+      "path_or_url": "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\docs\\paper\\Generating parametric models of tubes from laser scans.pdf",
+      "resolved_path": "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\docs\\paper\\Generating parametric models of tubes from laser scans.pdf",
+      "sha256": "ce28d9e239203400b796390e0d817e91783f71239a6534ac0e95120b12ce847b",
+      "page_count": 11,
+      "authority": "PAPER",
+      "role": "primary",
+      "exists": true
+    },
+    {
+      "source_id": "SRC-003",
+      "title": "Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "type": "pdf",
+      "revision": "Computer-Aided Design 20(2), March 1988, pp.58-66",
+      "path_or_url": "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\docs\\paper\\Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "resolved_path": "C:\\Users\\Kamira\\Documents\\Coding_project\\tube_works\\docs\\paper\\Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "sha256": "4048b2b675537ece822e0efdf9ca5524996910dd29f783af9b08b096fe46853b",
+      "page_count": 9,
+      "authority": "PAPER",
+      "role": "primary",
+      "exists": true
+    }
+  ],
+  "last_processed_with": "manual-survey/0.2.0",
+  "completion_scope_note": "All 38 rendered pages opened. Images of SRC-002 pages 3,5,6,8 were reviewed in the preceding context; the remaining pages and sources were reviewed across this continued task. COMPLETE refers to source survey, not software validation."
+}

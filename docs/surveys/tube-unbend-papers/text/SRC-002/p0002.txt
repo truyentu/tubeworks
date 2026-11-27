@@ -1,0 +1,80 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+     720                   U.Bauer,K.Polthier/Computer-AidedDesign41(2009)719–729 
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+     Fig.1. Parametricmodelofabenttube–apipesurface,consistingofcylinder(redspine)andtorus(greenspine)segments–automaticallyreconstructedusingouralgorithm
+     fromalaserscan(samplesingrey).(Forinterpretationofthereferencestocolourinthisfigurelegend,thereaderisreferredtothewebversionofthisarticle.)
+     1.1. Relatedwork                      a                                      
+                                                                                  
+      Simplemethodsforgeneratingparametricmodelsofbenttubes                       
+     from range data and for inspection based on given reference                  
+     models have been proposed in [3,4]. These methods use local                  
+     estimates of principal curvatures to segment the point cloud                 
+     into cylindrical and toroidal parts. While this approach works b             
+     for a broad range of well-behaved shapes, it has a few serious               
+     drawbacks.First,theestimationofdifferentialquantitiesisprone                 
+     tonoiseandrequiressomeaveragingorotherrobustmethodsto                        
+     avoid over-segmentation. Moreover, using local estimates alone,              
+     it is sometimes very difficult to recognize very short cylindrical Fig.2. Spinepointcloudobtainedusing(a)Lee’smethod(beforesmoothing)and
+     ortoroidalsegmentsthatareclearlyrecognizablefromtheglobal (b)ourmethod.Whilein(a)thenoiseisconsiderable,in(b)theresultissharpand
+     shape;examplesofthistypecanbeseeninFig.9.Anotherproblem doesnotrequiresmoothing.
+     is that the segmentation of the point cloud alone does not yield             
+     cylinderandtorussegmentsthatfulfiltheG1continuityconstraint. method,whichalsoworksforcurvesinhigherdimensions,isthe
+     Enforcing the constraints can lead to significant deviation from NN-Crustalgorithm,proposedbyDeyandKumar[10].Thisisthe
+     theinputdata.Theseproblemsmotivatedtheresearchthatledto algorithm we used in our implementation for reconstructing a
+     thisarticle.Ourapproachavoidsboththeseproblemsbysearching polygonalcurvefromapointcloud.
+     onlyinsideasetsatisfyingboththeG1continuityconstraintanda The problem of approximating a given curve by another
+     distanceconstraint.                  curve with a simpler description has a long history. Commonly
+      Reconstruction of pipe surfaces from unorganized points has considered is the problem of simplification of polygonal chains,
+                                                                          (cid:15)
+     beeninvestigatedbyLeein[5]andlaterextendedtocanalsurfaces wherethedistancebetweeninputandoutputisboundedby in
+     in[6].Themethodstherearebasedontranslatingsurfacesamples somedistancemeasure.TheheuristicbyDouglasandPeucker[11]
+     alongtheestimatednormaldirection.Thismethodissusceptible is the standard technique for this problem, although it has no
+     to deviations from the exact normals and therefore requires                  
+                                          optimalityguaranteeandaworst-caserunningtimeofO( n2)
+                                                                          .For    
+     smoothingofthespinecurvepointcloudafterwards.SeeFig.2for theproblemofsimplificationofaspacecurve,withthevertices
+     acomparisonwithournewmethod.         of the output polygon being a subset of the input vertices, Eu
+      Intheaforementionedarticle,Lee[5]alsoproposedtheuseof and Toussaint [12] present an algorithm which finds an optimal
+     themovingleastsquaresapproximationtechniqueforsmoothinga solution within a running time of
+                                                              O( n3)              
+                                                                 . Agarwal et al. [13]
+     noisypointcloudofacurve.Thismethodhaslatergainedmuch describe an efficient greedy approximation algorithm running
+     attention in the context of computing surfaces approximating in              
+                                           O(                                     
+                                             nlogn                                
+                                                )                                 
+                                                 and requiring at most as many line segments as
+                                                 (cid:15)                         
+     a point cloud, and several variants are proposed in [7,2] and the optimal 2 approximating polygonal chain. For the weak
+     referencestherein.Wewilladaptthismethodtocomputeapoint simplification problem, where the output vertices can be chosen
+     cloudapproximatingthespinecurveofapipesurface,givenapoint freely, Guibas et al. [14] propose an exact algorithm for planar
+     cloudofthesurfaceitself.             curves with a running time of           
+                                                           O( n2)                 
+                                                              ; the weak simplification
+      Several methods have been proposed for computing an problemforspacecurvesisstillunsolved.
+     approximatemedialaxis[1]oracurveskeleton[8]derivedfrom Segmentation and approximation of planar and space curves
+     themedialaxis.Assumingadense,noise-freesamplingofthetube, by G0 and G1 continuous circular arcs and line segments has
+     oneofthesemethodscouldbeusedtoobtainthespinecurveofa been investigated by several authors, in most cases without any
+     pipesurface.Therearehoweverseveralseriousdrawbackstothese guaranteeabouttheoptimalityofthesolution.Hoschek[15]finds
+     approaches. Most importantly, the mentioned methods are not aG1 planarapproximation;Rossignac[16]approximatesaspace
+     robusttonoiseandoutliersintheinputdata.Moreover,theyare curvebyG0continuouscirculararcs.Drysdaleetal.[17]compute
+     computationallyquiteexpensive.Third,weseekforamethodthat aminimumsegmentcountG0planarapproximationwithjunction
+     workswithpartialscansthatcoveronlyonesideofthetube.All point chosen from the input vertices. Several authors [18–20]
+     ofthementionedalgorithmswouldrequireinputsamplesaround describetheapproximationofplanarcurvesusingG1 continuous
+     the tube surface. An algorithm for the reconstruction of planar biarcs(pairsofcirculararcsjoinedG1 continuously).Biarcs,first
+     curves from unorganized point sets, based on Voronoi diagrams introducedin[21],areeasiertohandlethanregulararcs,because
+     and Delaunay triangulations, has been presented in the seminal both endpoint tangents of a biarc can be chosen independently.
+     paper by Amenta et al. [9]. Another simple but provably correct TheproblemofapproximatingapolygonalchainwithaG1smooth

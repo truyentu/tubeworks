@@ -1,0 +1,79 @@
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                   ~              F15  F16                                        
+                                                                                  
+                                                     Feature 1                    
+                                                     Feature type: Step           
+                                                     Comprising faces: 18,17      
+                                                     Feature 2                    
+                                                     Feature type: Slot           
+                                                     Comprising faces: 15,14,13,12,11,10,9,7,6
+                                                     Feature 3                    
+                                                F19  Feature type: Slot           
+                                                     Comprising faces: 3,2,1      
+       a                                                                          
+                                                                                  
+                                                                                  
+                                                                                  
+                                                     Feature 1                    
+                                                     Feature type: Pocket         
+                                                     Comprising faces: 18,17,16,15,14
+                                                     F eatu re 2                  
+                                                     Feature type: Blind slot     
+                                                     Comprising faces: 13,12,11,10
+                                                     Feature 3                    
+                                                     Featu re type: Step          
+                                                     Comprising faces: 5,4,8      
+                                                     Feature 4                    
+                                                     Feature type: Blind slot     
+       b                                             Comprising faces: 3,2,1,4    
+                                                                                  
+      Figure 9. (a) Test part 1 (b) test part 2                                   
+                                                                                  
+        with 1 arcs and to B with 0 arcs. Vl RTUAL POCKETS                        
+      • The node n k to be split is adjacent to (AUC) with0arcs.                  
+                                          The recognition procedure is further complicated by
+      • Create set D as follows:                                                  
+                                          feature interactions that result in the loss of some infor-
+          D*-C                            mation critical to the recognition of features. When several
+          for each element in D           features interact in such a manner it may be difficult to
+           find node nj adjacent to it such that nj does not make a unique classification, even for the human recogni-
+             belong to (A U nk)           tion process. The features in the part (Figure 8) can be
+           assign nj to set D             recognised in several different ways, using different com-
+          next element in D.              binations of faces, all having face Fs as the common face.
+      • Connect the nodes in D to new node n'k if the nodes Also, when machining such a combination of features it
+                                          may be desirable to machine the features together as a
+        are adjacent to nk and delete I arcs that connect nodes                   
+                                          pocket. Hence, such features are recognised as a virtual
+        in D to other nodes not in D.                                             
+                                          pocket, where faces F1o and Fn form the virtual faces.
+      • Combine the split face node pairs in set A into a single                  
+                                          The virtual faces do not actually exist in the part but are
+        node and update graph.                                                    
+                                          only used to assist in classifying as virtual pockets some
+      • Reinitialize variables and repeat all steps.                              
+                                          ambiguous features that can be machined as a pocket. The
+                                          virtual faces are machined out when planning the cutting
+      This procedure is further explained with the help of the                    
+                                          operations.                             
+      example shown in Figure 7. Faces F3 and F4 are identified                   
+                                            The recognition of virtual pockets is performed at the
+      as split faces and assigned to set A. Node F2 is adjacent                   
+                                          end after all features, both individual and intersecting,
+      to A with 0 arcs and assigned to set B. At step 3, the nodes                
+                                          have been identified. The unidentified components are
+      that cause the split are identified as Fs and F6 and assigned               
+                                          checked to see if they can be recognised as virtual pockets.
+      to set C. The node nk to be split is F2. Set D is created as                
+                                          Thus features that can be identified uniquely will not be
+       {Fs, F6~. The nodes in D are connected to F~ if they are                   
+                                          identified as virtual pockets.          
+      adjacent to F2, and the 1 arcs between F6 and F3 and                        
+      between Fs and F4 are deleted in step 6. Nodes F3 and F4                    
+      are merged into one node. The components of the split IMPLEMENTATION AND TEST RESULTS
+      graph are then recognised as slots $1 = F1, F2, F3, F4 and The feature recogniser is interfaced with the Romulus solid
+      S2 = Fs, F6, F~.                    modeller. Romulus stores the internal part description in
+      64                                                       computer-aided design

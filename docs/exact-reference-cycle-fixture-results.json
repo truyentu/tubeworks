@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "stage": "P11G-exact-reference-cycles",
+  "status": "Partial",
+  "scopeImplementationStatus": "Verified",
+  "methodVersion": "p11-representation-8",
+  "build": {
+    "startedUtc": "2026-11-17T04:29:17.9861703Z",
+    "finishedUtc": "2026-11-17T04:29:53.2052238Z",
+    "exit": 0
+  },
+  "all": {
+    "startedUtc": "2026-11-17T04:29:59.3573137Z",
+    "finishedUtc": "2026-11-17T04:54:20.2193768Z",
+    "exit": 2
+  },
+  "surveyRun": {
+    "startedUtc": "2026-11-17T04:54:20.2872190Z",
+    "finishedUtc": "2026-11-17T04:55:26.2392590Z",
+    "exit": 0
+  },
+  "summary": {
+    "path": "debug_output/checks/20261117T042959901-02e484859ef140188f3b2b76d3aa0e68/summary.json",
+    "sha256": "c74b0199b217e922e5876a74d0507a2cd3e52d3951c4a74e0caeaabf7c060771"
+  },
+  "passedExecutions": 210,
+  "failures": 0,
+  "validationCases": 71,
+  "newCases": [
+    "Validation.ReferenceRationalAnchors",
+    "Validation.ReferenceExactSplineEndpoints",
+    "Validation.ReferenceCycleCollinearClosure",
+    "Validation.ReferenceCycleGuards",
+    "Validation.ReferenceCycleSupportAndSplits",
+    "Validation.ReferenceCycleSuppliedDomains"
+  ],
+  "unopenedSuites": [
+    "RoundTrip",
+    "Recovery"
+  ],
+  "testedSource": {
+    "path": "debug_output/environment/p11g-cycle-final-tested-source.json",
+    "sha256": "06ffb8aab816a0217dedd124026324fa638ae5de168321d2171fda9cd6973967"
+  },
+  "sourceFiles": 133,
+  "binaries": 28,
+  "preservedHistoricalFiles": 58,
+  "nativeDirectory": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d",
+  "jobs": [
+    {
+      "input": "3dtube_cut.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/cut.p11e.json",
+        "sha256": "8bdf52e663e317de17673d879c6ca32af5aca46634ee579f595843b788e07892"
+      },
+      "geometryUnchanged": true,
+      "mandatoryAndClosureMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedNativeTrimPairs": 26,
+      "referencePairsProved": 8,
+      "addedReferenceMetrics": 78,
+      "referenceStatuses": {
+        "Verified": 16,
+        "Unverified": 62
+      }
+    },
+    {
+      "input": "3dtube_ori.STEP",
+      "report": {
+        "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/3dtube_ori.STEP.bounded.json",
+        "sha256": "d63e7297549c080a4dd199ab0bc390e765eb7542a9340dc1a58b53da6a0dd01d"
+      },
+      "geometryUnchanged": true,
+      "mandatoryAndClosureMetricsUnchanged": true,
+      "trimPairs": 42,
+      "verifiedTrimPairs": 14,
+      "unverifiedNativeTrimPairs": 28,
+      "referencePairsProved": 8,
+      "addedReferenceMetrics": 84,
+      "referenceStatuses": {
+        "Unverified": 68,
+        "Verified": 16
+      }
+    }
+  ],
+  "nativeB90": {
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/cut.phase-b90.json",
+      "sha256": "52fd34eb6529683e375d8f6313d68d0856c85b9de7fc047a70b3831f0bfdb4bb"
+    },
+    "geometryUnchanged": true,
+    "mandatoryAndClosureMetricsUnchanged": true,
+    "trimPairs": 80,
+    "verifiedTrimPairs": 54,
+    "unverifiedNativeTrimPairs": 26,
+    "referencePairsProved": 14,
+    "addedReferenceMetrics": 78,
+    "referenceStatuses": {
+      "Verified": 28,
+      "Unverified": 50
+    }
+  },
+  "ipc": [
+    {
+      "runtime": "net10",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-9ec6b8354ca941e6bb46b15d88cfe583/042f3618693647d6b7d92b93f807e101/diagnostic-manifest.json",
+        "sha256": "b8c4b79cccab8984cb8c75298bd24836911bd64e62e71870bc59535bd3dcf95d"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-9ec6b8354ca941e6bb46b15d88cfe583/042f3618693647d6b7d92b93f807e101/geometry-verification.json",
+        "sha256": "76b70572f23c3ada35effb18f08d19a126cf373efd08088945e18e24c2f9b1e1"
+      },
+      "jobId": "042f3618693647d6b7d92b93f807e101",
+      "geometryUnchanged": true,
+      "mandatoryAndClosureMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedNativeTrimPairs": 26,
+      "referencePairsProved": 14,
+      "addedReferenceMetrics": 78,
+      "referenceStatuses": {
+        "Verified": 28,
+        "Unverified": 50
+      }
+    },
+    {
+      "runtime": "net481-x86",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-deee8ad70a2f4dd6b001c32f011c0c24/f9e53d9cae0442288d3c4c3504c63f1a/diagnostic-manifest.json",
+        "sha256": "a75574af739c12194d8449dcba91ae9f46c2053c990e9b68d10250197cd1fe30"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-deee8ad70a2f4dd6b001c32f011c0c24/f9e53d9cae0442288d3c4c3504c63f1a/geometry-verification.json",
+        "sha256": "76b70572f23c3ada35effb18f08d19a126cf373efd08088945e18e24c2f9b1e1"
+      },
+      "jobId": "f9e53d9cae0442288d3c4c3504c63f1a",
+      "geometryUnchanged": true,
+      "mandatoryAndClosureMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedNativeTrimPairs": 26,
+      "referencePairsProved": 14,
+      "addedReferenceMetrics": 78,
+      "referenceStatuses": {
+        "Verified": 28,
+        "Unverified": 50
+      }
+    },
+    {
+      "runtime": "net481-x64",
+      "manifest": {
+        "path": "debug_output/client-checks/kiểm tra-640c166dbd784663a55a3b8bdaefbbae/848956cc787a494ebf7f96c07e07fd67/diagnostic-manifest.json",
+        "sha256": "969137e83fa33a767fe83cd8a24b26ab30abd0e189fa21ec7b0580b645f0bbef"
+      },
+      "report": {
+        "path": "debug_output/client-checks/kiểm tra-640c166dbd784663a55a3b8bdaefbbae/848956cc787a494ebf7f96c07e07fd67/geometry-verification.json",
+        "sha256": "76b70572f23c3ada35effb18f08d19a126cf373efd08088945e18e24c2f9b1e1"
+      },
+      "jobId": "848956cc787a494ebf7f96c07e07fd67",
+      "geometryUnchanged": true,
+      "mandatoryAndClosureMetricsUnchanged": true,
+      "trimPairs": 80,
+      "verifiedTrimPairs": 54,
+      "unverifiedNativeTrimPairs": 26,
+      "referencePairsProved": 14,
+      "addedReferenceMetrics": 78,
+      "referenceStatuses": {
+        "Verified": 28,
+        "Unverified": 50
+      }
+    }
+  ],
+  "normalization": {
+    "report": {
+      "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/cut.normalization-reference.json",
+      "sha256": "273acee747325d2db79d43a34785a0c2e7c6c208d19cf446da8ec4dfbc0f22c8"
+    },
+    "verifiedNativeTrimDomains": 16,
+    "unverifiedNativeTrimDomains": 33,
+    "materialUpperMm": null
+  },
+  "survey": {
+    "report": {
+      "path": "debug_output/p11g-cycle-probe/final-survey.json",
+      "sha256": "7b060abc9f87e64b8b9eace7c121f3c98154a82321d779bb758483fc07846148"
+    },
+    "cut": {
+      "pairs": 26,
+      "exactReferencePairsProved": 8,
+      "unavailableReasons": {
+        "Exact closed reference loop not uniquely matched: Nonzero exact linear reference-cycle coverage; changed chart/base, sliver or winding.": 18
+      },
+      "nativeReferenceCostUpperMm": null
+    },
+    "normalization": {
+      "pairs": 33,
+      "exactReferencePairsProved": 0,
+      "unavailableReasons": {
+        "Exact closed reference loop not uniquely matched: Nonzero exact nonlinear reference-cycle coverage.": 27,
+        "Reference requires stored finite positive oriented pcurve restrictions.": 6
+      },
+      "nativeReferenceCostUpperMm": null
+    },
+    "binary": {
+      "path": "debug_output/p11g-cycle-probe/bin/Release/net10.0-windows/win-x64/Tube.Checks.dll",
+      "sha256": "04a439f30f8ea105342ee86c29fde128d4dd2b7d4f9edede4673582ad2826095"
+    }
+  },
+  "suppliedRegression": {
+    "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-cycle-supplied.json",
+    "sha256": "54162e31a89a885d772595fcec7286ba8811852e87b69f1a6c718d2651a18dcb"
+  },
+  "independentArithmeticOracle": {
+    "checks": 39,
+    "rationalAnchors": {
+      "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-rational-anchors.json",
+      "sha256": "353ec6cde6904f0bd6f73340c379b26faa071b8d203803ee51bb6ec0a393b2db"
+    },
+    "splineAnchors": {
+      "path": "debug_output/kernel-checks/20261117T044559858-59217959f3084de48d726a53a528869d/reference-spline-anchors.json",
+      "sha256": "447019ae3b84cc170ed8f680d97e90276a18334b962b579135041c669c82ec5a"
+    }
+  },
+  "diagnosticStep": {
+    "path": "debug_output/p11f-closure-probe/3dtube_cut_STRAIGHT_v2_UNVERIFIED_DIAGNOSTIC.step",
+    "sha256": "d93f4b8a671bc6f7529044568275dceac01d5abfc84ecfc679ef9f9642748015"
+  },
+  "diagnosticSidecar": {
+    "path": "debug_output/p11f-closure-probe/DIAGNOSTIC_SIDECAR.json",
+    "sha256": "4fa6d6abfb6276d1b36dcf6b7b9c37afd7c65b1efb0f3b530f54b000a8426c84"
+  },
+  "diagnosticExactValid": false,
+  "diagnosticExactInvalidFaces": 20,
+  "maximumErrorUpperBoundMm": null,
+  "nativeReferenceCostUpperMm": null,
+  "geometryCertified": false,
+  "productStepPublished": false,
+  "evidenceChecks": 4824
+}

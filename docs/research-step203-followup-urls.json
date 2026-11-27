@@ -1,0 +1,9 @@
+[
+  {"key":"iso-ap203-2011", "url":"https://www.iso.org/standard/44305.html"},
+  {"key":"iso-part21-2002", "url":"https://www.iso.org/standard/33713.html"},
+  {"key":"iso-part21-2016", "url":"https://www.iso.org/standard/63141.html"},
+  {"key":"steptools-ap203-guide", "url":"https://www.steptools.com/stds/step/step_2.html"},
+  {"key":"steptools-part21-draft", "url":"https://www.steptools.com/stds/step/IS_final_p21e3.html"},
+  {"key":"stepcode-repository", "url":"https://api.github.com/repos/stepcode/stepcode"},
+  {"key":"stepcode-tree", "url":"https://api.github.com/repos/stepcode/stepcode/git/trees/develop?recursive=1"}
+]

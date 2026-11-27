@@ -1,0 +1,60 @@
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                             ComputationofRotationMinimizingFrames • 2:3
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+          (a) TheFrenetframeofaspinecurve. Onlynormalvectors (b) A rotation minimizingframe(RMF) of the same curve
+          areshown.                         in(a). Onlyreferencevectors areshown.   
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                               (c) AsnakemodeledusingtheRMFin(b).                   
+                                                                                    
+                             Fig.2. AnexampleofusingtheRMFinshapemodeling.          
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    
+            Fig.3. Sweepsurfacesshowingmovingframesofadeformingcurve:theFrenetframesinthefirstrowandtheRMFinthesecondrow.
+                                                                                    
+                                           ACMTransactionsonGraphics,Vol.27,No.1,Article2,Publicationdate:March2008.
+                                                                                    
+                                                                                    
+                                                                                    
+                                                                                    

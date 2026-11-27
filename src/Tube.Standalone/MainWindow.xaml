@@ -1,0 +1,49 @@
+<Window x:Class="Tube.Standalone.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wpf="clr-namespace:Tube.Wpf;assembly=Tube.Wpf"
+        Title="Tube Works — STEP AP203 Unbend &amp; YBC Workstation"
+        Width="1440" Height="880" MinWidth="1020" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="#E8ECEF"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tube.Wpf;component/SolidWorksLightTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- SOLIDWORKS Light Top Command Header Bar -->
+        <Border Grid.Row="0" Background="#E6E9ED" BorderBrush="#BFC7D1" BorderThickness="0,0,0,1" Padding="12,0">
+            <DockPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Border Width="22" Height="22" CornerRadius="2" Background="#0067B8" Margin="0,0,7,0" VerticalAlignment="Center">
+                        <TextBlock Text="TW" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="TUBE WORKS" FontSize="13" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" />
+                    <Border BorderBrush="#C4CBD4" BorderThickness="1,0,0,0" Margin="12,2,0,2" Padding="12,0">
+                        <TextBlock x:Name="RuntimeInfoText" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="LoadCutSampleButton" Content="3dtube_cut.STEP (With Laser Cuts)" Click="OnLoadCutSampleClick"
+                            Style="{StaticResource SwOutlineBlueButtonStyle}" Padding="10,4" Margin="0,0,6,0" />
+                    <Button x:Name="LoadOriSampleButton" Content="3dtube_ori.STEP (Plain Reference)" Click="OnLoadOriSampleClick"
+                            Style="{StaticResource SwStandardButtonStyle}" Padding="10,4" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <wpf:TubePanel Grid.Row="1" x:Name="TubePanelControl" />
+    </Grid>
+</Window>

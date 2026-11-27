@@ -1,0 +1,39 @@
+{
+  "stage": "P11I-native-adoption-design",
+  "date": "2026-11-18",
+  "timezone": "Asia/Bangkok",
+  "status": "DesignReadyForMaterialReferenceChoice",
+  "design": {
+    "path": "docs/superpowers/specs/2026-11-18-step-tube-unbend-native-adoption-design.md",
+    "sha256": "5989b3b72314e4563b4f01202f0f1b59346097eb660f339522c9d120601169f2"
+  },
+  "research": {
+    "path": "docs/research-p11i-native-adoption.md",
+    "sha256": "00fe3ea8a870b27892202c5adf020449751d52b2d94ae1be32b6e06d035e2da2"
+  },
+  "inventory": {
+    "path": "debug_output/environment/p11i-native-adoption-inventory.json",
+    "sha256": "e2069e4782ad94f4f6767dcad6491dab1eaeeb6efbf7db8f87a536b1add3f055"
+  },
+  "scopeImplementationStatus": "NotImplemented",
+  "productionMethod": "p11-representation-10",
+  "materialContractChoiceRequired": true,
+  "choices": [
+    "NativeExact",
+    "AcceptedRepair"
+  ],
+  "recommended": "AcceptedRepairOptInWithExplicitReference",
+  "checks": {
+    "existingContractPreserved": true,
+    "rawNativeVsAcceptedRepairSeparated": true,
+    "sourceFilesReadOnly": true,
+    "allFiveBudgetObligationsExplicit": true,
+    "preExportAndAP203ScopesSeparated": true,
+    "noToleranceAsCost": true,
+    "materialAndVoidFeatureGuardsSpecified": true,
+    "p12StillRequiredForFullPath": true,
+    "noFiniteNewNativeAdoptionClaim": true
+  },
+  "geometryCertified": false,
+  "maximumErrorUpperBoundMm": null
+}

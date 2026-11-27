@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "2026-11-16",
+  "methodVersion": "p11-representation-1",
+  "phaseStatus": "Partial",
+  "supportedBoundChecks": "Passed",
+  "geometryStatus": "Unverified",
+  "straightStepExists": false,
+  "maximumErrorUpperBoundMm": null,
+  "verification": {
+    "summary": "debug_output/environment/p11-final-summary.json",
+    "passedExecutions": 171,
+    "distinctExecutions": 154,
+    "baselineExecutions": 153,
+    "supplementalExecutions": 18,
+    "validationCases": 15,
+    "failures": 0,
+    "allExit": 2,
+    "remaining": [
+      "RoundTrip",
+      "Recovery"
+    ]
+  },
+  "artifactDirectory": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b",
+  "cut": {
+    "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP.bounded.json",
+    "sha256": "a83307519cd7d96e4c2eb0df86494207284276635574f7b434e2fe2e052012b4",
+    "sourceSha256": "eb2ceb68caf7431c8e9fd22c66e2d80263338dc832749446cf4a5f1a850ad882",
+    "metrics": 253,
+    "verifiedMetrics": 119,
+    "unresolvedMetrics": 134
+  },
+  "original": {
+    "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_ori.STEP.bounded.json",
+    "sha256": "506fceeacbe78c71e193d3b7ba8f01be5a86e66eac74ed4480e61cbbdc582644",
+    "sourceSha256": "21f34cd663cef0e549a0cbe5e5fdb57c7c0fb53e2099a14d5eb87b0d09df14d8",
+    "metrics": 139,
+    "verifiedMetrics": 38,
+    "unresolvedMetrics": 101
+  },
+  "suppliedSplineWalls": [
+    {
+      "sourceFaceIndex": 34,
+      "status": "Verified",
+      "lowerBoundMm": 0,
+      "upperBoundMm": 5.986250070872611e-13,
+      "surfaceUpperBoundMm": 5.345269955613178e-13,
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-34.bounded.json",
+      "sha256": "5836d62d78723b459f41ad6fd3b7df2a36123593d0c2c46b1e55fa79079e3179"
+    },
+    {
+      "sourceFaceIndex": 47,
+      "status": "Verified",
+      "lowerBoundMm": 0,
+      "upperBoundMm": 5.562947260539929e-13,
+      "surfaceUpperBoundMm": 5.562947260539929e-13,
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-47.bounded.json",
+      "sha256": "d8354ea62eee6f7ca900d49f865c85464d31f03e1d1e1a597aa129aa453636d7"
+    },
+    {
+      "sourceFaceIndex": 48,
+      "status": "Verified",
+      "lowerBoundMm": 0,
+      "upperBoundMm": 2.977716671324554e-13,
+      "surfaceUpperBoundMm": 1.9227370455233222e-13,
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-48.bounded.json",
+      "sha256": "4e649295b1ebc798d34bf083249120ab1390b7ca6adcefba0125e1009e4ed358"
+    },
+    {
+      "sourceFaceIndex": 6,
+      "status": "Verified",
+      "lowerBoundMm": 0,
+      "upperBoundMm": 2.9384614893149636e-13,
+      "surfaceUpperBoundMm": 1.8613643103193657e-13,
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-6.bounded.json",
+      "sha256": "5de6ec95fdf6ccff90d75c50e571777ba2c92ef01aba83d3a7169f9d337ee7d4"
+    },
+    {
+      "sourceFaceIndex": 7,
+      "status": "Verified",
+      "lowerBoundMm": 0,
+      "upperBoundMm": 2.8147274774849493e-13,
+      "surfaceUpperBoundMm": 1.8474111129762615e-13,
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-7.bounded.json",
+      "sha256": "b4eb91c41ee710e4408c9b831d107d213c700c4858552ced9381da260a59ce27"
+    }
+  ],
+  "workerArtifacts": [
+    {
+      "jobId": "879f25de976f438d92b48050d0a938ca",
+      "directory": "debug_output/client-checks/kiểm tra-7a8c0dd6125244278aba193daf7675d7/879f25de976f438d92b48050d0a938ca",
+      "result": "debug_output/client-checks/kiểm tra-7a8c0dd6125244278aba193daf7675d7/879f25de976f438d92b48050d0a938ca/report.json",
+      "manifest": "debug_output/client-checks/kiểm tra-7a8c0dd6125244278aba193daf7675d7/879f25de976f438d92b48050d0a938ca/diagnostic-manifest.json",
+      "geometry": "debug_output/client-checks/kiểm tra-7a8c0dd6125244278aba193daf7675d7/879f25de976f438d92b48050d0a938ca/geometry-verification.json"
+    },
+    {
+      "jobId": "7971d1cea5d141278f90f8433abddec6",
+      "directory": "debug_output/client-checks/kiểm tra-9d75527ca38d48ec8d63e33acb466dfb/7971d1cea5d141278f90f8433abddec6",
+      "result": "debug_output/client-checks/kiểm tra-9d75527ca38d48ec8d63e33acb466dfb/7971d1cea5d141278f90f8433abddec6/report.json",
+      "manifest": "debug_output/client-checks/kiểm tra-9d75527ca38d48ec8d63e33acb466dfb/7971d1cea5d141278f90f8433abddec6/diagnostic-manifest.json",
+      "geometry": "debug_output/client-checks/kiểm tra-9d75527ca38d48ec8d63e33acb466dfb/7971d1cea5d141278f90f8433abddec6/geometry-verification.json"
+    },
+    {
+      "jobId": "6114aad35a3b42bb87f53c67f881cd14",
+      "directory": "debug_output/client-checks/kiểm tra-9edf140d8fac470b935c21d54b2a849b/6114aad35a3b42bb87f53c67f881cd14",
+      "result": "debug_output/client-checks/kiểm tra-9edf140d8fac470b935c21d54b2a849b/6114aad35a3b42bb87f53c67f881cd14/report.json",
+      "manifest": "debug_output/client-checks/kiểm tra-9edf140d8fac470b935c21d54b2a849b/6114aad35a3b42bb87f53c67f881cd14/diagnostic-manifest.json",
+      "geometry": "debug_output/client-checks/kiểm tra-9edf140d8fac470b935c21d54b2a849b/6114aad35a3b42bb87f53c67f881cd14/geometry-verification.json"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-34.bounded.json",
+      "sha256": "5836d62d78723b459f41ad6fd3b7df2a36123593d0c2c46b1e55fa79079e3179"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-47.bounded.json",
+      "sha256": "d8354ea62eee6f7ca900d49f865c85464d31f03e1d1e1a597aa129aa453636d7"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-48.bounded.json",
+      "sha256": "4e649295b1ebc798d34bf083249120ab1390b7ca6adcefba0125e1009e4ed358"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-6.bounded.json",
+      "sha256": "5de6ec95fdf6ccff90d75c50e571777ba2c92ef01aba83d3a7169f9d337ee7d4"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP-spline-7.bounded.json",
+      "sha256": "b4eb91c41ee710e4408c9b831d107d213c700c4858552ced9381da260a59ce27"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_cut.STEP.bounded.json",
+      "sha256": "a83307519cd7d96e4c2eb0df86494207284276635574f7b434e2fe2e052012b4"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/3dtube_ori.STEP.bounded.json",
+      "sha256": "506fceeacbe78c71e193d3b7ba8f01be5a86e66eac74ed4480e61cbbdc582644"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/acceptance-boundary.bounded.json",
+      "sha256": "8fb5a1b6aba3efef07cbc0c6dabe8ac0fa9dbf84edf05e165d2d62c9d7d0fc6c"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/changed-reference.bounded.json",
+      "sha256": "34164dda207a151719cf280844d88a3861562a80994a329665dbc5e9d3ca7f86"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/invalid-shell.bounded.json",
+      "sha256": "05388c665de04775985c65ec7ee4c6f86e568d06993035aeaca8d17e77aa7103"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/localized-bump.bounded.json",
+      "sha256": "07565e9a4de7ac4134e0797ab82cb592c6f2208c748f02680d9e3c683c528eeb"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/missing-hole.bounded.json",
+      "sha256": "2c9801fa690ba6a9c7632109031bfb8c0f0e4ceddd5a931fa20bffe9ba4610d3"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/native-placement.bounded.json",
+      "sha256": "23c3cc8770d5e258726d4e8f7831ede21be628227df925372155408800759635"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/plane-0.02.bounded.json",
+      "sha256": "b7b5bd6d1d57e6e89d4c1464fa5840d154ee50c93b1f25dab9f3ee07f350bea7"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/plane-0.06.bounded.json",
+      "sha256": "f3126b821c612ce5822ee26c7fcf6011be4a9536b5c6ac53b6754381474cabc1"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/plane-0.bounded.json",
+      "sha256": "4bc233f818ce96de4f9e37ffd30ad406c76405431766c8e903374eccc5184228"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/rational-shift.bounded.json",
+      "sha256": "b7b32b3154d7daaeedb993cf7a5b2a658c94f758d6a8200868e5379f664db2ac"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/reversed-loop.bounded.json",
+      "sha256": "5a935191d6068d516b82503aa7259c76e2cf1a8cebb26ab1793a314c7e43f1c7"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/rigid-pose.bounded.json",
+      "sha256": "27577a123e3c3af3109e40c435914166bfd51e1fe5f1224e5c97f5dc8b5bc79a"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/spline-continuation.bounded.json",
+      "sha256": "027e10f1412d3eab311ad1264043b9e0e474cb3fded40d6664b6d398bf8a4373"
+    },
+    {
+      "path": "debug_output/kernel-checks/20261116T111133725-17112b7272f54c1998d0515e1f4bf93b/vertex-offset.bounded.json",
+      "sha256": "ed3ee4655b74674c86a2c3369bfbaf381d4f50dfda161ca65fba9db4ad932c46"
+    }
+  ],
+  "limits": [
+    "Full job stays Unverified; no whole-job continuous upper bound",
+    "Station/recognition, section/axis, CutEnvelope, transported clocking and InputReference remain unresolved",
+    "Some sewing trim reparameterizations, generated projections and native placements are unsupported",
+    "Reference is processing-imported pre-export geometry; raw normalization and P12 end-to-end STEP remain open",
+    "No product STEP, controller deployment or machine operation; P07 full breadth and B004 remain open"
+  ]
+}

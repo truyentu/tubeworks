@@ -1,0 +1,47 @@
+{
+    "schemaVersion":  1,
+    "stage":  "GateAReady",
+    "sdk":  {
+                "path":  "C:\\Users\\brand\\OneDrive\\Documents\\CODING\\tube_works\\.tools\\dotnet\\dotnet.exe",
+                "version":  "10.0.404"
+            },
+    "msbuild":  {
+                    "path":  "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/MSBuild.exe",
+                    "version":  "17.0",
+                    "supportedForNativeBuildOnThisOs":  false
+                },
+    "sourceRevision":  "7fb1f28535433d990cfbba1debc382acda8c59f8",
+    "compatibility":  {
+                          "developmentOsVerified":  true,
+                          "workerRuntimeVerified":  true,
+                          "net481BuildSupported":  true,
+                          "nativeToolchainSupported":  false,
+                          "nativeBuildBlockedReason":  "VS2026 explicitly excludes Windows IoT/LTSC; official Macad4.4 prebuilt pair exercised successfully for runtime PoC",
+                          "net481RuntimeActive":  true
+                      },
+    "nativePackages":  [
+                           {
+                               "id":  "Macad3D-OfficialPrebuilt",
+                               "version":  "4.4.2193",
+                               "architecture":  "x64",
+                               "manifest":  "docs/native-dependencies.json",
+                               "sourceRevision":  "f67b25223fe9f35219e1d1f43d8eb19284f79be9",
+                               "occt":  "7.9.1"
+                           }
+                       ],
+    "runtime":  {
+                    "core":  "10.0.15",
+                    "windowsDesktop":  "10.0.15",
+                    "framework":  {
+                                      "architectures":  [
+                                                            "x86",
+                                                            "x64"
+                                                        ],
+                                      "evidence":  "debug_output/environment/post-reboot-runtime.json",
+                                      "ipcMatrix":  "Passed",
+                                      "version":  "4.8.09037",
+                                      "release":  533325
+                                  }
+                },
+    "updatedAtUtc":  "2026-11-15T16:56:41.3192097Z"
+}
