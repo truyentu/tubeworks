@@ -30,7 +30,8 @@ namespace Tube.Transport
                     + artifact.Positions.Length * 18
                     + artifact.Normals.Length * 18
                     + artifact.TriangleIndices.Length * 7
-                    + (artifact.TriangleSegmentIndices != null ? artifact.TriangleSegmentIndices.Length * 3 : 0);
+                    + (artifact.TriangleSegmentIndices != null ? artifact.TriangleSegmentIndices.Length * 3 : 0)
+                    + (artifact.TriangleSolidIndices != null ? artifact.TriangleSolidIndices.Length * 4 : 0);
                 var sb = new StringBuilder(Math.Min(approxCapacity, 16 * 1024 * 1024));
 
                 sb.Append("{\"SchemaVersion\":");
@@ -59,6 +60,12 @@ namespace Tube.Transport
                 {
                     sb.Append(",\"TriangleSegmentIndices\":");
                     AppendIntArray(sb, artifact.TriangleSegmentIndices);
+                }
+
+                if (artifact.TriangleSolidIndices != null)
+                {
+                    sb.Append(",\"TriangleSolidIndices\":");
+                    AppendIntArray(sb, artifact.TriangleSolidIndices);
                 }
 
                 sb.Append(",\"BoundsMin\":");
@@ -370,6 +377,9 @@ namespace Tube.Transport
                             break;
                         case "TriangleSegmentIndices":
                             artifact.TriangleSegmentIndices = ReadNullableIntArray();
+                            break;
+                        case "TriangleSolidIndices":
+                            artifact.TriangleSolidIndices = ReadNullableIntArray();
                             break;
                         case "BoundsMin":
                             artifact.BoundsMin = ReadNullableVec3();

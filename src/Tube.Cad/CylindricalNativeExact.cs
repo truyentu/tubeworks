@@ -86,9 +86,11 @@ namespace Tube.Cad
                 foreach (var loop in loops)
                 {
                     totalEdges += loop.Ordered.Count;
+                    if (loop.NonzeroConnectors == 0)
+                        continue;
 
-                    // Extract UV points and check for seam crossings
-                    var uvPoints = new List<(double U, double V)>();
+                    // Extract consecutive oriented (uvStart, uvEnd) per edge and measure actual connector U jumps
+                    var uvSpans = new List<(double StartU, double StartV, double EndU, double EndV)>(loop.Ordered.Count);
                     foreach (var edge in loop.Ordered)
                     {
                         double first = edge.First, last = edge.Last;
@@ -102,21 +104,15 @@ namespace Tube.Cad
 
                         var uv1 = pcurve.Value(p1);
                         var uv2 = pcurve.Value(p2);
-                        uvPoints.Add((uv1.X, uv1.Y));
+                        uvSpans.Add((uv1.X, uv1.Y, uv2.X, uv2.Y));
                     }
 
-                    // Check for seam crossings
-                    for (int i = 0; i < uvPoints.Count; i++)
+                    // Check for periodic seam wrap or connector U jump between uvEnd[i] and uvStart[i + 1]
+                    for (int i = 0; i < uvSpans.Count; i++)
                     {
-                        int j = (i + 1) % uvPoints.Count;
-                        double u1 = ((uvPoints[i].U % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-                        double u2 = ((uvPoints[j].U % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-
-                        double gap = Math.Abs(u2 - u1);
-                        if (gap > Math.PI) gap = 2 * Math.PI - gap;
-
-                        bool oppositeSides = (u1 < Math.PI && u2 > Math.PI) || (u1 > Math.PI && u2 < Math.PI);
-                        if (oppositeSides && gap > 0.1)
+                        int j = (i + 1) % uvSpans.Count;
+                        double rawJumpU = Math.Abs(uvSpans[j].StartU - uvSpans[i].EndU);
+                        if (rawJumpU > 0.1)
                             seamCrossings++;
                     }
                 }

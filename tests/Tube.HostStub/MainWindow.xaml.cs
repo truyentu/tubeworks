@@ -29,7 +29,8 @@ namespace Tube.HostStub
                 : Path.GetFullPath(customWorkRoot);
 
             var options = TubeHostEnvironment.DiscoverWorkerOptions(
-                sessionDirectory: Path.Combine(workRoot, "sessions"));
+                sessionDirectory: Path.Combine(workRoot, "sessions"),
+                maxJobsPerSession: 512);
             var factory = new TubeClientSessionFactory(options);
             _viewModel = new TubePanelViewModel(factory, Path.Combine(workRoot, "controller-staging"));
             _viewModel.OutputReady += OnModuleOutputReady;

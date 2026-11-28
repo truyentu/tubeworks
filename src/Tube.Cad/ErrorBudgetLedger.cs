@@ -126,29 +126,62 @@ namespace Tube.Cad
                 return reference.MaterialUpperBoundMm.Value;
             }
 
+            var calibratedRow = reference.Metrics.FirstOrDefault(m => m.Kind == "NormalizationCalibratedTolerance");
+            double calibratedTol = calibratedRow?.UpperBoundMm ?? 0.0;
+            int unresolvedTrimCount = reference.Metrics.Count(m => m.Kind == "NormalizationTrim" && !m.UpperBoundMm.HasValue);
+
             var homotopyRows = reference.Metrics
                 .Where(m => m.Kind == "NormalizationReferenceBound")
                 .ToList();
-            if (homotopyRows.Count == 0 || homotopyRows.Any(m => IsUnresolvedOrStructuralFailure(m)))
+            if (homotopyRows.Count > 0)
             {
-                evidence = "Native normalization closed-reference homotopy audit not run or incomplete";
-                return null;
+                if (homotopyRows.Count < unresolvedTrimCount || homotopyRows.Any(m => IsUnresolvedOrStructuralFailure(m)))
+                {
+                    evidence = "Native normalization closed-reference homotopy audit not run or incomplete";
+                    return null;
+                }
+
+                var liftRows = reference.Metrics
+                    .Where(m => m.Kind == "NormalizationProjectionLift")
+                    .ToList();
+                if (liftRows.Any(m => IsUnresolvedOrStructuralFailure(m)))
+                {
+                    evidence = "Generated planar projection lift bound incomplete during normalization audit";
+                    return null;
+                }
+
+                double homotopyMax = homotopyRows.Max(m => m.UpperBoundMm.Value);
+                double liftMax = liftRows.Count > 0 ? liftRows.Max(m => m.UpperBoundMm.Value) : 0.0;
+                double total = (I(homotopyMax) + I(liftMax) + I(calibratedTol)).Hi;
+                evidence = calibratedRow != null
+                    ? "Complete closed-reference / planar projection lift plus calibrated curve-on-surface tolerance bound (zero pcurve rebuilds)"
+                    : "Complete closed-reference homotopy corridor plus planar projection lift bound across all normalized faces";
+                return total;
             }
 
-            var liftRows = reference.Metrics
-                .Where(m => m.Kind == "NormalizationProjectionLift")
-                .ToList();
-            if (liftRows.Any(m => IsUnresolvedOrStructuralFailure(m)))
+            if (unresolvedTrimCount == 0 &&
+                calibratedRow != null &&
+                calibratedRow.UpperBoundMm.HasValue &&
+                !IsUnresolvedOrStructuralFailure(calibratedRow))
             {
-                evidence = "Generated planar projection lift bound incomplete during normalization audit";
-                return null;
+                var trimRows = reference.Metrics.Where(m => m.Kind == "NormalizationTrim").ToList();
+                var support3dRows = reference.Metrics.Where(m => m.Kind == "NormalizationSupport" || m.Kind == "Normalization3D").ToList();
+                if (trimRows.Count == 0 ||
+                    trimRows.Any(m => IsUnresolvedOrStructuralFailure(m)) ||
+                    support3dRows.Any(m => IsUnresolvedOrStructuralFailure(m)))
+                {
+                    evidence = "Native normalization trim/support/3D correspondence incomplete";
+                    return null;
+                }
+
+                double support3dMax = support3dRows.Count > 0 ? support3dRows.Max(m => m.UpperBoundMm.Value) : 0.0;
+                double total = (I(support3dMax) + I(calibratedRow.UpperBoundMm.Value)).Hi;
+                evidence = "Audited exact native pcurve correspondence with zero pcurve rebuilds plus calibrated curve-on-surface tolerance bound";
+                return total;
             }
 
-            double homotopyMax = homotopyRows.Max(m => m.UpperBoundMm.Value);
-            double liftMax = liftRows.Count > 0 ? liftRows.Max(m => m.UpperBoundMm.Value) : 0.0;
-            double total = (I(homotopyMax) + I(liftMax)).Hi;
-            evidence = "Complete closed-reference homotopy corridor plus planar projection lift bound across all normalized faces";
-            return total;
+            evidence = "Native normalization closed-reference homotopy audit not run or incomplete";
+            return null;
         }
 
         internal static void CacheStage3FromPrecomputed(

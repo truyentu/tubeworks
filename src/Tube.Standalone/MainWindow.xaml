@@ -36,9 +36,9 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="LoadCutSampleButton" Content="3dtube_cut.STEP (With Laser Cuts)" Click="OnLoadCutSampleClick"
+                    <Button x:Name="LoadCutSampleButton" Content="3dtube__cut.STEP (With Laser Cuts)" Click="OnLoadCutSampleClick"
                             Style="{StaticResource SwOutlineBlueButtonStyle}" Padding="10,4" Margin="0,0,6,0" />
-                    <Button x:Name="LoadOriSampleButton" Content="3dtube_ori.STEP (Plain Reference)" Click="OnLoadOriSampleClick"
+                    <Button x:Name="LoadOriSampleButton" Content="3dtube__ori.STEP (Plain Reference)" Click="OnLoadOriSampleClick"
                             Style="{StaticResource SwStandardButtonStyle}" Padding="10,4" />
                 </StackPanel>
             </DockPanel>

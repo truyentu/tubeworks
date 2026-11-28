@@ -21,9 +21,17 @@ namespace Tube.Worker
                     Console.WriteLine(JsonCodec.Serialize(Capabilities()));
                     return 0;
                 }
-                if (args.Length != 4 || args[0] != "--pipe" || args[2] != "--jobs") throw new ProtocolException("InvalidArguments", "Expected --probe or --pipe <name> --jobs <absolute-session-directory>.");
-                if (!Path.IsPathFullyQualified(args[3]) || args[3].StartsWith("\\\\", StringComparison.Ordinal)) throw new ProtocolException("InvalidPath", "Session artifacts require an absolute local directory.");
-                using (var jobs = new JobCoordinator(args[3])) await PipeServer.RunAsync(args[1], jobs).ConfigureAwait(false);
+                if ((args.Length != 4 && args.Length != 6) || args[0] != "--pipe" || args[2] != "--jobs")
+                    throw new ProtocolException("InvalidArguments", "Expected --probe or --pipe <name> --jobs <absolute-session-directory> [--max-jobs <n>].");
+                if (!Path.IsPathFullyQualified(args[3]) || args[3].StartsWith("\\\\", StringComparison.Ordinal))
+                    throw new ProtocolException("InvalidPath", "Session artifacts require an absolute local directory.");
+                int maxJobs = 64;
+                if (args.Length == 6)
+                {
+                    if (args[4] != "--max-jobs" || !int.TryParse(args[5], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out maxJobs) || maxJobs < 1 || maxJobs > 10000)
+                        throw new ProtocolException("InvalidArguments", "Expected --max-jobs <1..10000>.");
+                }
+                using (var jobs = new JobCoordinator(args[3], maxJobs)) await PipeServer.RunAsync(args[1], jobs).ConfigureAwait(false);
                 return 0;
             }
             catch (Exception error)
@@ -51,7 +59,9 @@ namespace Tube.Worker
             Kernel = "7.9.1 (locked Macad4.4 distribution)",
             AssemblyDiagnosticAvailable = true,
             PreviewDatumAvailable = true,
-            UnbendExportAvailable = true
+            UnbendExportAvailable = true,
+            InspectAssemblyAvailable = true,
+            BatchUnbendAvailable = true
         };
     }
 }

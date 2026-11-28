@@ -416,10 +416,29 @@ namespace Tube.Cad
                 var refinedUv = RefinedBox(cyl.Trims);
                 for (int a = 0; a < axisCount; a++)
                 {
+                    var fb = CylinderRange(cyl.Position, cyl.Radius, refinedUv, o, ds[a]);
+                    if (initialHulls[a].HasValue &&
+                        fb.Lo >= initialHulls[a].Value.Lo &&
+                        fb.Hi <= initialHulls[a].Value.Hi &&
+                        fb.Lo >= initialMinW[a] + 1e-6 &&
+                        fb.Hi <= initialMaxW[a] - 1e-6)
+                    {
+                        contribs[a] = new AxisContribution
+                        {
+                            HasRange = true,
+                            Range = fb
+                        };
+                        continue;
+                    }
+
+                    cancellation.ThrowIfCancellationRequested();
+                    var projected = ProjectCylinderRuled(cyl.Position, cyl.Radius, cyl.Trims, fb, o, ds[a]);
                     contribs[a] = new AxisContribution
                     {
                         HasRange = true,
-                        Range = CylinderRange(cyl.Position, cyl.Radius, refinedUv, o, ds[a])
+                        Range = projected.Range,
+                        MinWitness = projected.MinimumWitness,
+                        MaxWitness = projected.MaximumWitness
                     };
                 }
                 return contribs;
@@ -522,10 +541,356 @@ namespace Tube.Cad
             return results;
         }
 
+        private static readonly BoundInterval TwoPi = new BoundInterval(
+            Math.BitDecrement(2.0 * Math.PI),
+            Math.BitIncrement(2.0 * Math.PI));
+
         private static BoundInterval CylinderRange(Ax3 a, double radius, UvEnclosure uv, BoundVector o, BoundVector d)
         {
             var angular = ScalarCurveBounds.Conic(I(0), I(radius) * Axis(a.XDirection, d), I(radius) * Axis(a.YDirection, d), uv.U);
             return Point(a.Location, o, d) + angular.Range + Axis(a.Direction, d) * uv.V;
+        }
+
+        private static ScalarCurveBound ProjectCylinderRuled(
+            Ax3 a,
+            double radius,
+            ManagedFaceTrims trims,
+            BoundInterval coarse,
+            BoundVector o,
+            BoundVector d)
+        {
+            var kx = Axis(a.XDirection, d);
+            var ky = Axis(a.YDirection, d);
+            var kz = Axis(a.Direction, d);
+            if ((kx.AbsMax <= 1e-12 && ky.AbsMax <= 1e-12) || kz.AbsMin <= 1e-12)
+                return new ScalarCurveBound(coarse);
+
+            try
+            {
+                if (trims == null || trims.Loops == null || trims.Loops.Length == 0)
+                    return new ScalarCurveBound(coarse);
+
+                var baseOffset = Point(a.Location, o, d);
+                var cosWeight = I(radius) * kx;
+                var sinWeight = I(radius) * ky;
+
+                BoundInterval EvalUv(UvEnclosure uv)
+                {
+                    var angular = ScalarCurveBounds.Conic(I(0), cosWeight, sinWeight, uv.U);
+                    return baseOffset + angular.Range + kz * uv.V;
+                }
+
+                UvEnclosure EdgeUv(ManagedTrimEdge edge, BoundInterval parameter) =>
+                    new UvEnclosure(
+                        Pcurve(edge.Curve, parameter, I(0), I(1), I(0), 0, false),
+                        Pcurve(edge.Curve, parameter, I(0), I(0), I(1), 0, false));
+
+                double minWitness = double.PositiveInfinity;
+                double maxWitness = double.NegativeInfinity;
+                BoundInterval? hull = null;
+                void IncludeHull(BoundInterval v) => hull = hull.HasValue ? BoundInterval.Hull(hull.Value, v) : v;
+
+                for (int lIdx = 0; lIdx < trims.Loops.Length; lIdx++)
+                {
+                    var edges = trims.Loops[lIdx].Edges;
+                    int m = edges.Length;
+                    if (m == 0 || m > 64)
+                        return new ScalarCurveBound(coarse);
+
+                    var starts = new UvEnclosure[m];
+                    var ends = new UvEnclosure[m];
+                    for (int i = 0; i < m; i++)
+                    {
+                        var e = edges[i];
+                        if (!e.ProjectionAudited || !double.IsFinite(e.First) || !double.IsFinite(e.Last) || e.First >= e.Last)
+                            return new ScalarCurveBound(coarse);
+                        if (e.EdgeOrientation != TopAbs_Orientation.FORWARD && e.EdgeOrientation != TopAbs_Orientation.REVERSED)
+                            return new ScalarCurveBound(coarse);
+                        var uvFirst = EdgeUv(e, I(e.First));
+                        var uvLast = EdgeUv(e, I(e.Last));
+                        bool forward = e.EdgeOrientation == TopAbs_Orientation.FORWARD;
+                        starts[i] = forward ? uvFirst : uvLast;
+                        ends[i] = forward ? uvLast : uvFirst;
+                    }
+
+                    if (!EncloseLoopConnectors(starts, ends, EvalUv, ref hull))
+                        return new ScalarCurveBound(coarse);
+                }
+
+                int evaluations = 0;
+                var pending = new PriorityQueue<(ManagedTrimEdge edge, BoundInterval parameter, BoundInterval value), double>();
+
+                void Witness(ManagedTrimEdge edge, double parameter)
+                {
+                    var pt = EvalUv(EdgeUv(edge, I(parameter)));
+                    minWitness = Math.Min(minWitness, pt.Hi);
+                    maxWitness = Math.Max(maxWitness, pt.Lo);
+                }
+
+                void Add(ManagedTrimEdge edge, BoundInterval parameter)
+                {
+                    double middle = parameter.Lo + (parameter.Hi - parameter.Lo) * 0.5;
+                    Witness(edge, middle);
+                    var value = EvalUv(EdgeUv(edge, parameter));
+                    evaluations++;
+                    double gap = Math.Max(minWitness - value.Lo, value.Hi - maxWitness);
+                    pending.Enqueue((edge, parameter, value), -gap);
+                }
+
+                for (int lIdx = 0; lIdx < trims.Loops.Length; lIdx++)
+                {
+                    var edges = trims.Loops[lIdx].Edges;
+                    for (int eIdx = 0; eIdx < edges.Length; eIdx++)
+                    {
+                        var edge = edges[eIdx];
+                        Witness(edge, edge.First);
+                        Witness(edge, edge.Last);
+                        Add(edge, new BoundInterval(edge.First, edge.Last));
+                    }
+                }
+
+                while (pending.TryDequeue(out var node, out _))
+                {
+                    var t = node.parameter;
+                    double middle = t.Lo + (t.Hi - t.Lo) * 0.5;
+                    var value = node.value;
+                    bool loose = value.Lo < minWitness - 0.001 || value.Hi > maxWitness + 0.001;
+                    if (evaluations + 2 <= 1023 && loose && middle > t.Lo && middle < t.Hi)
+                    {
+                        Add(node.edge, new BoundInterval(t.Lo, middle));
+                        Add(node.edge, new BoundInterval(middle, t.Hi));
+                    }
+                    else
+                    {
+                        IncludeHull(value);
+                    }
+                }
+
+                if (!hull.HasValue || !double.IsFinite(minWitness) || !double.IsFinite(maxWitness))
+                    return new ScalarCurveBound(coarse);
+
+                var clamped = new BoundInterval(
+                    Math.Max(coarse.Lo, hull.Value.Lo),
+                    Math.Min(coarse.Hi, hull.Value.Hi));
+                if (clamped.Lo > clamped.Hi || minWitness < clamped.Lo || maxWitness > clamped.Hi)
+                    return new ScalarCurveBound(coarse);
+
+                return new ScalarCurveBound(clamped, minWitness, maxWitness);
+            }
+            catch (BoundUnavailable)
+            {
+                return new ScalarCurveBound(coarse);
+            }
+        }
+
+        private static ScalarCurveBound ProjectCylinderRuled(
+            Ax3 a,
+            double radius,
+            FaceTrims trims,
+            BoundInterval coarse,
+            BoundVector o,
+            BoundVector d)
+        {
+            var kx = Axis(a.XDirection, d);
+            var ky = Axis(a.YDirection, d);
+            var kz = Axis(a.Direction, d);
+            if ((kx.AbsMax <= 1e-12 && ky.AbsMax <= 1e-12) || kz.AbsMin <= 1e-12)
+                return new ScalarCurveBound(coarse);
+
+            try
+            {
+                if (trims == null || trims.Loops == null || trims.Loops.Count == 0)
+                    return new ScalarCurveBound(coarse);
+
+                var baseOffset = Point(a.Location, o, d);
+                var cosWeight = I(radius) * kx;
+                var sinWeight = I(radius) * ky;
+
+                BoundInterval EvalUv(UvEnclosure uv)
+                {
+                    var angular = ScalarCurveBounds.Conic(I(0), cosWeight, sinWeight, uv.U);
+                    return baseOffset + angular.Range + kz * uv.V;
+                }
+
+                UvEnclosure EdgeUv(TrimEdge edge, BoundInterval parameter) =>
+                    new UvEnclosure(
+                        Pcurve(edge.Curve, parameter, I(0), I(1), I(0), 0, false),
+                        Pcurve(edge.Curve, parameter, I(0), I(0), I(1), 0, false));
+
+                double minWitness = double.PositiveInfinity;
+                double maxWitness = double.NegativeInfinity;
+                BoundInterval? hull = null;
+                void IncludeHull(BoundInterval v) => hull = hull.HasValue ? BoundInterval.Hull(hull.Value, v) : v;
+
+                for (int lIdx = 0; lIdx < trims.Loops.Count; lIdx++)
+                {
+                    var edges = trims.Loops[lIdx].Edges;
+                    int m = edges.Count;
+                    if (m == 0 || m > 64)
+                        return new ScalarCurveBound(coarse);
+
+                    var starts = new UvEnclosure[m];
+                    var ends = new UvEnclosure[m];
+                    for (int i = 0; i < m; i++)
+                    {
+                        var e = edges[i];
+                        if (e.Edge == null || !e.ProjectionAudited || !double.IsFinite(e.First) || !double.IsFinite(e.Last) || e.First >= e.Last)
+                            return new ScalarCurveBound(coarse);
+                        var orient = e.Edge.Orientation();
+                        if (orient != TopAbs_Orientation.FORWARD && orient != TopAbs_Orientation.REVERSED)
+                            return new ScalarCurveBound(coarse);
+                        var uvFirst = EdgeUv(e, I(e.First));
+                        var uvLast = EdgeUv(e, I(e.Last));
+                        bool forward = orient == TopAbs_Orientation.FORWARD;
+                        starts[i] = forward ? uvFirst : uvLast;
+                        ends[i] = forward ? uvLast : uvFirst;
+                    }
+
+                    if (!EncloseLoopConnectors(starts, ends, EvalUv, ref hull))
+                        return new ScalarCurveBound(coarse);
+                }
+
+                int evaluations = 0;
+                var pending = new PriorityQueue<(TrimEdge edge, BoundInterval parameter, BoundInterval value), double>();
+
+                void Witness(TrimEdge edge, double parameter)
+                {
+                    var pt = EvalUv(EdgeUv(edge, I(parameter)));
+                    minWitness = Math.Min(minWitness, pt.Hi);
+                    maxWitness = Math.Max(maxWitness, pt.Lo);
+                }
+
+                void Add(TrimEdge edge, BoundInterval parameter)
+                {
+                    double middle = parameter.Lo + (parameter.Hi - parameter.Lo) * 0.5;
+                    Witness(edge, middle);
+                    var value = EvalUv(EdgeUv(edge, parameter));
+                    evaluations++;
+                    double gap = Math.Max(minWitness - value.Lo, value.Hi - maxWitness);
+                    pending.Enqueue((edge, parameter, value), -gap);
+                }
+
+                for (int lIdx = 0; lIdx < trims.Loops.Count; lIdx++)
+                {
+                    var edges = trims.Loops[lIdx].Edges;
+                    for (int eIdx = 0; eIdx < edges.Count; eIdx++)
+                    {
+                        var edge = edges[eIdx];
+                        Witness(edge, edge.First);
+                        Witness(edge, edge.Last);
+                        Add(edge, new BoundInterval(edge.First, edge.Last));
+                    }
+                }
+
+                while (pending.TryDequeue(out var node, out _))
+                {
+                    var t = node.parameter;
+                    double middle = t.Lo + (t.Hi - t.Lo) * 0.5;
+                    var value = node.value;
+                    bool loose = value.Lo < minWitness - 0.001 || value.Hi > maxWitness + 0.001;
+                    if (evaluations + 2 <= 1023 && loose && middle > t.Lo && middle < t.Hi)
+                    {
+                        Add(node.edge, new BoundInterval(t.Lo, middle));
+                        Add(node.edge, new BoundInterval(middle, t.Hi));
+                    }
+                    else
+                    {
+                        IncludeHull(value);
+                    }
+                }
+
+                if (!hull.HasValue || !double.IsFinite(minWitness) || !double.IsFinite(maxWitness))
+                    return new ScalarCurveBound(coarse);
+
+                var clamped = new BoundInterval(
+                    Math.Max(coarse.Lo, hull.Value.Lo),
+                    Math.Min(coarse.Hi, hull.Value.Hi));
+                if (clamped.Lo > clamped.Hi || minWitness < clamped.Lo || maxWitness > clamped.Hi)
+                    return new ScalarCurveBound(coarse);
+
+                return new ScalarCurveBound(clamped, minWitness, maxWitness);
+            }
+            catch (BoundUnavailable)
+            {
+                return new ScalarCurveBound(coarse);
+            }
+        }
+
+        private static bool EncloseLoopConnectors(
+            UvEnclosure[] starts,
+            UvEnclosure[] ends,
+            Func<UvEnclosure, BoundInterval> evalUv,
+            ref BoundInterval? hull)
+        {
+            int m = starts.Length;
+            const double maxGapUv = 1e-2;
+            var used = new bool[m];
+
+            for (int i = 0; i < m; i++)
+            {
+                var endUv = ends[i];
+                double endMidU = (endUv.U.Lo + endUv.U.Hi) * 0.5;
+                double endMidV = (endUv.V.Lo + endUv.V.Hi) * 0.5;
+
+                int bestJ = -1;
+                double bestDist = double.PositiveInfinity;
+                UvEnclosure bestShiftedStart = default;
+
+                for (int pass = 0; pass < 2 && bestJ < 0; pass++)
+                {
+                    for (int step = 0; step < m; step++)
+                    {
+                        int j = (i + 1 + step) % m;
+                        if (used[j]) continue;
+
+                        var startUv = starts[j];
+                        double startMidU = (startUv.U.Lo + startUv.U.Hi) * 0.5;
+                        double startMidV = (startUv.V.Lo + startUv.V.Hi) * 0.5;
+
+                        BoundInterval shiftedU;
+                        if (pass == 0)
+                        {
+                            shiftedU = startUv.U;
+                        }
+                        else
+                        {
+                            double k = Math.Round((endMidU - startMidU) / (2.0 * Math.PI));
+                            if (k == 0.0 || Math.Abs(k) > 16.0) continue;
+                            shiftedU = startUv.U + TwoPi * I(k);
+                        }
+
+                        double shiftedMidU = (shiftedU.Lo + shiftedU.Hi) * 0.5;
+                        double du = Math.Abs(endMidU - shiftedMidU);
+                        double dv = Math.Abs(endMidV - startMidV);
+                        if (du <= maxGapUv && dv <= maxGapUv)
+                        {
+                            double dist = du + dv;
+                            if (dist < bestDist)
+                            {
+                                bestDist = dist;
+                                bestJ = j;
+                                bestShiftedStart = new UvEnclosure(shiftedU, startUv.V);
+                            }
+                        }
+                    }
+                }
+
+                if (bestJ < 0)
+                    return false;
+
+                used[bestJ] = true;
+                var connectorBox = UvEnclosure.Hull(endUv, bestShiftedStart);
+                if (connectorBox.U.Hi - connectorBox.U.Lo > maxGapUv * 2.0 ||
+                    connectorBox.V.Hi - connectorBox.V.Lo > maxGapUv * 2.0)
+                {
+                    return false;
+                }
+
+                var val = evalUv(connectorBox);
+                hull = hull.HasValue ? BoundInterval.Hull(hull.Value, val) : val;
+            }
+
+            return true;
         }
 
         // Exact real stored direction, not an independently recognized unit axis.
@@ -619,8 +984,8 @@ namespace Tube.Cad
             {
                 uv = RefinedBox(trims);
                 var a = c.Position();
-                var angular = ScalarCurveBounds.Conic(I(0), I(c.Radius()) * Axis(a.XDirection, d), I(c.Radius()) * Axis(a.YDirection, d), uv.U);
-                return new ScalarCurveBound(Point(a.Location, o, d) + angular.Range + Axis(a.Direction, d) * uv.V);
+                var coarse = CylinderRange(a, c.Radius(), uv, o, d);
+                return ProjectCylinderRuled(a, c.Radius(), trims, coarse, o, d);
             }
             if (surface is Geom_SurfaceOfLinearExtrusion e)
             { using var curve = e.BasisCurve(); return new ScalarCurveBound(Curve(curve, uv.U, o, d).Range + Axis(e.Direction(), d) * uv.V); }

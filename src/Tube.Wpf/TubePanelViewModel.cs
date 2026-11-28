@@ -41,6 +41,7 @@ namespace Tube.Wpf
         private int _disposedFlag;
 
         private string _sourcePreviewInputSha256;
+        private int? _sourcePreviewAssemblySolidIndex;
         private string _sourcePreviewStartEndId;
         private double _sourcePreviewOffsetDegrees;
 
@@ -53,10 +54,11 @@ namespace Tube.Wpf
         private string _activeViewSpace = "Source";
         private bool _showWireframeOverlay;
         private bool _showBendLabels = true;
+        private bool _showGhostContext = true;
 
         private bool _isBusy;
         private string _currentStateText = "Idle";
-        private string _statusMessage = "Select an AP203 STEP bent tube file to begin.";
+        private string _statusMessage = "Select an AP203 / AP214 / AP242 STEP file to begin.";
         private string _errorMessage = string.Empty;
 
         private string _certificationBadgeText = "Awaiting Job";
@@ -66,17 +68,31 @@ namespace Tube.Wpf
         private string _tubeOdIdSummaryText = "OD — / ID — mm";
         private string _tubeWallSummaryText = "Wall — mm";
         private string _tubeCutBadgeText = "Awaiting STEP";
-        private string _ybcSummaryText = "Load an AP203 STEP bent tube to compute YBC schedule.";
+        private string _ybcSummaryText = "Load a STEP bent tube or assembly to compute YBC schedule.";
         private string _limitationsText = string.Empty;
 
         private PreviewArtifact _sourcePreview;
         private PreviewArtifact _straightPreview;
+        private PreviewArtifact _assemblyContextPreview;
+        private AssemblyManifestDto _assemblyManifest;
+        private int? _selectedAssemblySolidIndex;
+        private int? _singleSolidAssemblyIndex;
+        private readonly HashSet<int> _forceOverrideSolidIndices = new HashSet<int>();
+        private AssemblyExplorerFilterMode _assemblyFilterMode = AssemblyExplorerFilterMode.BomUnique;
+        private string _assemblySearchText = string.Empty;
+        private BatchTargetScopeMode _batchTargetScope = BatchTargetScopeMode.AllBomHollowTubes;
+        private string _batchProgressText = string.Empty;
+        private BatchUnbendItemResultDto[] _latestBatchResults;
+        private string _latestBatchSummaryCsvPath;
+
         private JobPreparationPackage _latestPackage;
         private YbcRowViewItem _selectedYbcRow;
+        private YbcHighlightScope _selectedHighlightScope = YbcHighlightScope.None;
 
         private bool _exportAlignedWithCurrentInputs;
         private bool _ybcAlignedWithCurrentInputs;
         private string _lastYbcInputSha256;
+        private int? _lastYbcAssemblySolidIndex;
         private string _lastYbcStartEndId;
         private double _lastOuterDiameterMm;
         private double _lastInnerDiameterMm;
@@ -90,6 +106,8 @@ namespace Tube.Wpf
         public ObservableCollection<CarrierSegmentSummary> CarrierSegments { get; } = new ObservableCollection<CarrierSegmentSummary>();
         public ObservableCollection<YbcRowViewItem> YbcRows { get; } = new ObservableCollection<YbcRowViewItem>();
         public ObservableCollection<BudgetStageItem> BudgetStages { get; } = new ObservableCollection<BudgetStageItem>();
+        public ObservableCollection<AssemblyItemViewItem> AllAssemblyItems { get; } = new ObservableCollection<AssemblyItemViewItem>();
+        public ObservableCollection<AssemblyItemViewItem> FilteredAssemblyItems { get; } = new ObservableCollection<AssemblyItemViewItem>();
 
         public TubePanelViewModel(ITubeSessionFactory sessionFactory, string defaultOutputDirectory, int pollIntervalMs = 15)
         {
@@ -102,6 +120,8 @@ namespace Tube.Wpf
             BindingOperations.EnableCollectionSynchronization(CarrierSegments, _collectionSync);
             BindingOperations.EnableCollectionSynchronization(YbcRows, _collectionSync);
             BindingOperations.EnableCollectionSynchronization(BudgetStages, _collectionSync);
+            BindingOperations.EnableCollectionSynchronization(AllAssemblyItems, _collectionSync);
+            BindingOperations.EnableCollectionSynchronization(FilteredAssemblyItems, _collectionSync);
         }
 
         public async Task WarmUpAsync(CancellationToken cancellation = default)
@@ -321,31 +341,256 @@ namespace Tube.Wpf
             }
         }
 
+        public bool ShowGhostContext
+        {
+            get => _showGhostContext;
+            set
+            {
+                if (_showGhostContext == value) return;
+                _showGhostContext = value;
+                OnPropertyChanged();
+                OverlayStateChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public AssemblyManifestDto AssemblyManifest => _assemblyManifest;
+        public PreviewArtifact AssemblyContextPreview => _assemblyContextPreview;
+        public int? SelectedAssemblySolidIndex => _selectedAssemblySolidIndex;
+        public bool IsAssemblyMode => _assemblyManifest != null && _assemblyManifest.TotalSolidCount > 1;
+        private int? EffectiveJobSolidIndex => IsAssemblyMode ? _selectedAssemblySolidIndex : _singleSolidAssemblyIndex;
+        public string InputCardHeaderText => IsAssemblyMode
+            ? "1. INPUT STEP ASSEMBLY / MULTI-BODY"
+            : "1. INPUT BENT TUBE (AP203 CLASSIC)";
+
+        public string AssemblySummaryText => _assemblyManifest == null
+            ? string.Empty
+            : string.Format(
+                CultureInfo.InvariantCulture,
+                "{0} Solids  •  {1} Tubes ({2} BOM)  •  {3} Warn  •  {4} Ghost",
+                _assemblyManifest.TotalSolidCount,
+                _assemblyManifest.HollowTubeCount,
+                _assemblyManifest.BomGroupCount,
+                _assemblyManifest.WarningCount,
+                _assemblyManifest.NonTubeCount);
+
+        public string BomTabText => string.Format(CultureInfo.InvariantCulture, "BOM ({0})", _assemblyManifest?.BomGroupCount ?? 0);
+        public string AllTubesTabText => string.Format(CultureInfo.InvariantCulture, "Tubes ({0})", _assemblyManifest?.HollowTubeCount ?? 0);
+        public string WarningsTabText => string.Format(CultureInfo.InvariantCulture, "⚠ Warn ({0})", _assemblyManifest?.WarningCount ?? 0);
+        public string NonTubesTabText => string.Format(CultureInfo.InvariantCulture, "Ghost ({0})", _assemblyManifest?.NonTubeCount ?? 0);
+
+        public AssemblyExplorerFilterMode AssemblyFilterMode
+        {
+            get => _assemblyFilterMode;
+            set
+            {
+                if (_assemblyFilterMode == value) return;
+                _assemblyFilterMode = value;
+                RebuildFilteredAssemblyItems();
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsFilterBomActive));
+                OnPropertyChanged(nameof(IsFilterAllTubesActive));
+                OnPropertyChanged(nameof(IsFilterWarningsActive));
+                OnPropertyChanged(nameof(IsFilterNonTubesActive));
+            }
+        }
+
+        public bool IsFilterBomActive
+        {
+            get => _assemblyFilterMode == AssemblyExplorerFilterMode.BomUnique;
+            set { if (value) AssemblyFilterMode = AssemblyExplorerFilterMode.BomUnique; }
+        }
+
+        public bool IsFilterAllTubesActive
+        {
+            get => _assemblyFilterMode == AssemblyExplorerFilterMode.AllHollowTubes;
+            set { if (value) AssemblyFilterMode = AssemblyExplorerFilterMode.AllHollowTubes; }
+        }
+
+        public bool IsFilterWarningsActive
+        {
+            get => _assemblyFilterMode == AssemblyExplorerFilterMode.WarningsOnly;
+            set { if (value) AssemblyFilterMode = AssemblyExplorerFilterMode.WarningsOnly; }
+        }
+
+        public bool IsFilterNonTubesActive
+        {
+            get => _assemblyFilterMode == AssemblyExplorerFilterMode.NonTubesOnly;
+            set { if (value) AssemblyFilterMode = AssemblyExplorerFilterMode.NonTubesOnly; }
+        }
+
+        public string AssemblySearchText
+        {
+            get => _assemblySearchText;
+            set
+            {
+                var next = value ?? string.Empty;
+                if (_assemblySearchText == next) return;
+                _assemblySearchText = next;
+                RebuildFilteredAssemblyItems();
+                OnPropertyChanged();
+            }
+        }
+
+        public BatchTargetScopeMode BatchTargetScope
+        {
+            get => _batchTargetScope;
+            set
+            {
+                if (_batchTargetScope == value) return;
+                _batchTargetScope = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(BatchTargetScopeIndex));
+                OnPropertyChanged(nameof(CanRunBatchUnbend));
+                OnPropertyChanged(nameof(BatchButtonText));
+            }
+        }
+
+        public int BatchTargetScopeIndex
+        {
+            get => (int)_batchTargetScope;
+            set => BatchTargetScope = value == 1 ? BatchTargetScopeMode.BentBomTubesOnly : BatchTargetScopeMode.AllBomHollowTubes;
+        }
+
+        public string BatchProgressText
+        {
+            get => _batchProgressText;
+            private set
+            {
+                if (_batchProgressText == value) return;
+                _batchProgressText = value ?? string.Empty;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(HasBatchProgress));
+            }
+        }
+
+        public bool HasBatchProgress => !string.IsNullOrEmpty(_batchProgressText);
+        public BatchUnbendItemResultDto[] LatestBatchResults => _latestBatchResults;
+        public string LatestBatchSummaryCsvPath => _latestBatchSummaryCsvPath;
+        public bool CanRunBatchUnbend => !_isBusy && IsAssemblyMode && ResolveBatchTargetIndices().Length > 0;
+        public string BatchButtonText
+        {
+            get
+            {
+                int count = ResolveBatchTargetIndices().Length;
+                return count > 0
+                    ? string.Format(CultureInfo.InvariantCulture, "▶ Batch Unbend ({0})...", count)
+                    : "▶ Batch Unbend...";
+            }
+        }
+
+        public AssemblyItemViewItem SelectedAssemblyItem
+        {
+            get
+            {
+                if (!_selectedAssemblySolidIndex.HasValue) return null;
+                int idx = _selectedAssemblySolidIndex.Value;
+                lock (_collectionSync)
+                {
+                    for (int i = 0; i < AllAssemblyItems.Count; i++)
+                        if (AllAssemblyItems[i].SolidIndex == idx)
+                            return AllAssemblyItems[i];
+                }
+                return null;
+            }
+        }
+
         public YbcRowViewItem SelectedYbcRow
         {
             get => _selectedYbcRow;
             set
             {
-                if (ReferenceEquals(_selectedYbcRow, value)) return;
-                _selectedYbcRow = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(HasSelectedYbcRow));
-                OnPropertyChanged(nameof(ShowRightHighlightBadge));
-                OnPropertyChanged(nameof(LeftHighlightBadgeText));
-                OnPropertyChanged(nameof(RightHighlightBadgeText));
-                OverlayStateChanged?.Invoke(this, EventArgs.Empty);
+                if (value == null)
+                {
+                    SetYbcHighlightCore(null, YbcHighlightScope.None);
+                    return;
+                }
+                var defaultScope = value.IsTerminalStraight ? YbcHighlightScope.FeedOnly : YbcHighlightScope.StepBoth;
+                SetYbcHighlightCore(value, defaultScope);
             }
         }
 
-        public bool HasSelectedYbcRow => _selectedYbcRow != null;
-        public bool ShowRightHighlightBadge => _selectedYbcRow != null && HasAlignedStraightPreview;
+        public YbcHighlightScope SelectedHighlightScope
+        {
+            get => _selectedHighlightScope;
+            set
+            {
+                if (_selectedYbcRow == null || value == YbcHighlightScope.None)
+                {
+                    SetYbcHighlightCore(null, YbcHighlightScope.None);
+                    return;
+                }
+                SetYbcHighlightCore(_selectedYbcRow, value);
+            }
+        }
+
+        public int EffectiveHighlightedLineSegmentIndex =>
+            _selectedYbcRow != null &&
+            (_selectedHighlightScope == YbcHighlightScope.StepBoth || _selectedHighlightScope == YbcHighlightScope.FeedOnly)
+                ? _selectedYbcRow.LineSegmentPositionIndex
+                : -1;
+
+        public int EffectiveHighlightedArcSegmentIndex =>
+            _selectedYbcRow != null &&
+            !_selectedYbcRow.IsTerminalStraight &&
+            (_selectedHighlightScope == YbcHighlightScope.StepBoth || _selectedHighlightScope == YbcHighlightScope.BendOnly)
+                ? _selectedYbcRow.ArcSegmentPositionIndex
+                : -1;
+
+        public string ActiveFeedLabelText
+        {
+            get
+            {
+                var r = _selectedYbcRow;
+                if (r == null || EffectiveHighlightedLineSegmentIndex < 0)
+                    return null;
+                return string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Y{0} ({1} mm)",
+                    r.StepNumber,
+                    FormatBadgeNumber(r.Y, "0.0", 1));
+            }
+        }
+
+        public bool HasSelectedYbcRow => _selectedYbcRow != null && _selectedHighlightScope != YbcHighlightScope.None;
+        public bool ShowRightHighlightBadge => HasSelectedYbcRow && HasAlignedStraightPreview;
 
         public string LeftHighlightBadgeText
         {
             get
             {
                 var r = _selectedYbcRow;
-                if (r == null) return string.Empty;
+                if (r == null || _selectedHighlightScope == YbcHighlightScope.None) return string.Empty;
+
+                if (_selectedHighlightScope == YbcHighlightScope.FeedOnly)
+                {
+                    if (r.IsTerminalStraight)
+                    {
+                        return string.Format(
+                            CultureInfo.InvariantCulture,
+                            "Selected Feed Y{0} (Final Straight): Y = {1} mm",
+                            r.StepNumber,
+                            FormatBadgeNumber(r.Y, "0.00", 2));
+                    }
+                    return string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Selected Feed Y{0} (Straight): Y = {1} mm  •  Before Bend #{0} ({2}°)",
+                        r.StepNumber,
+                        FormatBadgeNumber(r.Y, "0.00", 2),
+                        FormatBadgeNumber(r.B, "0.00", 2));
+                }
+
+                if (_selectedHighlightScope == YbcHighlightScope.BendOnly && !r.IsTerminalStraight)
+                {
+                    return string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Selected Bend B{0}: Angle B = {1}°  •  Arc Larc = {2} mm (CLR {3})  •  Next Rotate C = {4}°",
+                        r.StepNumber,
+                        FormatBadgeNumber(r.B, "0.00", 2),
+                        FormatBadgeNumber(r.Larc, "0.00", 2),
+                        FormatBadgeNumber(r.ClrMm, "0.##", 2),
+                        FormatBadgeNumber(r.C, "0.00", 2));
+                }
+
                 if (r.IsTerminalStraight)
                 {
                     return string.Format(
@@ -370,13 +615,83 @@ namespace Tube.Wpf
             get
             {
                 var r = _selectedYbcRow;
-                if (r == null) return string.Empty;
+                if (r == null || _selectedHighlightScope == YbcHighlightScope.None) return string.Empty;
+
+                if (_selectedHighlightScope == YbcHighlightScope.FeedOnly)
+                {
+                    return string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Straight Feed Y{0} Station: {1} → {2} mm",
+                        r.StepNumber,
+                        FormatBadgeNumber(r.FeedStartStationMm, "0.00", 2),
+                        FormatBadgeNumber(r.FeedEndStationMm, "0.00", 2));
+                }
+
+                if (_selectedHighlightScope == YbcHighlightScope.BendOnly && !r.IsTerminalStraight)
+                {
+                    return string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Unbent Bend B{0} Station: {1} → {2} mm",
+                        r.StepNumber,
+                        FormatBadgeNumber(r.BendStartStationMm, "0.00", 2),
+                        FormatBadgeNumber(r.BendEndStationMm, "0.00", 2));
+                }
+
                 return string.Format(
                     CultureInfo.InvariantCulture,
                     "Developed Station: {0} → {1} mm",
                     FormatBadgeNumber(r.StartStationMm, "0.00", 2),
                     FormatBadgeNumber(r.EndStationMm, "0.00", 2));
             }
+        }
+
+        private void SetYbcHighlightCore(YbcRowViewItem row, YbcHighlightScope requestedScope)
+        {
+            YbcRowViewItem targetRow = row;
+            YbcHighlightScope normalizedScope = requestedScope;
+
+            if (targetRow == null || normalizedScope == YbcHighlightScope.None)
+            {
+                targetRow = null;
+                normalizedScope = YbcHighlightScope.None;
+            }
+            else
+            {
+                bool hasLine = targetRow.LineSegmentPositionIndex >= 0;
+                bool hasArc = !targetRow.IsTerminalStraight && targetRow.ArcSegmentPositionIndex >= 0;
+                if (normalizedScope == YbcHighlightScope.BendOnly && !hasArc)
+                    normalizedScope = hasLine ? YbcHighlightScope.FeedOnly : YbcHighlightScope.None;
+                else if (normalizedScope == YbcHighlightScope.FeedOnly && !hasLine)
+                    normalizedScope = hasArc ? YbcHighlightScope.BendOnly : YbcHighlightScope.None;
+                else if (normalizedScope == YbcHighlightScope.StepBoth && !hasLine && !hasArc)
+                    normalizedScope = YbcHighlightScope.None;
+
+                if (normalizedScope == YbcHighlightScope.None)
+                    targetRow = null;
+            }
+
+            if (ReferenceEquals(_selectedYbcRow, targetRow) && _selectedHighlightScope == normalizedScope)
+                return;
+
+            var previousRow = _selectedYbcRow;
+            _selectedYbcRow = targetRow;
+            _selectedHighlightScope = normalizedScope;
+
+            if (previousRow != null && !ReferenceEquals(previousRow, targetRow))
+                previousRow.ActiveHighlightScope = YbcHighlightScope.None;
+            if (targetRow != null)
+                targetRow.ActiveHighlightScope = normalizedScope;
+
+            OnPropertyChanged(nameof(SelectedYbcRow));
+            OnPropertyChanged(nameof(SelectedHighlightScope));
+            OnPropertyChanged(nameof(EffectiveHighlightedLineSegmentIndex));
+            OnPropertyChanged(nameof(EffectiveHighlightedArcSegmentIndex));
+            OnPropertyChanged(nameof(ActiveFeedLabelText));
+            OnPropertyChanged(nameof(HasSelectedYbcRow));
+            OnPropertyChanged(nameof(ShowRightHighlightBadge));
+            OnPropertyChanged(nameof(LeftHighlightBadgeText));
+            OnPropertyChanged(nameof(RightHighlightBadgeText));
+            OverlayStateChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public bool IsBusy
@@ -389,9 +704,11 @@ namespace Tube.Wpf
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CanPreviewDatum));
                 OnPropertyChanged(nameof(CanUnbend));
+                OnPropertyChanged(nameof(CanRunBatchUnbend));
                 OnPropertyChanged(nameof(CanCancel));
                 OnPropertyChanged(nameof(CanExportStep));
                 OnPropertyChanged(nameof(CanExportYbc));
+                OnPropertyChanged(nameof(LoadedBadgeText));
             }
         }
 
@@ -481,21 +798,30 @@ namespace Tube.Wpf
         public JobPreparationPackage LatestPackage => _latestPackage;
         public int ActiveWorkerProcessId => _client?.WorkerProcessId ?? 0;
 
-        public bool HasInputLoaded => !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath) && _sourcePreview != null;
-        public string LoadedBadgeText => HasInputLoaded ? "✓ Loaded" : "No File";
+        public bool HasInputLoaded => !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath) && (_sourcePreview != null || _assemblyContextPreview != null);
+        public string LoadedBadgeText => HasInputLoaded
+            ? (IsAssemblyMode ? string.Format(CultureInfo.InvariantCulture, "✓ {0} Solids", _assemblyManifest.TotalSolidCount) : "✓ Loaded")
+            : (_isBusy && !string.IsNullOrWhiteSpace(_inputPath) ? "Loading..." : "No File");
         public bool HasAlignedStraightPreview => _exportAlignedWithCurrentInputs && _straightPreview != null;
         public bool ShowStraightEmptyOverlay => !HasAlignedStraightPreview;
         public string StraightEmptyOverlayTitle => "Unbent Straight Tube (+Z) Not Yet Generated";
         public string StraightEmptyOverlayDetail => string.IsNullOrWhiteSpace(_inputPath)
-            ? "Select an AP203 STEP bent tube on the left, then click '▶ Unbend & Verify AP203'."
-            : string.Format(
-                CultureInfo.InvariantCulture,
-                "Click '▶ Unbend & Verify AP203' to generate the +Z straight solid for Start End {0} @ {1:0.###}°.",
-                _startEndId,
-                _angularOffsetDegrees);
+            ? "Select an AP203 / AP214 / AP242 STEP file on the left, then click '▶ Unbend & Verify AP203'."
+            : (IsAssemblyMode && (!SelectedAssemblyItem?.IsHollowTube ?? true) && !_forceOverrideSolidIndices.Contains(_selectedAssemblySolidIndex ?? -1))
+                ? "Select a recognized hollow tube in the Assembly Explorer (or right-click 'Force Inspect as Tube') to unbend."
+                : string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Click '▶ Unbend & Verify AP203' to generate the +Z straight solid for Start End {0} @ {1:0.###}°.",
+                    _startEndId,
+                    _angularOffsetDegrees);
 
-        public bool CanPreviewDatum => !_isBusy && !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath);
-        public bool CanUnbend => !_isBusy && !string.IsNullOrWhiteSpace(_inputPath) && File.Exists(_inputPath);
+        public bool CanPreviewDatum =>
+            !_isBusy &&
+            !string.IsNullOrWhiteSpace(_inputPath) &&
+            File.Exists(_inputPath) &&
+            (!IsAssemblyMode || (SelectedAssemblyItem != null && (SelectedAssemblyItem.IsHollowTube || _forceOverrideSolidIndices.Contains(SelectedAssemblyItem.SolidIndex))));
+
+        public bool CanUnbend => CanPreviewDatum;
         public bool CanCancel => _isBusy;
         public bool CanExportStep =>
             !_isBusy &&
@@ -521,6 +847,54 @@ namespace Tube.Wpf
             SelectedYbcRow = YbcRows[rowIndex.Value];
         }
 
+        public void SelectYbcHighlight(YbcRowViewItem row, YbcHighlightScope scope)
+        {
+            SetYbcHighlightCore(row, scope);
+        }
+
+        public void ToggleYbcHighlight(YbcRowViewItem row, YbcHighlightScope scope)
+        {
+            if (row == null || scope == YbcHighlightScope.None)
+            {
+                SetYbcHighlightCore(null, YbcHighlightScope.None);
+                return;
+            }
+
+            // Normalize target scope before comparing so clicking a terminal straight row's B cell toggles FeedOnly cleanly
+            var effectiveScope = scope;
+            if (effectiveScope == YbcHighlightScope.BendOnly && (row.IsTerminalStraight || row.ArcSegmentPositionIndex < 0))
+                effectiveScope = row.LineSegmentPositionIndex >= 0 ? YbcHighlightScope.FeedOnly : YbcHighlightScope.None;
+            else if (effectiveScope == YbcHighlightScope.FeedOnly && row.LineSegmentPositionIndex < 0)
+                effectiveScope = (!row.IsTerminalStraight && row.ArcSegmentPositionIndex >= 0) ? YbcHighlightScope.BendOnly : YbcHighlightScope.None;
+
+            if (ReferenceEquals(_selectedYbcRow, row) && _selectedHighlightScope == effectiveScope)
+                SetYbcHighlightCore(null, YbcHighlightScope.None);
+            else
+                SetYbcHighlightCore(row, effectiveScope);
+        }
+
+        public bool SelectSegmentByIndex(int segmentIndex)
+        {
+            if (segmentIndex < 0)
+                return false;
+
+            for (int i = 0; i < YbcRows.Count; i++)
+            {
+                var row = YbcRows[i];
+                if (row.LineSegmentPositionIndex == segmentIndex)
+                {
+                    ToggleYbcHighlight(row, YbcHighlightScope.FeedOnly);
+                    return true;
+                }
+                if (!row.IsTerminalStraight && row.ArcSegmentPositionIndex == segmentIndex)
+                {
+                    ToggleYbcHighlight(row, YbcHighlightScope.BendOnly);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public void ToggleYbcRowSelection(YbcRowViewItem row)
         {
             if (row == null || ReferenceEquals(_selectedYbcRow, row))
@@ -529,7 +903,7 @@ namespace Tube.Wpf
                 SelectedYbcRow = row;
         }
 
-        public void ClearYbcHighlight() => SelectedYbcRow = null;
+        public void ClearYbcHighlight() => SetYbcHighlightCore(null, YbcHighlightScope.None);
 
         public async Task SelectInputAsync(string path, bool autoPreview = true)
         {
@@ -560,15 +934,29 @@ namespace Tube.Wpf
 
                 _sourcePreview = null;
                 _sourcePreviewInputSha256 = null;
+                _sourcePreviewAssemblySolidIndex = null;
                 _sourcePreviewStartEndId = null;
                 _sourcePreviewOffsetDegrees = 0.0;
                 _straightPreview = null;
+                _assemblyContextPreview = null;
+                _assemblyManifest = null;
+                _selectedAssemblySolidIndex = null;
+                _singleSolidAssemblyIndex = null;
+                _lastYbcAssemblySolidIndex = null;
+                _forceOverrideSolidIndices.Clear();
+                _latestBatchResults = null;
+                _latestBatchSummaryCsvPath = null;
+                BatchProgressText = string.Empty;
+                _assemblyFilterMode = AssemblyExplorerFilterMode.BomUnique;
+                _assemblySearchText = string.Empty;
                 SelectedYbcRow = null;
                 lock (_collectionSync)
                 {
                     CarrierSegments.Clear();
                     YbcRows.Clear();
                     BudgetStages.Clear();
+                    AllAssemblyItems.Clear();
+                    FilteredAssemblyItems.Clear();
                 }
                 CertificationBadgeText = "Input Selected (Unprocessed)";
                 ComposedBoundText = "—";
@@ -585,6 +973,7 @@ namespace Tube.Wpf
                 if (!autoPreview && selectGen == Volatile.Read(ref _runGeneration))
                     IsBusy = false;
                 StatusMessage = "Selected: " + Path.GetFileName(full);
+                NotifyAssemblyProperties();
                 NotifyViewportAlignmentProperties();
             }
             finally
@@ -598,12 +987,120 @@ namespace Tube.Wpf
             PreviewChanged?.Invoke(this, EventArgs.Empty);
 
             if (autoPreview && selectGen == Volatile.Read(ref _runGeneration))
-                await RefreshDatumPreviewAsync();
+                await InspectInitialInputAsync();
         }
+
+        private async Task InspectInitialInputAsync()
+        {
+            bool useInspectAssembly = false;
+            try
+            {
+                var client = await EnsureClientAsync(_disposeCts.Token);
+                useInspectAssembly = client?.Capabilities?.InspectAssemblyAvailable == true;
+            }
+            catch
+            {
+                // Fall through to ExecuteJobCoreAsync which handles client errors uniformly
+            }
+            await ExecuteJobCoreAsync(useInspectAssembly ? "InspectAssembly" : "PreviewDatum");
+        }
+
+        public async Task SelectAssemblySolidAsync(int solidIndex, bool forceTubeOverride = false)
+        {
+            if (_assemblyManifest == null || _assemblyManifest.Items == null || solidIndex < 0 || solidIndex >= _assemblyManifest.Items.Length)
+                return;
+
+            bool hasAlignedPreviewForTarget = _sourcePreview != null && _sourcePreviewAssemblySolidIndex == solidIndex && _ybcAlignedWithCurrentInputs;
+            if (!forceTubeOverride && _selectedAssemblySolidIndex == solidIndex && (hasAlignedPreviewForTarget || !_assemblyManifest.Items[solidIndex].IsHollowTube))
+                return;
+
+            if (forceTubeOverride)
+                _forceOverrideSolidIndices.Add(solidIndex);
+
+            bool solidChanged = _sourcePreviewAssemblySolidIndex != solidIndex;
+            SetSelectedAssemblySolidCore(solidIndex);
+            SelectedYbcRow = null;
+            _straightPreview = null;
+            if (solidChanged)
+            {
+                _sourcePreview = null;
+                _sourcePreviewInputSha256 = null;
+                _sourcePreviewAssemblySolidIndex = null;
+                lock (_collectionSync)
+                {
+                    CarrierSegments.Clear();
+                    YbcRows.Clear();
+                    BudgetStages.Clear();
+                }
+            }
+            ErrorMessage = string.Empty;
+            InvalidateAlignedExport(invalidateYbc: true);
+
+            var item = SelectedAssemblyItem;
+            bool shouldInspectAsTube = item != null && (item.IsHollowTube || _forceOverrideSolidIndices.Contains(solidIndex));
+            if (!shouldInspectAsTube)
+            {
+                int skipGen = Interlocked.Increment(ref _runGeneration);
+                CancelCurrentPollOnly();
+                try
+                {
+                    await _jobTransitionLock.WaitAsync(_disposeCts.Token);
+                    try
+                    {
+                        await CancelActiveWorkerJobLockedAsync();
+                    }
+                    finally
+                    {
+                        _jobTransitionLock.Release();
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                if (skipGen != Volatile.Read(ref _runGeneration))
+                    return;
+
+                _sourcePreview = null;
+                _sourcePreviewInputSha256 = null;
+                _sourcePreviewAssemblySolidIndex = null;
+                lock (_collectionSync)
+                {
+                    CarrierSegments.Clear();
+                    YbcRows.Clear();
+                    BudgetStages.Clear();
+                }
+
+                IsBusy = false;
+                SetActiveViewSpaceCore("Source", raisePreviewChanged: false);
+                ApplyNonTubeItemSummary(item);
+                NotifyAssemblyProperties();
+                NotifyViewportAlignmentProperties();
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            await ExecuteJobCoreAsync("PreviewDatum");
+        }
+
+        public Task ForceInspectAsTubeAsync(int solidIndex) => SelectAssemblySolidAsync(solidIndex, forceTubeOverride: true);
 
         public Task RefreshDatumPreviewAsync() => ExecuteJobCoreAsync("PreviewDatum");
 
         public Task RunUnbendAsync() => ExecuteJobCoreAsync("UnbendExport");
+
+        public Task RunBatchUnbendAsync(string customOutputDirectory = null)
+        {
+            if (!string.IsNullOrWhiteSpace(customOutputDirectory))
+                OutputDirectory = customOutputDirectory;
+            var targets = ResolveBatchTargetIndices();
+            if (targets.Length == 0)
+            {
+                ErrorMessage = "No recognized hollow tubes match the selected Batch Unbend filter.";
+                return Task.CompletedTask;
+            }
+            return ExecuteJobCoreAsync("BatchUnbendAssembly", targets);
+        }
 
         public async Task CancelActiveJobAsync()
         {
@@ -628,6 +1125,8 @@ namespace Tube.Wpf
                     IsBusy = false;
                     CurrentStateText = "Cancelled";
                     StatusMessage = "Job cancelled.";
+                    if (IsAssemblyMode && _sourcePreview == null)
+                        PreviewChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
             finally
@@ -653,11 +1152,12 @@ namespace Tube.Wpf
 
             var currentSourceHash = ComputeSha256(sourceFull);
             if (!string.Equals(currentSourceHash, _latestPackage.InputSha256, StringComparison.OrdinalIgnoreCase) ||
+                _latestPackage.AssemblySolidIndex != EffectiveJobSolidIndex ||
                 _latestPackage.StartEndId != _startEndId ||
                 Math.Abs(_latestPackage.AngularOffsetDegrees - _angularOffsetDegrees) > 1e-9)
             {
                 InvalidateAlignedExport(invalidateYbc: true);
-                throw new InvalidOperationException("Source file or datum changed since this result was generated.");
+                throw new InvalidOperationException("Source file, selected assembly tube, or datum changed since this result was generated.");
             }
 
             var actualWorkerOutSha = ComputeSha256(_latestPackage.OutputStepPath);
@@ -706,10 +1206,11 @@ namespace Tube.Wpf
 
             var currentSourceHash = ComputeSha256(sourceFull);
             if (!string.Equals(currentSourceHash, _lastYbcInputSha256, StringComparison.OrdinalIgnoreCase) ||
+                _lastYbcAssemblySolidIndex != EffectiveJobSolidIndex ||
                 _lastYbcStartEndId != _startEndId)
             {
                 InvalidateAlignedExport(invalidateYbc: true);
-                throw new InvalidOperationException("Source file or Start End changed since this YBC table was computed.");
+                throw new InvalidOperationException("Source file, selected assembly tube, or Start End changed since this YBC table was computed.");
             }
 
             var dtos = YbcRows.Select(r => r.ToDto()).ToArray();
@@ -747,7 +1248,7 @@ namespace Tube.Wpf
             }
         }
 
-        private async Task ExecuteJobCoreAsync(string mode)
+        private async Task ExecuteJobCoreAsync(string mode, int[] explicitBatchIndices = null)
         {
             if (string.IsNullOrWhiteSpace(_inputPath) || !File.Exists(_inputPath))
             {
@@ -760,6 +1261,15 @@ namespace Tube.Wpf
             var capturedOffset = _angularOffsetDegrees;
             var capturedAudit = _auditClosedReferences;
             var capturedOutDir = Path.GetFullPath(_outputDirectory);
+            int? capturedSolidIndex = (mode == "InspectAssembly" || mode == "BatchUnbendAssembly")
+                ? (int?)null
+                : EffectiveJobSolidIndex;
+            int[] capturedForceOverrideIndices = _forceOverrideSolidIndices.Count > 0
+                ? _forceOverrideSolidIndices.OrderBy(x => x).ToArray()
+                : null;
+            bool capturedForceOverride =
+                (capturedSolidIndex.HasValue && _forceOverrideSolidIndices.Contains(capturedSolidIndex.Value)) ||
+                (mode == "BatchUnbendAssembly" && explicitBatchIndices != null && explicitBatchIndices.Length > 0 && explicitBatchIndices.All(idx => _forceOverrideSolidIndices.Contains(idx)));
 
             int generation = Interlocked.Increment(ref _runGeneration);
             CancelCurrentPollOnly();
@@ -780,11 +1290,17 @@ namespace Tube.Wpf
 
                     _activePollCts = pollCts;
                     ErrorMessage = string.Empty;
+                    if (mode == "BatchUnbendAssembly")
+                        BatchProgressText = string.Format(CultureInfo.InvariantCulture, "Starting batch ({0} tube(s))...", explicitBatchIndices?.Length ?? 0);
                     IsBusy = true;
                     CurrentStateText = "Starting";
-                    StatusMessage = mode == "UnbendExport"
-                        ? "Unbending tube & verifying AP203 + YBC..."
-                        : "Resolving carrier, CutEnvelope datum & YBC preview...";
+                    StatusMessage = mode == "BatchUnbendAssembly"
+                        ? "Running unified Batch Unbend & Cut-List export..."
+                        : mode == "InspectAssembly"
+                            ? "Importing STEP, classifying assembly solids & SE(3) BOM..."
+                            : mode == "UnbendExport"
+                                ? "Unbending tube & verifying AP203 + YBC..."
+                                : "Resolving carrier, CutEnvelope datum & YBC preview...";
 
                     inputSha = ComputeSha256(capturedInputPath);
                     Directory.CreateDirectory(capturedOutDir);
@@ -793,6 +1309,7 @@ namespace Tube.Wpf
                         mode == "UnbendExport" &&
                         _sourcePreview != null &&
                         string.Equals(_sourcePreviewInputSha256, inputSha, StringComparison.OrdinalIgnoreCase) &&
+                        _sourcePreviewAssemblySolidIndex == capturedSolidIndex &&
                         _sourcePreviewStartEndId == capturedStartEnd &&
                         Math.Abs(_sourcePreviewOffsetDegrees - capturedOffset) <= 1e-9;
 
@@ -805,7 +1322,11 @@ namespace Tube.Wpf
                         AngularOffsetDegrees = capturedOffset,
                         ProcessingMode = mode,
                         AuditClosedReferences = capturedAudit,
-                        SkipSourcePreview = reuseAlignedSourcePreview
+                        SkipSourcePreview = reuseAlignedSourcePreview,
+                        AssemblySolidIndex = capturedSolidIndex,
+                        BatchSolidIndices = explicitBatchIndices,
+                        ForceTubeOverride = capturedForceOverride,
+                        ForceOverrideSolidIndices = capturedForceOverrideIndices
                     };
 
                     client = await EnsureClientAsync(_disposeCts.Token);
@@ -851,7 +1372,19 @@ namespace Tube.Wpf
                     pollCts.Token.ThrowIfCancellationRequested();
                     if (generation != Volatile.Read(ref _runGeneration)) return;
                     CurrentStateText = status.State.ToString();
-                    StatusMessage = string.Format(CultureInfo.InvariantCulture, "{0}: {1}", mode, status.State);
+                    if (mode == "BatchUnbendAssembly" && status.BatchTotalCount.HasValue && status.BatchTotalCount.Value > 0)
+                    {
+                        int done = status.BatchCompletedCount ?? 0;
+                        int total = status.BatchTotalCount.Value;
+                        string curName = string.IsNullOrWhiteSpace(status.CurrentBatchItemName) ? "processing" : status.CurrentBatchItemName;
+                        string prog = string.Format(CultureInfo.InvariantCulture, "Batch [{0}/{1}]: {2}", done, total, curName);
+                        BatchProgressText = prog;
+                        StatusMessage = prog;
+                    }
+                    else
+                    {
+                        StatusMessage = string.Format(CultureInfo.InvariantCulture, "{0}: {1}", mode, status.State);
+                    }
                     int delayMs = pollStep == 0 ? Math.Min(4, _pollIntervalMs)
                                 : pollStep == 1 ? Math.Min(8, _pollIntervalMs)
                                 : pollStep == 2 ? Math.Min(15, _pollIntervalMs)
@@ -868,14 +1401,18 @@ namespace Tube.Wpf
                 var result = await client.GetResultAsync(submitted.JobId, _disposeCts.Token);
                 if (generation != Volatile.Read(ref _runGeneration)) return;
 
-                ApplyCompletedResult(client, result, capturedInputPath, inputSha, capturedStartEnd, capturedOffset, mode);
+                ApplyCompletedResult(client, result, capturedInputPath, inputSha, capturedSolidIndex, capturedStartEnd, capturedOffset, mode);
             }
             catch (OperationCanceledException)
             {
                 if (generation == Volatile.Read(ref _runGeneration))
                 {
+                    if (mode == "BatchUnbendAssembly")
+                        BatchProgressText = "Batch cancelled.";
                     CurrentStateText = "Cancelled";
                     StatusMessage = "Operation cancelled.";
+                    if (mode != "BatchUnbendAssembly" && IsAssemblyMode && _sourcePreview == null)
+                        PreviewChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
             catch (Exception ex)
@@ -886,10 +1423,20 @@ namespace Tube.Wpf
                 }
                 if (generation == Volatile.Read(ref _runGeneration))
                 {
-                    InvalidateAlignedExport(invalidateYbc: true);
+                    RollbackUnverifiedForceOverride(capturedSolidIndex);
+                    if (mode != "BatchUnbendAssembly")
+                    {
+                        InvalidateAlignedExport(invalidateYbc: true);
+                        if (IsAssemblyMode && _sourcePreview == null)
+                            SyncRejectedAssemblyItemMetadataOnly(SelectedAssemblyItem);
+                    }
                     CurrentStateText = "Error";
                     ErrorMessage = ex.Message;
                     StatusMessage = "Operation failed.";
+                    NotifyAssemblyProperties();
+                    NotifyViewportAlignmentProperties();
+                    if (mode != "BatchUnbendAssembly" && IsAssemblyMode && _sourcePreview == null)
+                        PreviewChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
             finally
@@ -908,30 +1455,92 @@ namespace Tube.Wpf
             JobResult result,
             string expectedPath,
             string expectedSha,
+            int? expectedSolidIndex,
             string expectedStartEnd,
             double expectedOffset,
             string mode)
         {
             if (result.State == JobState.Cancelled)
             {
-                InvalidateAlignedExport(invalidateYbc: false);
+                if (mode == "BatchUnbendAssembly")
+                    BatchProgressText = "Batch cancelled.";
+                else
+                    InvalidateAlignedExport(invalidateYbc: false);
                 CurrentStateText = "Cancelled";
                 StatusMessage = "Job cancelled.";
+                if (mode != "BatchUnbendAssembly" && IsAssemblyMode && _sourcePreview == null)
+                    PreviewChanged?.Invoke(this, EventArgs.Empty);
                 return;
             }
 
             if (result.State == JobState.Failed || result.State == JobState.Unsupported || result.Error != null)
             {
-                InvalidateAlignedExport(invalidateYbc: true);
+                RollbackUnverifiedForceOverride(expectedSolidIndex);
+                if (mode != "BatchUnbendAssembly")
+                {
+                    InvalidateAlignedExport(invalidateYbc: true);
+                    if (IsAssemblyMode && _sourcePreview == null)
+                        SyncRejectedAssemblyItemMetadataOnly(SelectedAssemblyItem);
+                }
                 CurrentStateText = result.State.ToString();
                 ErrorMessage = result.Error != null
                     ? result.Error.Code + ": " + result.Error.Message
                     : "Worker returned " + result.State + ".";
                 StatusMessage = "Processing rejected.";
+                NotifyAssemblyProperties();
+                NotifyViewportAlignmentProperties();
+                if (mode != "BatchUnbendAssembly" && IsAssemblyMode && _sourcePreview == null)
+                    PreviewChanged?.Invoke(this, EventArgs.Empty);
                 return;
             }
 
             if (!string.Equals(Path.GetFullPath(_inputPath), expectedPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            if (result.AssemblyManifest != null)
+            {
+                ApplyAssemblyManifest(result.AssemblyManifest, mode == "InspectAssembly" ? result.AssemblySolidIndex : EffectiveJobSolidIndex);
+            }
+
+            if (!string.IsNullOrEmpty(result.AssemblyContextPreviewPath))
+            {
+                _assemblyContextPreview = PreviewArtifactLoader.LoadVerified(
+                    result.AssemblyContextPreviewPath,
+                    client.SessionDirectory,
+                    result.JobId,
+                    expectedSha,
+                    result.AssemblyContextPreviewSha256);
+            }
+
+            if (mode == "BatchUnbendAssembly")
+            {
+                _latestBatchResults = result.BatchResults ?? Array.Empty<BatchUnbendItemResultDto>();
+                _latestBatchSummaryCsvPath = result.BatchSummaryCsvPath;
+                int okCount = _latestBatchResults.Count(r => r.Succeeded);
+                int totalCount = _latestBatchResults.Length;
+                BatchProgressText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "✓ Batch exported {0}/{1} BOM tube(s) + Cut-List CSV",
+                    okCount,
+                    totalCount);
+                CurrentStateText = "Batch Exported";
+                StatusMessage = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Batch Unbend exported {0}/{1} unique tube(s) to {2}",
+                    okCount,
+                    totalCount,
+                    !string.IsNullOrEmpty(_latestBatchSummaryCsvPath) ? Path.GetFileName(_latestBatchSummaryCsvPath) : _outputDirectory);
+                OnPropertyChanged(nameof(LatestBatchResults));
+                OnPropertyChanged(nameof(LatestBatchSummaryCsvPath));
+                NotifyAssemblyProperties();
+                NotifyViewportAlignmentProperties();
+                return;
+            }
+
+            int? effectiveExpectedSolid = mode == "InspectAssembly" ? EffectiveJobSolidIndex : expectedSolidIndex;
+            if (EffectiveJobSolidIndex != effectiveExpectedSolid)
             {
                 return;
             }
@@ -961,10 +1570,23 @@ namespace Tube.Wpf
                 return;
             }
 
+            // Assembly with 0 recognized hollow tubes (e.g. only Warnings / NonTube): display Ghost context & Explorer cleanly!
+            if (mode == "InspectAssembly" && string.IsNullOrEmpty(result.SourcePreviewPath) && IsAssemblyMode)
+            {
+                _sourcePreview = null;
+                _straightPreview = null;
+                ApplyNonTubeItemSummary(SelectedAssemblyItem);
+                NotifyAssemblyProperties();
+                NotifyViewportAlignmentProperties();
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
             bool reuseExistingSourcePreview =
                 mode == "UnbendExport" &&
                 _sourcePreview != null &&
                 string.Equals(_sourcePreviewInputSha256, expectedSha, StringComparison.OrdinalIgnoreCase) &&
+                _sourcePreviewAssemblySolidIndex == effectiveExpectedSolid &&
                 _sourcePreviewStartEndId == expectedStartEnd &&
                 Math.Abs(_sourcePreviewOffsetDegrees - expectedOffset) <= 1e-9;
 
@@ -977,6 +1599,7 @@ namespace Tube.Wpf
                     expectedSha,
                     result.SourcePreviewSha256);
                 _sourcePreviewInputSha256 = expectedSha;
+                _sourcePreviewAssemblySolidIndex = effectiveExpectedSolid;
                 _sourcePreviewStartEndId = expectedStartEnd;
                 _sourcePreviewOffsetDegrees = expectedOffset;
             }
@@ -990,12 +1613,13 @@ namespace Tube.Wpf
                     expectedSha,
                     result.StraightPreviewSha256);
             }
-            else if (mode == "PreviewDatum")
+            else if (mode == "PreviewDatum" || mode == "InspectAssembly")
             {
                 _straightPreview = null;
             }
 
             int? prevSelectedStep = _selectedYbcRow?.StepNumber;
+            var prevSelectedScope = _selectedHighlightScope;
             var resolvedYbcDtos = ResolveYbcDtos(result);
             YbcRowViewItem restoredSelection = null;
 
@@ -1036,7 +1660,10 @@ namespace Tube.Wpf
                 }
             }
 
-            SelectedYbcRow = restoredSelection;
+            if (restoredSelection != null && prevSelectedScope != YbcHighlightScope.None)
+                SetYbcHighlightCore(restoredSelection, prevSelectedScope);
+            else
+                SetYbcHighlightCore(restoredSelection, restoredSelection != null ? (restoredSelection.IsTerminalStraight ? YbcHighlightScope.FeedOnly : YbcHighlightScope.StepBoth) : YbcHighlightScope.None);
 
             int bendCount = YbcRows.Count(r => !r.IsTerminalStraight);
             if (result.Datum != null)
@@ -1077,6 +1704,7 @@ namespace Tube.Wpf
             }
 
             _lastYbcInputSha256 = expectedSha;
+            _lastYbcAssemblySolidIndex = effectiveExpectedSolid;
             _lastYbcStartEndId = expectedStartEnd;
             _ybcAlignedWithCurrentInputs = YbcRows.Count > 0;
 
@@ -1110,6 +1738,7 @@ namespace Tube.Wpf
                     JobId = result.JobId,
                     InputPath = expectedPath,
                     InputSha256 = expectedSha,
+                    AssemblySolidIndex = effectiveExpectedSolid,
                     OutputStepPath = result.OutputStepPath,
                     OutputStepSha256 = result.OutputStepSha256,
                     StartEndId = expectedStartEnd,
@@ -1147,8 +1776,335 @@ namespace Tube.Wpf
                 StatusMessage = "Carrier, CutEnvelope & YBC Table resolved. Click '▶ Unbend & Verify AP203' to generate +Z solid.";
             }
 
+            NotifyAssemblyProperties();
             NotifyViewportAlignmentProperties();
             PreviewChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void ApplyAssemblyManifest(AssemblyManifestDto manifest, int? preferredSelectedIndex)
+        {
+            _assemblyManifest = manifest;
+            if (manifest == null || manifest.TotalSolidCount <= 1 || manifest.Items == null)
+            {
+                _selectedAssemblySolidIndex = null;
+                _singleSolidAssemblyIndex = (manifest != null && manifest.TotalSolidCount == 1)
+                    ? preferredSelectedIndex
+                    : null;
+                lock (_collectionSync)
+                {
+                    AllAssemblyItems.Clear();
+                    FilteredAssemblyItems.Clear();
+                }
+                NotifyAssemblyProperties();
+                return;
+            }
+            _singleSolidAssemblyIndex = null;
+
+            lock (_collectionSync)
+            {
+                if (AllAssemblyItems.Count == manifest.Items.Length)
+                {
+                    for (int i = 0; i < manifest.Items.Length; i++)
+                        AllAssemblyItems[i].UpdateDto(manifest.Items[i]);
+                }
+                else
+                {
+                    AllAssemblyItems.Clear();
+                    for (int i = 0; i < manifest.Items.Length; i++)
+                        AllAssemblyItems.Add(new AssemblyItemViewItem(manifest.Items[i]));
+                }
+            }
+
+            int? chosen = preferredSelectedIndex ?? manifest.DefaultSelectedSolidIndex;
+            if (!chosen.HasValue && manifest.Items.Length > 0)
+            {
+                var firstWarn = manifest.Items.FirstOrDefault(x => x.IsWarning);
+                chosen = firstWarn != null ? firstWarn.SolidIndex : 0;
+            }
+
+            if (manifest.BomGroupCount == 0 && _assemblyFilterMode == AssemblyExplorerFilterMode.BomUnique)
+            {
+                _assemblyFilterMode = manifest.HollowTubeCount > 0
+                    ? AssemblyExplorerFilterMode.AllHollowTubes
+                    : (manifest.WarningCount > 0 ? AssemblyExplorerFilterMode.WarningsOnly : AssemblyExplorerFilterMode.NonTubesOnly);
+            }
+            else if (chosen.HasValue &&
+                     _forceOverrideSolidIndices.Contains(chosen.Value) &&
+                     chosen.Value >= 0 &&
+                     chosen.Value < manifest.Items.Length &&
+                     manifest.Items[chosen.Value].IsHollowTube &&
+                     (_assemblyFilterMode == AssemblyExplorerFilterMode.WarningsOnly || _assemblyFilterMode == AssemblyExplorerFilterMode.NonTubesOnly))
+            {
+                var promotedItem = manifest.Items[chosen.Value];
+                _assemblyFilterMode = (promotedItem.IsBomRepresentative || string.IsNullOrEmpty(promotedItem.BomGroupId))
+                    ? AssemblyExplorerFilterMode.BomUnique
+                    : AssemblyExplorerFilterMode.AllHollowTubes;
+            }
+
+            SetSelectedAssemblySolidCore(chosen);
+            RebuildFilteredAssemblyItems();
+            NotifyAssemblyProperties();
+        }
+
+        private void SetSelectedAssemblySolidCore(int? solidIndex)
+        {
+            _selectedAssemblySolidIndex = solidIndex;
+            lock (_collectionSync)
+            {
+                for (int i = 0; i < AllAssemblyItems.Count; i++)
+                    AllAssemblyItems[i].IsSelected = solidIndex.HasValue && AllAssemblyItems[i].SolidIndex == solidIndex.Value;
+            }
+            OnPropertyChanged(nameof(SelectedAssemblySolidIndex));
+            OnPropertyChanged(nameof(SelectedAssemblyItem));
+            OnPropertyChanged(nameof(CanPreviewDatum));
+            OnPropertyChanged(nameof(CanUnbend));
+        }
+
+        private void RebuildFilteredAssemblyItems()
+        {
+            string query = (_assemblySearchText ?? string.Empty).Trim();
+            lock (_collectionSync)
+            {
+                var matched = new List<AssemblyItemViewItem>();
+                for (int i = 0; i < AllAssemblyItems.Count; i++)
+                {
+                    var item = AllAssemblyItems[i];
+                    bool modeMatch;
+                    switch (_assemblyFilterMode)
+                    {
+                        case AssemblyExplorerFilterMode.BomUnique:
+                            modeMatch = item.IsHollowTube && (item.IsBomRepresentative || string.IsNullOrEmpty(item.BomGroupId));
+                            break;
+                        case AssemblyExplorerFilterMode.AllHollowTubes:
+                            modeMatch = item.IsHollowTube;
+                            break;
+                        case AssemblyExplorerFilterMode.WarningsOnly:
+                            modeMatch = item.IsWarning;
+                            break;
+                        case AssemblyExplorerFilterMode.NonTubesOnly:
+                            modeMatch = item.IsNonTube;
+                            break;
+                        default:
+                            modeMatch = true;
+                            break;
+                    }
+                    if (!modeMatch) continue;
+
+                    if (query.Length > 0)
+                    {
+                        bool textMatch =
+                            item.CleanPartName.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            item.BomGroupId.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            item.AssemblyPath.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            item.Category.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            item.Note.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+                        if (!textMatch) continue;
+                    }
+
+                    matched.Add(item);
+                }
+
+                if (_assemblyFilterMode == AssemblyExplorerFilterMode.BomUnique && matched.Count > 1)
+                    matched.Sort(CompareBomDisplayOrder);
+
+                FilteredAssemblyItems.Clear();
+                for (int i = 0; i < matched.Count; i++)
+                    FilteredAssemblyItems.Add(matched[i]);
+            }
+        }
+
+        private static int CompareBomDisplayOrder(AssemblyItemViewItem a, AssemblyItemViewItem b)
+        {
+            bool aHasBom = !string.IsNullOrEmpty(a.BomGroupId);
+            bool bHasBom = !string.IsNullOrEmpty(b.BomGroupId);
+            if (aHasBom != bHasBom) return aHasBom ? -1 : 1;
+            if (aHasBom)
+            {
+                int aNum = ParseBomGroupNumber(a.BomGroupId);
+                int bNum = ParseBomGroupNumber(b.BomGroupId);
+                if (aNum != bNum) return aNum.CompareTo(bNum);
+                int cmp = StringComparer.OrdinalIgnoreCase.Compare(a.BomGroupId, b.BomGroupId);
+                if (cmp != 0) return cmp;
+            }
+            if (a.IsBentTube != b.IsBentTube) return a.IsBentTube ? -1 : 1;
+            return a.SolidIndex.CompareTo(b.SolidIndex);
+        }
+
+        private static int ParseBomGroupNumber(string bomGroupId)
+        {
+            if (string.IsNullOrEmpty(bomGroupId)) return int.MaxValue;
+            int dash = bomGroupId.LastIndexOf('-');
+            string tail = dash >= 0 && dash + 1 < bomGroupId.Length ? bomGroupId.Substring(dash + 1) : bomGroupId;
+            return int.TryParse(tail, NumberStyles.Integer, CultureInfo.InvariantCulture, out int num) ? num : int.MaxValue;
+        }
+
+        public int[] ResolveBatchTargetIndices()
+        {
+            if (_assemblyManifest == null)
+                return Array.Empty<int>();
+
+            var list = new List<int>();
+            var seen = new HashSet<int>();
+            if (_assemblyManifest.BomGroups != null)
+            {
+                for (int i = 0; i < _assemblyManifest.BomGroups.Length; i++)
+                {
+                    var g = _assemblyManifest.BomGroups[i];
+                    if (_batchTargetScope == BatchTargetScopeMode.BentBomTubesOnly && g.BendCount <= 0 && g.Category != "BentTube")
+                        continue;
+                    if (seen.Add(g.RepresentativeSolidIndex))
+                        list.Add(g.RepresentativeSolidIndex);
+                }
+            }
+
+            if (_assemblyManifest.Items != null)
+            {
+                for (int i = 0; i < _assemblyManifest.Items.Length; i++)
+                {
+                    var it = _assemblyManifest.Items[i];
+                    bool isPromoted = _forceOverrideSolidIndices.Contains(it.SolidIndex);
+                    if ((!it.IsHollowTube && !isPromoted) || !string.IsNullOrEmpty(it.BomGroupId))
+                        continue;
+                    if (_batchTargetScope == BatchTargetScopeMode.BentBomTubesOnly && it.BendCount <= 0 && it.Category != "BentTube")
+                        continue;
+                    if (seen.Add(it.SolidIndex))
+                        list.Add(it.SolidIndex);
+                }
+            }
+
+            return list.ToArray();
+        }
+
+        private void RollbackUnverifiedForceOverride(int? solidIndex)
+        {
+            if (!solidIndex.HasValue || !_forceOverrideSolidIndices.Contains(solidIndex.Value))
+                return;
+            var items = _assemblyManifest?.Items;
+            bool alreadyPromotedHollow = items != null &&
+                solidIndex.Value >= 0 &&
+                solidIndex.Value < items.Length &&
+                items[solidIndex.Value] != null &&
+                items[solidIndex.Value].IsHollowTube;
+            if (!alreadyPromotedHollow)
+                _forceOverrideSolidIndices.Remove(solidIndex.Value);
+        }
+
+        private void ApplyNonTubeItemSummary(AssemblyItemViewItem item)
+        {
+            if (item == null)
+            {
+                TubeOdIdSummaryText = "No Hollow Tube";
+                TubeWallSummaryText = "Inspect Warnings / Ghost";
+                TubeCutBadgeText = "Assembly";
+                CertificationBadgeText = "NO HOLLOW TUBE SELECTED";
+                ComposedBoundText = "—";
+                FaceCoverageText = "—";
+                YbcSummaryText = "Select a recognized hollow tube in the Assembly Explorer to compute YBC schedule.";
+                CurrentStateText = "Assembly Ready";
+                StatusMessage = "STEP Assembly loaded — inspect warnings or select a hollow tube.";
+                return;
+            }
+
+            if (item.IsWarning)
+            {
+                TubeOdIdSummaryText = item.OuterDiameterMm.HasValue
+                    ? string.Format(CultureInfo.InvariantCulture, "OD {0:0.00} mm / ⚠ No Bore", item.OuterDiameterMm.Value)
+                    : "⚠ Tube Warning";
+                TubeWallSummaryText = item.Category == "SolidCoreTubeWarning"
+                    ? "ID = 0 (Missing Thin Feature)"
+                    : (item.Category == "PartialBoreTubeWarning" ? "Blind / Partial Bore" : "Attached Tab/Boss");
+                TubeCutBadgeText = "⚠ Warning";
+                CertificationBadgeText = "⚠ CAD TUBE WARNING — CANNOT UNBEND WITHOUT CONTINUOUS HOLLOW BORE";
+                ComposedBoundText = "—";
+                FaceCoverageText = "—";
+                YbcSummaryText = item.Note;
+                CurrentStateText = "CAD Warning";
+                StatusMessage = "⚠ " + item.CleanPartName + ": " + item.Note;
+            }
+            else
+            {
+                TubeOdIdSummaryText = "Non-Tube Part";
+                TubeWallSummaryText = string.Format(CultureInfo.InvariantCulture, "{0} faces", item.Dto.FaceCount);
+                TubeCutBadgeText = "Ghost Context";
+                CertificationBadgeText = "NON-TUBE MECHANICAL CONTEXT SELECTED";
+                ComposedBoundText = "—";
+                FaceCoverageText = "—";
+                YbcSummaryText = "Non-tube mechanical part — right-click 'Force Inspect as Tube' only for ultra-thick hollow tubes.";
+                CurrentStateText = "Non-Tube";
+                StatusMessage = item.CleanPartName + " (Non-Tube Ghost Context).";
+            }
+        }
+
+        private void SyncRejectedAssemblyItemMetadataOnly(AssemblyItemViewItem item)
+        {
+            ComposedBoundText = "—";
+            FaceCoverageText = "—";
+            DimensionsSummaryText = "—";
+            LimitationsText = string.Empty;
+
+            if (item == null)
+            {
+                TubeOdIdSummaryText = "No Hollow Tube";
+                TubeWallSummaryText = "Inspect Warnings / Ghost";
+                TubeCutBadgeText = "Assembly";
+                CertificationBadgeText = "NO HOLLOW TUBE SELECTED";
+                YbcSummaryText = "Select a recognized hollow tube in the Assembly Explorer to compute YBC schedule.";
+                return;
+            }
+
+            if (item.IsWarning)
+            {
+                TubeOdIdSummaryText = item.OuterDiameterMm.HasValue
+                    ? string.Format(CultureInfo.InvariantCulture, "OD {0:0.00} mm / ⚠ No Bore", item.OuterDiameterMm.Value)
+                    : "⚠ Tube Warning";
+                TubeWallSummaryText = item.Category == "SolidCoreTubeWarning"
+                    ? "ID = 0 (Missing Thin Feature)"
+                    : (item.Category == "PartialBoreTubeWarning" ? "Blind / Partial Bore" : "Attached Tab/Boss");
+                TubeCutBadgeText = "⚠ Warning";
+                CertificationBadgeText = "⚠ CAD TUBE WARNING — CANNOT UNBEND WITHOUT CONTINUOUS HOLLOW BORE";
+                YbcSummaryText = item.Note;
+            }
+            else if (!item.IsHollowTube)
+            {
+                TubeOdIdSummaryText = "Non-Tube Part";
+                TubeWallSummaryText = string.Format(CultureInfo.InvariantCulture, "{0} faces", item.Dto.FaceCount);
+                TubeCutBadgeText = "Ghost Context";
+                CertificationBadgeText = "NON-TUBE MECHANICAL CONTEXT SELECTED";
+                YbcSummaryText = "Non-tube mechanical part — right-click 'Force Inspect as Tube' only for ultra-thick hollow tubes.";
+            }
+            else
+            {
+                TubeOdIdSummaryText = item.OuterDiameterMm.HasValue && item.InnerDiameterMm.HasValue
+                    ? string.Format(CultureInfo.InvariantCulture, "OD {0:0.00} / ID {1:0.00} mm", item.OuterDiameterMm.Value, item.InnerDiameterMm.Value)
+                    : "OD — / ID — mm";
+                TubeWallSummaryText = item.WallThicknessMm.HasValue
+                    ? string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00} mm", item.WallThicknessMm.Value)
+                    : "Wall — mm";
+                TubeCutBadgeText = "Rejected";
+                CertificationBadgeText = "PROCESSING REJECTED";
+                YbcSummaryText = "Inspection failed for " + item.CleanPartName + ".";
+            }
+        }
+
+        private void NotifyAssemblyProperties()
+        {
+            OnPropertyChanged(nameof(AssemblyManifest));
+            OnPropertyChanged(nameof(AssemblyContextPreview));
+            OnPropertyChanged(nameof(IsAssemblyMode));
+            OnPropertyChanged(nameof(InputCardHeaderText));
+            OnPropertyChanged(nameof(AssemblySummaryText));
+            OnPropertyChanged(nameof(BomTabText));
+            OnPropertyChanged(nameof(AllTubesTabText));
+            OnPropertyChanged(nameof(WarningsTabText));
+            OnPropertyChanged(nameof(NonTubesTabText));
+            OnPropertyChanged(nameof(IsFilterBomActive));
+            OnPropertyChanged(nameof(IsFilterAllTubesActive));
+            OnPropertyChanged(nameof(IsFilterWarningsActive));
+            OnPropertyChanged(nameof(IsFilterNonTubesActive));
+            OnPropertyChanged(nameof(CanRunBatchUnbend));
+            OnPropertyChanged(nameof(BatchButtonText));
+            OnPropertyChanged(nameof(CanPreviewDatum));
+            OnPropertyChanged(nameof(CanUnbend));
         }
 
         private static YbcRowDto[] ResolveYbcDtos(JobResult result)

@@ -36,6 +36,17 @@ namespace Tube.Cad
             return RecognizeFromObservation(observation, policy, reverse);
         }
 
+        internal static CarrierChain RecognizeForTriage(PreextractedCarrierData preextracted, NumericalPolicy policy, bool reverse = false)
+        {
+            if (preextracted == null) throw new ArgumentNullException(nameof(preextracted));
+            if (policy == null) throw new ArgumentNullException(nameof(policy));
+            var facts = preextracted.Facts;
+            if (facts != null && (!facts.Valid || facts.SolidCount != 1))
+                throw new CadException("InvalidSolid", "Carrier triage requires one default-valid solid.");
+            var observation = CarrierObservationReader.BindObservation(preextracted, policy);
+            return RecognizeFromObservation(observation, policy, reverse);
+        }
+
         private static CarrierChain RecognizeFromObservation(CarrierObservation observation, NumericalPolicy policy, bool reverse)
         {
             var regions = CarrierRegions.Build(observation, policy);

@@ -33,15 +33,37 @@ namespace Tube.Cad
     }
 
     /// <summary>
-    /// Per-worker session cache keyed strictly by verified 64-character lowercase SHA-256 input identity.
+    /// Per-worker session cache keyed strictly by verified (64-char lowercase SHA-256, SolidIndex ?? -1).
     /// Must only be accessed inside CadSession.Run. Never exposes its master TopoDS_Shape directly:
     /// every processing consumer receives an isolated BRepBuilderAPI_Copy with verified master fingerprint.
     /// </summary>
     public sealed class CadInputSessionCache : IDisposable
     {
+        private readonly struct CacheKey : IEquatable<CacheKey>
+        {
+            public readonly string InputSha256;
+            public readonly int SolidIndex;
+
+            public CacheKey(string inputSha256, int? solidIndex)
+            {
+                InputSha256 = (inputSha256 ?? string.Empty).ToLowerInvariant();
+                SolidIndex = solidIndex ?? -1;
+            }
+
+            public bool Equals(CacheKey other) =>
+                SolidIndex == other.SolidIndex &&
+                string.Equals(InputSha256, other.InputSha256, StringComparison.OrdinalIgnoreCase);
+
+            public override bool Equals(object obj) => obj is CacheKey other && Equals(other);
+
+            public override int GetHashCode() =>
+                HashCode.Combine(StringComparer.OrdinalIgnoreCase.GetHashCode(InputSha256), SolidIndex);
+        }
+
         internal sealed class CachedEntry : IDisposable
         {
             public string InputSha256 { get; }
+            public int? SolidIndex { get; }
             public StepDocument Profile { get; }
             public SolidFacts SourceFacts { get; }
             public SolidFacts ProcessingFacts { get; }
@@ -64,6 +86,7 @@ namespace Tube.Cad
 
             internal CachedEntry(
                 string inputSha256,
+                int? solidIndex,
                 StepDocument profile,
                 SolidFacts sourceFacts,
                 SolidFacts processingFacts,
@@ -82,6 +105,7 @@ namespace Tube.Cad
                 DatumTerminals terminals)
             {
                 InputSha256 = inputSha256;
+                SolidIndex = solidIndex;
                 Profile = profile;
                 SourceFacts = sourceFacts;
                 ProcessingFacts = processingFacts;
@@ -146,8 +170,8 @@ namespace Tube.Cad
         }
 
         private readonly int maxEntries;
-        private readonly Dictionary<string, CachedEntry> entries = new Dictionary<string, CachedEntry>(StringComparer.OrdinalIgnoreCase);
-        private readonly List<string> lruOrder = new List<string>();
+        private readonly Dictionary<CacheKey, CachedEntry> entries = new Dictionary<CacheKey, CachedEntry>();
+        private readonly List<CacheKey> lruOrder = new List<CacheKey>();
         private bool disposed;
 
         public int MaxEntries => maxEntries;
@@ -159,19 +183,23 @@ namespace Tube.Cad
         public int SourceMeshBuildCount { get; private set; }
         public Action BeforeCacheImportHookForTesting { get; set; }
 
-        public CadInputSessionCache(int maxEntries = 3)
+        public CadInputSessionCache(int maxEntries = 32)
         {
-            if (maxEntries < 1 || maxEntries > 32)
+            if (maxEntries < 1 || maxEntries > 64)
                 throw new ArgumentOutOfRangeException(nameof(maxEntries));
             this.maxEntries = maxEntries;
         }
 
-        public bool Contains(string inputSha256) =>
-            !string.IsNullOrEmpty(inputSha256) && entries.ContainsKey(inputSha256);
+        public bool Contains(string inputSha256) => Contains(inputSha256, null);
 
-        public string GetMasterFingerprintForTesting(string inputSha256)
+        public bool Contains(string inputSha256, int? solidIndex) =>
+            !string.IsNullOrEmpty(inputSha256) && entries.ContainsKey(new CacheKey(inputSha256, solidIndex));
+
+        public string GetMasterFingerprintForTesting(string inputSha256) => GetMasterFingerprintForTesting(inputSha256, null);
+
+        public string GetMasterFingerprintForTesting(string inputSha256, int? solidIndex)
         {
-            if (!entries.TryGetValue(inputSha256, out var entry))
+            if (!entries.TryGetValue(new CacheKey(inputSha256, solidIndex), out var entry))
                 return null;
             entry.VerifyMasterIntact();
             return entry.MasterProcessingFingerprint;
@@ -185,7 +213,8 @@ namespace Tube.Cad
             CancellationToken cancellation)
         {
             if (disposed) throw new ObjectDisposedException(nameof(CadInputSessionCache));
-            string key = verifiedSha256.ToLowerInvariant();
+            string shaLower = verifiedSha256.ToLowerInvariant();
+            var key = new CacheKey(shaLower, null);
 
             if (entries.TryGetValue(key, out var existing))
             {
@@ -207,16 +236,128 @@ namespace Tube.Cad
             BeforeCacheImportHookForTesting?.Invoke();
 
             ImportedStep rawImported;
-            using (OpenReadLockedVerifiedStream(fullInputPath, key))
+            using (OpenReadLockedVerifiedStream(fullInputPath, shaLower))
             {
                 rawImported = StepGateway.Import(fullInputPath);
             }
+            try
+            {
+                var rawShape = rawImported.Shape;
+                rawImported.Shape = null;
+                return PopulateAndCommitEntry(
+                    key,
+                    shaLower,
+                    solidIndex: null,
+                    fullInputPath,
+                    rawImported.Profile,
+                    rawShape,
+                    rawImported.SourceFacts,
+                    rawImported.ReferenceVerification,
+                    rawImported.Limitations,
+                    requireAuditedReference,
+                    retainRawForAuditInRam: false,
+                    onState,
+                    cancellation);
+            }
+            finally
+            {
+                rawImported.Dispose();
+            }
+        }
+
+        internal CachedEntry GetOrImportAssemblySolid(
+            string fullInputPath,
+            string verifiedSha256,
+            int solidIndex,
+            AssemblySessionCache assemblyCache,
+            bool requireAuditedReference,
+            Action<JobState> onState,
+            CancellationToken cancellation)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(CadInputSessionCache));
+            if (assemblyCache == null) throw new ArgumentNullException(nameof(assemblyCache));
+            if (solidIndex < 0) throw new ArgumentOutOfRangeException(nameof(solidIndex));
+
+            string shaLower = verifiedSha256.ToLowerInvariant();
+            var key = new CacheKey(shaLower, solidIndex);
+
+            if (entries.TryGetValue(key, out var existing))
+            {
+                VerifyFileSha256Exact(fullInputPath, shaLower);
+                existing.VerifyMasterIntact();
+                TouchLru(key);
+                HitCount++;
+
+                if (requireAuditedReference && existing.AuditedReferenceVerification == null)
+                {
+                    onState?.Invoke(JobState.Importing);
+                    UpgradeToAudited(existing, fullInputPath, cancellation);
+                }
+                return existing;
+            }
+
+            MissCount++;
+            cancellation.ThrowIfCancellationRequested();
+            BeforeCacheImportHookForTesting?.Invoke();
+
+            var asmEntry = assemblyCache.GetOrInspect(fullInputPath, shaLower, onState, cancellation);
+            var rawShape = asmEntry.CheckoutSolidCopy(solidIndex);
+            SolidFacts sourceFacts;
+            NormalizationReferenceVerification identRef;
+            string[] baseLimits;
+            try
+            {
+                sourceFacts = SolidInspector.Inspect(rawShape);
+                if (!sourceFacts.Valid || sourceFacts.SolidCount != 1 || sourceFacts.VolumeMm3 <= 0)
+                    throw new CadException("InvalidSolid", "Selected assembly solid is invalid, open or has non-positive volume.");
+
+                identRef = NormalizationReferenceVerification.Identity(rawShape);
+                baseLimits = sourceFacts.ExactValid
+                    ? new[] { "ImporterTransferAndHealingDiagnosticsUnavailable", "SmokeInspectionIsNotDeviationCertification" }
+                    : new[] { "ImporterTransferAndHealingDiagnosticsUnavailable", "SmokeInspectionIsNotDeviationCertification", "ExactBRepValidationFailed" };
+            }
+            catch
+            {
+                rawShape?.Dispose();
+                throw;
+            }
+
+            return PopulateAndCommitEntry(
+                key,
+                shaLower,
+                solidIndex,
+                fullInputPath,
+                asmEntry.Document,
+                rawShape,
+                sourceFacts,
+                identRef,
+                baseLimits,
+                requireAuditedReference,
+                retainRawForAuditInRam: true,
+                onState,
+                cancellation);
+        }
+
+        private CachedEntry PopulateAndCommitEntry(
+            CacheKey key,
+            string shaLower,
+            int? solidIndex,
+            string fullInputPath,
+            StepDocument profile,
+            TopoDS_Shape ownedRawShape,
+            SolidFacts sourceFacts,
+            NormalizationReferenceVerification rawIdentityReference,
+            string[] initialLimitations,
+            bool requireAuditedReference,
+            bool retainRawForAuditInRam,
+            Action<JobState> onState,
+            CancellationToken cancellation)
+        {
             TopoDS_Shape masterProcShape = null;
             TopoDS_Shape rawRetainedShape = null;
             try
             {
                 cancellation.ThrowIfCancellationRequested();
-                var sourceFacts = rawImported.SourceFacts;
                 SolidFacts procFacts;
                 PcurveNormalizationReport fastNorm = null;
                 NormalizationReferenceVerification fastRef;
@@ -226,18 +367,18 @@ namespace Tube.Cad
 
                 if (sourceFacts.ExactValid)
                 {
-                    masterProcShape = rawImported.Shape;
-                    rawImported.Shape = null;
+                    masterProcShape = ownedRawShape;
+                    ownedRawShape = null;
                     procFacts = sourceFacts;
-                    fastRef = rawImported.ReferenceVerification;
-                    audRef = rawImported.ReferenceVerification;
-                    baseLimits = rawImported.Limitations;
+                    fastRef = rawIdentityReference;
+                    audRef = rawIdentityReference;
+                    baseLimits = initialLimitations;
                 }
                 else
                 {
                     if (requireAuditedReference)
                     {
-                        using (var normAud = PcurveNormalizer.NormalizeCore(rawImported.Shape, sourceFacts, auditClosedReferences: true, cancellation: cancellation))
+                        using (var normAud = PcurveNormalizer.NormalizeCore(ownedRawShape, sourceFacts, auditClosedReferences: true, cancellation: cancellation))
                         {
                             masterProcShape = normAud.DetachShape();
                             procFacts = normAud.Report.NormalizedFacts;
@@ -246,23 +387,31 @@ namespace Tube.Cad
                         }
                         fastRef = audRef.WithoutClosedReferenceAudit(audRef.ProcessingFingerprint);
                         fastNorm = CloneReportWithReference(audNorm, fastRef);
-                        rawImported.Shape.Dispose();
-                        rawImported.Shape = null;
+                        ownedRawShape.Dispose();
+                        ownedRawShape = null;
                     }
                     else
                     {
-                        using (var normFast = PcurveNormalizer.NormalizeCore(rawImported.Shape, sourceFacts, auditClosedReferences: false, cancellation: cancellation))
+                        using (var normFast = PcurveNormalizer.NormalizeCore(ownedRawShape, sourceFacts, auditClosedReferences: false, cancellation: cancellation))
                         {
                             masterProcShape = normFast.DetachShape();
                             procFacts = normFast.Report.NormalizedFacts;
                             fastNorm = normFast.Report;
                             fastRef = normFast.Report.ReferenceVerification;
                         }
-                        rawImported.Shape.Dispose();
-                        rawImported.Shape = null;
+                        if (retainRawForAuditInRam)
+                        {
+                            rawRetainedShape = ownedRawShape;
+                            ownedRawShape = null;
+                        }
+                        else
+                        {
+                            ownedRawShape.Dispose();
+                            ownedRawShape = null;
+                        }
                     }
 
-                    var lims = new List<string>(rawImported.Limitations)
+                    var lims = new List<string>(initialLimitations)
                     {
                         "ExplicitPcurveNormalizationApplied",
                         "NormalizedGeometryBoundUnverified"
@@ -280,12 +429,12 @@ namespace Tube.Cad
                 fastRef = fastRef?.RebindProcessingFingerprint(masterFp);
                 audRef = audRef?.RebindProcessingFingerprint(masterFp);
 
-                // Re-verify on-disk SHA-256 before committing entry into session cache so mutated files can never poison key identity
-                VerifyFileSha256Exact(fullInputPath, key);
+                VerifyFileSha256Exact(fullInputPath, shaLower);
 
                 var created = new CachedEntry(
-                    key,
-                    rawImported.Profile,
+                    shaLower,
+                    solidIndex,
+                    profile,
                     sourceFacts,
                     procFacts,
                     masterProcShape,
@@ -312,9 +461,9 @@ namespace Tube.Cad
             }
             finally
             {
+                ownedRawShape?.Dispose();
                 masterProcShape?.Dispose();
                 rawRetainedShape?.Dispose();
-                rawImported.Dispose();
             }
         }
 
@@ -339,9 +488,14 @@ namespace Tube.Cad
             try
             {
                 BeforeCacheImportHookForTesting?.Invoke();
+                VerifyFileSha256Exact(fullInputPath, entry.InputSha256);
+
                 TopoDS_Shape rawToUse = entry.RawSourceShapeForAudit;
                 if (rawToUse == null || rawToUse.IsNull())
                 {
+                    if (entry.SolidIndex.HasValue)
+                        throw new CadException("CacheIntegrityFailure", "Retained raw assembly solid shape for audit is unavailable.");
+
                     ImportedStep reimp;
                     using (OpenReadLockedVerifiedStream(fullInputPath, entry.InputSha256))
                     {
@@ -423,7 +577,7 @@ namespace Tube.Cad
             }
         }
 
-        private void TouchLru(string key)
+        private void TouchLru(CacheKey key)
         {
             int idx = lruOrder.IndexOf(key);
             if (idx >= 0 && idx != lruOrder.Count - 1)
@@ -437,7 +591,7 @@ namespace Tube.Cad
         {
             while (entries.Count >= maxEntries && lruOrder.Count > 0)
             {
-                string oldest = lruOrder[0];
+                var oldest = lruOrder[0];
                 lruOrder.RemoveAt(0);
                 if (entries.TryGetValue(oldest, out var evicted))
                 {

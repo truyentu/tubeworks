@@ -18,14 +18,34 @@ namespace Tube.Contracts
         [DataMember] public string ProcessingMode { get; set; }
         [DataMember] public bool AuditClosedReferences { get; set; }
         [DataMember] public bool SkipSourcePreview { get; set; }
+        [DataMember] public int? AssemblySolidIndex { get; set; }
+        [DataMember] public int[] BatchSolidIndices { get; set; }
+        [DataMember] public bool ForceTubeOverride { get; set; }
+        [DataMember] public int[] ForceOverrideSolidIndices { get; set; }
         public void Validate()
         {
             if (!string.IsNullOrEmpty(ProcessingMode) &&
                 ProcessingMode != "Inspect" &&
                 ProcessingMode != "AssembleDiagnostic" &&
                 ProcessingMode != "PreviewDatum" &&
-                ProcessingMode != "UnbendExport")
-                throw new ProtocolException("UnsupportedProcessingMode", "Expected Inspect, AssembleDiagnostic, PreviewDatum or UnbendExport processing mode.");
+                ProcessingMode != "UnbendExport" &&
+                ProcessingMode != "InspectAssembly" &&
+                ProcessingMode != "BatchUnbendAssembly")
+                throw new ProtocolException("UnsupportedProcessingMode", "Expected Inspect, AssembleDiagnostic, PreviewDatum, UnbendExport, InspectAssembly or BatchUnbendAssembly processing mode.");
+            if (AssemblySolidIndex.HasValue && AssemblySolidIndex.Value < 0)
+                throw new ProtocolException("InvalidAssemblySolidIndex", "AssemblySolidIndex cannot be negative.");
+            if (BatchSolidIndices != null)
+            {
+                for (int i = 0; i < BatchSolidIndices.Length; i++)
+                    if (BatchSolidIndices[i] < 0)
+                        throw new ProtocolException("InvalidAssemblySolidIndex", "BatchSolidIndices cannot contain negative indices.");
+            }
+            if (ForceOverrideSolidIndices != null)
+            {
+                for (int i = 0; i < ForceOverrideSolidIndices.Length; i++)
+                    if (ForceOverrideSolidIndices[i] < 0)
+                        throw new ProtocolException("InvalidAssemblySolidIndex", "ForceOverrideSolidIndices cannot contain negative indices.");
+            }
             if (string.IsNullOrWhiteSpace(InputPath) || !Path.IsPathRooted(InputPath) || string.IsNullOrWhiteSpace(OutputDirectory) || !Path.IsPathRooted(OutputDirectory)) throw new ProtocolException("InvalidPath", "Input and output paths must be absolute.");
             if (InputSha256 == null || InputSha256.Length != 64 || !IsHex(InputSha256)) throw new ProtocolException("InvalidInputHash", "InputSha256 must contain64 hexadecimal characters.");
             if (Profile != "AP203Classic" || ReferenceMode != "CutEnvelope" || (StartEndId != "A" && StartEndId != "B")) throw new ProtocolException("UnsupportedJobProfile", "Unsupported profile/datum convention.");
@@ -45,6 +65,9 @@ namespace Tube.Contracts
         [DataMember] public string JobId { get; set; }
         [DataMember] public string InputSha256 { get; set; }
         [DataMember] public JobState State { get; set; }
+        [DataMember] public int? BatchCompletedCount { get; set; }
+        [DataMember] public int? BatchTotalCount { get; set; }
+        [DataMember] public string CurrentBatchItemName { get; set; }
         [DataMember] public JobError Error { get; set; }
     }
     [DataContract]
@@ -145,6 +168,12 @@ namespace Tube.Contracts
         [DataMember] public string AssemblyReportPath { get; set; }
         [DataMember] public string AssemblyReportSha256 { get; set; }
         [DataMember] public string ArtifactManifestPath { get; set; }
+        [DataMember] public int? AssemblySolidIndex { get; set; }
+        [DataMember] public AssemblyManifestDto AssemblyManifest { get; set; }
+        [DataMember] public string AssemblyContextPreviewPath { get; set; }
+        [DataMember] public string AssemblyContextPreviewSha256 { get; set; }
+        [DataMember] public BatchUnbendItemResultDto[] BatchResults { get; set; }
+        [DataMember] public string BatchSummaryCsvPath { get; set; }
         [DataMember] public JobError Error { get; set; }
     }
 }

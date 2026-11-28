@@ -16,6 +16,7 @@ namespace Tube.Wpf
         private readonly MeshPresenter _straightPresenter = new MeshPresenter();
         private TubePanelViewModel _viewModel;
         private bool _syncingDataGridSelection;
+        private bool _syncingAssemblySelection;
 
         public MeshPresenter Presenter => _sourcePresenter;
         public MeshPresenter SourcePresenter => _sourcePresenter;
@@ -30,6 +31,9 @@ namespace Tube.Wpf
 
             _sourcePresenter.StartEndSelected += OnPresenterStartEndSelected;
             _straightPresenter.StartEndSelected += OnPresenterStartEndSelected;
+            _sourcePresenter.SegmentSelected += OnPresenterSegmentSelected;
+            _straightPresenter.SegmentSelected += OnPresenterSegmentSelected;
+            _sourcePresenter.AssemblyTubeSelected += OnPresenterAssemblyTubeSelected;
             PreviewKeyDown += OnPanelPreviewKeyDown;
             Loaded += OnPanelLoaded;
         }
@@ -65,6 +69,8 @@ namespace Tube.Wpf
         {
             if (_sourcePresenter.CurrentArtifact != null)
                 _sourcePresenter.ZoomToFit();
+            else if (_sourcePresenter.CurrentAssemblyContextArtifact != null)
+                _sourcePresenter.FitAssemblyBounds();
             if (_straightPresenter.CurrentArtifact != null)
                 _straightPresenter.ZoomToFit();
         }
@@ -96,24 +102,41 @@ namespace Tube.Wpf
                 _sourcePresenter.Clear();
                 _straightPresenter.Clear();
                 SyncDataGridSelection(null);
+                SyncAssemblyListSelection(null);
                 return;
             }
 
             SyncDataGridSelection(_viewModel.SelectedYbcRow);
+            SyncAssemblyListSelection(_viewModel.SelectedAssemblyItem);
             bool wire = _viewModel.ShowWireframeOverlay;
             _sourcePresenter.ShowBendLabels = _viewModel.ShowBendLabels;
             _straightPresenter.ShowBendLabels = _viewModel.ShowBendLabels;
 
-            var sel = _viewModel.SelectedYbcRow;
-            int hiLine = sel?.LineSegmentPositionIndex ?? -1;
-            int hiArc = sel?.ArcSegmentPositionIndex ?? -1;
-            _sourcePresenter.SetHighlightedSegments(hiLine, hiArc);
-            _straightPresenter.SetHighlightedSegments(hiLine, hiArc);
+            int hiLine = _viewModel.EffectiveHighlightedLineSegmentIndex;
+            int hiArc = _viewModel.EffectiveHighlightedArcSegmentIndex;
+            string feedLabel = _viewModel.ActiveFeedLabelText;
+            _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+            _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
 
             if (_viewModel.SourcePreview != null)
                 _sourcePresenter.Present(_viewModel.SourcePreview, wire);
+            else if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
+                _sourcePresenter.ClearTubeContent();
             else
                 _sourcePresenter.Clear();
+
+            if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
+            {
+                _sourcePresenter.PresentAssemblyContext(
+                    _viewModel.AssemblyContextPreview,
+                    _viewModel.AssemblyManifest,
+                    _viewModel.SelectedAssemblySolidIndex,
+                    _viewModel.ShowGhostContext);
+            }
+            else
+            {
+                _sourcePresenter.ClearAssemblyContext();
+            }
 
             if (_viewModel.HasAlignedStraightPreview && _viewModel.StraightPreview != null)
                 _straightPresenter.Present(_viewModel.StraightPreview, wire);
@@ -126,32 +149,48 @@ namespace Tube.Wpf
             if (_viewModel == null) return;
 
             SyncDataGridSelection(_viewModel.SelectedYbcRow);
+            SyncAssemblyListSelection(_viewModel.SelectedAssemblyItem);
             bool wire = _viewModel.ShowWireframeOverlay;
             _sourcePresenter.ShowBendLabels = _viewModel.ShowBendLabels;
             _straightPresenter.ShowBendLabels = _viewModel.ShowBendLabels;
 
-            var sel = _viewModel.SelectedYbcRow;
-            int hiLine = sel?.LineSegmentPositionIndex ?? -1;
-            int hiArc = sel?.ArcSegmentPositionIndex ?? -1;
+            int hiLine = _viewModel.EffectiveHighlightedLineSegmentIndex;
+            int hiArc = _viewModel.EffectiveHighlightedArcSegmentIndex;
+            string feedLabel = _viewModel.ActiveFeedLabelText;
 
             if (!ReferenceEquals(_sourcePresenter.CurrentArtifact, _viewModel.SourcePreview))
             {
-                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc);
+                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
                 if (_viewModel.SourcePreview != null)
                     _sourcePresenter.Present(_viewModel.SourcePreview, wire);
+                else if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
+                    _sourcePresenter.ClearTubeContent();
                 else
                     _sourcePresenter.Clear();
             }
             else
             {
                 _sourcePresenter.SetWireframeOverlay(wire);
-                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc);
+                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+            }
+
+            if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
+            {
+                _sourcePresenter.PresentAssemblyContext(
+                    _viewModel.AssemblyContextPreview,
+                    _viewModel.AssemblyManifest,
+                    _viewModel.SelectedAssemblySolidIndex,
+                    _viewModel.ShowGhostContext);
+            }
+            else
+            {
+                _sourcePresenter.ClearAssemblyContext();
             }
 
             var expectedStraight = _viewModel.HasAlignedStraightPreview ? _viewModel.StraightPreview : null;
             if (!ReferenceEquals(_straightPresenter.CurrentArtifact, expectedStraight))
             {
-                _straightPresenter.SetHighlightedSegments(hiLine, hiArc);
+                _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
                 if (expectedStraight != null)
                     _straightPresenter.Present(expectedStraight, wire);
                 else
@@ -160,7 +199,7 @@ namespace Tube.Wpf
             else
             {
                 _straightPresenter.SetWireframeOverlay(wire);
-                _straightPresenter.SetHighlightedSegments(hiLine, hiArc);
+                _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
             }
         }
 
@@ -170,7 +209,7 @@ namespace Tube.Wpf
             var dialog = new OpenFileDialog
             {
                 Filter = "STEP Files (*.step;*.stp)|*.step;*.stp|All Files (*.*)|*.*",
-                Title = "Select Bent Circular Tube STEP (AP203 Classic)"
+                Title = "Select Bent Tube or STEP Assembly (AP203 / AP214 / AP242)"
             };
             if (dialog.ShowDialog() == true)
                 await _viewModel.SelectInputAsync(dialog.FileName, autoPreview: true);
@@ -212,7 +251,9 @@ namespace Tube.Wpf
         private void OnSaveStepClick(object sender, RoutedEventArgs e)
         {
             if (_viewModel == null || !_viewModel.CanExportStep) return;
-            string defaultName = "straight_" + Path.GetFileNameWithoutExtension(_viewModel.InputPath) + ".step";
+            string defaultName = !string.IsNullOrEmpty(_viewModel.LatestPackage?.OutputStepPath)
+                ? Path.GetFileName(_viewModel.LatestPackage.OutputStepPath)
+                : "straight_" + Path.GetFileNameWithoutExtension(_viewModel.InputPath) + ".step";
             var dialog = new SaveFileDialog
             {
                 Filter = "STEP AP203 Files (*.step)|*.step|All Files (*.*)|*.*",
@@ -235,11 +276,39 @@ namespace Tube.Wpf
         private void OnExportYbcClick(object sender, RoutedEventArgs e)
         {
             if (_viewModel == null || !_viewModel.CanExportYbc) return;
+            string defaultYbcName = "CalYBC.json";
+            if (_viewModel.CanExportStep && !string.IsNullOrEmpty(_viewModel.LatestPackage?.OutputStepPath))
+            {
+                defaultYbcName = Path.GetFileNameWithoutExtension(_viewModel.LatestPackage.OutputStepPath) + ".CalYBC.json";
+            }
+            else if (_viewModel.IsAssemblyMode && _viewModel.SelectedAssemblyItem != null)
+            {
+                int qty = Math.Max(1, _viewModel.SelectedAssemblyItem.BomQuantity);
+                string rawPart = _viewModel.SelectedAssemblyItem.CleanPartName ?? "tube";
+                char[] invalidChars = Path.GetInvalidFileNameChars();
+                var safeChars = rawPart.Trim().ToCharArray();
+                for (int c = 0; c < safeChars.Length; c++)
+                {
+                    if (Array.IndexOf(invalidChars, safeChars[c]) >= 0 || safeChars[c] == '/' || safeChars[c] == '\\')
+                        safeChars[c] = '_';
+                }
+                string safePart = new string(safeChars).Trim(' ', '.');
+                if (string.IsNullOrEmpty(safePart))
+                    safePart = "tube";
+
+                defaultYbcName = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0}_Qty{1}_{2}_deg{3:0.###}.CalYBC.json",
+                    safePart,
+                    qty,
+                    _viewModel.StartEndId,
+                    _viewModel.AngularOffsetDegrees);
+            }
             var dialog = new SaveFileDialog
             {
                 Filter = "G60BMT / readstep CalYBC JSON (*.json)|*.json|YBC Schedule CSV (*.csv)|*.csv",
                 Title = "Export YBC Bending Schedule (.json / .csv)",
-                FileName = "CalYBC.json"
+                FileName = defaultYbcName
             };
             if (dialog.ShowDialog() == true)
             {
@@ -297,23 +366,125 @@ namespace Tube.Wpf
         {
             if (_viewModel == null) return;
             var dep = e.OriginalSource as DependencyObject;
-            while (dep != null && !(dep is DataGridRow))
+            DataGridCell clickedCell = null;
+            DataGridRow clickedRow = null;
+            while (dep != null && clickedRow == null)
             {
+                if (clickedCell == null && dep is DataGridCell c)
+                    clickedCell = c;
+                if (dep is DataGridRow r)
+                {
+                    clickedRow = r;
+                    break;
+                }
                 dep = (dep is Visual || dep is System.Windows.Media.Media3D.Visual3D)
                     ? VisualTreeHelper.GetParent(dep)
                     : LogicalTreeHelper.GetParent(dep);
             }
-            if (dep is DataGridRow row && row.Item is YbcRowViewItem item && ReferenceEquals(_viewModel.SelectedYbcRow, item))
+
+            if (clickedRow != null && clickedRow.Item is YbcRowViewItem item)
             {
-                _viewModel.ClearYbcHighlight();
-                SyncDataGridSelection(null);
+                var scope = ResolveColumnHighlightScope(clickedCell?.Column?.DisplayIndex);
+                _viewModel.ToggleYbcHighlight(item, scope);
+                SyncDataGridSelection(_viewModel.SelectedYbcRow);
+                YbcDataGrid.Focus();
                 e.Handled = true;
+            }
+        }
+
+        internal static YbcHighlightScope ResolveColumnHighlightScope(int? displayIndex)
+        {
+            if (!displayIndex.HasValue)
+                return YbcHighlightScope.StepBoth;
+            switch (displayIndex.Value)
+            {
+                case 1: // Y — Feed (mm)
+                    return YbcHighlightScope.FeedOnly;
+                case 2: // B — Bend (°)
+                case 4: // Larc (mm)
+                case 5: // CLR / R (mm)
+                    return YbcHighlightScope.BendOnly;
+                default: // Step #, C — Rotate, Developed Station, Notes
+                    return YbcHighlightScope.StepBoth;
             }
         }
 
         private void OnFitBothClick(object sender, RoutedEventArgs e)
         {
             FitBothViewports();
+        }
+
+        private void OnFitAssemblyClick(object sender, RoutedEventArgs e)
+        {
+            _sourcePresenter.FitAssemblyBounds();
+        }
+
+        private void SyncAssemblyListSelection(AssemblyItemViewItem expected)
+        {
+            if (AssemblyItemsListBox == null) return;
+            object target = (expected != null && _viewModel != null && _viewModel.FilteredAssemblyItems.Contains(expected))
+                ? expected
+                : null;
+            if (ReferenceEquals(AssemblyItemsListBox.SelectedItem, target))
+                return;
+            _syncingAssemblySelection = true;
+            try
+            {
+                AssemblyItemsListBox.SelectedItem = target;
+            }
+            finally
+            {
+                _syncingAssemblySelection = false;
+            }
+        }
+
+        private async void OnAssemblyListBoxSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_syncingAssemblySelection || _viewModel == null)
+                return;
+            if (AssemblyItemsListBox.SelectedItem is AssemblyItemViewItem item)
+            {
+                await _viewModel.SelectAssemblySolidAsync(item.SolidIndex);
+            }
+        }
+
+        private async void OnForceInspectMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel == null) return;
+            if (sender is MenuItem mi)
+            {
+                var item = (mi.DataContext as AssemblyItemViewItem)
+                    ?? (((mi.Parent as ContextMenu)?.PlacementTarget as FrameworkElement)?.DataContext as AssemblyItemViewItem);
+                if (item != null)
+                    await _viewModel.ForceInspectAsTubeAsync(item.SolidIndex);
+            }
+        }
+
+        private async void OnBatchUnbendClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel == null || !_viewModel.CanRunBatchUnbend) return;
+            var dialog = new SaveFileDialog
+            {
+                Filter = "Assembly Cut-List BOM CSV (*.csv)|*.csv|All Files (*.*)|*.*",
+                Title = "Select Output Folder for Batch Unbend (.step + .CalYBC.json + .csv)",
+                InitialDirectory = Directory.Exists(_viewModel.OutputDirectory) ? _viewModel.OutputDirectory : null,
+                FileName = "Assembly_CutList_BOM.csv"
+            };
+            if (dialog.ShowDialog() == true)
+            {
+                string targetFolder = Path.GetDirectoryName(dialog.FileName);
+                await _viewModel.RunBatchUnbendAsync(targetFolder);
+            }
+        }
+
+        private async void OnPresenterAssemblyTubeSelected(object sender, int solidIndex)
+        {
+            if (_viewModel != null && _viewModel.IsAssemblyMode && solidIndex >= 0)
+            {
+                await _viewModel.SelectAssemblySolidAsync(solidIndex);
+                if (_viewModel.SelectedAssemblyItem != null && _viewModel.FilteredAssemblyItems.Contains(_viewModel.SelectedAssemblyItem))
+                    AssemblyItemsListBox.ScrollIntoView(_viewModel.SelectedAssemblyItem);
+            }
         }
 
         private void OnSourceStandardViewClick(object sender, RoutedEventArgs e)
@@ -345,6 +516,17 @@ namespace Tube.Wpf
         {
             if (_viewModel != null && (endId == "A" || endId == "B"))
                 _viewModel.StartEndId = endId;
+        }
+
+        private void OnPresenterSegmentSelected(object sender, int segmentIndex)
+        {
+            if (_viewModel == null) return;
+            if (_viewModel.SelectSegmentByIndex(segmentIndex))
+            {
+                SyncDataGridSelection(_viewModel.SelectedYbcRow);
+                if (_viewModel.SelectedYbcRow != null)
+                    YbcDataGrid.ScrollIntoView(_viewModel.SelectedYbcRow);
+            }
         }
 
         private void OnPanelPreviewKeyDown(object sender, KeyEventArgs e)

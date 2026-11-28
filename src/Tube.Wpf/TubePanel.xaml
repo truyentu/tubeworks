@@ -27,12 +27,12 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10">
                 <StackPanel>
 
-                    <!-- 1. INPUT BENT TUBE -->
+                    <!-- 1. INPUT BENT TUBE / ASSEMBLY -->
                     <Border Style="{StaticResource SwPropertyCardStyle}" Margin="0,0,0,10">
                         <StackPanel>
                             <Border Style="{StaticResource SwPropertyHeaderBorderStyle}">
                                 <DockPanel>
-                                    <TextBlock Text="1. INPUT BENT TUBE (AP203 CLASSIC)" FontSize="11" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding InputCardHeaderText}" FontSize="11" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center" />
                                     <TextBlock DockPanel.Dock="Right" HorizontalAlignment="Right" Text="{Binding LoadedBadgeText}"
                                                FontSize="11" FontWeight="Bold" Foreground="#0067B8" VerticalAlignment="Center" />
                                 </DockPanel>
@@ -60,6 +60,118 @@
                                         <TextBlock Grid.Column="1" Text="{Binding TubeWallSummaryText}" FontSize="11" Foreground="#475569" Margin="8,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Grid.Column="2" Text="{Binding TubeCutBadgeText}" FontSize="11" FontWeight="SemiBold" Foreground="#0369A1" VerticalAlignment="Center" />
                                     </Grid>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 1B. ASSEMBLY EXPLORER & TUBE BOM (COLLAPSED FOR SINGLE-PART STEP) -->
+                    <Border x:Name="AssemblyExplorerCard"
+                            Style="{StaticResource SwPropertyCardStyle}"
+                            Margin="0,0,0,10"
+                            Visibility="{Binding IsAssemblyMode, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <Border Style="{StaticResource SwPropertyHeaderBorderStyle}">
+                                <TextBlock Text="1B. ASSEMBLY EXPLORER &amp; TUBE BOM" FontSize="11" FontWeight="SemiBold" Foreground="#1E293B" />
+                            </Border>
+                            <StackPanel Margin="10">
+                                <Border Background="#F0F7FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="2" Padding="7,4" Margin="0,0,0,7">
+                                    <TextBlock Text="{Binding AssemblySummaryText}" FontSize="11" FontWeight="SemiBold" Foreground="#1E3A8A" TextTrimming="CharacterEllipsis" />
+                                </Border>
+
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.90*" />
+                                        <ColumnDefinition Width="1.05*" />
+                                        <ColumnDefinition Width="1.00*" />
+                                        <ColumnDefinition Width="1.05*" />
+                                    </Grid.ColumnDefinitions>
+                                    <RadioButton Grid.Column="0" x:Name="FilterBomRadio" GroupName="AsmFilter" Content="{Binding BomTabText}"
+                                                 IsChecked="{Binding IsFilterBomActive}" Style="{StaticResource SwFilterTabRadioStyle}"
+                                                 Foreground="#0F172A" Margin="0,0,3,0" />
+                                    <RadioButton Grid.Column="1" x:Name="FilterAllTubesRadio" GroupName="AsmFilter" Content="{Binding AllTubesTabText}"
+                                                 IsChecked="{Binding IsFilterAllTubesActive}" Style="{StaticResource SwFilterTabRadioStyle}"
+                                                 Foreground="#0F172A" Margin="0,0,3,0" />
+                                    <RadioButton Grid.Column="2" x:Name="FilterWarnRadio" GroupName="AsmFilter" Content="{Binding WarningsTabText}"
+                                                 IsChecked="{Binding IsFilterWarningsActive}" Style="{StaticResource SwFilterTabRadioStyle}"
+                                                 Foreground="#B45309" Margin="0,0,3,0" />
+                                    <RadioButton Grid.Column="3" x:Name="FilterGhostRadio" GroupName="AsmFilter" Content="{Binding NonTubesTabText}"
+                                                 IsChecked="{Binding IsFilterNonTubesActive}" Style="{StaticResource SwFilterTabRadioStyle}"
+                                                 Foreground="#475569" />
+                                </Grid>
+
+                                <TextBox x:Name="AssemblySearchTextBox"
+                                         Text="{Binding AssemblySearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="Search assembly parts by name, BOM ID, path, or category"
+                                         Background="#FFFFFF" Foreground="#0F172A" BorderBrush="#BDC6D0"
+                                         Padding="6,3.5" FontSize="11" Margin="0,0,0,6" />
+
+                                <ListBox x:Name="AssemblyItemsListBox"
+                                         Height="185"
+                                         ItemsSource="{Binding FilteredAssemblyItems}"
+                                         SelectionMode="Single"
+                                         SelectionChanged="OnAssemblyListBoxSelectionChanged"
+                                         VirtualizingPanel.IsVirtualizing="True"
+                                         VirtualizingPanel.VirtualizationMode="Recycling"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" Margin="0,0,0,8">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="Padding" Value="6,4" />
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ToolTip="{Binding TooltipText}">
+                                                <Grid.ContextMenu>
+                                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                                        <MenuItem Header="Force Inspect as Tube (Relaxed Wall Threshold)"
+                                                                  Click="OnForceInspectMenuItemClick"
+                                                                  IsEnabled="{Binding CanForceInspectAsTube}" />
+                                                    </ContextMenu>
+                                                </Grid.ContextMenu>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Ellipse Grid.Column="0" Width="8" Height="8" Fill="{Binding DotBrush}" VerticalAlignment="Top" Margin="0,4,7,0" />
+                                                <StackPanel Grid.Column="1" Margin="0,0,6,0">
+                                                    <TextBlock Text="{Binding DisplayTitle}" FontSize="11" FontWeight="SemiBold" Foreground="#0F172A" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding SubtitleText}" FontSize="10.5" Foreground="#475569" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <Border Grid.Column="2" Background="{Binding BadgeBackground}" CornerRadius="2" Padding="5,1.5" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding BadgeText}" FontSize="10.5" FontWeight="Bold" Foreground="{Binding BadgeForeground}" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="122" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="BatchScopeComboBox"
+                                              Grid.Column="0"
+                                              SelectedIndex="{Binding BatchTargetScopeIndex}"
+                                              FontSize="11" VerticalContentAlignment="Center" Margin="0,0,6,0">
+                                        <ComboBoxItem Content="All BOM Tubes" />
+                                        <ComboBoxItem Content="Bent BOM Only" />
+                                    </ComboBox>
+                                    <Button x:Name="BatchUnbendButton"
+                                            Grid.Column="1"
+                                            Content="{Binding BatchButtonText}"
+                                            Click="OnBatchUnbendClick"
+                                            IsEnabled="{Binding CanRunBatchUnbend}"
+                                            Style="{StaticResource SwPrimaryGreenButtonStyle}" Padding="8,5" />
+                                </Grid>
+
+                                <Border Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="2" Padding="7,4" Margin="0,6,0,0"
+                                        Visibility="{Binding HasBatchProgress, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="{Binding BatchProgressText}" FontSize="11" FontWeight="SemiBold" Foreground="#065F46" TextWrapping="Wrap" />
                                 </Border>
                             </StackPanel>
                         </StackPanel>
@@ -242,11 +354,19 @@
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
                         <Button Content="Fit Both (F)" Click="OnFitBothClick"
                                 ToolTip="Zoom to Fit Both 3D Viewports (F or Double-Click Middle Mouse)"
-                                Style="{StaticResource SwStandardButtonStyle}" Foreground="#005A9E" FontWeight="SemiBold" Padding="10,3" Margin="0,0,8,0" />
+                                Style="{StaticResource SwStandardButtonStyle}" Foreground="#005A9E" FontWeight="SemiBold" Padding="10,3" Margin="0,0,6,0" />
+                        <Button x:Name="FitAssemblyButton" Content="Fit Assembly" Click="OnFitAssemblyClick"
+                                Visibility="{Binding IsAssemblyMode, Converter={StaticResource BoolToVis}}"
+                                ToolTip="Zoom Left 3D Viewport to full STEP Assembly Ghost Envelope"
+                                Style="{StaticResource SwStandardButtonStyle}" Foreground="#005A9E" FontWeight="SemiBold" Padding="8,3" Margin="0,0,8,0" />
                         <TextBlock Text="|" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,0" />
                         <CheckBox Content="Wireframe" IsChecked="{Binding ShowWireframeOverlay}"
                                   Foreground="#334155" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,12,0" />
                         <CheckBox Content="Bend Labels (B1..Bn)" IsChecked="{Binding ShowBendLabels}"
+                                  Foreground="#334155" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <CheckBox x:Name="GhostContextCheckBox" Content="Ghost Context" IsChecked="{Binding ShowGhostContext}"
+                                  Visibility="{Binding IsAssemblyMode, Converter={StaticResource BoolToVis}}"
+                                  ToolTip="Toggle translucent 3D STEP assembly context around active tube"
                                   Foreground="#334155" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,12,0" />
                         <CheckBox x:Name="ReverseWheelCheckBox" Content="Rev Wheel"
                                   Checked="OnReverseWheelChanged" Unchecked="OnReverseWheelChanged"
@@ -311,7 +431,7 @@
                     </Border>
 
                     <TextBlock HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="9,0,9,6"
-                               Text="MMB: Rotate (Pivot @ Cursor)  •  Ctrl+MMB: Pan  •  Wheel: Zoom-to-Cursor  •  LMB Marker A/B: Select Start End"
+                               Text="MMB: Rotate  •  Ctrl+MMB: Pan  •  Wheel: Zoom  •  LMB Tube: Highlight Y/B  •  LMB Marker A/B: Start End"
                                FontSize="10.5" Foreground="#CC334155" IsHitTestVisible="False" TextTrimming="CharacterEllipsis" />
                 </Grid>
 
@@ -386,7 +506,7 @@
                                     ToolTip="{Binding YbcSummaryText}">
                                 <TextBlock Text="{Binding YbcSummaryText}" FontSize="11" Foreground="#334155" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </Border>
-                            <TextBlock Text="Click any YBC row to highlight Straight Feed (Y) &amp; Bend (B) on BOTH 3D viewports"
+                            <TextBlock Text="Click Y cell (Straight), B cell (Bend), Step # (Both), or click directly on either 3D tube"
                                        FontSize="11" FontStyle="Italic" Foreground="#0369A1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                         </DockPanel>
                     </DockPanel>
@@ -419,7 +539,12 @@
                             </DataGridTemplateColumn.HeaderStyle>
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding YText}" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0369A1" FontFamily="Consolas, Segoe UI" />
+                                    <Border Background="{Binding FeedCellBackground}"
+                                            BorderBrush="{Binding FeedCellBorderBrush}"
+                                            BorderThickness="1" CornerRadius="2" Padding="5,1"
+                                            ToolTip="Click to highlight ONLY this Straight Feed (Y) segment on both 3D viewports">
+                                        <TextBlock Text="{Binding YText}" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0369A1" FontFamily="Consolas, Segoe UI" />
+                                    </Border>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
@@ -433,7 +558,12 @@
                             </DataGridTemplateColumn.HeaderStyle>
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding BText}" TextAlignment="Right" FontWeight="SemiBold" Foreground="{Binding BForegroundBrush}" FontFamily="Consolas, Segoe UI" />
+                                    <Border Background="{Binding BendCellBackground}"
+                                            BorderBrush="{Binding BendCellBorderBrush}"
+                                            BorderThickness="1" CornerRadius="2" Padding="5,1"
+                                            ToolTip="Click to highlight ONLY this Bend (B) arc on both 3D viewports">
+                                        <TextBlock Text="{Binding BText}" TextAlignment="Right" FontWeight="SemiBold" Foreground="{Binding BForegroundBrush}" FontFamily="Consolas, Segoe UI" />
+                                    </Border>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>

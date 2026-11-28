@@ -21,7 +21,14 @@ namespace Tube.Client
         public int WorkerProcessId => worker.ProcessId;
         private TubeClient(WorkerOptions options)
         {
-            this.options = new WorkerOptions { WorkerPath = options.WorkerPath, DotnetRoot = options.DotnetRoot, SessionDirectory = options.SessionDirectory, RequestTimeoutMs = options.RequestTimeoutMs };
+            this.options = new WorkerOptions
+            {
+                WorkerPath = options.WorkerPath,
+                DotnetRoot = options.DotnetRoot,
+                SessionDirectory = options.SessionDirectory,
+                RequestTimeoutMs = options.RequestTimeoutMs,
+                MaxJobsPerSession = options.MaxJobsPerSession
+            };
             worker = new WorkerProcess(this.options);
             pipe = new NamedPipeClientStream(".", worker.PipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
         }

@@ -19,11 +19,40 @@ namespace Tube.Wpf
             public string LabelText;
         }
 
+        private struct TriKey : IEquatable<TriKey>
+        {
+            public readonly int V0;
+            public readonly int V1;
+            public readonly int V2;
+
+            public TriKey(int v0, int v1, int v2)
+            {
+                V0 = v0;
+                V1 = v1;
+                V2 = v2;
+            }
+
+            public bool Equals(TriKey other) => V0 == other.V0 && V1 == other.V1 && V2 == other.V2;
+            public override bool Equals(object obj) => obj is TriKey other && Equals(other);
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    int h = V0;
+                    h = (h * 397) ^ V1;
+                    h = (h * 397) ^ V2;
+                    return h;
+                }
+            }
+        }
+
         private readonly Model3DGroup _sceneGroup = new Model3DGroup();
         private readonly Model3DGroup _contentGroup = new Model3DGroup();
         private readonly Model3DGroup _overlayGroup = new Model3DGroup();
+        private readonly Model3DGroup _ghostGroup = new Model3DGroup();
         private readonly Dictionary<Model3D, string> _markerModels = new Dictionary<Model3D, string>();
         private readonly List<BendLabelDescriptor> _bendLabels = new List<BendLabelDescriptor>();
+        private readonly List<BendLabelDescriptor> _feedLabels = new List<BendLabelDescriptor>();
         private readonly PerspectiveCamera _camera;
         private readonly ViewportCameraController _cameraController = new ViewportCameraController();
         private readonly Viewport3D _viewport;
@@ -35,12 +64,32 @@ namespace Tube.Wpf
         private Vector3DCollection _preparedNormals;
         private int[] _preparedTriangles;
         private int[] _triangleSegmentOwners;
+        private Dictionary<TriKey, int> _triangleOwnerLookup;
+        private GeometryModel3D _baseTubeModel;
+        private GeometryModel3D _feedTubeModel;
+        private GeometryModel3D _bendTubeModel;
         private bool _showWireframeOverlay;
         private bool _showBendLabels = true;
         private int _highlightedLineSegmentIndex = -1;
         private int _highlightedArcSegmentIndex = -1;
+        private string _activeFeedLabelOverride;
         private int _highlightedFeedTriangleCount;
         private int _highlightedBendTriangleCount;
+        private int _visibleBendLabelCount;
+        private int _visibleFeedLabelCount;
+        private string _activeFeedLabelRenderedText;
+
+        private PreviewArtifact _assemblyContextArtifact;
+        private AssemblyManifestDto _assemblyManifest;
+        private Point3DCollection _contextPositions;
+        private Vector3DCollection _contextNormals;
+        private GeometryModel3D _ghostSelectableTubesModel;
+        private GeometryModel3D _ghostNonTubeContextModel;
+        private Dictionary<TriKey, int> _ghostTubeOwnerLookup;
+        private int? _activeAssemblySolidIndex;
+        private bool _showGhostContext = true;
+        private int _ghostSelectableTubeTriangleCount;
+        private int _ghostNonTubeTriangleCount;
 
         private GeometryModel3D _pivotIndicatorModel;
         private TranslateTransform3D _pivotTransform;
@@ -55,19 +104,42 @@ namespace Tube.Wpf
         private ViewportNavigationMode _activeDragMode = ViewportNavigationMode.None;
 
         public event EventHandler<string> StartEndSelected;
+        public event EventHandler<int> SegmentSelected;
+        public event EventHandler<int> AssemblyTubeSelected;
 
         public FrameworkElement View => _container;
         public Viewport3D Viewport => _viewport;
         public PerspectiveCamera Camera => _camera;
         public ViewportCameraController CameraController => _cameraController;
         public PreviewArtifact CurrentArtifact => _currentArtifact;
+        public PreviewArtifact CurrentAssemblyContextArtifact => _assemblyContextArtifact;
+        public int? ActiveAssemblySolidIndex => _activeAssemblySolidIndex;
         public int ModelCount => _contentGroup.Children.Count;
+        public int ContentGroupSceneIndex => _sceneGroup.Children.IndexOf(_contentGroup);
+        public int OverlayGroupSceneIndex => _sceneGroup.Children.IndexOf(_overlayGroup);
+        public int GhostGroupSceneIndex => _sceneGroup.Children.IndexOf(_ghostGroup);
+        public int GhostSelectableTubeTriangleCount => _ghostSelectableTubeTriangleCount;
+        public int GhostNonTubeTriangleCount => _ghostNonTubeTriangleCount;
+        public ViewportNavigationMode ActiveDragMode => _activeDragMode;
+
+        public bool ShowGhostContext
+        {
+            get => _showGhostContext;
+            set
+            {
+                if (_showGhostContext == value) return;
+                _showGhostContext = value;
+                RebuildGhostContextGroup();
+            }
+        }
 
         public int HighlightedLineSegmentIndex => _highlightedLineSegmentIndex;
         public int HighlightedArcSegmentIndex => _highlightedArcSegmentIndex;
         public int HighlightedFeedTriangleCount => _highlightedFeedTriangleCount;
         public int HighlightedBendTriangleCount => _highlightedBendTriangleCount;
-        public int VisibleBendLabelCount => _labelCanvas.Children.Count;
+        public int VisibleBendLabelCount => _visibleBendLabelCount;
+        public int VisibleFeedLabelCount => _visibleFeedLabelCount;
+        public string ActiveFeedLabelText => _activeFeedLabelRenderedText;
         public string GetBendLabelText(int ordinal) =>
             ordinal >= 0 && ordinal < _bendLabels.Count ? _bendLabels[ordinal].LabelText : null;
 
@@ -98,11 +170,13 @@ namespace Tube.Wpf
             };
 
             // SOLIDWORKS 3-point studio lighting calibrated for Satin Steel Blue-Silver on Light Sky
+            // Crucial render order for WPF MILCore DX9: opaque _contentGroup & _overlayGroup FIRST, translucent _ghostGroup LAST!
             _sceneGroup.Children.Add(new AmbientLight(Color.FromRgb(108, 122, 142)));
             _sceneGroup.Children.Add(new DirectionalLight(Color.FromRgb(242, 246, 252), new Vector3D(-0.55, -0.45, -0.70)));
             _sceneGroup.Children.Add(new DirectionalLight(Color.FromRgb(148, 172, 202), new Vector3D(0.65, 0.50, 0.45)));
             _sceneGroup.Children.Add(_contentGroup);
             _sceneGroup.Children.Add(_overlayGroup);
+            _sceneGroup.Children.Add(_ghostGroup);
 
             _viewport = new Viewport3D { Camera = _camera, ClipToBounds = true };
             _viewport.Children.Add(new ModelVisual3D { Content = _sceneGroup });
@@ -146,24 +220,135 @@ namespace Tube.Wpf
             _cameraController.ApplyTo(_camera);
         }
 
-        public void Clear()
+        public void ClearTubeContent()
         {
             _currentArtifact = null;
             _preparedPositions = null;
             _preparedNormals = null;
             _preparedTriangles = null;
             _triangleSegmentOwners = null;
+            _triangleOwnerLookup = null;
+            _baseTubeModel = null;
+            _feedTubeModel = null;
+            _bendTubeModel = null;
             _highlightedFeedTriangleCount = 0;
             _highlightedBendTriangleCount = 0;
-            _pendingLayoutAutoFit = false;
-            _userModifiedCamera = false;
+            _visibleBendLabelCount = 0;
+            _visibleFeedLabelCount = 0;
+            _activeFeedLabelRenderedText = null;
+            if (_assemblyContextArtifact == null)
+            {
+                _pendingLayoutAutoFit = false;
+                _userModifiedCamera = false;
+            }
             _bendLabels.Clear();
+            _feedLabels.Clear();
             _labelCanvas.Children.Clear();
             _contentGroup.Children.Clear();
             _overlayGroup.Children.Clear();
             _markerModels.Clear();
             _pivotIndicatorModel = null;
             _pivotTransform = null;
+        }
+
+        public void Clear()
+        {
+            ClearTubeContent();
+            _pendingLayoutAutoFit = false;
+            _userModifiedCamera = false;
+            ClearAssemblyContext();
+        }
+
+        public void ClearAssemblyContext()
+        {
+            _assemblyContextArtifact = null;
+            _assemblyManifest = null;
+            _contextPositions = null;
+            _contextNormals = null;
+            _ghostSelectableTubesModel = null;
+            _ghostNonTubeContextModel = null;
+            _ghostTubeOwnerLookup = null;
+            _activeAssemblySolidIndex = null;
+            _ghostSelectableTubeTriangleCount = 0;
+            _ghostNonTubeTriangleCount = 0;
+            _ghostGroup.Children.Clear();
+        }
+
+        public void PresentAssemblyContext(
+            PreviewArtifact contextArtifact,
+            AssemblyManifestDto manifest,
+            int? activeSolidIndex,
+            bool showGhostContext = true)
+        {
+            if (contextArtifact == null)
+            {
+                ClearAssemblyContext();
+                return;
+            }
+            contextArtifact.Validate();
+
+            bool sameContext = ReferenceEquals(_assemblyContextArtifact, contextArtifact);
+            _assemblyContextArtifact = contextArtifact;
+            _assemblyManifest = manifest;
+            _activeAssemblySolidIndex = activeSolidIndex;
+            _showGhostContext = showGhostContext;
+
+            if (!sameContext || _contextPositions == null || _contextNormals == null)
+            {
+                int vc = contextArtifact.Positions.Length / 3;
+                var pos = new Point3DCollection(vc);
+                var nrm = new Vector3DCollection(vc);
+                for (int v = 0; v < vc; v++)
+                {
+                    pos.Add(new Point3D(contextArtifact.Positions[v * 3], contextArtifact.Positions[v * 3 + 1], contextArtifact.Positions[v * 3 + 2]));
+                    nrm.Add(new Vector3D(contextArtifact.Normals[v * 3], contextArtifact.Normals[v * 3 + 1], contextArtifact.Normals[v * 3 + 2]));
+                }
+                pos.Freeze();
+                nrm.Freeze();
+                _contextPositions = pos;
+                _contextNormals = nrm;
+            }
+
+            RebuildGhostContextGroup();
+
+            // When assembly has 0 active tubes (e.g. only Warnings/NonTube), auto-fit camera to full Ghost assembly bounds
+            if (_currentArtifact == null && !sameContext)
+            {
+                _userModifiedCamera = false;
+                _pendingLayoutAutoFit = _container.ActualWidth <= 1.0 || _container.ActualHeight <= 1.0;
+                FitToBoundsCore(contextArtifact.BoundsMin, contextArtifact.BoundsMax);
+            }
+        }
+
+        public void FitAssemblyBounds()
+        {
+            var ctx = _assemblyContextArtifact;
+            var cur = _currentArtifact;
+            if (ctx == null && cur == null) return;
+            if (ctx == null)
+            {
+                FitToBounds(cur.BoundsMin, cur.BoundsMax);
+                return;
+            }
+            if (cur == null)
+            {
+                FitToBounds(ctx.BoundsMin, ctx.BoundsMax);
+                return;
+            }
+            var unionMin = new PreviewVec3
+            {
+                X = Math.Min(ctx.BoundsMin.X, cur.BoundsMin.X),
+                Y = Math.Min(ctx.BoundsMin.Y, cur.BoundsMin.Y),
+                Z = Math.Min(ctx.BoundsMin.Z, cur.BoundsMin.Z)
+            };
+            var unionMax = new PreviewVec3
+            {
+                X = Math.Max(ctx.BoundsMax.X, cur.BoundsMax.X),
+                Y = Math.Max(ctx.BoundsMax.Y, cur.BoundsMax.Y),
+                Z = Math.Max(ctx.BoundsMax.Z, cur.BoundsMax.Z)
+            };
+            _userModifiedCamera = true;
+            FitToBounds(unionMin, unionMax);
         }
 
         public void Present(PreviewArtifact artifact, bool showWireframeOverlay = false)
@@ -181,7 +366,7 @@ namespace Tube.Wpf
 
             if (!sameArtifact || _triangleSegmentOwners == null || _preparedPositions == null)
             {
-                PrepareSegmentedMesh(artifact, out _preparedPositions, out _preparedNormals, out _preparedTriangles, out _triangleSegmentOwners);
+                PrepareSegmentedMesh(artifact, out _preparedPositions, out _preparedNormals, out _preparedTriangles, out _triangleSegmentOwners, out _triangleOwnerLookup);
                 BuildBendLabelDescriptors(artifact);
             }
 
@@ -210,19 +395,28 @@ namespace Tube.Wpf
             }
         }
 
-        public void SetHighlightedSegments(int lineSegmentIndex, int arcSegmentIndex)
+        public void SetHighlightedSegments(int lineSegmentIndex, int arcSegmentIndex) =>
+            SetHighlightedSegments(lineSegmentIndex, arcSegmentIndex, null);
+
+        public void SetHighlightedSegments(int lineSegmentIndex, int arcSegmentIndex, string activeFeedLabel)
         {
             int normLine = lineSegmentIndex >= 0 ? lineSegmentIndex : -1;
             int normArc = arcSegmentIndex >= 0 ? arcSegmentIndex : -1;
-            if (_highlightedLineSegmentIndex == normLine && _highlightedArcSegmentIndex == normArc)
+            string normFeedLabel = string.IsNullOrWhiteSpace(activeFeedLabel) ? null : activeFeedLabel;
+            if (_highlightedLineSegmentIndex == normLine &&
+                _highlightedArcSegmentIndex == normArc &&
+                string.Equals(_activeFeedLabelOverride, normFeedLabel, StringComparison.Ordinal))
                 return;
 
+            bool geometryChanged = _highlightedLineSegmentIndex != normLine || _highlightedArcSegmentIndex != normArc;
             _highlightedLineSegmentIndex = normLine;
             _highlightedArcSegmentIndex = normArc;
+            _activeFeedLabelOverride = normFeedLabel;
 
             if (_currentArtifact != null)
             {
-                RebuildSceneContent();
+                if (geometryChanged)
+                    RebuildSceneContent();
                 UpdateOverlayLabels();
             }
             else
@@ -232,7 +426,7 @@ namespace Tube.Wpf
             }
         }
 
-        public void ClearHighlight() => SetHighlightedSegments(-1, -1);
+        public void ClearHighlight() => SetHighlightedSegments(-1, -1, null);
 
         public void FitToBounds(PreviewVec3 min, PreviewVec3 max)
         {
@@ -253,11 +447,12 @@ namespace Tube.Wpf
 
         private void OnContainerSizeChanged(object sender, SizeChangedEventArgs e)
         {
-            if (_pendingLayoutAutoFit && !_userModifiedCamera && _currentArtifact != null &&
+            var fitSource = _currentArtifact ?? _assemblyContextArtifact;
+            if (_pendingLayoutAutoFit && !_userModifiedCamera && fitSource != null &&
                 _container.ActualWidth > 1.0 && _container.ActualHeight > 1.0)
             {
                 _pendingLayoutAutoFit = false;
-                FitToBoundsCore(_currentArtifact.BoundsMin, _currentArtifact.BoundsMax);
+                FitToBoundsCore(fitSource.BoundsMin, fitSource.BoundsMax);
                 return;
             }
             UpdateOverlayLabels();
@@ -300,6 +495,32 @@ namespace Tube.Wpf
         {
             if (markerId == "A" || markerId == "B")
                 StartEndSelected?.Invoke(this, markerId);
+        }
+
+        public void TriggerSegmentSelection(int segmentIndex)
+        {
+            if (segmentIndex >= 0)
+                SegmentSelected?.Invoke(this, segmentIndex);
+        }
+
+        public void TriggerAssemblyTubeSelection(int solidIndex)
+        {
+            if (solidIndex >= 0)
+                AssemblyTubeSelected?.Invoke(this, solidIndex);
+        }
+
+        public int ResolveSegmentForTriangleVertices(int v0, int v1, int v2)
+        {
+            if (_triangleOwnerLookup != null && _triangleOwnerLookup.TryGetValue(new TriKey(v0, v1, v2), out int owner))
+                return owner;
+            return -1;
+        }
+
+        public int ResolveGhostTubeForTriangleVertices(int v0, int v1, int v2)
+        {
+            if (_ghostTubeOwnerLookup != null && _ghostTubeOwnerLookup.TryGetValue(new TriKey(v0, v1, v2), out int solidIdx))
+                return solidIdx;
+            return -1;
         }
 
         public bool HandleShortcutKey(Key key, ModifierKeys modifiers)
@@ -352,6 +573,9 @@ namespace Tube.Wpf
         {
             _contentGroup.Children.Clear();
             _markerModels.Clear();
+            _baseTubeModel = null;
+            _feedTubeModel = null;
+            _bendTubeModel = null;
             _highlightedFeedTriangleCount = 0;
             _highlightedBendTriangleCount = 0;
 
@@ -411,7 +635,8 @@ namespace Tube.Wpf
                 frontSteel.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(143, 182, 220)))); // #8FB6DC
                 frontSteel.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(248, 250, 252)), 52.0));
                 var backSteel = new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(51, 78, 104))); // #334E68
-                _contentGroup.Children.Add(new GeometryModel3D(baseMesh, frontSteel) { BackMaterial = backSteel });
+                _baseTubeModel = new GeometryModel3D(baseMesh, frontSteel) { BackMaterial = backSteel };
+                _contentGroup.Children.Add(_baseTubeModel);
             }
 
             // 1b. Highlighted Straight Feed Y (#0EA5E9 vivid SOLIDWORKS Sky/Cyan-Blue)
@@ -428,7 +653,8 @@ namespace Tube.Wpf
                 frontFeed.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(64, 14, 165, 233))));
                 frontFeed.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(224, 242, 254)), 60.0));
                 var backFeed = new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(3, 105, 161))); // #0369A1
-                _contentGroup.Children.Add(new GeometryModel3D(feedMesh, frontFeed) { BackMaterial = backFeed });
+                _feedTubeModel = new GeometryModel3D(feedMesh, frontFeed) { BackMaterial = backFeed };
+                _contentGroup.Children.Add(_feedTubeModel);
             }
 
             // 1c. Highlighted Bend Arc B (#F97316 vibrant SOLIDWORKS Orange)
@@ -445,7 +671,8 @@ namespace Tube.Wpf
                 frontBend.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(68, 249, 115, 22))));
                 frontBend.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(255, 237, 213)), 60.0));
                 var backBend = new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(154, 52, 18))); // #9A3412
-                _contentGroup.Children.Add(new GeometryModel3D(bendMesh, frontBend) { BackMaterial = backBend });
+                _bendTubeModel = new GeometryModel3D(bendMesh, frontBend) { BackMaterial = backBend };
+                _contentGroup.Children.Add(_bendTubeModel);
             }
 
             double dx = artifact.BoundsMax.X - artifact.BoundsMin.X;
@@ -547,19 +774,41 @@ namespace Tube.Wpf
         private void BuildBendLabelDescriptors(PreviewArtifact artifact)
         {
             _bendLabels.Clear();
+            _feedLabels.Clear();
             if (artifact?.Centerline == null) return;
 
             bool isStraight = string.Equals(artifact.CoordinateSpace, "Straight", StringComparison.Ordinal);
             int bendNum = 1;
+            int feedNum = 1;
             for (int i = 0; i < artifact.Centerline.Length; i++)
             {
                 var poly = artifact.Centerline[i];
-                if (poly == null || poly.Kind != "CenterlineArc" || poly.Points == null || poly.Points.Length < 6)
+                if (poly == null || poly.Points == null || poly.Points.Length < 6)
                     continue;
 
                 int ptCount = poly.Points.Length / 3;
                 var startPt = new Point3D(poly.Points[0], poly.Points[1], poly.Points[2]);
                 var endPt = new Point3D(poly.Points[(ptCount - 1) * 3], poly.Points[(ptCount - 1) * 3 + 1], poly.Points[(ptCount - 1) * 3 + 2]);
+
+                if (poly.Kind == "CenterlineLine")
+                {
+                    var lineMid = new Point3D(
+                        0.5 * (startPt.X + endPt.X),
+                        0.5 * (startPt.Y + endPt.Y),
+                        0.5 * (startPt.Z + endPt.Z));
+                    double lenMm = (endPt - startPt).Length;
+                    _feedLabels.Add(new BendLabelDescriptor
+                    {
+                        SegmentIndex = poly.SegmentIndex,
+                        WorldMidpoint = lineMid,
+                        LabelText = string.Format(CultureInfo.InvariantCulture, "Y{0} ({1:0.1} mm)", feedNum, lenMm)
+                    });
+                    feedNum++;
+                    continue;
+                }
+
+                if (poly.Kind != "CenterlineArc")
+                    continue;
 
                 Point3D midPt;
                 string text;
@@ -597,7 +846,10 @@ namespace Tube.Wpf
         private void UpdateOverlayLabels()
         {
             _labelCanvas.Children.Clear();
-            if (!_showBendLabels || _currentArtifact == null || _bendLabels.Count == 0)
+            _visibleBendLabelCount = 0;
+            _visibleFeedLabelCount = 0;
+            _activeFeedLabelRenderedText = null;
+            if (!_showBendLabels || _currentArtifact == null)
                 return;
 
             double w = ViewportWidth;
@@ -643,6 +895,56 @@ namespace Tube.Wpf
                 Canvas.SetLeft(pill, screenPt.X - pw * 0.5);
                 Canvas.SetTop(pill, screenPt.Y - 24.0);
                 _labelCanvas.Children.Add(pill);
+                _visibleBendLabelCount++;
+            }
+
+            // Show floating Straight Feed (Y) pill ONLY for the currently highlighted Y segment (keeps viewport uncluttered)
+            if (_highlightedLineSegmentIndex >= 0)
+            {
+                for (int i = 0; i < _feedLabels.Count; i++)
+                {
+                    var desc = _feedLabels[i];
+                    if (desc.SegmentIndex != _highlightedLineSegmentIndex)
+                        continue;
+
+                    double depth = Vector3D.DotProduct(desc.WorldMidpoint - _cameraController.Position, _cameraController.Forward);
+                    if (depth <= 0.1)
+                        break;
+
+                    var screenPt = _cameraController.ProjectToScreen(desc.WorldMidpoint, w, h);
+                    if (double.IsNaN(screenPt.X) || double.IsNaN(screenPt.Y))
+                        break;
+
+                    string pillText = !string.IsNullOrWhiteSpace(_activeFeedLabelOverride)
+                        ? _activeFeedLabelOverride
+                        : desc.LabelText;
+
+                    var feedPill = new Border
+                    {
+                        Background = new SolidColorBrush(Color.FromRgb(2, 132, 199)),     // #0284C7
+                        BorderBrush = new SolidColorBrush(Color.FromRgb(3, 105, 161)),    // #0369A1
+                        BorderThickness = new Thickness(1),
+                        CornerRadius = new CornerRadius(3),
+                        Padding = new Thickness(6, 1.5, 6, 1.5),
+                        IsHitTestVisible = false,
+                        Child = new TextBlock
+                        {
+                            Text = pillText,
+                            FontSize = 10.5,
+                            FontWeight = FontWeights.Bold,
+                            Foreground = Brushes.White
+                        }
+                    };
+
+                    feedPill.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    double pw = feedPill.DesiredSize.Width > 1.0 ? feedPill.DesiredSize.Width : 68.0;
+                    Canvas.SetLeft(feedPill, screenPt.X - pw * 0.5);
+                    Canvas.SetTop(feedPill, screenPt.Y - 24.0);
+                    _labelCanvas.Children.Add(feedPill);
+                    _visibleFeedLabelCount++;
+                    _activeFeedLabelRenderedText = pillText;
+                    break;
+                }
             }
         }
 
@@ -651,7 +953,8 @@ namespace Tube.Wpf
             out Point3DCollection outPositions,
             out Vector3DCollection outNormals,
             out int[] outTriangles,
-            out int[] outOwners)
+            out int[] outOwners,
+            out Dictionary<TriKey, int> outOwnerLookup)
         {
             int rawVertCount = artifact.Positions.Length / 3;
             var posList = new List<Point3D>(rawVertCount + 256);
@@ -670,6 +973,7 @@ namespace Tube.Wpf
                 int tc = outTriangles.Length / 3;
                 outOwners = new int[tc];
                 for (int t = 0; t < tc; t++) outOwners[t] = -1;
+                outOwnerLookup = new Dictionary<TriKey, int>();
                 return;
             }
 
@@ -756,6 +1060,7 @@ namespace Tube.Wpf
                     }
                     outOwners[t] = bestOwner;
                 }
+                outOwnerLookup = BuildTriangleOwnerLookup(outTriangles, outOwners);
                 return;
             }
 
@@ -767,6 +1072,7 @@ namespace Tube.Wpf
             if (artifact.TriangleSegmentIndices != null && artifact.TriangleSegmentIndices.Length == sourceTriCount)
             {
                 outOwners = (int[])artifact.TriangleSegmentIndices.Clone();
+                outOwnerLookup = BuildTriangleOwnerLookup(outTriangles, outOwners);
                 return;
             }
 
@@ -795,6 +1101,20 @@ namespace Tube.Wpf
                 }
                 outOwners[t] = bestOwner;
             }
+            outOwnerLookup = BuildTriangleOwnerLookup(outTriangles, outOwners);
+        }
+
+        private static Dictionary<TriKey, int> BuildTriangleOwnerLookup(int[] triangles, int[] owners)
+        {
+            int triCount = owners != null ? owners.Length : 0;
+            var map = new Dictionary<TriKey, int>(triCount);
+            for (int t = 0; t < triCount; t++)
+            {
+                int owner = owners[t];
+                if (owner < 0) continue;
+                map[new TriKey(triangles[t * 3], triangles[t * 3 + 1], triangles[t * 3 + 2])] = owner;
+            }
+            return map;
         }
 
         private static void ClipTriangleHalfSpaceZ(
@@ -1022,7 +1342,7 @@ namespace Tube.Wpf
                     return;
                 }
 
-                bool hasHit = TryRaycastScene(pos, out var hitPoint, out _);
+                bool hasHit = TryRaycastForNavigation(pos, out var hitPoint);
                 _cameraController.BeginPivot(hasHit ? hitPoint : (Point3D?)null, ViewportWidth, ViewportHeight);
                 _middleDragging = true;
                 ShowPivotIndicator(_cameraController.ActivePivot);
@@ -1084,7 +1404,8 @@ namespace Tube.Wpf
 
             if (e.LeftButton == MouseButtonState.Released && e.MiddleButton == MouseButtonState.Released)
             {
-                if (TryRaycastScene(pos, out _, out var hoverMarker) && !string.IsNullOrEmpty(hoverMarker))
+                if (TryRaycastForLmb(pos, out var hoverMarker, out var hoverSeg, out var hoverTube) &&
+                    (!string.IsNullOrEmpty(hoverMarker) || hoverSeg >= 0 || hoverTube >= 0))
                     _container.Cursor = Cursors.Hand;
                 else
                     _container.Cursor = Cursors.Arrow;
@@ -1106,10 +1427,23 @@ namespace Tube.Wpf
                 var pos = e.GetPosition(_container);
                 double moveDistSq = (pos.X - _leftDownPos.X) * (pos.X - _leftDownPos.X) +
                                     (pos.Y - _leftDownPos.Y) * (pos.Y - _leftDownPos.Y);
-                if (moveDistSq <= 25.0 && TryRaycastScene(pos, out _, out var markerId) && !string.IsNullOrEmpty(markerId))
+                if (moveDistSq <= 25.0 && TryRaycastForLmb(pos, out var markerId, out var hitSegment, out var hitAssemblyTube))
                 {
-                    TriggerMarkerSelection(markerId);
-                    e.Handled = true;
+                    if (!string.IsNullOrEmpty(markerId))
+                    {
+                        TriggerMarkerSelection(markerId);
+                        e.Handled = true;
+                    }
+                    else if (hitSegment >= 0)
+                    {
+                        TriggerSegmentSelection(hitSegment);
+                        e.Handled = true;
+                    }
+                    else if (hitAssemblyTube >= 0)
+                    {
+                        TriggerAssemblyTubeSelection(hitAssemblyTube);
+                        e.Handled = true;
+                    }
                 }
             }
         }
@@ -1128,7 +1462,7 @@ namespace Tube.Wpf
             _userModifiedCamera = true;
             _pendingLayoutAutoFit = false;
             var pos = e.GetPosition(_container);
-            bool hasHit = TryRaycastScene(pos, out var hitPoint, out _);
+            bool hasHit = TryRaycastForNavigation(pos, out var hitPoint);
             _cameraController.ZoomAtScreenPoint(
                 e.Delta,
                 pos,
@@ -1157,9 +1491,11 @@ namespace Tube.Wpf
         private void OnPreviewKeyUp(object sender, KeyEventArgs e)
         {
             if (_middleDragging)
+            {
                 _userModifiedCamera = true;
                 _pendingLayoutAutoFit = false;
                 SyncDragModeAndCursor(Keyboard.Modifiers);
+            }
         }
 
         private void SyncDragModeAndCursor(ModifierKeys modifiers)
@@ -1212,17 +1548,211 @@ namespace Tube.Wpf
             _pivotTransform = null;
         }
 
-        private bool TryRaycastScene(Point viewportPos, out Point3D closestHit, out string markerId)
+        private void RebuildGhostContextGroup()
         {
-            Point3D bestPoint = default;
+            _ghostGroup.Children.Clear();
+            _ghostSelectableTubesModel = null;
+            _ghostNonTubeContextModel = null;
+            _ghostTubeOwnerLookup = null;
+            _ghostSelectableTubeTriangleCount = 0;
+            _ghostNonTubeTriangleCount = 0;
+
+            if (!_showGhostContext || _assemblyContextArtifact == null || _contextPositions == null || _contextNormals == null)
+                return;
+
+            var tris = _assemblyContextArtifact.TriangleIndices;
+            var owners = _assemblyContextArtifact.TriangleSolidIndices;
+            int triCount = tris != null ? tris.Length / 3 : 0;
+            if (triCount <= 0)
+                return;
+
+            var items = _assemblyManifest?.Items;
+            int activeIdx = _activeAssemblySolidIndex ?? -999;
+
+            var selectableTubeTris = new Int32Collection();
+            var nonTubeGhostTris = new Int32Collection();
+            var tubeLookup = new Dictionary<TriKey, int>();
+
+            for (int t = 0; t < triCount; t++)
+            {
+                int owner = (owners != null && t < owners.Length) ? owners[t] : -1;
+                if (owner >= 0 && owner == activeIdx)
+                    continue; // dynamically hide active tube from _ghostGroup so _contentGroup renders crisp with zero z-fighting!
+
+                int i0 = tris[t * 3];
+                int i1 = tris[t * 3 + 1];
+                int i2 = tris[t * 3 + 2];
+
+                bool isSelectableTube = owner >= 0 && items != null && owner < items.Length && items[owner] != null && items[owner].IsHollowTube;
+                if (isSelectableTube)
+                {
+                    selectableTubeTris.Add(i0);
+                    selectableTubeTris.Add(i1);
+                    selectableTubeTris.Add(i2);
+                    tubeLookup[new TriKey(i0, i1, i2)] = owner;
+                    _ghostSelectableTubeTriangleCount++;
+                }
+                else
+                {
+                    nonTubeGhostTris.Add(i0);
+                    nonTubeGhostTris.Add(i1);
+                    nonTubeGhostTris.Add(i2);
+                    _ghostNonTubeTriangleCount++;
+                }
+            }
+
+            if (selectableTubeTris.Count > 0)
+            {
+                var tubeMesh = new MeshGeometry3D
+                {
+                    Positions = _contextPositions,
+                    Normals = _contextNormals,
+                    TriangleIndices = selectableTubeTris
+                };
+                var mat = new MaterialGroup();
+                mat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(105, 86, 142, 204))));
+                mat.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(26, 44, 106, 178))));
+                // BackMaterial = null cuts MILCore DX9 translucent overdraw in half and improves interior visibility
+                _ghostSelectableTubesModel = new GeometryModel3D(tubeMesh, mat) { BackMaterial = null };
+                _ghostGroup.Children.Add(_ghostSelectableTubesModel);
+                _ghostTubeOwnerLookup = tubeLookup;
+            }
+
+            if (nonTubeGhostTris.Count > 0)
+            {
+                var ghostMesh = new MeshGeometry3D
+                {
+                    Positions = _contextPositions,
+                    Normals = _contextNormals,
+                    TriangleIndices = nonTubeGhostTris
+                };
+                var mat = new MaterialGroup();
+                mat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(56, 148, 163, 184))));
+                mat.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(14, 100, 116, 139))));
+                _ghostNonTubeContextModel = new GeometryModel3D(ghostMesh, mat) { BackMaterial = null };
+                _ghostGroup.Children.Add(_ghostNonTubeContextModel);
+            }
+        }
+
+        public bool TestLmbRaycast(Point viewportPos, out string markerId, out int segmentIndex, out int assemblySolidIndex) =>
+            TryRaycastForLmb(viewportPos, out markerId, out segmentIndex, out assemblySolidIndex);
+
+        private bool TryRaycastForLmb(Point viewportPos, out string markerId, out int segmentIndex, out int assemblySolidIndex)
+        {
+            markerId = null;
+            segmentIndex = -1;
+            assemblySolidIndex = -1;
+
+            if (_viewport.ActualWidth <= 0.0 || _viewport.ActualHeight <= 0.0)
+                return false;
+
             string bestMarker = null;
-            double bestDist = double.PositiveInfinity;
-            bool found = false;
+            double bestMarkerDist = double.PositiveInfinity;
+
+            int bestSegment = -1;
+            double bestActiveTubeDist = double.PositiveInfinity;
+            bool hitActiveTube = false;
+
+            int bestGhostTube = -1;
+            double bestGhostTubeDist = double.PositiveInfinity;
+
+            VisualTreeHelper.HitTest(
+                _viewport,
+                null,
+                result =>
+                {
+                    if (result is RayMeshGeometry3DHitTestResult rayHit && rayHit.ModelHit != null)
+                    {
+                        var model = rayHit.ModelHit;
+                        // LMB passes 100% through _ghostNonTubeContextModel (body panels, tyres, brackets, bearings) & _pivotIndicatorModel!
+                        if (ReferenceEquals(model, _ghostNonTubeContextModel) || ReferenceEquals(model, _pivotIndicatorModel))
+                            return HitTestResultBehavior.Continue;
+
+                        double dist = rayHit.DistanceToRayOrigin;
+                        if (_markerModels.TryGetValue(model, out var hitMarker))
+                        {
+                            if (dist < bestMarkerDist)
+                            {
+                                bestMarkerDist = dist;
+                                bestMarker = hitMarker;
+                            }
+                        }
+                        else if (ReferenceEquals(model, _feedTubeModel))
+                        {
+                            if (dist < bestActiveTubeDist)
+                            {
+                                bestActiveTubeDist = dist;
+                                bestSegment = _highlightedLineSegmentIndex;
+                                hitActiveTube = true;
+                            }
+                        }
+                        else if (ReferenceEquals(model, _bendTubeModel))
+                        {
+                            if (dist < bestActiveTubeDist)
+                            {
+                                bestActiveTubeDist = dist;
+                                bestSegment = _highlightedArcSegmentIndex;
+                                hitActiveTube = true;
+                            }
+                        }
+                        else if (ReferenceEquals(model, _baseTubeModel))
+                        {
+                            if (dist < bestActiveTubeDist)
+                            {
+                                bestActiveTubeDist = dist;
+                                bestSegment = ResolveSegmentForTriangleVertices(rayHit.VertexIndex1, rayHit.VertexIndex2, rayHit.VertexIndex3);
+                                hitActiveTube = true;
+                            }
+                        }
+                        else if (ReferenceEquals(model, _ghostSelectableTubesModel))
+                        {
+                            if (dist < bestGhostTubeDist)
+                            {
+                                int sIdx = ResolveGhostTubeForTriangleVertices(rayHit.VertexIndex1, rayHit.VertexIndex2, rayHit.VertexIndex3);
+                                if (sIdx >= 0)
+                                {
+                                    bestGhostTubeDist = dist;
+                                    bestGhostTube = sIdx;
+                                }
+                            }
+                        }
+                    }
+                    return HitTestResultBehavior.Continue;
+                },
+                new PointHitTestParameters(viewportPos));
+
+            // Strict Priority Order: (1) Active tube Markers A/B -> (2) Active tube Feed Y / Bend B -> (3) Other selectable hollow tubes
+            if (!string.IsNullOrEmpty(bestMarker))
+            {
+                markerId = bestMarker;
+                return true;
+            }
+            if (hitActiveTube && bestSegment >= 0)
+            {
+                segmentIndex = bestSegment;
+                return true;
+            }
+            if (bestGhostTube >= 0)
+            {
+                assemblySolidIndex = bestGhostTube;
+                return true;
+            }
+            return false;
+        }
+
+        private bool TryRaycastForNavigation(Point viewportPos, out Point3D closestHit)
+        {
+            Point3D bestPrimaryPoint = default;
+            double bestPrimaryDist = double.PositiveInfinity;
+            bool foundPrimary = false;
+
+            Point3D bestGhostPoint = default;
+            double bestGhostDist = double.PositiveInfinity;
+            bool foundGhost = false;
 
             if (_viewport.ActualWidth <= 0.0 || _viewport.ActualHeight <= 0.0)
             {
                 closestHit = default;
-                markerId = null;
                 return false;
             }
 
@@ -1233,21 +1763,38 @@ namespace Tube.Wpf
                 {
                     if (result is RayMeshGeometry3DHitTestResult rayHit &&
                         rayHit.ModelHit != null &&
-                        rayHit.ModelHit != _pivotIndicatorModel &&
-                        rayHit.DistanceToRayOrigin < bestDist)
+                        !ReferenceEquals(rayHit.ModelHit, _pivotIndicatorModel))
                     {
-                        bestDist = rayHit.DistanceToRayOrigin;
-                        bestPoint = rayHit.PointHit;
-                        _markerModels.TryGetValue(rayHit.ModelHit, out bestMarker);
-                        found = true;
+                        if (ReferenceEquals(rayHit.ModelHit, _ghostNonTubeContextModel))
+                        {
+                            if (rayHit.DistanceToRayOrigin < bestGhostDist)
+                            {
+                                bestGhostDist = rayHit.DistanceToRayOrigin;
+                                bestGhostPoint = rayHit.PointHit;
+                                foundGhost = true;
+                            }
+                        }
+                        else
+                        {
+                            if (rayHit.DistanceToRayOrigin < bestPrimaryDist)
+                            {
+                                bestPrimaryDist = rayHit.DistanceToRayOrigin;
+                                bestPrimaryPoint = rayHit.PointHit;
+                                foundPrimary = true;
+                            }
+                        }
                     }
                     return HitTestResultBehavior.Continue;
                 },
                 new PointHitTestParameters(viewportPos));
 
-            closestHit = bestPoint;
-            markerId = bestMarker;
-            return found;
+            if (foundPrimary)
+            {
+                closestHit = bestPrimaryPoint;
+                return true;
+            }
+            closestHit = bestGhostPoint;
+            return foundGhost;
         }
 
         private static GeometryModel3D BuildWireframeModel(Point3DCollection pos, int[] tris, double halfWidth)
@@ -1317,7 +1864,7 @@ namespace Tube.Wpf
             mesh.Positions.Add(p0 - v);
             mesh.Positions.Add(p1 + u);
             mesh.Positions.Add(p1 + v);
-            mesh.Positions.Add(p1 - v);
+            mesh.Positions.Add(p1 - u);
             mesh.Positions.Add(p1 - v);
 
             for (int side = 0; side < 4; side++)

@@ -86,9 +86,11 @@ namespace Tube.Cad
                 foreach (var loop in loops)
                 {
                     totalEdges += loop.Ordered.Count;
+                    if (loop.NonzeroConnectors == 0)
+                        continue;
 
-                    // Extract (U,V) of all edge endpoints in order
-                    var uvPoints = new List<(double U, double V)>();
+                    // Extract oriented (uvStart, uvEnd) of all edge endpoints in order
+                    var uvSpans = new List<(double StartU, double StartV, double EndU, double EndV)>(loop.Ordered.Count);
                     foreach (var edge in loop.Ordered)
                     {
                         double first = edge.First, last = edge.Last;
@@ -101,37 +103,22 @@ namespace Tube.Cad
 
                         var uv1 = pcurve.Value(p1);
                         var uv2 = pcurve.Value(p2);
-                        uvPoints.Add((uv1.X, uv1.Y));
+                        uvSpans.Add((uv1.X, uv1.Y, uv2.X, uv2.Y));
                     }
 
-                    if (uvPoints.Count < 3) continue;
+                    if (uvSpans.Count < 1) continue;
 
-                    // Check for seam crossings: look for large U jumps between consecutive points
-                    for (int i = 0; i < uvPoints.Count; i++)
+                    // Check for seam crossings / connector U jumps between uvEnd[i] and uvStart[i + 1]
+                    for (int i = 0; i < uvSpans.Count; i++)
                     {
-                        int j = (i + 1) % uvPoints.Count;
-                        double u1 = uvPoints[i].U;
-                        double u2 = uvPoints[j].U;
-
-                        // Normalize U to [0, 2π)
-                        u1 = ((u1 % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-                        u2 = ((u2 % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-
-                        double gap = Math.Abs(u2 - u1);
-                        // Handle wrap-around: if gap > π, actual gap is 2π - gap
-                        if (gap > Math.PI) gap = 2 * Math.PI - gap;
-
-                        // A real seam crossing shows up as points near U=0 and U=2π
-                        bool nearSeam1 = u1 < 0.01 || u1 > (2 * Math.PI - 0.01);
-                        bool nearSeam2 = u2 < 0.01 || u2 > (2 * Math.PI - 0.01);
-                        bool bothSeam = nearSeam1 && nearSeam2;
-                        bool oppositeSides = (u1 < Math.PI && u2 > Math.PI) || (u1 > Math.PI && u2 < Math.PI);
-
-                        // Seam crossing: points on opposite sides of U=π with large gap
-                        if (oppositeSides && gap > 0.1)
+                        int j = (i + 1) % uvSpans.Count;
+                        double rawJumpU = Math.Abs(uvSpans[j].StartU - uvSpans[i].EndU);
+                        if (rawJumpU > 0.1)
                         {
+                            double modGap = rawJumpU % (2 * Math.PI);
+                            if (modGap > Math.PI) modGap = 2 * Math.PI - modGap;
                             seamCrossings++;
-                            maxSeamArcGap = Math.Max(maxSeamArcGap, gap * report.CylinderRadius);
+                            maxSeamArcGap = Math.Max(maxSeamArcGap, modGap * report.CylinderRadius);
                         }
                     }
                 }

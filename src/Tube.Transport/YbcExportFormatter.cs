@@ -86,6 +86,61 @@ namespace Tube.Transport
             return sb.ToString();
         }
 
+        public static string FormatAssemblyCutListCsv(IReadOnlyList<BatchUnbendItemResultDto> items)
+        {
+            if (items == null)
+                throw new ArgumentNullException(nameof(items));
+
+            var sb = new StringBuilder(512);
+            sb.Append("BomGroupId,CleanPartName,Category,Quantity,OD_mm,ID_mm,Wall_mm,BendCount,DevelopedLength_mm,TotalCutLength_mm,Succeeded,ComposedErrorUpperBound_mm,AdoptedFaces,TotalFaces,OutputStepFile,CalYbcJsonFile,YbcCsvFile,ErrorMessage\n");
+            for (int i = 0; i < items.Count; i++)
+            {
+                var it = items[i];
+                if (it == null) continue;
+                double wall = Math.Max(0.0, 0.5 * (it.OuterDiameterMm - it.InnerDiameterMm));
+                double totalLen = it.DevelopedLengthMm * Math.Max(1, it.Quantity);
+                AppendCsvCell(sb, it.BomGroupId ?? string.Empty); sb.Append(',');
+                AppendCsvCell(sb, it.CleanPartName ?? string.Empty); sb.Append(',');
+                AppendCsvCell(sb, it.Category ?? string.Empty); sb.Append(',');
+                sb.Append(it.Quantity.ToString(CultureInfo.InvariantCulture)).Append(',');
+                sb.Append(FormatFixed(it.OuterDiameterMm, 3)).Append(',');
+                sb.Append(FormatFixed(it.InnerDiameterMm, 3)).Append(',');
+                sb.Append(FormatFixed(wall, 3)).Append(',');
+                sb.Append(it.BendCount.ToString(CultureInfo.InvariantCulture)).Append(',');
+                sb.Append(FormatFixed(it.DevelopedLengthMm, 3)).Append(',');
+                sb.Append(FormatFixed(totalLen, 3)).Append(',');
+                sb.Append(it.Succeeded ? "true" : "false").Append(',');
+                sb.Append(it.ComposedErrorUpperBoundMm.HasValue ? FormatFixed(it.ComposedErrorUpperBoundMm.Value, 6) : string.Empty).Append(',');
+                sb.Append(it.AdoptedFaceCount.ToString(CultureInfo.InvariantCulture)).Append(',');
+                sb.Append(it.TotalEvaluatedFaceCount.ToString(CultureInfo.InvariantCulture)).Append(',');
+                AppendCsvCell(sb, string.IsNullOrEmpty(it.OutputStepPath) ? string.Empty : System.IO.Path.GetFileName(it.OutputStepPath)); sb.Append(',');
+                AppendCsvCell(sb, string.IsNullOrEmpty(it.CalYbcJsonPath) ? string.Empty : System.IO.Path.GetFileName(it.CalYbcJsonPath)); sb.Append(',');
+                AppendCsvCell(sb, string.IsNullOrEmpty(it.YbcCsvPath) ? string.Empty : System.IO.Path.GetFileName(it.YbcCsvPath)); sb.Append(',');
+                AppendCsvCell(sb, it.ErrorMessage ?? string.Empty);
+                sb.Append('\n');
+            }
+            return sb.ToString();
+        }
+
+        private static void AppendCsvCell(StringBuilder sb, string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return;
+            bool mustQuote = text.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0;
+            if (!mustQuote)
+            {
+                sb.Append(text);
+                return;
+            }
+            sb.Append('"');
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (text[i] == '"') sb.Append("\"\"");
+                else sb.Append(text[i]);
+            }
+            sb.Append('"');
+        }
+
         private static string FormatNumber(double value, int decimals)
         {
             RequireFinite(value);

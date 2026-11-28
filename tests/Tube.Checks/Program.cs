@@ -51,6 +51,7 @@ namespace Tube.Checks
             YbcChecks.Add(cases);
             RecoveryChecks.Add(cases);
             ParallelIntervalChecks.Add(cases);
+            AssemblyChecks.Add(cases);
             return ConsoleRunner.Run(args, new[] { "GateA", "Policy", "Math", "Support", "Carrier", "Scope", "Datum", "Comparator", "Partition", "Unbend", "Join", "Validation", "P12", "Preview", "RoundTrip", "Recovery" }, cases);
         }
 

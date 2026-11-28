@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Tube.Client;
@@ -30,6 +31,7 @@ namespace Tube.ClientChecks
                 ,{ "Join.ClientFailureDoesNotPublish", () => AssemblyFailure().GetAwaiter().GetResult() }
                 ,{ "Join.ClientDiagnosticCancellation", () => AssemblyCancel().GetAwaiter().GetResult() }
                 ,{ "RoundTrip.ClientPreviewDatumAndUnbendExport", () => ClientPreviewAndExport().GetAwaiter().GetResult() }
+                ,{ "RoundTrip.ClientInspectAssemblyBatchUnbendAndCancel", () => ClientAssemblyBatchAndCancel().GetAwaiter().GetResult() }
             };
             WpfPanelChecks.Add(cases, root);
             RecoveryClientChecks.Add(cases, root);
@@ -185,6 +187,137 @@ namespace Tube.ClientChecks
                 Check.Equal(5, exportRes.ErrorBudgetStages.Length, "5 budget stages returned to client");
                 var straightMesh = PreviewArtifactLoader.LoadVerified(exportRes.StraightPreviewPath, options.SessionDirectory, exportSub.JobId, exportReq.InputSha256, exportRes.StraightPreviewSha256);
                 Check.Equal("Straight", straightMesh.CoordinateSpace, "Loaded straight preview mesh via IPC");
+            }
+        }
+        private static async Task ClientAssemblyBatchAndCancel()
+        {
+            var options = Options();
+            options.MaxJobsPerSession = 512;
+            options.RequestTimeoutMs = 60000;
+            var batchOutDir = Path.Combine(options.SessionDirectory, "batch-out");
+            var cancelOutDir = Path.Combine(options.SessionDirectory, "batch-cancel-out");
+            var tubeOnlyPath = Path.Combine(root, "docs", "step_files", "tube_only.STEP");
+            var tubeOnlySha = Hash(tubeOnlyPath);
+
+            using (var client = await TubeClient.StartAsync(options))
+            {
+                Check.True(client.Capabilities.InspectAssemblyAvailable && client.Capabilities.BatchUnbendAvailable,
+                    "Worker advertises InspectAssemblyAvailable and BatchUnbendAvailable");
+
+                // 1. InspectAssembly on tube_only.STEP returns manifest, context preview, AND initial default tube preview in 1 job
+                var inspectReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = batchOutDir,
+                    ProcessingMode = "InspectAssembly",
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0
+                };
+                var inspectSub = await client.SubmitAsync(inspectReq);
+                await Wait(client, inspectSub.JobId, 120000);
+                var inspectRes = await client.GetResultAsync(inspectSub.JobId);
+                Check.Equal(JobState.Unverified, inspectRes.State, "InspectAssembly completes cleanly");
+                Check.True(inspectRes.AssemblyManifest != null && inspectRes.AssemblyManifest.TotalSolidCount == 19, "Manifest reports 19 solids");
+                Check.Equal(8, inspectRes.AssemblyManifest.BomGroupCount, "Manifest reports 8 true SE(3) BOM groups");
+                Check.Equal(7, inspectRes.AssemblySolidIndex.GetValueOrDefault(-1), "DefaultSelectedSolidIndex is BOM-01 rep [7]");
+                Check.True(!string.IsNullOrEmpty(inspectRes.AssemblyContextPreviewPath) && !string.IsNullOrEmpty(inspectRes.SourcePreviewPath),
+                    "InspectAssembly emitted both AssemblyContext preview and active tube Source preview");
+                var ctxMesh = PreviewArtifactLoader.LoadVerified(inspectRes.AssemblyContextPreviewPath, options.SessionDirectory, inspectSub.JobId, tubeOnlySha, inspectRes.AssemblyContextPreviewSha256);
+                Check.Equal("AssemblyContext", ctxMesh.CoordinateSpace, "Verified AssemblyContext preview via IPC");
+
+                // 2. BatchUnbendAssembly on 2 BOM representatives ([7] bent Qty=2 + [13] straight Qty=2) in 1 unified job
+                var badOverrideReq = Request("3dtube_ori.STEP");
+                badOverrideReq.ForceOverrideSolidIndices = new[] { -1 };
+                try { badOverrideReq.Validate(); throw new InvalidOperationException("Negative ForceOverrideSolidIndices accepted."); }
+                catch (ProtocolException pe) { Check.Equal("InvalidAssemblySolidIndex", pe.Code, "Negative ForceOverrideSolidIndices rejected"); }
+
+                var batchReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = batchOutDir,
+                    ProcessingMode = "BatchUnbendAssembly",
+                    BatchSolidIndices = new[] { 7, 13 },
+                    ForceOverrideSolidIndices = new[] { 0 }, // [0] is SolidCore ID=0 and must NOT be promoted, while [7, 13] succeed cleanly
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0,
+                    AuditClosedReferences = true
+                };
+                var batchSub = await client.SubmitAsync(batchReq);
+                bool sawBatchMetadata = false;
+                using (var timeout = new CancellationTokenSource(180000))
+                {
+                    while (true)
+                    {
+                        var st = await client.GetStatusAsync(batchSub.JobId, timeout.Token);
+                        if (st.BatchTotalCount == 2)
+                            sawBatchMetadata = true;
+                        if (JobStates.IsTerminal(st.State))
+                            break;
+                        await Task.Delay(20, timeout.Token);
+                    }
+                }
+                var batchRes = await client.GetResultAsync(batchSub.JobId);
+                Check.Equal(JobState.Unverified, batchRes.State, "BatchUnbendAssembly completed cleanly");
+                Check.True(sawBatchMetadata, "JobStatus reported BatchTotalCount == 2 during unified batch job");
+                Check.True(batchRes.BatchResults != null && batchRes.BatchResults.Length == 2, "2 BatchUnbendItemResultDto items returned");
+                foreach (var item in batchRes.BatchResults)
+                {
+                    Check.True(item.Succeeded, $"Batch item {item.CleanPartName} succeeded");
+                    Check.True(File.Exists(item.OutputStepPath) && Path.GetFileName(item.OutputStepPath).Contains("_Qty2_straight_A_deg0"),
+                        $"Batch STEP filename matches <CleanPartName>_Qty2_straight_A_deg0: {Path.GetFileName(item.OutputStepPath)}");
+                    Check.Equal(item.OutputStepSha256, Hash(item.OutputStepPath), "Batch STEP SHA-256 verified");
+                    Check.True(File.Exists(item.CalYbcJsonPath) && File.Exists(item.YbcCsvPath), "Companion .CalYBC.json and .csv created");
+                    Check.True(item.ComposedErrorUpperBoundMm.HasValue && item.ComposedErrorUpperBoundMm.Value <= 0.05, "5-stage bound <= 0.05 mm");
+                }
+                Check.True(!string.IsNullOrEmpty(batchRes.BatchSummaryCsvPath) && File.Exists(batchRes.BatchSummaryCsvPath), "Assembly_CutList_BOM.csv created");
+                var summaryCsv = File.ReadAllText(batchRes.BatchSummaryCsvPath);
+                var firstSummaryCsvHash = Hash(batchRes.BatchSummaryCsvPath);
+                Check.True(summaryCsv.StartsWith("BomGroupId,CleanPartName,Category,Quantity,", StringComparison.Ordinal) && summaryCsv.Contains("BOM-01"),
+                    "Assembly_CutList_BOM.csv contains expected header and BOM rows");
+
+                // 2B. Second BatchUnbendAssembly into the SAME batchOutDir allocates a unique Assembly_CutList_BOM_<jobId8>.csv without overwriting Run #1!
+                var secondBatchReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = batchOutDir,
+                    ProcessingMode = "BatchUnbendAssembly",
+                    BatchSolidIndices = new[] { 13 },
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0,
+                    AuditClosedReferences = false
+                };
+                var secondBatchSub = await client.SubmitAsync(secondBatchReq);
+                await Wait(client, secondBatchSub.JobId, 120000);
+                var secondBatchRes = await client.GetResultAsync(secondBatchSub.JobId);
+                Check.True(File.Exists(secondBatchRes.BatchSummaryCsvPath) && !string.Equals(secondBatchRes.BatchSummaryCsvPath, batchRes.BatchSummaryCsvPath, StringComparison.OrdinalIgnoreCase),
+                    "Second BatchUnbendAssembly into same folder allocated non-overwriting Assembly_CutList_BOM_<id>.csv");
+                Check.Equal(firstSummaryCsvHash, Hash(batchRes.BatchSummaryCsvPath), "Original Assembly_CutList_BOM.csv preserved bit-for-bit");
+
+                // 3. Mid-batch cooperative cancellation cleans up all partial output files in cancelOutDir while preserving any pre-existing user CSV!
+                Directory.CreateDirectory(cancelOutDir);
+                var preExistingCsv = Path.Combine(cancelOutDir, "Assembly_CutList_BOM.csv");
+                File.WriteAllText(preExistingCsv, "PRE_EXISTING_USER_CUTLIST\n", new UTF8Encoding(false));
+                var cancelBatchReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = cancelOutDir,
+                    ProcessingMode = "BatchUnbendAssembly",
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 15.0,
+                    AuditClosedReferences = true
+                };
+                var cancelSub = await client.SubmitAsync(cancelBatchReq);
+                await Task.Delay(80);
+                await client.CancelAsync(cancelSub.JobId);
+                var cancelFinal = await Wait(client, cancelSub.JobId, 120000);
+                Check.Equal(JobState.Cancelled, cancelFinal.State, "BatchUnbendAssembly cancelled cooperatively");
+                var survivingFiles = Directory.GetFiles(cancelOutDir);
+                Check.Equal(1, survivingFiles.Length, "Cancelled BatchUnbendAssembly cleaned up all partial job files while preserving pre-existing file");
+                Check.Equal("PRE_EXISTING_USER_CUTLIST\n", File.ReadAllText(preExistingCsv), "Pre-existing Assembly_CutList_BOM.csv untouched after cancel");
             }
         }
         private static string Hash(string path)

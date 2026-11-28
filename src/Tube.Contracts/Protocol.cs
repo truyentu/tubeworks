@@ -53,6 +53,14 @@ namespace Tube.Contracts
         [DataMember] public bool AssemblyDiagnosticAvailable { get; set; }
         [DataMember] public bool PreviewDatumAvailable { get; set; }
         [DataMember] public bool UnbendExportAvailable { get; set; }
-        [DataMember] public string[] InputSchemas { get; set; } = { "CONFIG_CONTROL_DESIGN" };
+        [DataMember] public bool InspectAssemblyAvailable { get; set; }
+        [DataMember] public bool BatchUnbendAvailable { get; set; }
+        [DataMember] public string[] InputSchemas { get; set; } =
+        {
+            "CONFIG_CONTROL_DESIGN",
+            "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF",
+            "AUTOMOTIVE_DESIGN",
+            "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF"
+        };
     }
 }

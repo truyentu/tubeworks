@@ -15,6 +15,7 @@ namespace Tube.Client
         public string DotnetRoot { get; set; }
         public string SessionDirectory { get; set; }
         public int RequestTimeoutMs { get; set; } = 15000;
+        public int MaxJobsPerSession { get; set; } = 64;
 
         internal void Validate()
         {
@@ -24,8 +25,8 @@ namespace Tube.Client
                     throw new ProtocolException("InvalidWorkerConfiguration", "Worker/session paths must be absolute local paths.");
             }
 
-            if (!File.Exists(WorkerPath) || RequestTimeoutMs < 100 || RequestTimeoutMs > 300000)
-                throw new ProtocolException("InvalidWorkerConfiguration", "Worker executable is missing or request timeout is invalid.");
+            if (!File.Exists(WorkerPath) || RequestTimeoutMs < 100 || RequestTimeoutMs > 300000 || MaxJobsPerSession < 1 || MaxJobsPerSession > 10000)
+                throw new ProtocolException("InvalidWorkerConfiguration", "Worker executable is missing or request timeout / max jobs per session is invalid.");
 
             string workerDir = Path.GetDirectoryName(Path.GetFullPath(WorkerPath)) ?? string.Empty;
             bool isSelfContained = File.Exists(Path.Combine(workerDir, "coreclr.dll"));
@@ -65,9 +66,12 @@ namespace Tube.Client
             try
             {
                 stderrFile = new FileStream(Path.Combine(options.SessionDirectory, "worker.stderr.log"), FileMode.CreateNew, FileAccess.Write, FileShare.Read);
+                string workerArgs = "--pipe " + Quote(PipeName) + " --jobs " + Quote(Path.GetFullPath(options.SessionDirectory));
+                if (options.MaxJobsPerSession != 64)
+                    workerArgs += " --max-jobs " + options.MaxJobsPerSession.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 process = new Process
                 {
-                    StartInfo = new ProcessStartInfo(options.WorkerPath, "--pipe " + Quote(PipeName) + " --jobs " + Quote(Path.GetFullPath(options.SessionDirectory)))
+                    StartInfo = new ProcessStartInfo(options.WorkerPath, workerArgs)
                     {
                         UseShellExecute = false,
                         CreateNoWindow = true,

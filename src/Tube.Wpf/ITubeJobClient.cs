@@ -35,7 +35,8 @@ namespace Tube.Wpf
                 WorkerPath = baseOptions.WorkerPath,
                 DotnetRoot = baseOptions.DotnetRoot,
                 SessionDirectory = Path.Combine(baseOptions.SessionDirectory, "session-" + Guid.NewGuid().ToString("N").Substring(0, 12)),
-                RequestTimeoutMs = baseOptions.RequestTimeoutMs > 0 ? baseOptions.RequestTimeoutMs : 30000
+                RequestTimeoutMs = baseOptions.RequestTimeoutMs > 0 ? baseOptions.RequestTimeoutMs : 30000,
+                MaxJobsPerSession = baseOptions.MaxJobsPerSession > 0 ? baseOptions.MaxJobsPerSession : 64
             };
         }
 
@@ -86,6 +87,7 @@ namespace Tube.Wpf
         public string JobId { get; set; }
         public string InputPath { get; set; }
         public string InputSha256 { get; set; }
+        public int? AssemblySolidIndex { get; set; }
         public string OutputStepPath { get; set; }
         public string OutputStepSha256 { get; set; }
         public string StartEndId { get; set; }

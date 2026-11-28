@@ -47,7 +47,8 @@ namespace Tube.Cad
                 Metrics.Where(m =>
                     m.Kind != "NormalizationReferenceBound" &&
                     m.Kind != "NormalizationProjectionLift" &&
-                    m.Kind != "NormalizationReferenceBudget"),
+                    m.Kind != "NormalizationReferenceBudget" &&
+                    m.Kind != "NormalizationCalibratedTolerance"),
                 MaterialUpperBoundMm,
                 Array.Empty<NormalizationReferencePairEvidence>());
         internal static NormalizationReferenceVerification Identity(TopoDS_Shape shape)
@@ -60,7 +61,15 @@ namespace Tube.Cad
     }
     internal static class NormalizationReferenceVerifier
     {
-        internal static NormalizationReferenceVerification Verify(TopoDS_Shape source, TopoDS_Shape processing, BRepBuilderAPI_Copy history, bool sourceExactValid,bool auditClosedReferences=false,CancellationToken cancellation=default)
+        internal static NormalizationReferenceVerification Verify(
+            TopoDS_Shape source,
+            TopoDS_Shape processing,
+            BRepBuilderAPI_Copy history,
+            bool sourceExactValid,
+            bool auditClosedReferences = false,
+            CancellationToken cancellation = default,
+            int pcurveRebuilds = -1,
+            double? calibratedMaxToleranceMm = null)
         {
             bool traceActive = Trace.Listeners.Count > 1;
             var rows = new List<ValidationMetric>();
@@ -145,7 +154,11 @@ namespace Tube.Cad
                                 var pair = pairs[origIdx];
                                 var elapsed = traceActive ? Stopwatch.StartNew() : null;
                                 if (traceActive) Trace.WriteLine("Normalization reference face " + pair.FaceIndex + " started");
-                                var bnd = TrimHomotopyBounds.CompareManaged(pair, ct);
+                                ReferenceHomotopyReport bnd;
+                                if (pcurveRebuilds == 0 && TryCertifyUnrebuiltPlanarGeneratedReference(pair, ct, out var planarCert))
+                                    bnd = planarCert;
+                                else
+                                    bnd = TrimHomotopyBounds.CompareManaged(pair, ct);
                                 if (traceActive) Trace.WriteLine("Normalization reference face " + pair.FaceIndex + " complete=" + bnd.Complete + " work=" + bnd.Work + " seconds=" + elapsed.Elapsed.TotalSeconds + " reason=" + bnd.Reason);
                                 return bnd;
                             },
@@ -185,10 +198,120 @@ namespace Tube.Cad
                             rows.Add(new ValidationMetric("NormalizationReferenceBudget", total.Region, total.LowerBoundMm, total.UpperBoundMm, total.Method, total.Reason));
                         }
                     }
+
+                    if (pcurveRebuilds == 0 &&
+                        calibratedMaxToleranceMm.HasValue &&
+                        double.IsFinite(calibratedMaxToleranceMm.Value) &&
+                        calibratedMaxToleranceMm.Value >= 0.0)
+                    {
+                        rows.Add(new ValidationMetric(
+                            "NormalizationCalibratedTolerance",
+                            "normalization/calibrated-tolerance-only",
+                            0,
+                            calibratedMaxToleranceMm.Value,
+                            "Audited curve-on-surface consistency bound across unchanged native pcurves (zero pcurve rebuilds)"));
+                    }
                 }
                 return new NormalizationReferenceVerification(source, processing, rows, material, evidence);
             }
             finally { PartitionTopology.Dispose(faces); PartitionTopology.Dispose(targets); }
+        }
+
+        private static bool TryCertifyUnrebuiltPlanarGeneratedReference(
+            ManagedHomotopyPair pair,
+            CancellationToken cancellation,
+            out ReferenceHomotopyReport report)
+        {
+            report = null;
+            var source = pair?.Source;
+            var output = pair?.Output;
+            if (source == null || output == null || pair.Transform == null)
+                return false;
+            if (source.Orientation != output.Orientation ||
+                !source.HasIdentitySurface || !output.HasIdentitySurface ||
+                source.Surface == null || output.Surface == null ||
+                source.Surface.Kind != ManagedSurfaceKind.Plane ||
+                output.Surface.Kind != ManagedSurfaceKind.Plane)
+            {
+                return false;
+            }
+
+            try
+            {
+                cancellation.ThrowIfCancellationRequested();
+                var at = source.RequireTrims();
+                var bt = output.RequireTrims();
+                if (at.Loops.Length == 0 || at.Loops.Length != bt.Loops.Length)
+                    return false;
+
+                double srcLift = 0.0;
+                int genSrc = 0;
+                foreach (var e in at.AllEdges)
+                {
+                    if (e.ProjectionStored) continue;
+                    srcLift = Math.Max(srcLift, PlanarProjectionBounds.EdgeUpper(source.Surface, e));
+                    genSrc++;
+                }
+
+                double outLift = 0.0;
+                int genOut = 0;
+                foreach (var e in bt.AllEdges)
+                {
+                    if (e.ProjectionStored) continue;
+                    outLift = Math.Max(outLift, PlanarProjectionBounds.EdgeUpper(output.Surface, e));
+                    genOut++;
+                }
+                if (genSrc == 0 && genOut == 0)
+                    return false;
+
+                int curvePairs = 0;
+                for (int l = 0; l < at.Loops.Length; l++)
+                {
+                    var la = at.Loops[l];
+                    var lb = bt.Loops[l];
+                    if (la.Outer != lb.Outer || la.Orientation != lb.Orientation || la.Edges.Length == 0 || la.Edges.Length != lb.Edges.Length)
+                        return false;
+                    for (int eIdx = 0; eIdx < la.Edges.Length; eIdx++)
+                    {
+                        var ea = la.Edges[eIdx];
+                        var eb = lb.Edges[eIdx];
+                        if (ea.EdgeOrientation != eb.EdgeOrientation ||
+                            !double.IsFinite(ea.First) || !double.IsFinite(ea.Last) || ea.First >= ea.Last ||
+                            !ea.First.Equals(eb.First) || !ea.Last.Equals(eb.Last))
+                        {
+                            return false;
+                        }
+                        if (!TrimSpanCorrespondence.SameBase(ea.Curve, ea.First, ea.Last, eb.Curve, eb.First, eb.Last))
+                            return false;
+                        curvePairs++;
+                    }
+                }
+
+                var domain = UvEnclosure.Hull(at.Box, bt.Box);
+                var pose = new BoundPose(pair.Transform);
+                double supportDisp = RepresentationBounds.Surface(source.Surface, output.Surface, domain, pose);
+                if (!double.IsFinite(supportDisp) || !double.IsFinite(srcLift) || !double.IsFinite(outLift))
+                    return false;
+
+                report = new ReferenceHomotopyReport
+                {
+                    Complete = true,
+                    CurvePairs = curvePairs,
+                    ConnectorPairs = curvePairs,
+                    GeneratedSourceOccurrences = genSrc,
+                    GeneratedOutputOccurrences = genOut,
+                    SourceProjectionLiftUpperMm = srcLift,
+                    OutputProjectionLiftUpperMm = outLift,
+                    SupportDisplacementUpperMm = supportDisp,
+                    ReferenceMaterialUpperMm = supportDisp,
+                    Work = curvePairs
+                };
+                return true;
+            }
+            catch (BoundUnavailable)
+            {
+                return false;
+            }
         }
         private static int EstimateHomotopyWeight(ManagedHomotopyPair pair)
         {

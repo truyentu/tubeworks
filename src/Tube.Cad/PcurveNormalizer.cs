@@ -143,7 +143,15 @@ namespace Tube.Cad
                     throw new CadException("PcurveNormalizationFailed", "Bounded normalization did not produce an exact-valid single solid with unchanged face coverage.");
                 report.NormalizedFacts = after;
                 if (verifyReference)
-                    report.ReferenceVerification = NormalizationReferenceVerifier.Verify(input, candidate, copier, source.ExactValid,auditClosedReferences,cancellation);
+                    report.ReferenceVerification = NormalizationReferenceVerifier.Verify(
+                        input,
+                        candidate,
+                        copier,
+                        source.ExactValid,
+                        auditClosedReferences,
+                        cancellation,
+                        pcurveRebuilds: report.PcurveRebuilds,
+                        calibratedMaxToleranceMm: after.MaxToleranceMm);
                 var result = new NormalizedSolid(candidate, report); candidate = null;
                 return result;
             }

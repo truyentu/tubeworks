@@ -110,6 +110,7 @@ namespace Tube.Contracts
         [DataMember] public double[] Normals { get; set; }
         [DataMember] public int[] TriangleIndices { get; set; }
         [DataMember] public int[] TriangleSegmentIndices { get; set; }
+        [DataMember] public int[] TriangleSolidIndices { get; set; }
         [DataMember] public PreviewVec3 BoundsMin { get; set; }
         [DataMember] public PreviewVec3 BoundsMax { get; set; }
         [DataMember] public PreviewMarker[] Markers { get; set; }
@@ -128,8 +129,8 @@ namespace Tube.Contracts
                 throw new ProtocolException("StalePreviewArtifact", "Preview artifact belongs to a different job.");
             if (expectedInputSha256 != null && !string.Equals(InputSha256, expectedInputSha256, StringComparison.OrdinalIgnoreCase))
                 throw new ProtocolException("StalePreviewArtifact", "Preview artifact belongs to a different input hash.");
-            if (CoordinateSpace != "Source" && CoordinateSpace != "Straight")
-                throw new ProtocolException("InvalidPreviewSpace", "Preview coordinate space must be Source or Straight.");
+            if (CoordinateSpace != "Source" && CoordinateSpace != "Straight" && CoordinateSpace != "AssemblyContext")
+                throw new ProtocolException("InvalidPreviewSpace", "Preview coordinate space must be Source, Straight, or AssemblyContext.");
             if (Units != "mm")
                 throw new ProtocolException("UnsupportedPreviewUnits", "Preview coordinates must be in millimetres.");
             if (!IsApproximation || !PreviewVec3.IsFinite(LinearDeflectionMm) || LinearDeflectionMm <= 0)
@@ -176,6 +177,15 @@ namespace Tube.Contracts
                 for (int t = 0; t < TriangleSegmentIndices.Length; t++)
                     if (TriangleSegmentIndices[t] < -1)
                         throw new ProtocolException("InvalidPreviewMesh", "Preview triangle segment owner index cannot be less than -1.");
+            }
+
+            if (TriangleSolidIndices != null)
+            {
+                if (TriangleSolidIndices.Length != TriangleIndices.Length / 3)
+                    throw new ProtocolException("InvalidPreviewMesh", "Preview triangle solid owner count must match triangle count.");
+                for (int t = 0; t < TriangleSolidIndices.Length; t++)
+                    if (TriangleSolidIndices[t] < -1)
+                        throw new ProtocolException("InvalidPreviewMesh", "Preview triangle solid owner index cannot be less than -1.");
             }
 
             if (BoundsMin == null || BoundsMax == null)

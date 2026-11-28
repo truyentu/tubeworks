@@ -6,12 +6,13 @@ namespace Tube.Wpf
 {
     public static class TubeHostEnvironment
     {
-        public static WorkerOptions DiscoverWorkerOptions(string startDirectory = null, string sessionDirectory = null)
+        public static WorkerOptions DiscoverWorkerOptions(string startDirectory = null, string sessionDirectory = null, int maxJobsPerSession = 512)
         {
             var baseDir = Path.GetFullPath(string.IsNullOrWhiteSpace(startDirectory) ? AppDomain.CurrentDomain.BaseDirectory : startDirectory);
             var sessionRoot = string.IsNullOrWhiteSpace(sessionDirectory)
                 ? Path.Combine(Path.GetTempPath(), "TubeWorks", "host-sessions")
                 : Path.GetFullPath(sessionDirectory);
+            int maxJobs = maxJobsPerSession > 0 ? maxJobsPerSession : 64;
 
             // 1. Check deployed side-by-side or ./worker subfolder layout
             foreach (var candidateWorker in new[]
@@ -37,7 +38,8 @@ namespace Tube.Wpf
                         WorkerPath = candidateWorker,
                         DotnetRoot = deployedDotnet,
                         SessionDirectory = sessionRoot,
-                        RequestTimeoutMs = 30000
+                        RequestTimeoutMs = 30000,
+                        MaxJobsPerSession = maxJobs
                     };
                 }
             }
@@ -64,7 +66,8 @@ namespace Tube.Wpf
                     WorkerPath = workerExe,
                     DotnetRoot = Path.Combine(root, ".tools", "dotnet"),
                     SessionDirectory = sessionRoot,
-                    RequestTimeoutMs = 30000
+                    RequestTimeoutMs = 30000,
+                    MaxJobsPerSession = maxJobs
                 };
             }
 

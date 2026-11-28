@@ -69,11 +69,81 @@ namespace Tube.Cad
             Action<JobState> onState,
             CancellationToken cancellation,
             CadInputSessionCache sessionCache)
+            => PreviewDatum(inputPath, expectedInputSha256, jobId, startEndId, angularOffsetDegrees, onState, cancellation, sessionCache, null, null, false);
+
+        public static DatumPreviewExecution PreviewDatum(
+            string inputPath,
+            string expectedInputSha256,
+            string jobId,
+            string startEndId,
+            double angularOffsetDegrees,
+            Action<JobState> onState,
+            CancellationToken cancellation,
+            CadInputSessionCache sessionCache,
+            AssemblySessionCache assemblyCache,
+            int? assemblySolidIndex,
+            bool forceTubeOverride = false)
         {
             var fullInputPath = Path.GetFullPath(inputPath);
             VerifySourceHash(fullInputPath, expectedInputSha256);
 
             double angularOffsetRad = angularOffsetDegrees * Math.PI / 180.0;
+            if (assemblySolidIndex.HasValue)
+            {
+                if (sessionCache == null || assemblyCache == null)
+                    throw new ArgumentNullException(nameof(assemblyCache), "Assembly solid preview requires session caches.");
+
+                var asmEntry = assemblyCache.GetOrInspect(fullInputPath, expectedInputSha256, onState, cancellation);
+                int sIdx = assemblySolidIndex.Value;
+                if (sIdx < 0 || sIdx >= asmEntry.Manifest.Items.Length)
+                    throw new CadException("InvalidAssemblySolidIndex", "Selected solid index " + sIdx + " is out of range.");
+
+                var itemMeta = asmEntry.Manifest.Items[sIdx];
+                if (itemMeta.Category == TubeCategories.SolidCoreTubeWarning)
+                    throw new CadException("SolidCoreTubeUnsupported", "Solid-core rod '" + itemMeta.CleanPartName + "' has no inner bore (ID = 0); wall thickness t cannot be invented.");
+                if (!itemMeta.IsHollowTube)
+                {
+                    if (!forceTubeOverride)
+                        throw new CadException("NonTubeSelected", "Solid '" + itemMeta.CleanPartName + "' is classified as " + itemMeta.Category + ". Right-click and choose 'Force Inspect as Tube' only for thick-walled hollow tubes.");
+                    asmEntry.PromoteForcedSolidAndRebuildBom(sIdx, cancellation);
+                }
+
+                var entry = sessionCache.GetOrImportAssemblySolid(
+                    fullInputPath,
+                    expectedInputSha256,
+                    sIdx,
+                    assemblyCache,
+                    requireAuditedReference: false,
+                    onState,
+                    cancellation);
+                cancellation.ThrowIfCancellationRequested();
+                onState?.Invoke(JobState.Recognizing);
+
+                var datum = DatumResolver.ResolveFromTerminals(
+                    entry.Terminals,
+                    entry.Policy,
+                    expectedInputSha256,
+                    startEndId,
+                    angularOffsetRad);
+                cancellation.ThrowIfCancellationRequested();
+
+                var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
+                var sourcePreview = PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, datum);
+                VerifySourceHash(fullInputPath, expectedInputSha256);
+
+                return new DatumPreviewExecution
+                {
+                    Schema = entry.Profile.Schema,
+                    SourceLengthUnitToMm = entry.Profile.LengthUnitToMm,
+                    ProcessingFacts = entry.ProcessingFacts,
+                    Datum = BuildDatumSummary(datum, angularOffsetDegrees),
+                    CarrierSegments = BuildCarrierSummaries(datum),
+                    YbcRows = YbcAnalyzer.BuildRowDtos(datum, entry.Policy),
+                    SourcePreview = sourcePreview,
+                    Limitations = entry.BaseLimitations.Concat(new[] { "PreviewDatumOnly_NoUnbendOrStepExport", "PreviewMeshIsDisplayApproximationOnly" }).ToArray()
+                };
+            }
+
             if (sessionCache != null)
             {
                 var entry = sessionCache.GetOrImport(fullInputPath, expectedInputSha256, requireAuditedReference: false, onState, cancellation);
@@ -176,6 +246,39 @@ namespace Tube.Cad
             CancellationToken cancellation,
             CadInputSessionCache sessionCache,
             bool skipSourcePreview)
+            => Execute(
+                inputPath,
+                expectedInputSha256,
+                outputDirectory,
+                jobId,
+                startEndId,
+                angularOffsetDegrees,
+                auditClosedReferences,
+                onState,
+                cancellation,
+                sessionCache,
+                skipSourcePreview,
+                assemblyCache: null,
+                assemblySolidIndex: null,
+                forceTubeOverride: false,
+                customOutputStem: null);
+
+        public static StepRoundTripExecution Execute(
+            string inputPath,
+            string expectedInputSha256,
+            string outputDirectory,
+            string jobId,
+            string startEndId,
+            double angularOffsetDegrees,
+            bool auditClosedReferences,
+            Action<JobState> onState,
+            CancellationToken cancellation,
+            CadInputSessionCache sessionCache,
+            bool skipSourcePreview,
+            AssemblySessionCache assemblyCache,
+            int? assemblySolidIndex,
+            bool forceTubeOverride = false,
+            string customOutputStem = null)
         {
             if (string.IsNullOrWhiteSpace(outputDirectory) || !Path.IsPathFullyQualified(outputDirectory) || outputDirectory.StartsWith("\\\\", StringComparison.Ordinal))
                 throw new CadException("InvalidOutputDirectory", "Output directory must be an absolute local directory.");
@@ -188,6 +291,84 @@ namespace Tube.Cad
             Directory.CreateDirectory(fullOutputDir);
 
             double angularOffsetRad = angularOffsetDegrees * Math.PI / 180.0;
+
+            if (assemblySolidIndex.HasValue)
+            {
+                if (sessionCache == null || assemblyCache == null)
+                    throw new ArgumentNullException(nameof(assemblyCache), "Assembly solid execution requires session caches.");
+
+                var asmEntry = assemblyCache.GetOrInspect(fullInputPath, expectedInputSha256, onState, cancellation);
+                int sIdx = assemblySolidIndex.Value;
+                if (sIdx < 0 || sIdx >= asmEntry.Manifest.Items.Length)
+                    throw new CadException("InvalidAssemblySolidIndex", "Selected solid index " + sIdx + " is out of range.");
+
+                var itemMeta = asmEntry.Manifest.Items[sIdx];
+                if (itemMeta.Category == TubeCategories.SolidCoreTubeWarning)
+                    throw new CadException("SolidCoreTubeUnsupported", "Solid-core rod '" + itemMeta.CleanPartName + "' has no inner bore (ID = 0); wall thickness t cannot be invented.");
+                if (!itemMeta.IsHollowTube)
+                {
+                    if (!forceTubeOverride)
+                        throw new CadException("NonTubeSelected", "Solid '" + itemMeta.CleanPartName + "' is classified as " + itemMeta.Category + ".");
+                    asmEntry.PromoteForcedSolidAndRebuildBom(sIdx, cancellation);
+                }
+
+                var entry = sessionCache.GetOrImportAssemblySolid(
+                    fullInputPath,
+                    expectedInputSha256,
+                    sIdx,
+                    assemblyCache,
+                    requireAuditedReference: auditClosedReferences,
+                    onState,
+                    cancellation);
+                cancellation.ThrowIfCancellationRequested();
+                VerifySourceHash(fullInputPath, expectedInputSha256);
+
+                onState?.Invoke(JobState.Recognizing);
+                var datum = DatumResolver.ResolveFromTerminals(
+                    entry.Terminals,
+                    entry.Policy,
+                    expectedInputSha256,
+                    startEndId,
+                    angularOffsetRad);
+
+                string stemToUse = !string.IsNullOrWhiteSpace(customOutputStem)
+                    ? customOutputStem
+                    : (asmEntry.Manifest.TotalSolidCount > 1 ? itemMeta.CleanPartName : null);
+
+                using (var leased = entry.CheckoutIndependentCopy(auditClosedReferences))
+                {
+                    var exec = ExecuteCore(
+                        fullInputPath,
+                        expectedInputSha256,
+                        fullOutputDir,
+                        jobId,
+                        startEndId,
+                        angularOffsetDegrees,
+                        angularOffsetRad,
+                        auditClosedReferences,
+                        leased.ShapeCopy,
+                        leased.ReferenceVerification,
+                        entry.Profile,
+                        entry.SourceFacts,
+                        entry.ProcessingFacts,
+                        entry.BaseLimitations,
+                        entry.Policy,
+                        datum,
+                        skipSourcePreview
+                            ? (Func<DatumResult, PreviewArtifact>)null
+                            : d =>
+                            {
+                                var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
+                                return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
+                            },
+                        stemToUse,
+                        onState,
+                        cancellation);
+
+                    entry.VerifyMasterIntact();
+                    return exec;
+                }
+            }
 
             if (sessionCache != null)
             {
@@ -229,6 +410,7 @@ namespace Tube.Cad
                                 var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
                                 return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
                             },
+                        customOutputStem,
                         onState,
                         cancellation);
 
@@ -274,6 +456,7 @@ namespace Tube.Cad
                     skipSourcePreview
                         ? (Func<DatumResult, PreviewArtifact>)null
                         : d => PreviewMesher.BuildSourcePreview(imported.Shape, jobId, expectedInputSha256, d),
+                    customOutputStem,
                     onState,
                     cancellation);
             }
@@ -297,6 +480,7 @@ namespace Tube.Cad
             NumericalPolicy policy,
             DatumResult precomputedDatum,
             Func<DatumResult, PreviewArtifact> buildSourcePreview,
+            string customOutputStem,
             Action<JobState> onState,
             CancellationToken cancellation)
         {
@@ -352,7 +536,7 @@ namespace Tube.Cad
                             }
 
                             if (!double.IsFinite(translatorBound) || translatorBound < 0 || translatorBound > 0.005)
-                                throw new CadException("RoundTripToleranceExceeded", "P12 round-trip bound exceeded 0.005 mm working guard.");
+                                throw new CadException("RoundTripToleranceExceeded", FormattableString.Invariant($"P12 round-trip bound ({translatorBound:F6} mm) exceeded 0.005 mm working guard."));
 
                             var budgetMetrics = ErrorBudgetLedger.Verify(
                                 joined,
@@ -392,7 +576,7 @@ namespace Tube.Cad
                             cancellation.ThrowIfCancellationRequested();
                             VerifySourceHash(fullInputPath, expectedInputSha256);
 
-                            string finalStepPath = AllocateUniqueOutputPath(fullOutputDir, fullInputPath, startEndId, angularOffsetDegrees, jobId);
+                            string finalStepPath = AllocateUniqueOutputPath(fullOutputDir, fullInputPath, startEndId, angularOffsetDegrees, jobId, customOutputStem);
                             File.Move(stagingPath, finalStepPath, false);
                             string outputSha = ComputeSha256(finalStepPath);
 
@@ -471,14 +655,29 @@ namespace Tube.Cad
             foreach (var diameter in candidates)
             {
                 cancellation.ThrowIfCancellationRequested();
-                var candidate = NumericalPolicy.Create(f.MaxToleranceMm, f.NativeLinearResolutionMm, magnitude, diameter);
+                NumericalPolicy candidate;
+                try
+                {
+                    candidate = NumericalPolicy.Create(f.MaxToleranceMm, f.NativeLinearResolutionMm, magnitude, diameter);
+                }
+                catch (ArgumentOutOfRangeException error)
+                {
+                    throw new CadException("QualityFailure", "Source entity tolerance or coordinate magnitude exceeds the 0.005 mm working policy guard: " + error.Message, error);
+                }
                 CarrierChain chain;
                 try { chain = CarrierRecognizer.RecognizeCore(preextracted, candidate); }
                 catch (CadException error) { last = error; continue; }
                 if (Math.Abs(chain.OuterDiameterMm - diameter) > candidate.RecognizeLinearMm) continue;
                 if (accepted != null && Math.Abs(accepted.NominalOdMm - chain.OuterDiameterMm) > candidate.RecognizeLinearMm)
                     throw new CadException("AmbiguousCarrier", "Multiple OD policies admit different carriers.");
-                accepted = NumericalPolicy.Create(f.MaxToleranceMm, f.NativeLinearResolutionMm, magnitude, chain.OuterDiameterMm);
+                try
+                {
+                    accepted = NumericalPolicy.Create(f.MaxToleranceMm, f.NativeLinearResolutionMm, magnitude, chain.OuterDiameterMm);
+                }
+                catch (ArgumentOutOfRangeException error)
+                {
+                    throw new CadException("QualityFailure", "Recognized carrier policy exceeds the 0.005 mm working guard: " + error.Message, error);
+                }
                 acceptedChain = chain;
                 acceptedCandidateDiameter = diameter;
             }
@@ -502,6 +701,7 @@ namespace Tube.Cad
 
             double entityTol = reimportedFacts.MaxToleranceMm;
             double envelopeDelta = 0.0;
+            bool hadIntervalBound = false;
             var axes = new[] { new Vec3(1, 0, 0), new Vec3(0, 1, 0), new Vec3(0, 0, 1) };
 
             try
@@ -519,8 +719,14 @@ namespace Tube.Cad
                     envelopeDelta = Math.Max(envelopeDelta, (expEncs[a].Minimum - impEncs[a].Minimum).AbsMax);
                     envelopeDelta = Math.Max(envelopeDelta, (expEncs[a].Maximum - impEncs[a].Maximum).AbsMax);
                 }
+                hadIntervalBound = true;
             }
             catch (BoundUnavailable)
+            {
+                hadIntervalBound = false;
+            }
+
+            if (!hadIntervalBound || (BoundInterval.Exact(entityTol) + BoundInterval.Exact(envelopeDelta)).Hi > 0.004)
             {
                 double mag = new[]
                 {
@@ -528,10 +734,11 @@ namespace Tube.Cad
                     reimportedFacts.MaxX, reimportedFacts.MaxY, reimportedFacts.MaxZ
                 }.Max(v => Math.Abs(v));
                 var fallbackPolicy = NumericalPolicy.Create(
-                    Math.Max(1e-7, Math.Min(0.005, reimportedFacts.MaxToleranceMm)),
+                    Math.Max(1e-7, Math.Min(0.00125, reimportedFacts.MaxToleranceMm)),
                     Math.Max(1e-7, reimportedFacts.NativeLinearResolutionMm),
                     Math.Max(10.0, mag),
                     34.0);
+                double planeEnvelopeDelta = 0.0;
                 foreach (var axis in axes)
                 {
                     cancellation.ThrowIfCancellationRequested();
@@ -539,9 +746,10 @@ namespace Tube.Cad
                     var expRange = BoundedGeometry.Project(exportedShape, frame, fallbackPolicy);
                     var impRange = BoundedGeometry.Project(reimportedShape, frame, fallbackPolicy);
                     double pad = (BoundInterval.Exact(expRange.NumericalResolutionMm) + BoundInterval.Exact(impRange.NumericalResolutionMm)).Hi;
-                    envelopeDelta = Math.Max(envelopeDelta, (BoundInterval.Exact(Math.Abs(expRange.MinMm - impRange.MinMm)) + BoundInterval.Exact(pad)).Hi);
-                    envelopeDelta = Math.Max(envelopeDelta, (BoundInterval.Exact(Math.Abs(expRange.MaxMm - impRange.MaxMm)) + BoundInterval.Exact(pad)).Hi);
+                    planeEnvelopeDelta = Math.Max(planeEnvelopeDelta, (BoundInterval.Exact(Math.Abs(expRange.MinMm - impRange.MinMm)) + BoundInterval.Exact(pad)).Hi);
+                    planeEnvelopeDelta = Math.Max(planeEnvelopeDelta, (BoundInterval.Exact(Math.Abs(expRange.MaxMm - impRange.MaxMm)) + BoundInterval.Exact(pad)).Hi);
                 }
+                envelopeDelta = hadIntervalBound ? Math.Min(envelopeDelta, planeEnvelopeDelta) : planeEnvelopeDelta;
             }
 
             return (BoundInterval.Exact(entityTol) + BoundInterval.Exact(envelopeDelta)).Hi;
@@ -585,12 +793,60 @@ namespace Tube.Cad
             return rows;
         }
 
-        private static string AllocateUniqueOutputPath(string outputDir, string sourcePath, string startEndId, double offsetDeg, string jobId)
+        public static string SanitizeFileStem(string rawStem)
         {
-            string rawStem = Path.GetFileNameWithoutExtension(sourcePath);
-            var cleanChars = rawStem.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch).ToArray();
-            string stem = new string(cleanChars);
-            if (string.IsNullOrWhiteSpace(stem)) stem = "tube";
+            if (string.IsNullOrWhiteSpace(rawStem))
+                return "tube";
+            var invalid = Path.GetInvalidFileNameChars();
+            var cleanChars = rawStem.Trim().Select(ch => invalid.Contains(ch) || ch == '/' || ch == '\\' ? '_' : ch).ToArray();
+            string stem = new string(cleanChars).Trim(' ', '.');
+            return string.IsNullOrWhiteSpace(stem) ? "tube" : stem;
+        }
+
+        public static void EnsureForcedOverridesPromoted(
+            string inputPath,
+            string expectedInputSha256,
+            int[] forceOverrideSolidIndices,
+            CadInputSessionCache sessionCache,
+            AssemblySessionCache assemblyCache,
+            CancellationToken cancellation = default)
+        {
+            if (forceOverrideSolidIndices == null || forceOverrideSolidIndices.Length == 0 || sessionCache == null || assemblyCache == null)
+                return;
+
+            var fullInputPath = Path.GetFullPath(inputPath);
+            var asmEntry = assemblyCache.GetOrInspect(fullInputPath, expectedInputSha256, null, cancellation);
+            var items = asmEntry.Manifest?.Items;
+            if (items == null)
+                return;
+
+            for (int i = 0; i < forceOverrideSolidIndices.Length; i++)
+            {
+                cancellation.ThrowIfCancellationRequested();
+                int idx = forceOverrideSolidIndices[i];
+                if (idx < 0 || idx >= items.Length)
+                    continue;
+                var itemMeta = items[idx];
+                if (itemMeta == null || itemMeta.IsHollowTube || itemMeta.Category == TubeCategories.SolidCoreTubeWarning)
+                    continue;
+
+                try
+                {
+                    asmEntry.PromoteForcedSolidAndRebuildBom(idx, cancellation);
+                }
+                catch (CadException)
+                {
+                    // Leave genuinely non-tubular or invalid solids unpromoted; explicit execution on that target will report the exact CadException.
+                }
+            }
+        }
+
+        private static string AllocateUniqueOutputPath(string outputDir, string sourcePath, string startEndId, double offsetDeg, string jobId, string customOutputStem = null)
+        {
+            string rawStem = !string.IsNullOrWhiteSpace(customOutputStem)
+                ? customOutputStem
+                : Path.GetFileNameWithoutExtension(sourcePath);
+            string stem = SanitizeFileStem(rawStem);
             string offsetTag = Math.Round(offsetDeg, 3).ToString("0.###", CultureInfo.InvariantCulture).Replace('-', 'm').Replace('.', 'p');
             string baseName = string.Format(CultureInfo.InvariantCulture, "{0}_straight_{1}_deg{2}", stem, startEndId, offsetTag);
 

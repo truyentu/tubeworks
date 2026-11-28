@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -16,11 +18,19 @@ namespace Tube.Worker
     internal sealed class JobCoordinator : IDisposable
     {
         private readonly string directory;
+        private readonly int maxJobsPerSession;
         private readonly ConcurrentDictionary<string, Job> jobs = new ConcurrentDictionary<string, Job>();
-        private readonly CadInputSessionCache sessionCache = new CadInputSessionCache();
+        private readonly CadInputSessionCache sessionCache = new CadInputSessionCache(32);
+        private readonly AssemblySessionCache assemblyCache = new AssemblySessionCache(2);
         private readonly object sync = new object();
         private Job active;
-        internal JobCoordinator(string directory) { this.directory = Path.GetFullPath(directory); Directory.CreateDirectory(this.directory); }
+
+        internal JobCoordinator(string directory, int maxJobsPerSession = 64)
+        {
+            this.directory = Path.GetFullPath(directory);
+            this.maxJobsPerSession = maxJobsPerSession > 0 ? maxJobsPerSession : 64;
+            Directory.CreateDirectory(this.directory);
+        }
 
         internal JobStatus Submit(string id, JobRequest request)
         {
@@ -44,7 +54,7 @@ namespace Tube.Worker
             lock (sync)
             {
                 if (active != null && !JobStates.IsTerminal(GetStatus(active.Id).State)) throw new ProtocolException("WorkerBusy", "This worker already owns an active CAD job.");
-                if (jobs.Count >= 64) throw new ProtocolException("SessionJobLimit", "Restart the worker session after64 jobs.");
+                if (jobs.Count >= maxJobsPerSession) throw new ProtocolException("SessionJobLimit", "Restart the worker session after " + maxJobsPerSession.ToString(CultureInfo.InvariantCulture) + " jobs.");
                 var job = new Job { Id = id, Request = request };
                 if (!jobs.TryAdd(id, job)) throw new ProtocolException("DuplicateJobId", "A job ID cannot be reused.");
                 active = job;
@@ -52,17 +62,21 @@ namespace Tube.Worker
                 return Snapshot(job);
             }
         }
+
         internal JobStatus GetStatus(string id) => Snapshot(Find(id));
+
         internal JobStatus Cancel(string id)
         {
             var job = Find(id);
             lock (job.Sync) { if (!JobStates.IsTerminal(job.State)) job.Cancellation.Cancel(); return Snapshot(job); }
         }
+
         internal JobResult GetResult(string id)
         {
             var job = Find(id);
             lock (job.Sync) { if (!JobStates.IsTerminal(job.State)) throw new ProtocolException("JobNotReady", "Job has not reached a terminal state."); return job.Result; }
         }
+
         private void Execute(Job job)
         {
             JobResult result;
@@ -74,8 +88,10 @@ namespace Tube.Worker
                 {
                     job.Cancellation.Token.ThrowIfCancellationRequested();
                     if (job.Request.ProcessingMode == "AssembleDiagnostic") return Assemble(job);
+                    if (job.Request.ProcessingMode == "InspectAssembly") return InspectAssembly(job);
                     if (job.Request.ProcessingMode == "PreviewDatum") return PreviewDatum(job);
                     if (job.Request.ProcessingMode == "UnbendExport") return UnbendExport(job);
+                    if (job.Request.ProcessingMode == "BatchUnbendAssembly") return BatchUnbendAssembly(job);
                     using (var imported = StepGateway.Import(job.Request.InputPath))
                     {
                         job.Cancellation.Token.ThrowIfCancellationRequested();
@@ -107,15 +123,17 @@ namespace Tube.Worker
             {
                 if (job.Cancellation.IsCancellationRequested)
                 {
-                    if (!string.IsNullOrEmpty(result?.OutputStepPath) && File.Exists(result.OutputStepPath))
-                    {
-                        try { File.Delete(result.OutputStepPath); } catch { }
-                    }
+                    CleanupPublishedFiles(job, result);
                     result = Cancelled(job);
                 }
                 try
                 {
-                    bool hasManifest = job.Artifacts != null && (result.AssemblyCompleted || result.StepExportCompleted || !string.IsNullOrEmpty(result.SourcePreviewPath));
+                    bool hasManifest = job.Artifacts != null && (
+                        result.AssemblyCompleted ||
+                        result.StepExportCompleted ||
+                        !string.IsNullOrEmpty(result.SourcePreviewPath) ||
+                        !string.IsNullOrEmpty(result.AssemblyContextPreviewPath) ||
+                        result.BatchResults != null);
                     if (hasManifest)
                     {
                         VerifyHash(job);
@@ -134,8 +152,205 @@ namespace Tube.Worker
                 job.Result = result; job.State = result.State;
             }
         }
+
+        private JobResult InspectAssembly(Job job)
+        {
+            var doc = StepDocument.ParseFile(job.Request.InputPath, StepDocument.AssemblyMaxRecords);
+            var profile = doc.InspectAssemblyProfile();
+
+            // Classic single-solid AP203 fast path: preserves 100% single-part PreviewDatum behavior & sessionCache(null) alignment!
+            if (profile.ManifoldSolidEntityCount == 1 &&
+                profile.SolidNodes.Count == 1 &&
+                profile.NauoCount == 0 &&
+                !job.Request.AssemblySolidIndex.HasValue &&
+                string.Equals(profile.Schema, "CONFIG_CONTROL_DESIGN", StringComparison.Ordinal))
+            {
+                var singleResult = PreviewDatum(job);
+                int arcCount = singleResult.CarrierSegments != null ? singleResult.CarrierSegments.Count(s => s.Kind == "Arc") : 0;
+                string cat = arcCount > 0 ? TubeCategories.BentTube : TubeCategories.StraightTube;
+                double od = singleResult.Datum?.OuterDiameterMm ?? 0.0;
+                double id = singleResult.Datum?.InnerDiameterMm ?? 0.0;
+                double wall = Math.Max(0.0, 0.5 * (od - id));
+                double devLen = singleResult.Datum?.DevelopedLengthMm ?? 0.0;
+                string partName = profile.SolidNodes.Count > 0 ? profile.SolidNodes[0].CleanPartName : Path.GetFileNameWithoutExtension(job.Request.InputPath);
+
+                singleResult.AssemblyManifest = new AssemblyManifestDto
+                {
+                    Schema = profile.Schema,
+                    NormalizedProtocol = "AP203",
+                    SourceLengthUnitToMm = profile.LengthUnitToMm,
+                    IsHierarchicalAssembly = false,
+                    TotalSolidCount = 1,
+                    BentTubeCount = arcCount > 0 ? 1 : 0,
+                    StraightTubeCount = arcCount == 0 ? 1 : 0,
+                    HollowTubeCount = 1,
+                    WarningCount = 0,
+                    NonTubeCount = 0,
+                    BomGroupCount = 1,
+                    DefaultSelectedSolidIndex = null,
+                    Items = new[]
+                    {
+                        new AssemblySolidItemDto
+                        {
+                            SolidIndex = 0,
+                            ManifoldSolidEntityId = profile.SolidNodes.Count > 0 ? profile.SolidNodes[0].ManifoldSolidEntityId : 0,
+                            RawStepName = partName,
+                            AssemblyPath = partName,
+                            CleanPartName = partName,
+                            Category = cat,
+                            FaceCount = singleResult.Inspection?.FaceCount ?? 0,
+                            OuterDiameterMm = od,
+                            InnerDiameterMm = id,
+                            WallThicknessMm = wall,
+                            BendCount = arcCount,
+                            DevelopedLengthMm = devLen,
+                            VolumeMm3 = singleResult.Inspection?.VolumeMm3 ?? 0.0,
+                            BomGroupId = "BOM-01",
+                            BomQuantity = 1,
+                            IsBomRepresentative = true
+                        }
+                    },
+                    BomGroups = new[]
+                    {
+                        new AssemblyBomGroupDto
+                        {
+                            BomGroupId = "BOM-01",
+                            RepresentativeSolidIndex = 0,
+                            CleanPartName = partName,
+                            Category = cat,
+                            Quantity = 1,
+                            OuterDiameterMm = od,
+                            InnerDiameterMm = id,
+                            WallThicknessMm = wall,
+                            BendCount = arcCount,
+                            DevelopedLengthMm = devLen,
+                            MemberSolidIndices = new[] { 0 }
+                        }
+                    }
+                };
+                return singleResult;
+            }
+
+            var asmEntry = assemblyCache.GetOrInspect(
+                job.Request.InputPath,
+                job.Request.InputSha256,
+                state => SetState(job, state),
+                job.Cancellation.Token);
+
+            if (job.Request.ForceOverrideSolidIndices != null && job.Request.ForceOverrideSolidIndices.Length > 0)
+            {
+                StepRoundTripVerifier.EnsureForcedOverridesPromoted(
+                    job.Request.InputPath,
+                    job.Request.InputSha256,
+                    job.Request.ForceOverrideSolidIndices,
+                    sessionCache,
+                    assemblyCache,
+                    job.Cancellation.Token);
+            }
+
+            job.Cancellation.Token.ThrowIfCancellationRequested();
+            VerifyHash(job);
+            job.Artifacts = new JobArtifacts(directory, job.Id);
+
+            string contextPreviewPath = null;
+            string contextPreviewSha = null;
+            if (asmEntry.Manifest.TotalSolidCount > 1)
+            {
+                var contextPreview = PreviewMesher.BuildAssemblyContextPreview(
+                    asmEntry,
+                    job.Id,
+                    job.Request.InputSha256,
+                    job.Cancellation.Token);
+                contextPreviewPath = job.Artifacts.WriteRawJson(
+                    "preview-assembly-context.json",
+                    PreviewArtifactLoader.Serialize(contextPreview),
+                    out contextPreviewSha);
+            }
+
+            int? targetSolid = job.Request.AssemblySolidIndex
+                ?? asmEntry.Manifest.DefaultSelectedSolidIndex
+                ?? (asmEntry.Manifest.TotalSolidCount == 1 ? 0 : (int?)null);
+            bool forceTarget = job.Request.ForceTubeOverride ||
+                (targetSolid.HasValue && job.Request.ForceOverrideSolidIndices != null && Array.IndexOf(job.Request.ForceOverrideSolidIndices, targetSolid.Value) >= 0);
+            if (targetSolid.HasValue &&
+                targetSolid.Value >= 0 &&
+                targetSolid.Value < asmEntry.Manifest.Items.Length &&
+                (asmEntry.Manifest.TotalSolidCount == 1 || asmEntry.Manifest.Items[targetSolid.Value].IsHollowTube || forceTarget))
+            {
+                var preview = StepRoundTripVerifier.PreviewDatum(
+                    job.Request.InputPath,
+                    job.Request.InputSha256,
+                    job.Id,
+                    job.Request.StartEndId,
+                    job.Request.AngularOffsetDegrees,
+                    state => SetState(job, state),
+                    job.Cancellation.Token,
+                    sessionCache,
+                    assemblyCache,
+                    targetSolid.Value,
+                    forceTarget);
+
+                job.Cancellation.Token.ThrowIfCancellationRequested();
+                VerifyHash(job);
+                var sourcePreviewPath = job.Artifacts.WriteRawJson("preview-source.json", PreviewArtifactLoader.Serialize(preview.SourcePreview), out var sourcePreviewSha);
+                job.Artifacts.WriteJson("datum-summary.json", new { preview.Datum, preview.CarrierSegments, preview.YbcRows, AssemblySolidIndex = targetSolid.Value });
+                job.Artifacts.WriteJson("assembly-manifest.json", asmEntry.Manifest);
+
+                return new JobResult
+                {
+                    JobId = job.Id,
+                    InputSha256 = job.Request.InputSha256,
+                    State = JobState.Unverified,
+                    InspectionCompleted = true,
+                    Schema = preview.Schema,
+                    SourceLengthUnitToMm = preview.SourceLengthUnitToMm,
+                    Inspection = ToInspection(preview.ProcessingFacts),
+                    Datum = preview.Datum,
+                    CarrierSegments = preview.CarrierSegments,
+                    YbcRows = preview.YbcRows,
+                    SourcePreviewPath = sourcePreviewPath,
+                    SourcePreviewSha256 = sourcePreviewSha,
+                    AssemblyContextPreviewPath = contextPreviewPath,
+                    AssemblyContextPreviewSha256 = contextPreviewSha,
+                    AssemblyManifest = asmEntry.Manifest,
+                    AssemblySolidIndex = targetSolid.Value,
+                    Limitations = preview.Limitations
+                };
+            }
+
+            job.Artifacts.WriteJson("assembly-manifest.json", asmEntry.Manifest);
+            return new JobResult
+            {
+                JobId = job.Id,
+                InputSha256 = job.Request.InputSha256,
+                State = JobState.Unverified,
+                InspectionCompleted = true,
+                Schema = asmEntry.Manifest.Schema,
+                SourceLengthUnitToMm = asmEntry.Manifest.SourceLengthUnitToMm,
+                AssemblyContextPreviewPath = contextPreviewPath,
+                AssemblyContextPreviewSha256 = contextPreviewSha,
+                AssemblyManifest = asmEntry.Manifest,
+                AssemblySolidIndex = null,
+                Limitations = new[] { "NoRecognizedHollowTubeInAssembly_InspectWarningsOrForceOverride" }
+            };
+        }
+
         private JobResult PreviewDatum(Job job)
         {
+            bool effectiveForce = job.Request.ForceTubeOverride ||
+                (job.Request.AssemblySolidIndex.HasValue && job.Request.ForceOverrideSolidIndices != null && Array.IndexOf(job.Request.ForceOverrideSolidIndices, job.Request.AssemblySolidIndex.Value) >= 0);
+
+            if (job.Request.AssemblySolidIndex.HasValue && job.Request.ForceOverrideSolidIndices != null && job.Request.ForceOverrideSolidIndices.Length > 0)
+            {
+                StepRoundTripVerifier.EnsureForcedOverridesPromoted(
+                    job.Request.InputPath,
+                    job.Request.InputSha256,
+                    job.Request.ForceOverrideSolidIndices,
+                    sessionCache,
+                    assemblyCache,
+                    job.Cancellation.Token);
+            }
+
             var preview = StepRoundTripVerifier.PreviewDatum(
                 job.Request.InputPath,
                 job.Request.InputSha256,
@@ -144,13 +359,38 @@ namespace Tube.Worker
                 job.Request.AngularOffsetDegrees,
                 state => SetState(job, state),
                 job.Cancellation.Token,
-                sessionCache);
+                sessionCache,
+                job.Request.AssemblySolidIndex.HasValue ? assemblyCache : null,
+                job.Request.AssemblySolidIndex,
+                effectiveForce);
 
             job.Cancellation.Token.ThrowIfCancellationRequested();
             VerifyHash(job);
             job.Artifacts = new JobArtifacts(directory, job.Id);
             var sourcePreviewPath = job.Artifacts.WriteRawJson("preview-source.json", PreviewArtifactLoader.Serialize(preview.SourcePreview), out var sourcePreviewSha);
-            job.Artifacts.WriteJson("datum-summary.json", new { preview.Datum, preview.CarrierSegments, preview.YbcRows });
+            job.Artifacts.WriteJson("datum-summary.json", new { preview.Datum, preview.CarrierSegments, preview.YbcRows, job.Request.AssemblySolidIndex });
+
+            AssemblyManifestDto updatedManifest = null;
+            string refreshedContextPath = null;
+            string refreshedContextSha = null;
+            if (job.Request.AssemblySolidIndex.HasValue && assemblyCache.Contains(job.Request.InputSha256))
+            {
+                var updatedAsmEntry = assemblyCache.GetOrInspect(job.Request.InputPath, job.Request.InputSha256, null, job.Cancellation.Token);
+                updatedManifest = updatedAsmEntry.Manifest;
+                if (effectiveForce && updatedManifest.TotalSolidCount > 1 && updatedAsmEntry.BaseContextMesh == null)
+                {
+                    var refreshedContext = PreviewMesher.BuildAssemblyContextPreview(
+                        updatedAsmEntry,
+                        job.Id,
+                        job.Request.InputSha256,
+                        job.Cancellation.Token);
+                    refreshedContextPath = job.Artifacts.WriteRawJson(
+                        "preview-assembly-context.json",
+                        PreviewArtifactLoader.Serialize(refreshedContext),
+                        out refreshedContextSha);
+                }
+            }
+
             return new JobResult
             {
                 JobId = job.Id,
@@ -165,11 +405,49 @@ namespace Tube.Worker
                 YbcRows = preview.YbcRows,
                 SourcePreviewPath = sourcePreviewPath,
                 SourcePreviewSha256 = sourcePreviewSha,
+                AssemblyContextPreviewPath = refreshedContextPath,
+                AssemblyContextPreviewSha256 = refreshedContextSha,
+                AssemblySolidIndex = job.Request.AssemblySolidIndex,
+                AssemblyManifest = updatedManifest,
                 Limitations = preview.Limitations
             };
         }
+
         private JobResult UnbendExport(Job job)
         {
+            bool effectiveForce = job.Request.ForceTubeOverride ||
+                (job.Request.AssemblySolidIndex.HasValue && job.Request.ForceOverrideSolidIndices != null && Array.IndexOf(job.Request.ForceOverrideSolidIndices, job.Request.AssemblySolidIndex.Value) >= 0);
+
+            string customStem = null;
+            if (job.Request.AssemblySolidIndex.HasValue)
+            {
+                var asmEntry = assemblyCache.GetOrInspect(job.Request.InputPath, job.Request.InputSha256, state => SetState(job, state), job.Cancellation.Token);
+                int sIdx = job.Request.AssemblySolidIndex.Value;
+                int[] toPromote = job.Request.ForceOverrideSolidIndices;
+                if (effectiveForce)
+                {
+                    toPromote = toPromote == null || toPromote.Length == 0
+                        ? new[] { sIdx }
+                        : (Array.IndexOf(toPromote, sIdx) >= 0 ? toPromote : toPromote.Concat(new[] { sIdx }).ToArray());
+                }
+                if (toPromote != null && toPromote.Length > 0)
+                {
+                    StepRoundTripVerifier.EnsureForcedOverridesPromoted(
+                        job.Request.InputPath,
+                        job.Request.InputSha256,
+                        toPromote,
+                        sessionCache,
+                        assemblyCache,
+                        job.Cancellation.Token);
+                }
+                if (asmEntry.Manifest.TotalSolidCount > 1 && sIdx >= 0 && sIdx < asmEntry.Manifest.Items.Length)
+                {
+                    var item = asmEntry.Manifest.Items[sIdx];
+                    int qty = Math.Max(1, item.BomQuantity);
+                    customStem = item.CleanPartName + "_Qty" + qty.ToString(CultureInfo.InvariantCulture);
+                }
+            }
+
             var execution = StepRoundTripVerifier.Execute(
                 job.Request.InputPath,
                 job.Request.InputSha256,
@@ -181,7 +459,13 @@ namespace Tube.Worker
                 state => SetState(job, state),
                 job.Cancellation.Token,
                 sessionCache,
-                skipSourcePreview: job.Request.SkipSourcePreview);
+                skipSourcePreview: job.Request.SkipSourcePreview,
+                assemblyCache: job.Request.AssemblySolidIndex.HasValue ? assemblyCache : null,
+                assemblySolidIndex: job.Request.AssemblySolidIndex,
+                forceTubeOverride: effectiveForce,
+                customOutputStem: customStem);
+
+            TrackPublishedFile(job, execution.OutputStepPath);
 
             try
             {
@@ -195,12 +479,33 @@ namespace Tube.Worker
                     sourcePreviewPath = job.Artifacts.WriteRawJson("preview-source.json", PreviewArtifactLoader.Serialize(execution.SourcePreview), out sourcePreviewSha);
                 }
                 var straightPreviewPath = job.Artifacts.WriteRawJson("preview-straight.json", PreviewArtifactLoader.Serialize(execution.StraightPreview), out var straightPreviewSha);
-                job.Artifacts.WriteJson("ybc-schedule.json", new { execution.Datum, execution.YbcRows });
+                job.Artifacts.WriteJson("ybc-schedule.json", new { execution.Datum, execution.YbcRows, job.Request.AssemblySolidIndex });
                 job.Artifacts.WriteJson("error-budget.json", new { execution.CertificationStatus, execution.ComposedErrorUpperBoundMm, Stages = execution.ErrorBudgetStages });
                 job.Artifacts.WriteJson("face-adoption.json", new { execution.AdoptedFaceCount, execution.TotalEvaluatedFaceCount, Faces = execution.FaceReports });
                 job.Artifacts.WriteJson("geometry-verification.json", execution.GeometryVerification);
                 job.Cancellation.Token.ThrowIfCancellationRequested();
                 VerifyHash(job);
+
+                AssemblyManifestDto updatedManifest = null;
+                string refreshedContextPath = null;
+                string refreshedContextSha = null;
+                if (job.Request.AssemblySolidIndex.HasValue && assemblyCache.Contains(job.Request.InputSha256))
+                {
+                    var updatedAsmEntry = assemblyCache.GetOrInspect(job.Request.InputPath, job.Request.InputSha256, null, job.Cancellation.Token);
+                    updatedManifest = updatedAsmEntry.Manifest;
+                    if (effectiveForce && updatedManifest.TotalSolidCount > 1 && updatedAsmEntry.BaseContextMesh == null)
+                    {
+                        var refreshedContext = PreviewMesher.BuildAssemblyContextPreview(
+                            updatedAsmEntry,
+                            job.Id,
+                            job.Request.InputSha256,
+                            job.Cancellation.Token);
+                        refreshedContextPath = job.Artifacts.WriteRawJson(
+                            "preview-assembly-context.json",
+                            PreviewArtifactLoader.Serialize(refreshedContext),
+                            out refreshedContextSha);
+                    }
+                }
 
                 return new JobResult
                 {
@@ -227,6 +532,10 @@ namespace Tube.Worker
                     SourcePreviewSha256 = sourcePreviewSha,
                     StraightPreviewPath = straightPreviewPath,
                     StraightPreviewSha256 = straightPreviewSha,
+                    AssemblyContextPreviewPath = refreshedContextPath,
+                    AssemblyContextPreviewSha256 = refreshedContextSha,
+                    AssemblySolidIndex = job.Request.AssemblySolidIndex,
+                    AssemblyManifest = updatedManifest,
                     Limitations = execution.Limitations
                 };
             }
@@ -239,6 +548,304 @@ namespace Tube.Worker
                 throw;
             }
         }
+
+        private JobResult BatchUnbendAssembly(Job job)
+        {
+            var asmEntry = assemblyCache.GetOrInspect(
+                job.Request.InputPath,
+                job.Request.InputSha256,
+                state => SetState(job, state),
+                job.Cancellation.Token);
+
+            var forceSet = new HashSet<int>(job.Request.ForceOverrideSolidIndices ?? Array.Empty<int>());
+            if (forceSet.Count > 0)
+            {
+                StepRoundTripVerifier.EnsureForcedOverridesPromoted(
+                    job.Request.InputPath,
+                    job.Request.InputSha256,
+                    job.Request.ForceOverrideSolidIndices,
+                    sessionCache,
+                    assemblyCache,
+                    job.Cancellation.Token);
+            }
+
+            var mf = asmEntry.Manifest;
+            int[] targets = (job.Request.BatchSolidIndices != null && job.Request.BatchSolidIndices.Length > 0)
+                ? job.Request.BatchSolidIndices.Distinct().ToArray()
+                : mf.BomGroups.Select(g => g.RepresentativeSolidIndex)
+                    .Concat(mf.Items.Where(it => it != null && it.IsHollowTube && string.IsNullOrEmpty(it.BomGroupId)).Select(it => it.SolidIndex))
+                    .Distinct()
+                    .ToArray();
+
+            if (targets.Length == 0)
+                throw new CadException("NoBatchTargets", "No hollow tubes selected for Batch Unbend.");
+
+            for (int t = 0; t < targets.Length; t++)
+            {
+                if (targets[t] < 0 || targets[t] >= mf.Items.Length)
+                    throw new CadException("InvalidAssemblySolidIndex", "Batch target solid index " + targets[t] + " is out of range.");
+            }
+
+            Directory.CreateDirectory(job.Request.OutputDirectory);
+            var batchItems = new List<BatchUnbendItemResultDto>(targets.Length);
+            var usedStems = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            try
+            {
+                SetState(job, JobState.Processing);
+                for (int k = 0; k < targets.Length; k++)
+                {
+                    job.Cancellation.Token.ThrowIfCancellationRequested();
+                    VerifyHash(job);
+
+                    int solidIdx = targets[k];
+                    var itemMeta = mf.Items[solidIdx];
+                    int qty = Math.Max(1, itemMeta.BomQuantity);
+                    string baseStem = StepRoundTripVerifier.SanitizeFileStem(itemMeta.CleanPartName) + "_Qty" + qty.ToString(CultureInfo.InvariantCulture);
+                    string uniqueStem = baseStem;
+                    if (!usedStems.Add(uniqueStem))
+                    {
+                        string suffix = !string.IsNullOrEmpty(itemMeta.BomGroupId) ? itemMeta.BomGroupId : ("S" + (solidIdx + 1).ToString(CultureInfo.InvariantCulture));
+                        uniqueStem = baseStem + "_" + StepRoundTripVerifier.SanitizeFileStem(suffix);
+                        usedStems.Add(uniqueStem);
+                    }
+
+                    UpdateBatchProgress(job, k, targets.Length, itemMeta.CleanPartName);
+
+                    bool itemForceOverride = job.Request.ForceTubeOverride || forceSet.Contains(solidIdx);
+                    try
+                    {
+                        var exec = StepRoundTripVerifier.Execute(
+                            job.Request.InputPath,
+                            job.Request.InputSha256,
+                            job.Request.OutputDirectory,
+                            job.Id,
+                            job.Request.StartEndId,
+                            job.Request.AngularOffsetDegrees,
+                            job.Request.AuditClosedReferences,
+                            onState: null,
+                            cancellation: job.Cancellation.Token,
+                            sessionCache: sessionCache,
+                            skipSourcePreview: true,
+                            assemblyCache: assemblyCache,
+                            assemblySolidIndex: solidIdx,
+                            forceTubeOverride: itemForceOverride,
+                            customOutputStem: uniqueStem);
+
+                        TrackPublishedFile(job, exec.OutputStepPath);
+                        job.Cancellation.Token.ThrowIfCancellationRequested();
+
+                        string outPrefix = Path.Combine(
+                            Path.GetDirectoryName(exec.OutputStepPath) ?? job.Request.OutputDirectory,
+                            Path.GetFileNameWithoutExtension(exec.OutputStepPath));
+                        string jsonPath = outPrefix + ".CalYBC.json";
+                        string csvPath = outPrefix + ".csv";
+
+                        string calJson = YbcExportFormatter.FormatCalYbcJson(
+                            exec.YbcRows ?? Array.Empty<YbcRowDto>(),
+                            exec.Datum?.OuterDiameterMm ?? 0.0,
+                            exec.Datum?.InnerDiameterMm ?? 0.0,
+                            exec.Datum?.DevelopedLengthMm ?? 0.0,
+                            job.Request.InputPath,
+                            job.Request.StartEndId,
+                            job.Request.AngularOffsetDegrees);
+                        WriteAtomicUtf8(jsonPath, calJson);
+                        TrackPublishedFile(job, jsonPath);
+
+                        string ybcCsv = YbcExportFormatter.FormatCsv(exec.YbcRows ?? Array.Empty<YbcRowDto>());
+                        WriteAtomicUtf8(csvPath, ybcCsv);
+                        TrackPublishedFile(job, csvPath);
+
+                        batchItems.Add(new BatchUnbendItemResultDto
+                        {
+                            SolidIndex = solidIdx,
+                            BomGroupId = itemMeta.BomGroupId,
+                            Quantity = qty,
+                            CleanPartName = itemMeta.CleanPartName,
+                            Category = itemMeta.Category,
+                            Succeeded = true,
+                            OuterDiameterMm = exec.Datum?.OuterDiameterMm ?? (itemMeta.OuterDiameterMm ?? 0.0),
+                            InnerDiameterMm = exec.Datum?.InnerDiameterMm ?? (itemMeta.InnerDiameterMm ?? 0.0),
+                            BendCount = itemMeta.BendCount,
+                            DevelopedLengthMm = exec.Datum?.DevelopedLengthMm ?? (itemMeta.DevelopedLengthMm ?? 0.0),
+                            OutputStepPath = exec.OutputStepPath,
+                            OutputStepSha256 = exec.OutputStepSha256,
+                            CalYbcJsonPath = jsonPath,
+                            YbcCsvPath = csvPath,
+                            CertificationStatus = exec.CertificationStatus,
+                            ComposedErrorUpperBoundMm = exec.ComposedErrorUpperBoundMm,
+                            AdoptedFaceCount = exec.AdoptedFaceCount,
+                            TotalEvaluatedFaceCount = exec.TotalEvaluatedFaceCount
+                        });
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        throw;
+                    }
+                    catch (Exception itemError) when (itemError is CadException || itemError is ProtocolException)
+                    {
+                        string code = itemError is CadException ce ? ce.Code : ((ProtocolException)itemError).Code;
+                        batchItems.Add(new BatchUnbendItemResultDto
+                        {
+                            SolidIndex = solidIdx,
+                            BomGroupId = itemMeta.BomGroupId,
+                            Quantity = qty,
+                            CleanPartName = itemMeta.CleanPartName,
+                            Category = itemMeta.Category,
+                            Succeeded = false,
+                            OuterDiameterMm = itemMeta.OuterDiameterMm ?? 0.0,
+                            InnerDiameterMm = itemMeta.InnerDiameterMm ?? 0.0,
+                            BendCount = itemMeta.BendCount,
+                            DevelopedLengthMm = itemMeta.DevelopedLengthMm ?? 0.0,
+                            ErrorMessage = code + ": " + itemError.Message
+                        });
+                    }
+
+                    UpdateBatchProgress(job, k + 1, targets.Length, itemMeta.CleanPartName);
+                }
+
+                job.Cancellation.Token.ThrowIfCancellationRequested();
+                VerifyHash(job);
+
+                int succeededCount = batchItems.Count(x => x.Succeeded);
+                if (succeededCount == 0)
+                {
+                    var firstErr = batchItems.FirstOrDefault(x => !string.IsNullOrEmpty(x.ErrorMessage));
+                    throw new CadException("BatchUnbendFailed", firstErr?.ErrorMessage ?? "All batch targets failed unbending.");
+                }
+
+                string summaryCsvPath = AllocateUniqueSummaryCsvPath(job.Request.OutputDirectory, job.Id);
+                WriteAtomicUtf8(summaryCsvPath, YbcExportFormatter.FormatAssemblyCutListCsv(batchItems));
+                TrackPublishedFile(job, summaryCsvPath);
+
+                job.Artifacts = new JobArtifacts(directory, job.Id);
+                job.Artifacts.WriteJson("batch-summary.json", new
+                {
+                    SucceededCount = succeededCount,
+                    TotalCount = batchItems.Count,
+                    SummaryCsvPath = summaryCsvPath,
+                    Results = batchItems
+                });
+
+                var firstSuccess = batchItems.First(x => x.Succeeded);
+                return new JobResult
+                {
+                    JobId = job.Id,
+                    InputSha256 = job.Request.InputSha256,
+                    State = JobState.Unverified,
+                    InspectionCompleted = true,
+                    AssemblyCompleted = true,
+                    StepExportCompleted = true,
+                    Schema = mf.Schema,
+                    SourceLengthUnitToMm = mf.SourceLengthUnitToMm,
+                    CertificationStatus = firstSuccess.CertificationStatus,
+                    ComposedErrorUpperBoundMm = batchItems.Where(x => x.Succeeded).All(x => x.ComposedErrorUpperBoundMm.HasValue)
+                        ? batchItems.Where(x => x.Succeeded).Max(x => x.ComposedErrorUpperBoundMm.Value)
+                        : (double?)null,
+                    AdoptedFaceCount = batchItems.Where(x => x.Succeeded).Sum(x => x.AdoptedFaceCount),
+                    TotalEvaluatedFaceCount = batchItems.Where(x => x.Succeeded).Sum(x => x.TotalEvaluatedFaceCount),
+                    OutputStepPath = firstSuccess.OutputStepPath,
+                    OutputStepSha256 = firstSuccess.OutputStepSha256,
+                    AssemblyManifest = mf,
+                    BatchResults = batchItems.ToArray(),
+                    BatchSummaryCsvPath = summaryCsvPath,
+                    Limitations = new[] { "BatchAssemblyExport_UnverifiedParser" }
+                };
+            }
+            catch
+            {
+                CleanupPublishedFiles(job, null);
+                throw;
+            }
+        }
+
+        private static string AllocateUniqueSummaryCsvPath(string outputDirectory, string jobId)
+        {
+            string fullDir = Path.GetFullPath(outputDirectory);
+            string first = Path.Combine(fullDir, "Assembly_CutList_BOM.csv");
+            if (!File.Exists(first) && !Directory.Exists(first))
+                return first;
+
+            string jobTag = !string.IsNullOrEmpty(jobId) && jobId.Length >= 8 ? jobId.Substring(0, 8) : Guid.NewGuid().ToString("N").Substring(0, 8);
+            for (int suffix = 1; suffix <= 10000; suffix++)
+            {
+                string tag = suffix == 1 ? jobTag : jobTag + "_" + suffix.ToString(CultureInfo.InvariantCulture);
+                string candidate = Path.Combine(fullDir, "Assembly_CutList_BOM_" + tag + ".csv");
+                if (!File.Exists(candidate) && !Directory.Exists(candidate))
+                    return candidate;
+            }
+            throw new CadException("OutputExists", "Unable to allocate a unique Assembly_CutList_BOM.csv filename.");
+        }
+
+        private static void WriteAtomicUtf8(string destinationPath, string content)
+        {
+            string fullDest = Path.GetFullPath(destinationPath);
+            string dir = Path.GetDirectoryName(fullDest);
+            if (!string.IsNullOrEmpty(dir))
+                Directory.CreateDirectory(dir);
+            string stage = fullDest + ".tmp-" + Guid.NewGuid().ToString("N").Substring(0, 8);
+            try
+            {
+                File.WriteAllText(stage, content, new UTF8Encoding(false));
+                if (File.Exists(fullDest))
+                    File.Delete(fullDest);
+                File.Move(stage, fullDest);
+            }
+            finally
+            {
+                if (File.Exists(stage))
+                {
+                    try { File.Delete(stage); } catch { }
+                }
+            }
+        }
+
+        private static void TrackPublishedFile(Job job, string path)
+        {
+            if (string.IsNullOrEmpty(path)) return;
+            lock (job.Sync) job.PublishedFiles.Add(path);
+        }
+
+        private static void CleanupPublishedFiles(Job job, JobResult result)
+        {
+            var toDelete = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            lock (job.Sync)
+            {
+                foreach (var f in job.PublishedFiles)
+                    if (!string.IsNullOrEmpty(f)) toDelete.Add(f);
+                job.PublishedFiles.Clear();
+            }
+            if (!string.IsNullOrEmpty(result?.OutputStepPath))
+                toDelete.Add(result.OutputStepPath);
+            if (!string.IsNullOrEmpty(result?.BatchSummaryCsvPath))
+                toDelete.Add(result.BatchSummaryCsvPath);
+            if (result?.BatchResults != null)
+            {
+                foreach (var b in result.BatchResults)
+                {
+                    if (!string.IsNullOrEmpty(b?.OutputStepPath)) toDelete.Add(b.OutputStepPath);
+                    if (!string.IsNullOrEmpty(b?.CalYbcJsonPath)) toDelete.Add(b.CalYbcJsonPath);
+                    if (!string.IsNullOrEmpty(b?.YbcCsvPath)) toDelete.Add(b.YbcCsvPath);
+                }
+            }
+
+            foreach (var path in toDelete)
+            {
+                try { if (File.Exists(path)) File.Delete(path); } catch { }
+            }
+        }
+
+        private static void UpdateBatchProgress(Job job, int completed, int total, string currentItemName)
+        {
+            lock (job.Sync)
+            {
+                job.Cancellation.Token.ThrowIfCancellationRequested();
+                job.BatchCompletedCount = completed;
+                job.BatchTotalCount = total;
+                job.CurrentBatchItemName = currentItemName;
+            }
+        }
+
         private JobResult Assemble(Job job)
         {
             using (var imported = StepGateway.ImportForProcessing(job.Request.InputPath, cancellation: job.Cancellation.Token))
@@ -289,6 +896,7 @@ namespace Tube.Worker
                 }
             }
         }
+
         private static SolidInspection ToInspection(SolidFacts facts) => new SolidInspection
         {
             DefaultValid = facts.Valid,
@@ -300,6 +908,7 @@ namespace Tube.Worker
             MaxToleranceMm = facts.MaxToleranceMm,
             NativeLinearResolutionMm = facts.NativeLinearResolutionMm
         };
+
         private static void VerifyHash(Job job)
         {
             using (var stream = new FileStream(job.Request.InputPath, FileMode.Open, FileAccess.Read, FileShare.Read))
@@ -308,10 +917,28 @@ namespace Tube.Worker
                 if (!string.Equals(actual, job.Request.InputSha256, StringComparison.OrdinalIgnoreCase)) throw new ProtocolException("InputHashMismatch", "Source no longer matches the submitted input identity.");
             }
         }
+
         private static JobResult Cancelled(Job job) => new JobResult { JobId = job.Id, InputSha256 = job.Request.InputSha256, State = JobState.Cancelled };
         private static void SetState(Job job, JobState state) { lock (job.Sync) { job.Cancellation.Token.ThrowIfCancellationRequested(); job.State = state; } }
         private Job Find(string id) { if (!jobs.TryGetValue(id, out var job)) throw new ProtocolException("JobNotFound", "No job with this identity belongs to the session."); return job; }
-        private static JobStatus Snapshot(Job job) { lock (job.Sync) return new JobStatus { JobId = job.Id, InputSha256 = job.Request.InputSha256, State = job.State, Error = job.Result?.Error }; }
+
+        private static JobStatus Snapshot(Job job)
+        {
+            lock (job.Sync)
+            {
+                return new JobStatus
+                {
+                    JobId = job.Id,
+                    InputSha256 = job.Request.InputSha256,
+                    State = job.State,
+                    BatchCompletedCount = job.BatchCompletedCount,
+                    BatchTotalCount = job.BatchTotalCount,
+                    CurrentBatchItemName = job.CurrentBatchItemName,
+                    Error = job.Result?.Error
+                };
+            }
+        }
+
         public void Dispose()
         {
             foreach (var job in jobs.Values) Cancel(job.Id);
@@ -319,25 +946,35 @@ namespace Tube.Worker
             catch (AggregateException error) { Console.Error.WriteLine(error.Message); }
             try
             {
-                if (sessionCache.EntryCount > 0)
+                if (sessionCache.EntryCount > 0 || assemblyCache.EntryCount > 0)
                 {
                     using (var session = new CadSession())
-                        session.Run(() => sessionCache.Dispose());
+                        session.Run(() =>
+                        {
+                            sessionCache.Dispose();
+                            assemblyCache.Dispose();
+                        });
                 }
                 else
                 {
                     sessionCache.Dispose();
+                    assemblyCache.Dispose();
                 }
             }
             catch (Exception error) { Console.Error.WriteLine(error.Message); }
         }
+
         private sealed class Job
         {
             internal readonly object Sync = new object();
             internal readonly CancellationTokenSource Cancellation = new CancellationTokenSource();
+            internal readonly List<string> PublishedFiles = new List<string>();
             internal string Id;
             internal JobRequest Request;
             internal JobState State = JobState.Queued;
+            internal int? BatchCompletedCount;
+            internal int? BatchTotalCount;
+            internal string CurrentBatchItemName;
             internal JobResult Result;
             internal Task Execution;
             internal JobArtifacts Artifacts;

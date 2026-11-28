@@ -328,7 +328,7 @@ namespace Tube.ClientChecks
         private static void WpfRapidCancelSupersedeAndSessionRollover(string root)
         {
             var baseDir = NewSessionRoot(root, "wpf-storm-rollover");
-            var options = TubeHostEnvironment.DiscoverWorkerOptions(root, Path.Combine(baseDir, "sessions"));
+            var options = TubeHostEnvironment.DiscoverWorkerOptions(root, Path.Combine(baseDir, "sessions"), maxJobsPerSession: 64);
             var factory = new TubeClientSessionFactory(options);
             var oriPath = Path.Combine(root, "docs", "3dtube_ori.STEP");
             var cutPath = Path.Combine(root, "docs", "3dtube_cut.STEP");
