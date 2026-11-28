@@ -236,6 +236,33 @@ namespace Tube.Wpf
                 await _viewModel.RefreshDatumPreviewAsync();
         }
 
+        private void OnPresetWallClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel == null) return;
+            if (sender is Button btn && btn.Tag != null)
+            {
+                _viewModel.AssumedWallText = btn.Tag.ToString();
+            }
+        }
+
+        private async void OnApplyWallSelectedClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel != null)
+                await _viewModel.ApplyAssumedWallToSelectedAsync();
+        }
+
+        private async void OnApplyWallAllClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel != null)
+                await _viewModel.ApplyAssumedWallToAllWarningsAsync();
+        }
+
+        private async void OnResetWallOverridesClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel != null)
+                await _viewModel.ResetAssumedWallOverridesAsync();
+        }
+
         private async void OnRunUnbendClick(object sender, RoutedEventArgs e)
         {
             if (_viewModel != null)

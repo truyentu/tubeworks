@@ -49,16 +49,19 @@ namespace Tube.Domain
         public IReadOnlyList<CarrierInterface> Interfaces { get; }
         public IReadOnlyList<SurfacePatch> SourcePatches { get; }
         public IReadOnlyList<int> PayloadFaceIndices { get; }
+        public Vec3? ClosedLoopSplitPoint { get; }
+        public bool IsClosedLoopSplit => ClosedLoopSplitPoint.HasValue;
         public bool GeometryCertified => false;
         public bool ScopeValidated => false;
         public bool TerminalDatumResolved => false;
         public string OrderingConvention => "Provisional terminal-interface order (optionally reversed); CutEnvelope A/B unresolved";
         public CarrierChain(double innerRadius, double outerRadius, IEnumerable<CarrierSegment> segments, IEnumerable<CarrierInterface> interfaces,
-            IEnumerable<SurfacePatch> sourcePatches, IEnumerable<int> payloadFaces)
+            IEnumerable<SurfacePatch> sourcePatches, IEnumerable<int> payloadFaces, Vec3? closedLoopSplitPoint = null)
         {
             InnerDiameterMm = 2 * innerRadius; OuterDiameterMm = 2 * outerRadius;
             Segments = Array.AsReadOnly(segments.ToArray()); Interfaces = Array.AsReadOnly(interfaces.ToArray());
             SourcePatches = Array.AsReadOnly(sourcePatches.ToArray()); PayloadFaceIndices = Array.AsReadOnly(payloadFaces.OrderBy(x => x).ToArray());
+            ClosedLoopSplitPoint = closedLoopSplitPoint;
         }
     }
 }

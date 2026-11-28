@@ -94,6 +94,8 @@ namespace Tube.Wpf
         public double AngularOffsetDegrees { get; set; }
         public double OuterDiameterMm { get; set; }
         public double InnerDiameterMm { get; set; }
+        public bool IsSolidCoreOrigin { get; set; }
+        public double? AssumedWallThicknessMm { get; set; }
         public double DevelopedLengthMm { get; set; }
         public string CertificationStatus { get; set; }
         public double? ComposedErrorUpperBoundMm { get; set; }

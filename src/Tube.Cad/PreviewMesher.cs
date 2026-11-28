@@ -187,6 +187,11 @@ namespace Tube.Cad
                                 normList.Add(nz);
                             }
 
+                            int lastSegIdx = segmentCount - 1;
+                            bool isClosedSplitSeg0 = srcSegIdx == 0 && scope.Chain.ClosedLoopSplitPoint.HasValue;
+                            Vec3 splitPt = isClosedSplitSeg0 ? scope.Chain.ClosedLoopSplitPoint.Value : default;
+                            Vec3 splitDir = isClosedSplitSeg0 ? scope.Chain.Segments[0].StartTangent : default;
+
                             for (int t = 0; t + 2 < rawIdx.Length; t += 3)
                             {
                                 int l0 = rawIdx[t];
@@ -199,7 +204,18 @@ namespace Tube.Cad
                                 cleanIndices.Add(vertexBase + l0);
                                 cleanIndices.Add(vertexBase + l1);
                                 cleanIndices.Add(vertexBase + l2);
-                                srcSegOwners.Add(srcSegIdx);
+
+                                int ownerSeg = srcSegIdx;
+                                if (isClosedSplitSeg0)
+                                {
+                                    var p0 = rawVerts[l0];
+                                    var p1 = rawVerts[l1];
+                                    var p2 = rawVerts[l2];
+                                    var centroid = new Vec3((p0.X + p1.X + p2.X) / 3.0, (p0.Y + p1.Y + p2.Y) / 3.0, (p0.Z + p1.Z + p2.Z) / 3.0);
+                                    if ((centroid - splitPt).Dot(splitDir) < 0.0)
+                                        ownerSeg = lastSegIdx;
+                                }
+                                srcSegOwners.Add(ownerSeg);
                             }
                         }
                     }
@@ -428,20 +444,30 @@ namespace Tube.Cad
 
         private static void AttachSourceOverlays(PreviewArtifact artifact, DatumResult datum)
         {
+            var posA = datum.EndA.Marker;
+            var posB = datum.EndB.Marker;
+            if (datum.Scope.Chain.IsClosedLoopSplit)
+            {
+                double sepA = Math.Min(4.0, 0.25 * Math.Max(1.0, datum.EndA.Projection.MaxMm));
+                double sepB = Math.Min(4.0, 0.25 * Math.Max(1.0, datum.EndB.Projection.MaxMm));
+                posA = posA - datum.EndA.OutwardTangent * sepA;
+                posB = posB - datum.EndB.OutwardTangent * sepB;
+            }
+
             artifact.Markers = new[]
             {
                 new PreviewMarker
                 {
                     Id = "A",
                     Selected = datum.StartEndId == "A",
-                    Position = ToVec(datum.EndA.Marker),
+                    Position = ToVec(posA),
                     OutwardTangent = ToVec(datum.EndA.OutwardTangent)
                 },
                 new PreviewMarker
                 {
                     Id = "B",
                     Selected = datum.StartEndId == "B",
-                    Position = ToVec(datum.EndB.Marker),
+                    Position = ToVec(posB),
                     OutwardTangent = ToVec(datum.EndB.OutwardTangent)
                 }
             };

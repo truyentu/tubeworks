@@ -23,6 +23,8 @@ namespace Tube.Checks
             cases.Add("Carrier.AssemblyTubeOnlyAndMixTypeClassificationAndBom", AssemblyTubeOnlyAndMixTypeClassificationAndBom);
             cases.Add("Carrier.AssemblyHierarchicalAp214NauoAndMirrorChiralityGuard", AssemblyHierarchicalAp214NauoAndMirrorChiralityGuard);
             cases.Add("Carrier.AssemblyMappedItemAndForceInspectBomGuard", AssemblyMappedItemAndForceInspectBomGuard);
+            cases.Add("Carrier.SolidCoreOuterSkinYbcAndMaterialNormalTriage", SolidCoreOuterSkinYbcAndMaterialNormalTriage);
+            cases.Add("RoundTrip.SolidCoreAssumedWallAndSolidRodUnbend", SolidCoreAssumedWallAndSolidRodUnbend);
         }
 
         private static void AssemblyProfileDualModeAndSecurity()
@@ -1008,6 +1010,132 @@ namespace Tube.Checks
                     PreviewMesher.BuildAssemblyContextPreview(tEntry, Guid.NewGuid().ToString("N"), twinSha, CancellationToken.None);
                     Check.True(tEntry.BaseContextMesh.SelectableTubeTriangleCount > 0 && tEntry.BaseContextMesh.GhostNonTubeTriangleCount == 0,
                         "Rebuilt BaseContextMesh upgraded both promoted thick tubes to 0.1 mm selectable tube triangles");
+                }
+            });
+        }
+
+        private static void SolidCoreOuterSkinYbcAndMaterialNormalTriage()
+        {
+            ScopeChecks.Run(() =>
+            {
+                string tubeOnlyPath = Path.Combine(Program.Root, "docs", "step_files", "tube_only.STEP");
+                string tubeOnlySha = ComputeFileSha256(tubeOnlyPath);
+                string mixTypePath = Path.Combine(Program.Root, "docs", "step_files", "mix_type.STEP");
+                string mixTypeSha = ComputeFileSha256(mixTypePath);
+
+                using (var asmCache = new AssemblySessionCache(maxEntries: 2))
+                using (var cadCache = new CadInputSessionCache(maxEntries: 32))
+                {
+                    var tubeEntry = asmCache.GetOrInspect(tubeOnlyPath, tubeOnlySha, null, CancellationToken.None);
+                    var items = tubeEntry.Manifest.Items;
+
+                    // All 6 warning bars in tube_only.STEP ([0, 1, 2, 3, 15, 16]) must resolve outer-skin carriers (IsSolidCoreOrigin == true)
+                    int[] solidCoreIndices = { 0, 1, 2, 3, 15, 16 };
+                    foreach (int idx in solidCoreIndices)
+                    {
+                        Check.True(items[idx].IsSolidCoreOrigin, $"tube_only[{idx}] ({items[idx].CleanPartName}) flagged IsSolidCoreOrigin == true");
+                        Check.True(items[idx].DevelopedLengthMm.HasValue && items[idx].DevelopedLengthMm.Value > 100.0,
+                            $"tube_only[{idx}] ({items[idx].CleanPartName}) has exact outer-skin DevelopedLengthMm");
+
+                        // Immediate PreviewDatum without wall thickness t MUST succeed and return full YBC rows + SourcePreview!
+                        var prev = StepRoundTripVerifier.PreviewDatum(
+                            tubeOnlyPath, tubeOnlySha, Guid.NewGuid().ToString("N"),
+                            "A", 0.0, null, CancellationToken.None, cadCache, asmCache, idx, forceTubeOverride: false);
+                        Check.True(prev.YbcRows != null && prev.YbcRows.Length > 0, $"tube_only[{idx}] PreviewDatum returned YBC rows");
+                        Check.Near(0.0, prev.Datum.InnerDiameterMm, 1e-9, $"tube_only[{idx}] PreviewDatum reports InnerDiameterMm == 0 before wall assignment");
+                        Check.True(prev.SourcePreview != null && prev.SourcePreview.Markers != null && prev.SourcePreview.Markers.Length == 2,
+                            $"tube_only[{idx}] SourcePreview includes Markers A & B");
+                    }
+
+                    Check.Equal(0, items[0].BendCount, "26.7 1660 outer-skin BendCount == 0");
+                    Check.Equal(0, items[2].BendCount, "42.2 960 outer-skin BendCount == 0");
+                    Check.Equal(8, items[15].BendCount, "cang truoc closed-hoop outer-skin BendCount == 8");
+                    Check.Equal(4, items[16].BendCount, "can_sau closed-hoop outer-skin BendCount == 4");
+
+                    // mix_type.STEP: verify cang truoc [34] closed hoop with 2 welded mounting tabs on straight segment resolves outer-skin YBC!
+                    var mixEntry = asmCache.GetOrInspect(mixTypePath, mixTypeSha, null, CancellationToken.None);
+                    Check.Equal(116, mixEntry.Manifest.NonTubeCount, "mix_type NonTubeCount stays 116");
+                    Check.True(mixEntry.Manifest.Items[34].IsSolidCoreOrigin, "mix_type[34] cang truoc with tabs is IsSolidCoreOrigin");
+                    Check.Equal(8, mixEntry.Manifest.Items[34].BendCount, "mix_type[34] cang truoc closed-hoop BendCount == 8");
+                    var prevMixBumper = StepRoundTripVerifier.PreviewDatum(
+                        mixTypePath, mixTypeSha, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, null, CancellationToken.None, cadCache, asmCache, 34, forceTubeOverride: false);
+                    Check.Equal(9, prevMixBumper.YbcRows.Length, "mix_type[34] cang truoc YBC has 8 bends + 1 terminal straight = 9 rows");
+                }
+            });
+        }
+
+        private static void SolidCoreAssumedWallAndSolidRodUnbend()
+        {
+            ScopeChecks.Run(() =>
+            {
+                string tubeOnlyPath = Path.Combine(Program.Root, "docs", "step_files", "tube_only.STEP");
+                string tubeOnlySha = ComputeFileSha256(tubeOnlyPath);
+                string mixTypePath = Path.Combine(Program.Root, "docs", "step_files", "mix_type.STEP");
+                string mixTypeSha = ComputeFileSha256(mixTypePath);
+                string outDir = Path.Combine(Program.Artifacts, "p222-solidcore-out");
+
+                using (var asmCache = new AssemblySessionCache(maxEntries: 2))
+                using (var cadCache = new CadInputSessionCache(maxEntries: 32))
+                {
+                    // 1. Unassigned solid-core unbend MUST still reject with SolidCoreTubeUnsupported
+                    Program.ExpectCode("SolidCoreTubeUnsupported", () =>
+                        StepRoundTripVerifier.Execute(
+                            tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                            "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 0, false, "unassigned", assumedWallThicknessMm: null));
+
+                    // 2. Out-of-range wall thickness (t/OD > 0.45) MUST reject with InvalidAssumedWallThickness
+                    Program.ExpectCode("InvalidAssumedWallThickness", () =>
+                        StepRoundTripVerifier.Execute(
+                            tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                            "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 0, false, "bad_t", assumedWallThicknessMm: 13.0));
+
+                    // 3. Straight fishmouth solid bar [0] (26.7 1660) with t = 2.0 mm -> hollow +Z AP203 STEP (ID = 22.7 mm)
+                    var ex0 = StepRoundTripVerifier.Execute(
+                        tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, false, asmCache, 0, false, "bar_26_7_t2", assumedWallThicknessMm: 2.0);
+                    Check.True(ex0.StepExportCompleted && File.Exists(ex0.OutputStepPath), "26.7 1660 unbent & exported with t=2.0 mm");
+                    Check.Near(22.7, ex0.Datum.InnerDiameterMm, 1e-6, "26.7 1660 Datum InnerDiameterMm == 22.7 mm");
+                    Check.Equal("AssumedWallSolidCore_Unverified", ex0.CertificationStatus, "26.7 1660 honest AssumedWallSolidCore_Unverified status");
+                    Check.True(ex0.StraightPreview != null && ex0.StraightPreview.TriangleIndices.Length > 0, "26.7 1660 StraightPreview populated");
+
+                    // 4. Notched bar [2] (42.2 960, 4 notches at R=19.1 mm) at exact tangency t = 2.0 mm, thicker t = 3.0 mm, and Solid Rod t = 0.0 mm!
+                    var ex2Tang = StepRoundTripVerifier.Execute(
+                        tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 2, false, "bar_42_2_t2_tangent", assumedWallThicknessMm: 2.0);
+                    Check.True(ex2Tang.StepExportCompleted && ex2Tang.ReimportedFacts.ExactValid && ex2Tang.ReimportedFacts.SolidCount == 1,
+                        "42.2 960 at exact notch tangency t=2.0 mm exported & re-imported as 1 exact-valid hollow solid");
+
+                    var ex2Thick = StepRoundTripVerifier.Execute(
+                        tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 2, false, "bar_42_2_t3", assumedWallThicknessMm: 3.0);
+                    Check.True(ex2Thick.StepExportCompleted && ex2Thick.ReimportedFacts.ExactValid, "42.2 960 at t=3.0 mm (blind outer notches) exact-valid");
+
+                    var ex2SolidRod = StepRoundTripVerifier.Execute(
+                        tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 2, false, "bar_42_2_solidrod", assumedWallThicknessMm: 0.0);
+                    Check.Equal("SolidRodUnbend_Unverified", ex2SolidRod.CertificationStatus, "t=0.0 mm produces SolidRodUnbend_Unverified");
+                    Check.Near(0.0, ex2SolidRod.Datum.InnerDiameterMm, 1e-9, "t=0.0 mm keeps InnerDiameterMm == 0");
+
+                    // 5. Closed-hoop 8-bend cang truoc [15] and 4-bend can_sau [16] with t = 2.0 mm
+                    var ex15 = StepRoundTripVerifier.Execute(
+                        tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 15, false, "cang_truoc_t2", assumedWallThicknessMm: 2.0);
+                    Check.True(ex15.StepExportCompleted && ex15.ReimportedFacts.ExactValid && ex15.YbcRows.Length == 9,
+                        "cang truoc (8 bends closed hoop) unbent & hollowed to exact-valid +Z AP203 STEP");
+
+                    var ex16 = StepRoundTripVerifier.Execute(
+                        tubeOnlyPath, tubeOnlySha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 16, false, "can_sau_t2", assumedWallThicknessMm: 2.0);
+                    Check.True(ex16.StepExportCompleted && ex16.ReimportedFacts.ExactValid && ex16.YbcRows.Length == 5,
+                        "can_sau (4 bends closed hoop) unbent & hollowed to exact-valid +Z AP203 STEP");
+
+                    // 6. mix_type[34] cang truoc with 2 welded mounting tabs on straight segment + t = 2.0 mm!
+                    var exMix34 = StepRoundTripVerifier.Execute(
+                        mixTypePath, mixTypeSha, outDir, Guid.NewGuid().ToString("N"),
+                        "A", 0.0, false, null, CancellationToken.None, cadCache, true, asmCache, 34, false, "mix_cang_truoc_tabs_t2", assumedWallThicknessMm: 2.0);
+                    Check.True(exMix34.StepExportCompleted && exMix34.ReimportedFacts.ExactValid && exMix34.ReimportedFacts.FaceCount > 15,
+                        "mix_type[34] cang truoc unbent + hollowed while preserving both welded mounting tabs on +Z");
                 }
             });
         }

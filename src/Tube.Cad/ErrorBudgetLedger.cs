@@ -693,7 +693,10 @@ namespace Tube.Cad
                     if (chain.Segments.Count == 1)
                     {
                         direction = chain.Segments[0].StartTangent;
-                        origin = chain.SourcePatches[chain.Segments[0].InnerFaceIndices[0]].Support.Location;
+                        int refFace = chain.Segments[0].InnerFaceIndices.Count > 0
+                            ? chain.Segments[0].InnerFaceIndices[0]
+                            : chain.Segments[0].OuterFaceIndices[0];
+                        origin = chain.SourcePatches[refFace].Support.Location;
                         var sign = BoundVector.From(end.OutwardTangent).Dot(BoundVector.From(direction));
                         if (sign.Hi < 0) minimum = true;
                         else if (sign.Lo <= 0) return false;

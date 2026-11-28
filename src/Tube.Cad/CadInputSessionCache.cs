@@ -210,7 +210,8 @@ namespace Tube.Cad
             string verifiedSha256,
             bool requireAuditedReference,
             Action<JobState> onState,
-            CancellationToken cancellation)
+            CancellationToken cancellation,
+            bool allowSolidCoreOuterSkin = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(CadInputSessionCache));
             string shaLower = verifiedSha256.ToLowerInvariant();
@@ -256,6 +257,7 @@ namespace Tube.Cad
                     rawImported.Limitations,
                     requireAuditedReference,
                     retainRawForAuditInRam: false,
+                    allowSolidCoreOuterSkin,
                     onState,
                     cancellation);
             }
@@ -272,7 +274,8 @@ namespace Tube.Cad
             AssemblySessionCache assemblyCache,
             bool requireAuditedReference,
             Action<JobState> onState,
-            CancellationToken cancellation)
+            CancellationToken cancellation,
+            bool allowSolidCoreOuterSkin = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(CadInputSessionCache));
             if (assemblyCache == null) throw new ArgumentNullException(nameof(assemblyCache));
@@ -334,6 +337,7 @@ namespace Tube.Cad
                 baseLimits,
                 requireAuditedReference,
                 retainRawForAuditInRam: true,
+                allowSolidCoreOuterSkin,
                 onState,
                 cancellation);
         }
@@ -350,6 +354,7 @@ namespace Tube.Cad
             string[] initialLimitations,
             bool requireAuditedReference,
             bool retainRawForAuditInRam,
+            bool allowSolidCoreOuterSkin,
             Action<JobState> onState,
             CancellationToken cancellation)
         {
@@ -422,7 +427,11 @@ namespace Tube.Cad
                 cancellation.ThrowIfCancellationRequested();
                 onState?.Invoke(JobState.Recognizing);
 
-                var (policy, chain, topology) = StepRoundTripVerifier.ResolvePolicyAndCarrier(masterProcShape, procFacts, cancellation);
+                var (policy, chain, topology) = StepRoundTripVerifier.ResolvePolicyAndCarrier(
+                    masterProcShape,
+                    procFacts,
+                    cancellation,
+                    allowSolidCoreOuterSkin);
                 var scope = ScopeValidator.ValidateCore(masterProcShape, policy, chain, topology);
                 var terminals = DatumResolver.ResolveTerminals(masterProcShape, scope, policy);
                 string masterFp = PartitionTopology.Fingerprint(masterProcShape);

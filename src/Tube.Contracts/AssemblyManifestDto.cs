@@ -3,6 +3,13 @@ using System.Runtime.Serialization;
 namespace Tube.Contracts
 {
     [DataContract]
+    public sealed class AssumedWallOverrideDto
+    {
+        [DataMember] public int SolidIndex { get; set; }
+        [DataMember] public double WallThicknessMm { get; set; }
+    }
+
+    [DataContract]
     public sealed class AssemblySolidItemDto
     {
         [DataMember] public int SolidIndex { get; set; }
@@ -17,6 +24,9 @@ namespace Tube.Contracts
             Category == "SolidCoreTubeWarning" ||
             Category == "PartialBoreTubeWarning" ||
             Category == "TubeWithAttachedFeatureWarning";
+        [DataMember] public bool IsSolidCoreOrigin { get; set; }
+        [DataMember] public bool HasAssumedWall { get; set; }
+        [DataMember] public double? AssumedWallThicknessMm { get; set; }
         [DataMember] public int FaceCount { get; set; }
         [DataMember] public double? OuterDiameterMm { get; set; }
         [DataMember] public double? InnerDiameterMm { get; set; }
@@ -41,6 +51,9 @@ namespace Tube.Contracts
         [DataMember] public double OuterDiameterMm { get; set; }
         [DataMember] public double InnerDiameterMm { get; set; }
         [DataMember] public double WallThicknessMm { get; set; }
+        [DataMember] public bool IsSolidCoreOrigin { get; set; }
+        [DataMember] public bool HasAssumedWall { get; set; }
+        [DataMember] public double? AssumedWallThicknessMm { get; set; }
         [DataMember] public int BendCount { get; set; }
         [DataMember] public double DevelopedLengthMm { get; set; }
         [DataMember] public int[] MemberSolidIndices { get; set; }

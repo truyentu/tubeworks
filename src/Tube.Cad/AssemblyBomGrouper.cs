@@ -90,6 +90,9 @@ namespace Tube.Cad
             public double OuterDiameterMm;
             public double InnerDiameterMm;
             public double WallThicknessMm;
+            public bool IsSolidCoreOrigin;
+            public bool HasAssumedWall;
+            public double? AssumedWallThicknessMm;
             public int BendCount;
             public double DevelopedLengthMm;
             public readonly List<int> Members = new List<int>();
@@ -132,9 +135,10 @@ namespace Tube.Cad
                     int repIdx = grp.RepresentativeSolidIndex;
                     var repCls = classifications[repIdx];
 
-                    // Step 0: Mode B TShape partner fast-path (strictly same chirality: det(M_i) * det(M_rep) > 0)
+                    // Step 0: Mode B TShape partner fast-path (strictly same chirality AND identical CAD/assumed-wall provenance)
                     if (solids[i].PrototypeGroupIndex == solids[repIdx].PrototypeGroupIndex &&
-                        solids[i].HasMirroredPlacement == solids[repIdx].HasMirroredPlacement)
+                        solids[i].HasMirroredPlacement == solids[repIdx].HasMirroredPlacement &&
+                        MatchesProvenanceAndWall(cls, repCls))
                     {
                         grp.Members.Add(i);
                         matched = true;
@@ -175,6 +179,9 @@ namespace Tube.Cad
                         OuterDiameterMm = cls.OuterDiameterMm ?? 0.0,
                         InnerDiameterMm = cls.InnerDiameterMm ?? 0.0,
                         WallThicknessMm = cls.WallThicknessMm ?? 0.0,
+                        IsSolidCoreOrigin = cls.IsSolidCoreOrigin,
+                        HasAssumedWall = cls.HasAssumedWall,
+                        AssumedWallThicknessMm = cls.AssumedWallThicknessMm,
                         BendCount = cls.BendCount,
                         DevelopedLengthMm = cls.DevelopedLengthMm ?? 0.0
                     };
@@ -204,6 +211,9 @@ namespace Tube.Cad
                     OuterDiameterMm = g.OuterDiameterMm,
                     InnerDiameterMm = g.InnerDiameterMm,
                     WallThicknessMm = g.WallThicknessMm,
+                    IsSolidCoreOrigin = g.IsSolidCoreOrigin,
+                    HasAssumedWall = g.HasAssumedWall,
+                    AssumedWallThicknessMm = g.AssumedWallThicknessMm,
                     BendCount = g.BendCount,
                     DevelopedLengthMm = g.DevelopedLengthMm,
                     MemberSolidIndices = g.Members.ToArray(),
@@ -213,8 +223,24 @@ namespace Tube.Cad
             return dtos;
         }
 
+        private static bool MatchesProvenanceAndWall(TubeClassificationResult a, TubeClassificationResult b)
+        {
+            if (a.IsSolidCoreOrigin != b.IsSolidCoreOrigin || a.HasAssumedWall != b.HasAssumedWall)
+                return false;
+            if (a.HasAssumedWall)
+            {
+                double wa = a.AssumedWallThicknessMm ?? -1.0;
+                double wb = b.AssumedWallThicknessMm ?? -1.0;
+                if (Math.Abs(wa - wb) > 1e-4)
+                    return false;
+            }
+            return true;
+        }
+
         private static bool MatchesCoarseInvariants(TubeClassificationResult a, TubeClassificationResult b)
         {
+            if (!MatchesProvenanceAndWall(a, b))
+                return false;
             if (a.Category != b.Category || a.BendCount != b.BendCount)
                 return false;
             double odA = a.OuterDiameterMm ?? 0, odB = b.OuterDiameterMm ?? 0;

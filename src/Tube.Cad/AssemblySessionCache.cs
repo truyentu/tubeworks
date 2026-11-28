@@ -51,6 +51,7 @@ namespace Tube.Cad
             public StepAssemblyProfile Profile { get; }
             public IReadOnlyList<ExtractedAssemblySolid> Solids { get; private set; }
             internal TubeClassificationResult[] Classifications { get; }
+            private readonly TubeClassificationResult[] coldClassifications;
             public AssemblyManifestDto Manifest { get; }
             public CachedAssemblyContextMesh BaseContextMesh { get; internal set; }
             private bool disposed;
@@ -70,8 +71,111 @@ namespace Tube.Cad
                 Profile = profile;
                 Solids = solids;
                 Classifications = classifications;
+                coldClassifications = classifications.Select(c => c.CloneSnapshot()).ToArray();
                 Manifest = manifest;
             }
+
+            internal bool SyncAssumedWallOverridesAndRebuildBom(
+                IReadOnlyList<AssumedWallOverrideDto> overrides,
+                CancellationToken cancellation = default)
+            {
+                if (disposed || Solids == null || Classifications == null || Manifest?.Items == null)
+                    throw new ObjectDisposedException(nameof(CachedAssemblyEntry));
+
+                var desired = new Dictionary<int, double>();
+                if (overrides != null)
+                {
+                    for (int i = 0; i < overrides.Count; i++)
+                    {
+                        var ov = overrides[i];
+                        if (ov == null) continue;
+                        if (ov.SolidIndex < 0 || ov.SolidIndex >= Solids.Count)
+                            throw new CadException("InvalidAssemblySolidIndex", "Assumed wall solid index " + ov.SolidIndex + " is out of range.");
+
+                        var cold = coldClassifications[ov.SolidIndex];
+                        if (!cold.IsSolidCoreOrigin)
+                        {
+                            throw new CadException(
+                                "NonSolidCoreSelected",
+                                "Solid '" + Solids[ov.SolidIndex].Node.CleanPartName + "' is not a solid-core (ID = 0) tubular part.");
+                        }
+
+                        double w = ov.WallThicknessMm;
+                        if (!double.IsFinite(w) || w < 0.0)
+                            throw new CadException("InvalidAssumedWallThickness", "Assumed wall thickness t must be finite and non-negative.");
+
+                        if (w > 0.0)
+                        {
+                            double od = cold.OuterDiameterMm ?? 0.0;
+                            double ratio = od > 1e-9 ? w / od : 0.0;
+                            if (ratio < 0.005 || ratio > 0.45)
+                            {
+                                throw new CadException(
+                                    "InvalidAssumedWallThickness",
+                                    string.Format(
+                                        System.Globalization.CultureInfo.InvariantCulture,
+                                        "Assumed wall thickness t = {0:0.###} mm on OD {1:0.###} mm gives t/OD = {2:0.000}, outside safe range [0.005, 0.45].",
+                                        w,
+                                        od,
+                                        ratio));
+                            }
+                        }
+
+                        desired[ov.SolidIndex] = w;
+                    }
+                }
+
+                bool changed = false;
+                for (int i = 0; i < Solids.Count; i++)
+                {
+                    var cold = coldClassifications[i];
+                    if (!cold.IsSolidCoreOrigin)
+                        continue;
+
+                    var cur = Classifications[i];
+                    if (desired.TryGetValue(i, out double targetWall))
+                    {
+                        bool alreadySame = cur.HasAssumedWall &&
+                                           cur.AssumedWallThicknessMm.HasValue &&
+                                           Math.Abs(cur.AssumedWallThicknessMm.Value - targetWall) <= 1e-9 &&
+                                           (cur.Category == TubeCategories.BentTube || cur.Category == TubeCategories.StraightTube);
+                        if (!alreadySame)
+                        {
+                            double od = cold.OuterDiameterMm ?? 0.0;
+                            var promoted = cold.CloneSnapshot();
+                            promoted.Category = cold.BendCount > 0 ? TubeCategories.BentTube : TubeCategories.StraightTube;
+                            promoted.OuterDiameterMm = od;
+                            promoted.WallThicknessMm = targetWall;
+                            promoted.InnerDiameterMm = targetWall > 0.0 ? Math.Max(0.0, od - 2.0 * targetWall) : 0.0;
+                            promoted.IsSolidCoreOrigin = true;
+                            promoted.HasAssumedWall = true;
+                            promoted.AssumedWallThicknessMm = targetWall;
+                            promoted.Note = targetWall > 0.0
+                                ? string.Format(System.Globalization.CultureInfo.InvariantCulture, "Solid-core CAD input (ID=0) promoted with user-assigned wall t = {0:0.###} mm", targetWall)
+                                : "Solid-core CAD input (ID=0) promoted in Solid Rod (t = 0) mode";
+                            Classifications[i] = promoted;
+                            changed = true;
+                        }
+                    }
+                    else if (cur.HasAssumedWall)
+                    {
+                        Classifications[i] = cold.CloneSnapshot();
+                        changed = true;
+                    }
+                }
+
+                if (changed)
+                {
+                    BaseContextMesh = null;
+                    var updatedBomGroups = AssemblyBomGrouper.GroupHollowTubes(Solids, Classifications, 0.05, cancellation);
+                    SyncManifestFromClassificationsAndBom(Manifest, Profile, Solids, Classifications, updatedBomGroups);
+                }
+
+                return changed;
+            }
+
+            internal void ResetAssumedWallOverridesAndRebuildBom(CancellationToken cancellation = default) =>
+                SyncAssumedWallOverridesAndRebuildBom(Array.Empty<AssumedWallOverrideDto>(), cancellation);
 
             internal void PromoteForcedSolidAndRebuildBom(int solidIndex, CancellationToken cancellation = default)
             {
@@ -286,6 +390,9 @@ namespace Tube.Cad
                 dto.OuterDiameterMm = cls.OuterDiameterMm;
                 dto.InnerDiameterMm = cls.InnerDiameterMm;
                 dto.WallThicknessMm = cls.WallThicknessMm;
+                dto.IsSolidCoreOrigin = cls.IsSolidCoreOrigin;
+                dto.HasAssumedWall = cls.HasAssumedWall;
+                dto.AssumedWallThicknessMm = cls.AssumedWallThicknessMm;
                 dto.BendCount = cls.BendCount;
                 dto.DevelopedLengthMm = cls.DevelopedLengthMm;
                 dto.VolumeMm3 = cls.VolumeMm3;

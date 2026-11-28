@@ -318,6 +318,168 @@ namespace Tube.ClientChecks
                 var survivingFiles = Directory.GetFiles(cancelOutDir);
                 Check.Equal(1, survivingFiles.Length, "Cancelled BatchUnbendAssembly cleaned up all partial job files while preserving pre-existing file");
                 Check.Equal("PRE_EXISTING_USER_CUTLIST\n", File.ReadAllText(preExistingCsv), "Pre-existing Assembly_CutList_BOM.csv untouched after cancel");
+
+                // 4. P22: Solid-Core (ID = 0) outer-skin PreviewDatum, AssumedWallOverrides SE(3) BOM promotion, BatchUnbend StraightPreview cache artifacts, Reset, and 1-part ID=0 AP203 STEP!
+                var prevSolid15Req = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = batchOutDir,
+                    ProcessingMode = "PreviewDatum",
+                    AssemblySolidIndex = 15, // cang truoc (8 bends closed hoop, ID = 0)
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0
+                };
+                var prevSolid15Sub = await client.SubmitAsync(prevSolid15Req);
+                await Wait(client, prevSolid15Sub.JobId, 60000);
+                var prevSolid15Res = await client.GetResultAsync(prevSolid15Sub.JobId);
+                Check.Equal(JobState.Unverified, prevSolid15Res.State, "PreviewDatum on unassigned ID=0 solid [15] succeeded");
+                Check.Equal(9, prevSolid15Res.YbcRows.Length, "cang truoc [15] outer-skin YBC has 9 rows (8 bends + 1 terminal)");
+                Check.True(Math.Abs(prevSolid15Res.Datum.InnerDiameterMm) <= 1e-9, "Unassigned ID=0 solid reports InnerDiameterMm == 0");
+                Check.Equal(6, prevSolid15Res.AssemblyManifest.WarningCount, "Cold manifest keeps 6 WarningCount before wall assignment");
+
+                var allSixOverrides = new[]
+                {
+                    new AssumedWallOverrideDto { SolidIndex = 0, WallThicknessMm = 2.0 },
+                    new AssumedWallOverrideDto { SolidIndex = 1, WallThicknessMm = 2.0 },
+                    new AssumedWallOverrideDto { SolidIndex = 2, WallThicknessMm = 2.0 },
+                    new AssumedWallOverrideDto { SolidIndex = 3, WallThicknessMm = 2.0 },
+                    new AssumedWallOverrideDto { SolidIndex = 15, WallThicknessMm = 2.0 },
+                    new AssumedWallOverrideDto { SolidIndex = 16, WallThicknessMm = 2.0 }
+                };
+                var promoteReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = batchOutDir,
+                    ProcessingMode = "PreviewDatum",
+                    AssemblySolidIndex = 15,
+                    AssumedWallOverrides = allSixOverrides,
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0
+                };
+                var promoteSub = await client.SubmitAsync(promoteReq);
+                await Wait(client, promoteSub.JobId, 60000);
+                var promoteRes = await client.GetResultAsync(promoteSub.JobId);
+                Check.Equal(19, promoteRes.AssemblyManifest.HollowTubeCount, "Promoting all 6 ID=0 solids yields 19/19 HollowTubeCount");
+                Check.Equal(0, promoteRes.AssemblyManifest.WarningCount, "Promoting all 6 ID=0 solids leaves 0 WarningCount");
+                Check.Equal(12, promoteRes.AssemblyManifest.BomGroupCount, "Twin ID=0 bars merged via SE(3) into 12 total BOM groups (8 hollow + 4 promoted)");
+                Check.Equal(2, promoteRes.AssemblyManifest.Items[0].BomQuantity, "26.7 1660 twins merged into Qty == 2");
+                Check.Equal(2, promoteRes.AssemblyManifest.Items[2].BomQuantity, "42.2 960 twins merged into Qty == 2");
+                Check.True(!string.IsNullOrEmpty(promoteRes.AssemblyContextPreviewPath), "Worker emitted refreshed preview-assembly-context.json after AssumedWallOverrides promotion");
+                Check.True(Math.Abs(promoteRes.Datum.InnerDiameterMm - 22.7) <= 1e-4, "Promoted [15] PreviewDatum reports InnerDiameterMm == 22.7 mm");
+
+                var p22BatchOutDir = Path.Combine(options.SessionDirectory, "p22-batch-out");
+                var p22BatchReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = p22BatchOutDir,
+                    ProcessingMode = "BatchUnbendAssembly",
+                    BatchSolidIndices = new[] { 0, 15 },
+                    AssumedWallOverrides = allSixOverrides,
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0
+                };
+                var p22BatchSub = await client.SubmitAsync(p22BatchReq);
+                await Wait(client, p22BatchSub.JobId, 120000);
+                var p22BatchRes = await client.GetResultAsync(p22BatchSub.JobId);
+                Check.Equal(JobState.Unverified, p22BatchRes.State, "BatchUnbendAssembly on promoted ID=0 BOM items succeeded");
+                Check.Equal(2, p22BatchRes.BatchResults.Length, "2 promoted ID=0 BOM items exported");
+                foreach (var bi in p22BatchRes.BatchResults)
+                {
+                    Check.True(bi.Succeeded && bi.HasAssumedWall && bi.IsSolidCoreOrigin && Math.Abs((bi.AssumedWallThicknessMm ?? 0) - 2.0) <= 1e-6,
+                        $"Batch item {bi.CleanPartName} succeeded with HasAssumedWall=true, t=2.0 mm");
+                    Check.True(!string.IsNullOrEmpty(bi.StraightPreviewPath) && !string.IsNullOrEmpty(bi.StraightPreviewSha256),
+                        $"Batch item {bi.CleanPartName} persisted StraightPreviewPath + SHA256");
+                    var loadedStraight = PreviewArtifactLoader.LoadVerified(bi.StraightPreviewPath, options.SessionDirectory, p22BatchSub.JobId, tubeOnlySha, bi.StraightPreviewSha256);
+                    Check.True(loadedStraight.CoordinateSpace == "Straight" && loadedStraight.TriangleIndices.Length > 0,
+                        $"Verified cached +Z StraightPreview artifact for {bi.CleanPartName}");
+                    Check.True(bi.YbcRows != null && bi.YbcRows.Length > 0 && bi.Datum != null,
+                        $"Batch item {bi.CleanPartName} carries YbcRows & Datum for instant right-viewport cache");
+                    Check.True(File.ReadAllText(bi.CalYbcJsonPath).Contains("\"sourceCoreMode\": \"SolidCoreAssumedWall\""),
+                        $"{bi.CleanPartName} .CalYBC.json records SolidCoreAssumedWall provenance");
+                }
+                Check.True(File.ReadAllText(p22BatchRes.BatchSummaryCsvPath).Contains("[Assumed Wall t=2.000mm]"),
+                    "Assembly_CutList_BOM.csv records [Assumed Wall t=2.000mm] note");
+
+                // Reset AssumedWallOverrides -> restores 13 tubes, 6 warnings, 8 BOM groups and refreshes context mesh!
+                var resetReq = new JobRequest
+                {
+                    InputPath = tubeOnlyPath,
+                    InputSha256 = tubeOnlySha,
+                    OutputDirectory = batchOutDir,
+                    ProcessingMode = "PreviewDatum",
+                    AssemblySolidIndex = 7,
+                    AssumedWallOverrides = null,
+                    StartEndId = "A",
+                    AngularOffsetDegrees = 0.0
+                };
+                var resetSub = await client.SubmitAsync(resetReq);
+                await Wait(client, resetSub.JobId, 60000);
+                var resetRes = await client.GetResultAsync(resetSub.JobId);
+                Check.Equal(13, resetRes.AssemblyManifest.HollowTubeCount, "Reset restored HollowTubeCount == 13");
+                Check.Equal(6, resetRes.AssemblyManifest.WarningCount, "Reset restored WarningCount == 6");
+                Check.Equal(8, resetRes.AssemblyManifest.BomGroupCount, "Reset restored BomGroupCount == 8");
+                Check.True(!string.IsNullOrEmpty(resetRes.AssemblyContextPreviewPath), "Reset emitted refreshed preview-assembly-context.json");
+
+                // Single-part classic AP203 ID=0 solid rod STEP: InspectAssembly -> UnbendExport (SinglePartAssumedWallMm = 2.0)
+                string singleSolidAp203 =
+                    "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('STEP AP203'),'1');\nFILE_NAME('solid_rod_26_7.step','2026-11-29',(''),(''),'','','');\n" +
+                    "FILE_SCHEMA(('CONFIG_CONTROL_DESIGN'));\nENDSEC;\nDATA;\n" +
+                    "#1=PRODUCT('SolidRod267','SolidRod267','',(#8));\n#2=PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE('1','',#1,.MADE.);\n" +
+                    "#3=PRODUCT_DEFINITION('design','',#2,#4);\n#4=DESIGN_CONTEXT('detailed design',#5,'design');\n" +
+                    "#5=APPLICATION_CONTEXT('configuration controlled 3d designs of mechanical parts and assemblies');\n" +
+                    "#6=PRODUCT_DEFINITION_SHAPE('','',#3);\n#7=SHAPE_DEFINITION_REPRESENTATION(#6,#112);\n" +
+                    "#8=MECHANICAL_CONTEXT('',#5,'mechanical');\n" +
+                    "#10=( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#13)) GLOBAL_UNIT_ASSIGNED_CONTEXT((#11,#12,#14)) REPRESENTATION_CONTEXT('ctx','3D') );\n" +
+                    "#11=( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );\n#12=( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );\n" +
+                    "#13=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-06),#11,'','');\n#14=( NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT() );\n" +
+                    "#20=CARTESIAN_POINT('',(0.,0.,0.));\n#21=CARTESIAN_POINT('',(0.,0.,180.));\n" +
+                    "#22=DIRECTION('',(0.,0.,1.));\n#23=DIRECTION('',(1.,0.,0.));\n#24=VECTOR('',#22,1.);\n" +
+                    "#25=AXIS2_PLACEMENT_3D('',#20,#22,#23);\n#26=AXIS2_PLACEMENT_3D('',#21,#22,#23);\n" +
+                    "#30=CYLINDRICAL_SURFACE('',#25,13.35);\n#32=PLANE('',#25);\n#33=PLANE('',#26);\n" +
+                    "#40=CARTESIAN_POINT('',(13.35,0.,0.));\n#41=CARTESIAN_POINT('',(13.35,0.,180.));\n" +
+                    "#44=VERTEX_POINT('',#40);\n#45=VERTEX_POINT('',#41);\n" +
+                    "#50=CIRCLE('',#25,13.35);\n#51=CIRCLE('',#26,13.35);\n#54=LINE('',#40,#24);\n" +
+                    "#60=EDGE_CURVE('',#44,#44,#50,.T.);\n#61=EDGE_CURVE('',#45,#45,#51,.T.);\n#64=EDGE_CURVE('',#44,#45,#54,.T.);\n" +
+                    "#70=ORIENTED_EDGE('',*,*,#60,.T.);\n#71=ORIENTED_EDGE('',*,*,#64,.T.);\n#72=ORIENTED_EDGE('',*,*,#61,.F.);\n#73=ORIENTED_EDGE('',*,*,#64,.F.);\n" +
+                    "#74=EDGE_LOOP('',(#70,#71,#72,#73));\n#75=FACE_OUTER_BOUND('',#74,.T.);\n#76=ADVANCED_FACE('',(#75),#30,.T.);\n" +
+                    "#90=ORIENTED_EDGE('',*,*,#60,.F.);\n#92=EDGE_LOOP('',(#90));\n#94=FACE_OUTER_BOUND('',#92,.T.);\n#96=ADVANCED_FACE('',(#94),#32,.F.);\n" +
+                    "#100=ORIENTED_EDGE('',*,*,#61,.T.);\n#102=EDGE_LOOP('',(#100));\n#104=FACE_OUTER_BOUND('',#102,.T.);\n#106=ADVANCED_FACE('',(#104),#33,.T.);\n" +
+                    "#110=CLOSED_SHELL('',(#76,#96,#106));\n#111=MANIFOLD_SOLID_BREP('SolidRod267',#110);\n" +
+                    "#112=ADVANCED_BREP_SHAPE_REPRESENTATION('SolidRod267',(#25,#111),#10);\nENDSEC;\nEND-ISO-10303-21;\n";
+                var singleSolidPath = Path.Combine(options.SessionDirectory, "solid_rod_26_7.step");
+                File.WriteAllText(singleSolidPath, singleSolidAp203, new UTF8Encoding(false));
+                var singleSolidSha = Hash(singleSolidPath);
+
+                var singleInspectSub = await client.SubmitAsync(new JobRequest
+                {
+                    InputPath = singleSolidPath,
+                    InputSha256 = singleSolidSha,
+                    OutputDirectory = p22BatchOutDir,
+                    ProcessingMode = "InspectAssembly"
+                });
+                await Wait(client, singleInspectSub.JobId, 30000);
+                var singleInspectRes = await client.GetResultAsync(singleInspectSub.JobId);
+                Check.Equal(JobState.Unverified, singleInspectRes.State, "1-part ID=0 AP203 InspectAssembly succeeded");
+                Check.True(singleInspectRes.AssemblyManifest.Items[0].IsSolidCoreOrigin && singleInspectRes.AssemblyManifest.WarningCount == 1,
+                    "1-part ID=0 AP203 flagged IsSolidCoreOrigin == true and WarningCount == 1");
+
+                var singleUnbendSub = await client.SubmitAsync(new JobRequest
+                {
+                    InputPath = singleSolidPath,
+                    InputSha256 = singleSolidSha,
+                    OutputDirectory = p22BatchOutDir,
+                    ProcessingMode = "UnbendExport",
+                    SinglePartAssumedWallMm = 2.0
+                });
+                await Wait(client, singleUnbendSub.JobId, 30000);
+                var singleUnbendRes = await client.GetResultAsync(singleUnbendSub.JobId);
+                Check.True(singleUnbendRes.StepExportCompleted && File.Exists(singleUnbendRes.OutputStepPath),
+                    "1-part ID=0 AP203 UnbendExport with SinglePartAssumedWallMm=2.0 exported hollow +Z STEP");
+                Check.True(Math.Abs(singleUnbendRes.Datum.InnerDiameterMm - 22.7) <= 1e-4,
+                    "1-part ID=0 AP203 UnbendExport produced InnerDiameterMm == 22.7 mm");
             }
         }
         private static string Hash(string path)

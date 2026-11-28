@@ -22,6 +22,8 @@ namespace Tube.Contracts
         [DataMember] public int[] BatchSolidIndices { get; set; }
         [DataMember] public bool ForceTubeOverride { get; set; }
         [DataMember] public int[] ForceOverrideSolidIndices { get; set; }
+        [DataMember] public AssumedWallOverrideDto[] AssumedWallOverrides { get; set; }
+        [DataMember] public double? SinglePartAssumedWallMm { get; set; }
         public void Validate()
         {
             if (!string.IsNullOrEmpty(ProcessingMode) &&
@@ -46,6 +48,19 @@ namespace Tube.Contracts
                     if (ForceOverrideSolidIndices[i] < 0)
                         throw new ProtocolException("InvalidAssemblySolidIndex", "ForceOverrideSolidIndices cannot contain negative indices.");
             }
+            if (AssumedWallOverrides != null)
+            {
+                for (int i = 0; i < AssumedWallOverrides.Length; i++)
+                {
+                    var ov = AssumedWallOverrides[i];
+                    if (ov == null || ov.SolidIndex < 0)
+                        throw new ProtocolException("InvalidAssemblySolidIndex", "AssumedWallOverrides cannot contain null or negative indices.");
+                    if (!Finite(ov.WallThicknessMm) || ov.WallThicknessMm < 0.0)
+                        throw new ProtocolException("InvalidNumericRequest", "AssumedWallOverrides WallThicknessMm must be finite and non-negative.");
+                }
+            }
+            if (SinglePartAssumedWallMm.HasValue && (!Finite(SinglePartAssumedWallMm.Value) || SinglePartAssumedWallMm.Value < 0.0))
+                throw new ProtocolException("InvalidNumericRequest", "SinglePartAssumedWallMm must be finite and non-negative.");
             if (string.IsNullOrWhiteSpace(InputPath) || !Path.IsPathRooted(InputPath) || string.IsNullOrWhiteSpace(OutputDirectory) || !Path.IsPathRooted(OutputDirectory)) throw new ProtocolException("InvalidPath", "Input and output paths must be absolute.");
             if (InputSha256 == null || InputSha256.Length != 64 || !IsHex(InputSha256)) throw new ProtocolException("InvalidInputHash", "InputSha256 must contain64 hexadecimal characters.");
             if (Profile != "AP203Classic" || ReferenceMode != "CutEnvelope" || (StartEndId != "A" && StartEndId != "B")) throw new ProtocolException("UnsupportedJobProfile", "Unsupported profile/datum convention.");

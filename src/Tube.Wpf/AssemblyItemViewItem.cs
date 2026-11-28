@@ -59,6 +59,9 @@ namespace Tube.Wpf
         public bool IsStraightTube => _dto.Category == "StraightTube";
         public bool IsWarning => _dto.IsWarning;
         public bool IsNonTube => !IsHollowTube && !IsWarning;
+        public bool IsSolidCoreOrigin => _dto.IsSolidCoreOrigin;
+        public bool HasAssumedWall => _dto.HasAssumedWall;
+        public double? AssumedWallThicknessMm => _dto.AssumedWallThicknessMm;
         public bool CanForceInspectAsTube => !IsHollowTube;
 
         public string BomGroupId => _dto.BomGroupId ?? string.Empty;
@@ -121,6 +124,26 @@ namespace Tube.Wpf
                     string bends = _dto.BendCount == 0
                         ? "Straight"
                         : _dto.BendCount == 1 ? "1 Bend" : _dto.BendCount.ToString(CultureInfo.InvariantCulture) + " Bends";
+                    if (_dto.HasAssumedWall)
+                    {
+                        double w = _dto.AssumedWallThicknessMm ?? (_dto.WallThicknessMm ?? 0.0);
+                        if (w <= 0.0)
+                        {
+                            return string.Format(
+                                CultureInfo.InvariantCulture,
+                                "Ø{0:0.##} mm (Solid Rod)  •  {1}  •  L={2:0.0} mm",
+                                _dto.OuterDiameterMm ?? 0.0,
+                                bends,
+                                _dto.DevelopedLengthMm ?? 0.0);
+                        }
+                        return string.Format(
+                            CultureInfo.InvariantCulture,
+                            "Ø{0:0.##} × {1:0.##}* mm  •  {2}  •  L={3:0.0} mm",
+                            _dto.OuterDiameterMm ?? 0.0,
+                            w,
+                            bends,
+                            _dto.DevelopedLengthMm ?? 0.0);
+                    }
                     return string.Format(
                         CultureInfo.InvariantCulture,
                         "Ø{0:0.##} × {1:0.##} mm  •  {2}  •  L={3:0.0} mm",
@@ -132,6 +155,22 @@ namespace Tube.Wpf
 
                 if (IsWarning)
                 {
+                    if (_dto.IsSolidCoreOrigin)
+                    {
+                        string bends = _dto.BendCount == 0
+                            ? "Straight"
+                            : _dto.BendCount == 1 ? "1 Bend" : _dto.BendCount.ToString(CultureInfo.InvariantCulture) + " Bends";
+                        string lenPart = _dto.DevelopedLengthMm.HasValue
+                            ? string.Format(CultureInfo.InvariantCulture, "  •  L={0:0.0} mm", _dto.DevelopedLengthMm.Value)
+                            : string.Empty;
+                        return string.Format(
+                            CultureInfo.InvariantCulture,
+                            "Ø{0:0.##} mm  •  {1}{2}  •  ID=0 (Assign t)",
+                            _dto.OuterDiameterMm ?? 0.0,
+                            bends,
+                            lenPart);
+                    }
+
                     string odPart = _dto.OuterDiameterMm.HasValue
                         ? string.Format(CultureInfo.InvariantCulture, "Ø{0:0.##} mm  •  ", _dto.OuterDiameterMm.Value)
                         : string.Empty;

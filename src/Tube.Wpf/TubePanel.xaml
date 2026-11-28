@@ -224,6 +224,60 @@
                                 <Button Content="↻ Refresh Bent Datum &amp; YBC Preview" Click="OnPreviewDatumClick"
                                         IsEnabled="{Binding CanPreviewDatum}"
                                         Style="{StaticResource SwOutlineBlueButtonStyle}" Padding="8,5" />
+
+                                <!-- P22: SOLID-CORE (ID = 0) ASSUMED WALL THICKNESS PANEL -->
+                                <Border x:Name="SolidCoreWallPanel"
+                                        Background="#FFFBEB" BorderBrush="#F59E0B" BorderThickness="1" CornerRadius="2"
+                                        Padding="8,6" Margin="0,8,0,0"
+                                        Visibility="{Binding ShowSolidCoreWallPanel, Converter={StaticResource BoolToVis}}">
+                                    <StackPanel>
+                                        <TextBlock Text="CAD SOLID CORE (ID = 0) — WALL THICKNESS t"
+                                                   FontSize="10.5" FontWeight="Bold" Foreground="#92400E" Margin="0,0,0,3" />
+                                        <TextBlock Text="{Binding SolidCoreWallStatusText}"
+                                                   FontSize="10.5" Foreground="#78350F" TextWrapping="Wrap" Margin="0,0,0,6" />
+                                        <Grid Margin="0,0,0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="62" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Wall t (mm):" FontSize="11" FontWeight="SemiBold"
+                                                       Foreground="#78350F" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBox x:Name="AssumedWallTextBox" Grid.Column="1"
+                                                     Text="{Binding AssumedWallText, UpdateSourceTrigger=PropertyChanged}"
+                                                     Background="#FFFFFF" Foreground="#0F172A" BorderBrush="#D97706"
+                                                     Padding="5,3" FontSize="11.5" TextAlignment="Right" FontFamily="Consolas, Segoe UI" />
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <Button Content="1.5" Tag="1.5" Click="OnPresetWallClick" Style="{StaticResource SwStandardButtonStyle}" Padding="5,2.5" Margin="3,0,0,0" FontSize="10.5" />
+                                                <Button Content="2.0" Tag="2.0" Click="OnPresetWallClick" Style="{StaticResource SwStandardButtonStyle}" Padding="5,2.5" Margin="3,0,0,0" FontSize="10.5" />
+                                                <Button Content="3.0" Tag="3.0" Click="OnPresetWallClick" Style="{StaticResource SwStandardButtonStyle}" Padding="5,2.5" Margin="3,0,0,0" FontSize="10.5" />
+                                                <Button Content="Rod 0" Tag="0" Click="OnPresetWallClick"
+                                                        ToolTip="Solid Rod Mode (t = 0 mm, straighten bar keeping ID = 0)"
+                                                        Style="{StaticResource SwStandardButtonStyle}" Padding="5,2.5" Margin="3,0,0,0" FontSize="10.5" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="ApplyWallSelectedButton" Grid.Column="0"
+                                                    Content="Apply Selected" Click="OnApplyWallSelectedClick"
+                                                    IsEnabled="{Binding CanApplyWallToSelected}"
+                                                    Style="{StaticResource SwPrimaryBlueButtonStyle}" Padding="6,4" FontSize="10.5" />
+                                            <Button x:Name="ApplyWallAllButton" Grid.Column="1"
+                                                    Content="{Binding ApplyAllSolidCoreButtonText}" Click="OnApplyWallAllClick"
+                                                    IsEnabled="{Binding CanApplyWallToAllWarnings}"
+                                                    Visibility="{Binding IsAssemblyMode, Converter={StaticResource BoolToVis}}"
+                                                    Style="{StaticResource SwOutlineBlueButtonStyle}" Padding="7,4" Margin="4,0,0,0" FontSize="10.5" />
+                                            <Button x:Name="ResetWallOverridesButton" Grid.Column="2"
+                                                    Content="Reset" Click="OnResetWallOverridesClick"
+                                                    IsEnabled="{Binding CanResetAssumedWalls}"
+                                                    Style="{StaticResource SwStandardButtonStyle}" Padding="7,4" Margin="4,0,0,0" FontSize="10.5" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                         </StackPanel>
                     </Border>

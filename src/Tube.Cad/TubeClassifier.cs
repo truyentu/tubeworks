@@ -28,6 +28,9 @@ namespace Tube.Cad
         public double? OuterDiameterMm { get; internal set; }
         public double? InnerDiameterMm { get; internal set; }
         public double? WallThicknessMm { get; internal set; }
+        public bool IsSolidCoreOrigin { get; internal set; }
+        public bool HasAssumedWall { get; internal set; }
+        public double? AssumedWallThicknessMm { get; internal set; }
         public int BendCount { get; internal set; }
         public double? DevelopedLengthMm { get; internal set; }
         public double SkinAreaRatio { get; internal set; }
@@ -41,6 +44,32 @@ namespace Tube.Cad
         internal ScopeResult Scope { get; set; }
         internal DatumTerminals Terminals { get; set; }
         internal DatumResult CanonicalDatumA { get; set; }
+
+        internal TubeClassificationResult CloneSnapshot() => new TubeClassificationResult
+        {
+            SolidIndex = SolidIndex,
+            Category = Category,
+            FaceCount = FaceCount,
+            VolumeMm3 = VolumeMm3,
+            SurfaceAreaMm2 = SurfaceAreaMm2,
+            OuterDiameterMm = OuterDiameterMm,
+            InnerDiameterMm = InnerDiameterMm,
+            WallThicknessMm = WallThicknessMm,
+            IsSolidCoreOrigin = IsSolidCoreOrigin,
+            HasAssumedWall = HasAssumedWall,
+            AssumedWallThicknessMm = AssumedWallThicknessMm,
+            BendCount = BendCount,
+            DevelopedLengthMm = DevelopedLengthMm,
+            SkinAreaRatio = SkinAreaRatio,
+            RadialExcessMm = RadialExcessMm,
+            Note = Note,
+            TriagePolicy = TriagePolicy,
+            CarrierChain = CarrierChain,
+            Topology = Topology,
+            Scope = Scope,
+            Terminals = Terminals,
+            CanonicalDatumA = CanonicalDatumA
+        };
     }
 
     internal static class TubeClassifier
@@ -108,10 +137,11 @@ namespace Tube.Cad
                 if (protoCache.TryGetValue(item.PrototypeGroupIndex, out var cachedProto))
                 {
                     var prev = cachedProto.FirstResult;
-                    if (prev.Category == TubeCategories.NonTube ||
-                        prev.Category == TubeCategories.SolidCoreTubeWarning ||
-                        prev.Category == TubeCategories.PartialBoreTubeWarning ||
-                        prev.Category == TubeCategories.TubeWithAttachedFeatureWarning)
+                    if (!prev.IsSolidCoreOrigin &&
+                        (prev.Category == TubeCategories.NonTube ||
+                         prev.Category == TubeCategories.SolidCoreTubeWarning ||
+                         prev.Category == TubeCategories.PartialBoreTubeWarning ||
+                         prev.Category == TubeCategories.TubeWithAttachedFeatureWarning))
                     {
                         results[i] = CloneMetadataOnly(prev, i);
                         continue;
@@ -159,7 +189,7 @@ namespace Tube.Cad
                 if (s1.MatchesSolidCoreWarning)
                 {
                     double vol = ComputeVolumeSafe(worldSolid);
-                    return new TubeClassificationResult
+                    var solidCoreRes = new TubeClassificationResult
                     {
                         SolidIndex = solidIndex,
                         Category = TubeCategories.SolidCoreTubeWarning,
@@ -173,6 +203,9 @@ namespace Tube.Cad
                         DevelopedLengthMm = s1.SolidCoreApproxBendCount == 0 ? s1.SpanMm : (double?)null,
                         Note = s1.SolidCoreWarningNote
                     };
+                    if (!forceTubeOverride)
+                        TryPopulateSolidCoreOuterCarrier(worldSolid, s1, solidCoreRes, cancellation);
+                    return solidCoreRes;
                 }
 
                 return new TubeClassificationResult
@@ -223,7 +256,7 @@ namespace Tube.Cad
                 if (!forceTubeOverride && IsRescuableCarrierException(ex.Code) && QualifiesForPartialBoreWarning(s1))
                 {
                     double od = 2.0 * s1.CandidateOuterRadiusMm;
-                    return new TubeClassificationResult
+                    var partialRes = new TubeClassificationResult
                     {
                         SolidIndex = solidIndex,
                         Category = TubeCategories.PartialBoreTubeWarning,
@@ -237,12 +270,14 @@ namespace Tube.Cad
                         DevelopedLengthMm = s1.TorusCount == 0 ? s1.SpanMm : (double?)null,
                         Note = "Incomplete/blind bore or interrupted carrier (" + ex.Code + ") — cannot unbend without continuous through-bore"
                     };
+                    TryPopulateSolidCoreOuterCarrier(worldSolid, s1, partialRes, cancellation);
+                    return partialRes;
                 }
 
                 // Also check if solid-core warning applies when a spurious small hole caused Stage 1 candidate match
                 if (!forceTubeOverride && s1.MatchesSolidCoreWarning)
                 {
-                    return new TubeClassificationResult
+                    var solidFallbackRes = new TubeClassificationResult
                     {
                         SolidIndex = solidIndex,
                         Category = TubeCategories.SolidCoreTubeWarning,
@@ -256,6 +291,8 @@ namespace Tube.Cad
                         DevelopedLengthMm = s1.SolidCoreApproxBendCount == 0 ? s1.SpanMm : (double?)null,
                         Note = s1.SolidCoreWarningNote
                     };
+                    TryPopulateSolidCoreOuterCarrier(worldSolid, s1, solidFallbackRes, cancellation);
+                    return solidFallbackRes;
                 }
 
                 return new TubeClassificationResult
@@ -923,6 +960,66 @@ namespace Tube.Cad
             return maxExcess;
         }
 
+        private static void TryPopulateSolidCoreOuterCarrier(
+            TopoDS_Shape worldSolid,
+            Stage1Summary s1,
+            TubeClassificationResult target,
+            CancellationToken cancellation)
+        {
+            if (worldSolid == null || worldSolid.IsNull() || target == null)
+                return;
+
+            try
+            {
+                var facts = BuildLightweightFacts(worldSolid, s1);
+                if (!facts.Valid || facts.SolidCount != 1 || facts.VolumeMm3 <= 0)
+                    return;
+
+                var preextracted = CarrierObservationReader.Preextract(worldSolid, facts, inspectIfNull: false);
+                var (policy, chain, topology) = SolidCoreCarrierRecognizer.ResolvePolicyAndOuterCarrier(worldSolid, preextracted, facts, cancellation);
+                var scope = ScopeValidator.ValidateCore(worldSolid, policy, chain, topology);
+                var terminals = DatumResolver.ResolveTerminals(worldSolid, scope, policy);
+                var datumA = DatumResolver.ResolveFromTerminals(terminals, policy, PlaceholderSha, "A", 0.0);
+
+                double od = chain.OuterDiameterMm;
+                double devLen = datumA.TotalLengthMm;
+                if (od < 6.0 || (devLen / od) < 2.5)
+                    return;
+
+                double[] faceAreas = ComputeAllFaceAreas(worldSolid, s1.FaceCount);
+                double outerCarrierArea = 0.0;
+                for (int segIdx = 0; segIdx < chain.Segments.Count; segIdx++)
+                {
+                    foreach (int fi in chain.Segments[segIdx].OuterFaceIndices)
+                    {
+                        if (fi >= 0 && fi < faceAreas.Length)
+                            outerCarrierArea += faceAreas[fi];
+                    }
+                }
+                double skinShare = outerCarrierArea / Math.Max(1e-9, s1.TotalAreaMm2);
+                if (skinShare < 0.45)
+                    return;
+
+                int bendCount = chain.Segments.Count(s => s.Kind == CarrierSegmentKind.Arc);
+                target.IsSolidCoreOrigin = true;
+                target.OuterDiameterMm = od;
+                target.BendCount = bendCount;
+                target.DevelopedLengthMm = devLen;
+                target.SkinAreaRatio = skinShare;
+                target.RadialExcessMm = MeasureMaxRadialExcessMm(worldSolid, chain, scope);
+                target.TriagePolicy = policy;
+                target.CarrierChain = chain;
+                target.Topology = topology;
+                target.Scope = scope;
+                target.Terminals = terminals;
+                target.CanonicalDatumA = datumA;
+            }
+            catch
+            {
+                // Genuinely non-unbendable warning solids (e.g., features cutting into bends or disconnected carrier) keep IsSolidCoreOrigin = false.
+            }
+        }
+
         private static TubeClassificationResult CloneMetadataOnly(TubeClassificationResult src, int newSolidIndex) => new TubeClassificationResult
         {
             SolidIndex = newSolidIndex,
@@ -933,6 +1030,9 @@ namespace Tube.Cad
             OuterDiameterMm = src.OuterDiameterMm,
             InnerDiameterMm = src.InnerDiameterMm,
             WallThicknessMm = src.WallThicknessMm,
+            IsSolidCoreOrigin = src.IsSolidCoreOrigin,
+            HasAssumedWall = src.HasAssumedWall,
+            AssumedWallThicknessMm = src.AssumedWallThicknessMm,
             BendCount = src.BendCount,
             DevelopedLengthMm = src.DevelopedLengthMm,
             SkinAreaRatio = src.SkinAreaRatio,

@@ -15,7 +15,9 @@ namespace Tube.Transport
             double developedLengthMm,
             string sourceFile = null,
             string startEndId = "A",
-            double angularOffsetDegrees = 0.0)
+            double angularOffsetDegrees = 0.0,
+            bool isSolidCoreOrigin = false,
+            double? assumedWallThicknessMm = null)
         {
             if (rows == null)
                 throw new ArgumentNullException(nameof(rows));
@@ -38,6 +40,15 @@ namespace Tube.Transport
             sb.Append("  \"angularOffsetDeg\": ").Append(FormatNumber(angularOffsetDegrees, 4)).Append(",\n");
             sb.Append("  \"Diameter\": ").Append(FormatNumber(outerDiameterMm, 4)).Append(",\n");
             sb.Append("  \"InnerDiameter\": ").Append(FormatNumber(innerDiameterMm, 4)).Append(",\n");
+            if (isSolidCoreOrigin || assumedWallThicknessMm.HasValue)
+            {
+                string coreMode = !assumedWallThicknessMm.HasValue
+                    ? "SolidCoreOuterSkinOnly"
+                    : (assumedWallThicknessMm.Value > 0.0 ? "SolidCoreAssumedWall" : "SolidCoreZeroBoreRod");
+                sb.Append("  \"sourceCoreMode\": \"").Append(coreMode).Append("\",\n");
+                if (assumedWallThicknessMm.HasValue)
+                    sb.Append("  \"assumedWallThicknessMm\": ").Append(FormatNumber(assumedWallThicknessMm.Value, 4)).Append(",\n");
+            }
             sb.Append("  \"Lsum\": ").Append(FormatNumber(developedLengthMm, 4)).Append(",\n");
             sb.Append("  \"YBC\": [");
 
@@ -116,7 +127,15 @@ namespace Tube.Transport
                 AppendCsvCell(sb, string.IsNullOrEmpty(it.OutputStepPath) ? string.Empty : System.IO.Path.GetFileName(it.OutputStepPath)); sb.Append(',');
                 AppendCsvCell(sb, string.IsNullOrEmpty(it.CalYbcJsonPath) ? string.Empty : System.IO.Path.GetFileName(it.CalYbcJsonPath)); sb.Append(',');
                 AppendCsvCell(sb, string.IsNullOrEmpty(it.YbcCsvPath) ? string.Empty : System.IO.Path.GetFileName(it.YbcCsvPath)); sb.Append(',');
-                AppendCsvCell(sb, it.ErrorMessage ?? string.Empty);
+                string trailingNote = it.ErrorMessage ?? string.Empty;
+                if (it.HasAssumedWall)
+                {
+                    string wallTag = it.AssumedWallThicknessMm.GetValueOrDefault() > 0.0
+                        ? string.Format(CultureInfo.InvariantCulture, "[Assumed Wall t={0:F3}mm]", it.AssumedWallThicknessMm.Value)
+                        : "[Solid Rod ID=0]";
+                    trailingNote = string.IsNullOrEmpty(trailingNote) ? wallTag : (wallTag + " " + trailingNote);
+                }
+                AppendCsvCell(sb, trailingNote);
                 sb.Append('\n');
             }
             return sb.ToString();

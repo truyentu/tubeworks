@@ -144,6 +144,9 @@ namespace Tube.Cad
                     ? "End " + datum.StartEndId
                     : "End " + (datum.StartEndId == "A" ? "B" : "A");
 
+                if (chain.IsClosedLoopSplit)
+                    return endTag + " (Closed-Loop Butt-Weld Split)";
+
                 if (payloadFaces.Length > 1 || hasNonPlanarCut)
                 {
                     return hasSplineCut

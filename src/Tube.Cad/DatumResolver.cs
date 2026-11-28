@@ -67,10 +67,43 @@ namespace Tube.Cad
             var n = chain.Segments.Count;
             Vec3 firstMarker, lastMarker, firstOut, lastOut;
             DirectionalRange firstRange, lastRange;
+            if (chain.ClosedLoopSplitPoint.HasValue)
+            {
+                var splitPt = chain.ClosedLoopSplitPoint.Value;
+                firstOut = -chain.Segments[0].StartTangent;
+                lastOut = chain.Segments[n - 1].EndTangent;
+                var firstAnchor = chain.Segments[0].End.Value;
+                var lastAnchor = chain.Segments[n - 1].Start.Value;
+                double firstHalfLen = (firstAnchor - splitPt).Length;
+                double lastHalfLen = (splitPt - lastAnchor).Length;
+                if (firstHalfLen <= policy.RecognizeLinearMm || lastHalfLen <= policy.RecognizeLinearMm)
+                    throw new CadException("UnresolvedExtrema", "Closed-loop split straight halves must exceed working resolution.");
+                firstRange = new DirectionalRange(0.0, firstHalfLen, policy.RecognizeLinearMm);
+                lastRange = new DirectionalRange(0.0, lastHalfLen, policy.RecognizeLinearMm);
+                firstMarker = splitPt;
+                lastMarker = splitPt;
+                var loopRoundedOrder = Compare(firstAnchor, lastAnchor, true);
+                var loopOrder = loopRoundedOrder == 0 ? Compare(firstAnchor, lastAnchor, false) : loopRoundedOrder;
+                var loopFirstIsA = loopOrder < 0;
+                var loopFirstEnd = new TerminalEnvelope(loopFirstIsA ? "A" : "B", 0, firstMarker, firstOut, firstRange);
+                var loopLastEnd = new TerminalEnvelope(loopFirstIsA ? "B" : "A", n - 1, lastMarker, lastOut, lastRange);
+                return new DatumTerminals(
+                    scope,
+                    loopFirstIsA ? loopFirstEnd : loopLastEnd,
+                    loopFirstIsA ? loopLastEnd : loopFirstEnd,
+                    loopFirstEnd,
+                    firstMarker,
+                    lastMarker,
+                    loopRoundedOrder == 0);
+            }
+
             if (n == 1)
             {
                 var axis = chain.Segments[0].StartTangent;
-                var origin = chain.SourcePatches[chain.Segments[0].InnerFaceIndices[0]].Support.Location;
+                int refFace = chain.Segments[0].InnerFaceIndices.Count > 0
+                    ? chain.Segments[0].InnerFaceIndices[0]
+                    : chain.Segments[0].OuterFaceIndices[0];
+                var origin = chain.SourcePatches[refFace].Support.Location;
                 using (var portion = BoundedGeometry.Faces(shape, scope.LinePortions[0].FaceIndices))
                     firstRange = lastRange = BoundedGeometry.Project(portion, Frame.Initial(origin, axis, 0, policy), policy);
                 firstMarker = origin + axis * firstRange.MinMm;

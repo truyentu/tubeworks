@@ -1355,6 +1355,159 @@ namespace Tube.ClientChecks
                     selectTask.GetAwaiter().GetResult();
                 }
             }));
+
+            cases.Add("Wpf.SolidCoreWallAssignmentAndPostBatchStraightPreviewCache", () => RunSta(() =>
+            {
+                var tempDir = NewTempDir(root, "wpf-p22-solidcore");
+                var singleHollowStep = CreateDummyInput(tempDir);
+                var singleFake = new FakeSessionFactory(Path.Combine(tempDir, "single-sess"));
+
+                // 1. Hollow single-part STEP MUST keep SolidCoreWallPanel Collapsed!
+                using (var singleVm = new TubePanelViewModel(singleFake, Path.Combine(tempDir, "single-out"), pollIntervalMs: 8))
+                {
+                    var singlePanel = new TubePanel();
+                    singlePanel.AttachViewModel(singleVm);
+                    singlePanel.Measure(new System.Windows.Size(1440, 860));
+                    singlePanel.Arrange(new System.Windows.Rect(0, 0, 1440, 860));
+                    singlePanel.UpdateLayout();
+
+                    singleVm.SelectInputAsync(singleHollowStep, autoPreview: true).GetAwaiter().GetResult();
+                    singlePanel.UpdateLayout();
+
+                    Check.True(!singleVm.ShowSolidCoreWallPanel, "Hollow single-part STEP keeps ShowSolidCoreWallPanel == false");
+                    var wallBox = singlePanel.FindName("SolidCoreWallPanel") as System.Windows.FrameworkElement;
+                    Check.True(wallBox != null && wallBox.Visibility == System.Windows.Visibility.Collapsed,
+                        "SolidCoreWallPanel is Collapsed for hollow single-part STEP");
+                }
+
+                // 2. Assembly with ID=0 SolidBumper [3]: immediate outer-skin YBC, Wall t assignment, 5-tuple invalidation, Solid Rod mode, Reset, Worker Rollover & Post-Batch +Z Straight Preview Cache!
+                var asmStep = Path.Combine(tempDir, "p22_assembly.step");
+                File.WriteAllText(asmStep, "ISO-10303-21;\n/* P22 ASSEMBLY */\nEND-ISO-10303-21;\n", new UTF8Encoding(false));
+                var asmFake = new AssemblyFakeSessionFactory(Path.Combine(tempDir, "asm-sess"));
+
+                using (var vm = new TubePanelViewModel(asmFake, Path.Combine(tempDir, "asm-out"), pollIntervalMs: 8))
+                {
+                    var panel = new TubePanel();
+                    panel.AttachViewModel(vm);
+                    panel.Measure(new System.Windows.Size(1440, 860));
+                    panel.Arrange(new System.Windows.Rect(0, 0, 1440, 860));
+                    panel.UpdateLayout();
+
+                    vm.SelectInputAsync(asmStep, autoPreview: true).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    var wallBox = panel.FindName("SolidCoreWallPanel") as System.Windows.FrameworkElement;
+                    Check.True(vm.ShowSolidCoreWallPanel && wallBox != null && wallBox.Visibility == System.Windows.Visibility.Visible,
+                        "SolidCoreWallPanel is Visible when assembly contains ID=0 solid-core parts");
+                    Check.Equal("Apply All ID=0 (1)", vm.ApplyAllSolidCoreButtonText, "Apply All button displays ID=0 count");
+
+                    // Select SolidBumper [3] in Warnings tab -> immediate outer-skin SourcePreview + YbcRows, CanPreviewDatum=true, CanUnbend=false!
+                    vm.AssemblyFilterMode = AssemblyExplorerFilterMode.WarningsOnly;
+                    vm.SelectAssemblySolidAsync(3).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    Check.True(vm.CanPreviewDatum && vm.CanExportYbc && !vm.CanUnbend,
+                        "Unassigned ID=0 part enables PreviewDatum & ExportYbc while keeping CanUnbend == false");
+                    Check.True(vm.SourcePreview != null && vm.YbcRows.Count > 0,
+                        "Selecting unassigned ID=0 part immediately loads outer-skin 3D SourcePreview and YbcRows");
+                    Check.True(vm.CertificationBadgeText.Contains("WARNING"), "Badge clearly flags ID=0 SOLID-CORE WARNING");
+                    Check.True(vm.SelectedAssemblyItem.SubtitleText.Contains("ID=0 (Assign t)"), "Warning item subtitle prompts ID=0 (Assign t)");
+
+                    // Out-of-range wall t = 15.0 mm on OD 26.7 mm (t/OD = 0.562 > 0.45) rejected cleanly before worker submission
+                    vm.ApplyAssumedWallToSelectedAsync(15.0).GetAwaiter().GetResult();
+                    Check.True(vm.HasError && vm.ErrorMessage.Contains("[0.005, 0.45]") && !vm.CanUnbend,
+                        "Out-of-range Wall t rejected with clear [0.005, 0.45] validation message");
+
+                    // Apply Wall t = 2.0 mm to selected [3] -> promotes to BentTube, switches filter to BOM, enables Unbend!
+                    vm.ApplyAssumedWallToSelectedAsync(2.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    Check.True(!vm.HasError && vm.CanUnbend && vm.SelectedAssemblyItem.IsHollowTube && vm.SelectedAssemblyItem.HasAssumedWall,
+                        "ApplyAssumedWallToSelectedAsync(2.0) promoted [3] to BentTube with HasAssumedWall == true");
+                    Check.Equal(AssemblyExplorerFilterMode.BomUnique, vm.AssemblyFilterMode,
+                        "Promoting ID=0 item from Warnings tab auto-switched Explorer filter to BOM");
+                    Check.True(vm.SelectedAssemblyItem.SubtitleText.Contains("2* mm"),
+                        "Promoted ID=0 item subtitle marks assumed wall with asterisk (2* mm): " + vm.SelectedAssemblyItem.SubtitleText);
+
+                    // Unbend [3] with t = 2.0 mm -> CanExportStep == true; then change wall to t = 3.0 mm -> 5-tuple invalidates stale export!
+                    vm.RunUnbendAsync().GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.CanExportStep && vm.HasAlignedStraightPreview, "Single Unbend succeeded on promoted [3] at t = 2.0 mm");
+                    int unbendSubmitsBeforeCacheTest = asmFake.UnbendExportSubmitCount;
+                    Check.Equal(1, unbendSubmitsBeforeCacheTest, "Exactly 1 UnbendExport job submitted");
+
+                    vm.ApplyAssumedWallToSelectedAsync(3.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(!vm.CanExportStep && !vm.HasAlignedStraightPreview,
+                        "5-tuple alignment: changing Wall t from 2.0 to 3.0 mm immediately invalidated stale t=2.0 STEP export & straight preview");
+
+                    // Solid Rod Mode (t = 0 mm)
+                    vm.SetSolidRodModeToSelectedAsync().GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.CanUnbend && vm.SelectedAssemblyItem.SubtitleText.Contains("(Solid Rod)"),
+                        "Solid Rod Mode (t=0) sets (Solid Rod) subtitle and keeps CanUnbend == true");
+
+                    // Reset overrides -> restores [3] back to WarningsOnly, WarningCount == 1, CanUnbend == false!
+                    vm.ResetAssumedWallOverridesAsync().GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.Equal(1, vm.AssemblyManifest.WarningCount, "Reset restored WarningCount == 1");
+                    Check.Equal(AssemblyExplorerFilterMode.WarningsOnly, vm.AssemblyFilterMode,
+                        "Resetting active ID=0 item auto-switched Explorer filter back to Warnings so item stays visible");
+                    Check.True(!vm.CanUnbend && !vm.CanResetAssumedWalls, "Reset disabled CanUnbend and CanResetAssumedWalls");
+
+                    // Apply Wall t = 2.0 mm to All ID=0 warnings + simulate cold worker session rollover on Batch Unbend!
+                    vm.ApplyAssumedWallToAllWarningsAsync(2.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.Equal(0, vm.AssemblyManifest.WarningCount, "ApplyAssumedWallToAllWarningsAsync promoted all ID=0 warnings");
+                    Check.Equal(3, vm.AssemblyManifest.BomGroupCount, "Manifest now has 3 BOM groups ([0] Qty=2, [2] Qty=1, [3] Qty=1)");
+
+                    asmFake.SimulateColdWorkerRolloverOnNextSubmit();
+                    var batchDir = Path.Combine(tempDir, "p22-batch-out");
+                    vm.RunBatchUnbendAsync(batchDir).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    Check.True(vm.LatestBatchResults != null && vm.LatestBatchResults.Length == 3 && Array.TrueForAll(vm.LatestBatchResults, r => r.Succeeded),
+                        "BatchUnbend preserved AssumedWallOverrides across cold worker rollover and exported all 3 BOM groups");
+
+                    // IMMEDIATELY after Batch Unbend finishes, active item [3] MUST display its cached +Z StraightPreview in Right Viewport!
+                    Check.True(vm.HasAlignedStraightPreview && panel.StraightPresenter.CurrentArtifact != null,
+                        "Post-Batch Cache: active item [3] immediately renders its +Z straight solid in StraightPresenter right after Batch Unbend");
+                    Check.Near(130.0, panel.StraightPresenter.CurrentArtifact.BoundsMax.Z, 1e-6,
+                        "StraightPresenter displays exact cached +Z mesh for active SolidIndex 3 (BoundsMax.Z == 130)");
+                    Check.True(vm.CanExportStep, "Save Straight STEP button immediately active from Batch Unbend output");
+
+                    // Switch across BOM-01 rep [0], its SE(3) twin member [1], and BOM-02 [2] -> instant 0-UnbendExport cache hits!
+                    vm.SelectAssemblySolidAsync(0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.HasAlignedStraightPreview && panel.StraightPresenter.CurrentArtifact != null,
+                        "Switching to BOM-01 rep [0] immediately displays its cached +Z StraightPreview");
+                    Check.Near(100.0, panel.StraightPresenter.CurrentArtifact.BoundsMax.Z, 1e-6,
+                        "StraightPresenter displays cached +Z mesh for SolidIndex 0 (BoundsMax.Z == 100)");
+
+                    vm.SelectAssemblySolidAsync(1).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.HasAlignedStraightPreview && panel.StraightPresenter.CurrentArtifact != null,
+                        "Switching to BOM-01 twin member [1] (SideRail_R) hits BOM-group +Z StraightPreview cache");
+                    Check.Near(100.0, panel.StraightPresenter.CurrentArtifact.BoundsMax.Z, 1e-6,
+                        "Twin member [1] shares BOM-01 cached +Z mesh (BoundsMax.Z == 100)");
+
+                    vm.SelectAssemblySolidAsync(2).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.HasAlignedStraightPreview && panel.StraightPresenter.CurrentArtifact != null,
+                        "Switching to BOM-02 [2] (CrossStrut) immediately displays its cached +Z StraightPreview");
+                    Check.Near(120.0, panel.StraightPresenter.CurrentArtifact.BoundsMax.Z, 1e-6,
+                        "StraightPresenter displays cached +Z mesh for SolidIndex 2 (BoundsMax.Z == 120)");
+
+                    Check.Equal(unbendSubmitsBeforeCacheTest, asmFake.UnbendExportSubmitCount,
+                        "Zero extra UnbendExport worker jobs were submitted while switching across cached BOM items!");
+
+                    // Changing StartEndId or AngularOffsetDegrees invalidates cached +Z preview until re-run at new datum
+                    vm.AngularOffsetDegrees = 90.0;
+                    panel.UpdateLayout();
+                    Check.True(!vm.HasAlignedStraightPreview && panel.StraightPresenter.CurrentArtifact == null,
+                        "Changing AngularOffsetDegrees to 90° invalidates 0°-aligned batch straight preview");
+                }
+            }));
         }
 
         private static System.Windows.Controls.DataGridCell FindDataGridCell(System.Windows.Controls.DataGridRow row, int displayIndex)
@@ -1822,7 +1975,9 @@ namespace Tube.ClientChecks
         {
             private readonly Dictionary<string, JobResult> _results = new Dictionary<string, JobResult>();
             private AssemblyManifestDto _manifest;
+            private readonly bool _outOfOrderBom;
             private bool _failNextWithSessionLimit;
+            public int UnbendExportSubmitCount { get; private set; }
             public string SessionDirectory { get; }
             public int WorkerProcessId => 0;
             public WorkerCapabilities Capabilities { get; } = new WorkerCapabilities
@@ -1838,6 +1993,7 @@ namespace Tube.ClientChecks
             public AssemblyFakeSessionFactory(string sessionDir, bool outOfOrderBom = false)
             {
                 SessionDirectory = sessionDir;
+                _outOfOrderBom = outOfOrderBom;
                 Directory.CreateDirectory(sessionDir);
                 _manifest = outOfOrderBom ? BuildOutOfOrderBomManifest() : BuildColdManifest();
             }
@@ -1896,7 +2052,7 @@ namespace Tube.ClientChecks
                     new AssemblySolidItemDto { SolidIndex = 0, ManifoldSolidEntityId = 101, CleanPartName = "SideRail_L", Category = "BentTube", FaceCount = 16, OuterDiameterMm = 26.7, InnerDiameterMm = 22.7, WallThicknessMm = 2.0, BendCount = 2, DevelopedLengthMm = 955.0, BomGroupId = "BOM-01", BomQuantity = 2, IsBomRepresentative = true, Note = "2 bends" },
                     new AssemblySolidItemDto { SolidIndex = 1, ManifoldSolidEntityId = 102, CleanPartName = "SideRail_R", Category = "BentTube", FaceCount = 16, OuterDiameterMm = 26.7, InnerDiameterMm = 22.7, WallThicknessMm = 2.0, BendCount = 2, DevelopedLengthMm = 955.0, BomGroupId = "BOM-01", BomQuantity = 2, IsBomRepresentative = false, Note = "2 bends" },
                     new AssemblySolidItemDto { SolidIndex = 2, ManifoldSolidEntityId = 103, CleanPartName = "CrossStrut", Category = "StraightTube", FaceCount = 6, OuterDiameterMm = 26.7, InnerDiameterMm = 22.7, WallThicknessMm = 2.0, BendCount = 0, DevelopedLengthMm = 375.0, BomGroupId = "BOM-02", BomQuantity = 1, IsBomRepresentative = true, Note = "Straight" },
-                    new AssemblySolidItemDto { SolidIndex = 3, ManifoldSolidEntityId = 104, CleanPartName = "SolidBumper", Category = "SolidCoreTubeWarning", FaceCount = 12, OuterDiameterMm = 26.7, BendCount = 2, Note = "Solid-core swept tube (ID = 0)" },
+                    new AssemblySolidItemDto { SolidIndex = 3, ManifoldSolidEntityId = 104, CleanPartName = "SolidBumper", Category = "SolidCoreTubeWarning", IsSolidCoreOrigin = true, FaceCount = 12, OuterDiameterMm = 26.7, BendCount = 2, DevelopedLengthMm = 840.0, Note = "Solid-core swept tube (ID = 0)" },
                     new AssemblySolidItemDto { SolidIndex = 4, ManifoldSolidEntityId = 105, CleanPartName = "ThickHollowBush", Category = "NonTube", FaceCount = 4, Note = "t/OD = 0.30 > 0.22" }
                 },
                 BomGroups = new[]
@@ -1906,7 +2062,150 @@ namespace Tube.ClientChecks
                 }
             };
 
-            private void PromoteIfForced(int idx)
+            private bool SyncAssumedWalls(AssumedWallOverrideDto[] overrides)
+            {
+                if (_outOfOrderBom)
+                    return false;
+
+                double? desiredFor3 = null;
+                if (overrides != null)
+                {
+                    for (int i = 0; i < overrides.Length; i++)
+                        if (overrides[i] != null && overrides[i].SolidIndex == 3)
+                            desiredFor3 = overrides[i].WallThicknessMm;
+                }
+
+                var item3 = _manifest.Items[3];
+                bool changed = false;
+                if (desiredFor3.HasValue)
+                {
+                    double w = desiredFor3.Value;
+                    if (!item3.HasAssumedWall || Math.Abs((item3.AssumedWallThicknessMm ?? -1.0) - w) > 1e-6 || !item3.IsHollowTube)
+                    {
+                        item3.Category = "BentTube";
+                        item3.HasAssumedWall = true;
+                        item3.AssumedWallThicknessMm = w;
+                        item3.WallThicknessMm = w;
+                        item3.InnerDiameterMm = w > 0.0 ? 26.7 - 2.0 * w : 0.0;
+                        changed = true;
+                    }
+                }
+                else if (item3.HasAssumedWall)
+                {
+                    item3.Category = "SolidCoreTubeWarning";
+                    item3.HasAssumedWall = false;
+                    item3.AssumedWallThicknessMm = null;
+                    item3.WallThicknessMm = null;
+                    item3.InnerDiameterMm = null;
+                    item3.BomGroupId = null;
+                    item3.BomQuantity = 0;
+                    item3.IsBomRepresentative = false;
+                    changed = true;
+                }
+
+                if (changed)
+                    RebuildFakeManifestSummary();
+                return changed;
+            }
+
+            private void RebuildFakeManifestSummary()
+            {
+                if (_outOfOrderBom)
+                    return;
+
+                var groups = new List<AssemblyBomGroupDto>
+                {
+                    new AssemblyBomGroupDto { BomGroupId = "BOM-01", RepresentativeSolidIndex = 0, CleanPartName = "SideRail_L", Category = "BentTube", Quantity = 2, OuterDiameterMm = 26.7, InnerDiameterMm = 22.7, WallThicknessMm = 2.0, BendCount = 2, DevelopedLengthMm = 955.0, MemberSolidIndices = new[] { 0, 1 } }
+                };
+
+                if (_manifest.Items[3].IsHollowTube)
+                {
+                    var i3 = _manifest.Items[3];
+                    string id3 = "BOM-02";
+                    groups.Add(new AssemblyBomGroupDto
+                    {
+                        BomGroupId = id3,
+                        RepresentativeSolidIndex = 3,
+                        CleanPartName = i3.CleanPartName,
+                        Category = "BentTube",
+                        Quantity = 1,
+                        OuterDiameterMm = i3.OuterDiameterMm ?? 26.7,
+                        InnerDiameterMm = i3.InnerDiameterMm ?? 0.0,
+                        WallThicknessMm = i3.WallThicknessMm ?? 0.0,
+                        IsSolidCoreOrigin = true,
+                        HasAssumedWall = true,
+                        AssumedWallThicknessMm = i3.AssumedWallThicknessMm,
+                        BendCount = 2,
+                        DevelopedLengthMm = i3.DevelopedLengthMm ?? 840.0,
+                        MemberSolidIndices = new[] { 3 }
+                    });
+                    i3.BomGroupId = id3;
+                    i3.BomQuantity = 1;
+                    i3.IsBomRepresentative = true;
+                }
+
+                string crossBomId = "BOM-" + (groups.Count + 1).ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
+                _manifest.Items[2].BomGroupId = crossBomId;
+                _manifest.Items[2].BomQuantity = 1;
+                _manifest.Items[2].IsBomRepresentative = true;
+                groups.Add(new AssemblyBomGroupDto
+                {
+                    BomGroupId = crossBomId,
+                    RepresentativeSolidIndex = 2,
+                    CleanPartName = "CrossStrut",
+                    Category = "StraightTube",
+                    Quantity = 1,
+                    OuterDiameterMm = 26.7,
+                    InnerDiameterMm = 22.7,
+                    WallThicknessMm = 2.0,
+                    BendCount = 0,
+                    DevelopedLengthMm = 375.0,
+                    MemberSolidIndices = new[] { 2 }
+                });
+
+                if (_manifest.Items[4].IsHollowTube)
+                {
+                    var i4 = _manifest.Items[4];
+                    string bushBomId = "BOM-" + (groups.Count + 1).ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
+                    i4.BomGroupId = bushBomId;
+                    i4.BomQuantity = 1;
+                    i4.IsBomRepresentative = true;
+                    groups.Add(new AssemblyBomGroupDto
+                    {
+                        BomGroupId = bushBomId,
+                        RepresentativeSolidIndex = 4,
+                        CleanPartName = i4.CleanPartName,
+                        Category = "StraightTube",
+                        Quantity = 1,
+                        OuterDiameterMm = 30.0,
+                        InnerDiameterMm = 12.0,
+                        WallThicknessMm = 9.0,
+                        BendCount = 0,
+                        DevelopedLengthMm = 90.0,
+                        MemberSolidIndices = new[] { 4 }
+                    });
+                }
+
+                int bent = 0, straight = 0, warn = 0, nonTube = 0;
+                for (int i = 0; i < _manifest.Items.Length; i++)
+                {
+                    var it = _manifest.Items[i];
+                    if (it.Category == "BentTube") bent++;
+                    else if (it.Category == "StraightTube") straight++;
+                    else if (it.IsWarning) warn++;
+                    else nonTube++;
+                }
+
+                _manifest.BentTubeCount = bent;
+                _manifest.StraightTubeCount = straight;
+                _manifest.HollowTubeCount = bent + straight;
+                _manifest.WarningCount = warn;
+                _manifest.NonTubeCount = nonTube;
+                _manifest.BomGroupCount = groups.Count;
+                _manifest.BomGroups = groups.ToArray();
+            }
+
+            private bool PromoteIfForced(int idx)
             {
                 if (idx >= 0 && idx < _manifest.Items.Length)
                 {
@@ -1918,34 +2217,11 @@ namespace Tube.ClientChecks
                         forced.InnerDiameterMm = 12.0;
                         forced.WallThicknessMm = 9.0;
                         forced.DevelopedLengthMm = 90.0;
-                        forced.BomGroupId = "BOM-03";
-                        forced.BomQuantity = 1;
-                        forced.IsBomRepresentative = true;
-                        _manifest.StraightTubeCount = 2;
-                        _manifest.HollowTubeCount = 4;
-                        _manifest.NonTubeCount = 0;
-                        _manifest.BomGroupCount = 3;
-                        _manifest.BomGroups = new[]
-                        {
-                            _manifest.BomGroups[0],
-                            _manifest.BomGroups[1],
-                            new AssemblyBomGroupDto
-                            {
-                                BomGroupId = "BOM-03",
-                                RepresentativeSolidIndex = idx,
-                                CleanPartName = forced.CleanPartName,
-                                Category = "StraightTube",
-                                Quantity = 1,
-                                OuterDiameterMm = 30.0,
-                                InnerDiameterMm = 12.0,
-                                WallThicknessMm = 9.0,
-                                BendCount = 0,
-                                DevelopedLengthMm = 90.0,
-                                MemberSolidIndices = new[] { idx }
-                            }
-                        };
+                        RebuildFakeManifestSummary();
+                        return true;
                     }
                 }
+                return false;
             }
 
             public Task<ITubeJobClient> StartClientAsync(CancellationToken cancellation = default) => Task.FromResult<ITubeJobClient>(this);
@@ -1965,31 +2241,40 @@ namespace Tube.ClientChecks
                 Directory.CreateDirectory(jobDir);
                 Directory.CreateDirectory(request.OutputDirectory);
 
+                bool ctxInvalidated = SyncAssumedWalls(request.AssumedWallOverrides);
                 var forceSet = new HashSet<int>(request.ForceOverrideSolidIndices ?? Array.Empty<int>());
                 foreach (int fIdx in forceSet)
-                    PromoteIfForced(fIdx);
+                    if (PromoteIfForced(fIdx))
+                        ctxInvalidated = true;
 
                 int targetIdx = request.AssemblySolidIndex ?? _manifest.DefaultSelectedSolidIndex ?? 0;
+                bool targetForced = request.ForceTubeOverride || forceSet.Contains(targetIdx);
                 if (request.ProcessingMode != "BatchUnbendAssembly" && request.ProcessingMode != "InspectAssembly")
                 {
                     if (targetIdx >= 0 && targetIdx < _manifest.Items.Length && _manifest.Items[targetIdx].Category == "SolidCoreTubeWarning")
                     {
-                        _results[jobId] = new JobResult
+                        // P22: PreviewDatum without ForceTubeOverride succeeds on IsSolidCoreOrigin (outer-skin YBC);
+                        // ForceTubeOverride OR unassigned UnbendExport rejects with SolidCoreTubeUnsupported!
+                        if (targetForced || request.ProcessingMode == "UnbendExport" || !_manifest.Items[targetIdx].IsSolidCoreOrigin)
                         {
-                            JobId = jobId,
-                            InputSha256 = request.InputSha256,
-                            State = JobState.Failed,
-                            Error = new JobError { Code = "SolidCoreTubeUnsupported", Message = "Solid-core rod has no inner bore (ID = 0).", JobId = jobId }
-                        };
-                        return Task.FromResult(new JobStatus { JobId = jobId, InputSha256 = request.InputSha256, State = JobState.Failed, Error = _results[jobId].Error });
+                            _results[jobId] = new JobResult
+                            {
+                                JobId = jobId,
+                                InputSha256 = request.InputSha256,
+                                State = JobState.Failed,
+                                Error = new JobError { Code = "SolidCoreTubeUnsupported", Message = "Solid-core rod has no inner bore (ID = 0).", JobId = jobId }
+                            };
+                            return Task.FromResult(new JobStatus { JobId = jobId, InputSha256 = request.InputSha256, State = JobState.Failed, Error = _results[jobId].Error });
+                        }
                     }
                 }
 
                 if (request.ForceTubeOverride && targetIdx >= 0 && targetIdx < _manifest.Items.Length)
-                    PromoteIfForced(targetIdx);
+                    if (PromoteIfForced(targetIdx))
+                        ctxInvalidated = true;
 
                 string ctxPath = null, ctxSha = null;
-                if (request.ProcessingMode == "InspectAssembly")
+                if (request.ProcessingMode == "InspectAssembly" || ctxInvalidated)
                 {
                     var ctxArtifact = new PreviewArtifact
                     {
@@ -2053,6 +2338,25 @@ namespace Tube.ClientChecks
                         var csvPath = Path.ChangeExtension(outStep, ".csv");
                         File.WriteAllText(jsonPath, "{}", new UTF8Encoding(false));
                         File.WriteAllText(csvPath, "Step,Y_mm\n", new UTF8Encoding(false));
+                        var strBatchArtifact = new PreviewArtifact
+                        {
+                            SchemaVersion = 1,
+                            JobId = jobId,
+                            InputSha256 = request.InputSha256,
+                            CoordinateSpace = "Straight",
+                            Units = "mm",
+                            IsApproximation = true,
+                            LinearDeflectionMm = 0.1,
+                            Positions = new double[] { -13, 0, 0, 13, 0, 0, 0, 13, 100.0 + idx * 10.0 },
+                            Normals = new double[] { 0, 1, 0, 0, 1, 0, 0, 1, 0 },
+                            TriangleIndices = new int[] { 0, 1, 2 },
+                            BoundsMin = new PreviewVec3 { X = -13, Y = -13, Z = 0 },
+                            BoundsMax = new PreviewVec3 { X = 13, Y = 13, Z = 100.0 + idx * 10.0 }
+                        };
+                        var strBatchPath = Path.Combine(jobDir, "preview-straight-batch-" + idx + ".json");
+                        File.WriteAllText(strBatchPath, PreviewArtifactLoader.Serialize(strBatchArtifact), new UTF8Encoding(false));
+                        var strBatchSha = Sha256Hex(strBatchPath);
+
                         batchItems.Add(new BatchUnbendItemResultDto
                         {
                             SolidIndex = idx,
@@ -2062,14 +2366,36 @@ namespace Tube.ClientChecks
                             Category = it.Category,
                             Succeeded = true,
                             OuterDiameterMm = it.OuterDiameterMm ?? 26.7,
-                            InnerDiameterMm = it.InnerDiameterMm ?? 22.7,
+                            InnerDiameterMm = it.InnerDiameterMm ?? (it.IsSolidCoreOrigin ? 0.0 : 22.7),
+                            IsSolidCoreOrigin = it.IsSolidCoreOrigin,
+                            HasAssumedWall = it.HasAssumedWall,
+                            AssumedWallThicknessMm = it.AssumedWallThicknessMm,
                             BendCount = it.BendCount,
                             DevelopedLengthMm = it.DevelopedLengthMm ?? 100.0,
                             OutputStepPath = outStep,
                             OutputStepSha256 = Sha256Hex(outStep),
                             CalYbcJsonPath = jsonPath,
                             YbcCsvPath = csvPath,
-                            ComposedErrorUpperBoundMm = 0.003
+                            StraightPreviewPath = strBatchPath,
+                            StraightPreviewSha256 = strBatchSha,
+                            Datum = new DatumSummaryDto
+                            {
+                                StartEndId = request.StartEndId,
+                                AngularOffsetDegrees = request.AngularOffsetDegrees,
+                                OuterDiameterMm = it.OuterDiameterMm ?? 26.7,
+                                InnerDiameterMm = it.InnerDiameterMm ?? 0.0,
+                                DevelopedLengthMm = it.DevelopedLengthMm ?? 100.0
+                            },
+                            CarrierSegments = new[]
+                            {
+                                new CarrierSegmentSummary { PositionIndex = 1, SourceSegmentIndex = 0, Kind = "Line", LengthMm = 150, StartStationMm = 0, EndStationMm = 150 }
+                            },
+                            YbcRows = new[]
+                            {
+                                new YbcRowDto { StepNumber = 1, StepLabel = "1 (Straight)", IsTerminalStraight = true, Y = 150.0, StartStationMm = 0, EndStationMm = 150, LineSegmentPositionIndex = 0 }
+                            },
+                            CertificationStatus = it.HasAssumedWall ? "AssumedWallSolidCore_Unverified" : "AnalyticalBudgetWithinTarget_ConditionalStepTransfer",
+                            ComposedErrorUpperBoundMm = it.HasAssumedWall ? (double?)null : 0.003
                         });
                     }
                     var summaryCsv = Path.Combine(request.OutputDirectory, "Assembly_CutList_BOM.csv");
@@ -2082,6 +2408,8 @@ namespace Tube.ClientChecks
                         InspectionCompleted = true,
                         AssemblyCompleted = true,
                         StepExportCompleted = true,
+                        AssemblyContextPreviewPath = ctxPath,
+                        AssemblyContextPreviewSha256 = ctxSha,
                         AssemblyManifest = _manifest,
                         BatchResults = batchItems.ToArray(),
                         BatchSummaryCsvPath = summaryCsv
@@ -2105,6 +2433,7 @@ namespace Tube.ClientChecks
                 bool isExport = request.ProcessingMode == "UnbendExport";
                 if (isExport)
                 {
+                    UnbendExportSubmitCount++;
                     var strPreview = SamplePreview(jobId, request.InputSha256, "Straight");
                     strPath = Path.Combine(jobDir, "preview-straight.json");
                     File.WriteAllText(strPath, PreviewArtifactLoader.Serialize(strPreview), new UTF8Encoding(false));
@@ -2142,7 +2471,7 @@ namespace Tube.ClientChecks
                         StartEndId = request.StartEndId,
                         AngularOffsetDegrees = request.AngularOffsetDegrees,
                         OuterDiameterMm = selectedItem.OuterDiameterMm ?? 26.7,
-                        InnerDiameterMm = selectedItem.InnerDiameterMm ?? 22.7,
+                        InnerDiameterMm = selectedItem.InnerDiameterMm ?? (selectedItem.IsSolidCoreOrigin ? 0.0 : 22.7),
                         DevelopedLengthMm = selectedItem.DevelopedLengthMm ?? 300.0
                     },
                     CarrierSegments = new[]

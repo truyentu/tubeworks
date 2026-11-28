@@ -71,6 +71,21 @@ namespace Tube.Wpf
         private string _ybcSummaryText = "Load a STEP bent tube or assembly to compute YBC schedule.";
         private string _limitationsText = string.Empty;
 
+        private sealed class CachedBatchStraightItem
+        {
+            public string JobId;
+            public string InputPath;
+            public string InputSha256;
+            public int RepresentativeSolidIndex;
+            public string BomGroupId;
+            public string StartEndId;
+            public double AngularOffsetDegrees;
+            public bool IsSolidCoreOrigin;
+            public double? AssumedWallThicknessMm;
+            public BatchUnbendItemResultDto BatchDto;
+            public PreviewArtifact StraightPreview;
+        }
+
         private PreviewArtifact _sourcePreview;
         private PreviewArtifact _straightPreview;
         private PreviewArtifact _assemblyContextPreview;
@@ -78,6 +93,12 @@ namespace Tube.Wpf
         private int? _selectedAssemblySolidIndex;
         private int? _singleSolidAssemblyIndex;
         private readonly HashSet<int> _forceOverrideSolidIndices = new HashSet<int>();
+        private readonly Dictionary<int, double> _assumedWallOverrides = new Dictionary<int, double>();
+        private double? _singlePartAssumedWallMm;
+        private bool _isSinglePartSolidCoreOrigin;
+        private string _assumedWallText = "2.0";
+        private readonly Dictionary<int, CachedBatchStraightItem> _batchStraightBySolid = new Dictionary<int, CachedBatchStraightItem>();
+        private readonly Dictionary<string, CachedBatchStraightItem> _batchStraightByBomGroup = new Dictionary<string, CachedBatchStraightItem>(StringComparer.OrdinalIgnoreCase);
         private AssemblyExplorerFilterMode _assemblyFilterMode = AssemblyExplorerFilterMode.BomUnique;
         private string _assemblySearchText = string.Empty;
         private BatchTargetScopeMode _batchTargetScope = BatchTargetScopeMode.AllBomHollowTubes;
@@ -705,6 +726,9 @@ namespace Tube.Wpf
                 OnPropertyChanged(nameof(CanPreviewDatum));
                 OnPropertyChanged(nameof(CanUnbend));
                 OnPropertyChanged(nameof(CanRunBatchUnbend));
+                OnPropertyChanged(nameof(CanApplyWallToSelected));
+                OnPropertyChanged(nameof(CanApplyWallToAllWarnings));
+                OnPropertyChanged(nameof(CanResetAssumedWalls));
                 OnPropertyChanged(nameof(CanCancel));
                 OnPropertyChanged(nameof(CanExportStep));
                 OnPropertyChanged(nameof(CanExportYbc));
@@ -807,21 +831,112 @@ namespace Tube.Wpf
         public string StraightEmptyOverlayTitle => "Unbent Straight Tube (+Z) Not Yet Generated";
         public string StraightEmptyOverlayDetail => string.IsNullOrWhiteSpace(_inputPath)
             ? "Select an AP203 / AP214 / AP242 STEP file on the left, then click '▶ Unbend & Verify AP203'."
-            : (IsAssemblyMode && (!SelectedAssemblyItem?.IsHollowTube ?? true) && !_forceOverrideSolidIndices.Contains(_selectedAssemblySolidIndex ?? -1))
-                ? "Select a recognized hollow tube in the Assembly Explorer (or right-click 'Force Inspect as Tube') to unbend."
-                : string.Format(
-                    CultureInfo.InvariantCulture,
-                    "Click '▶ Unbend & Verify AP203' to generate the +Z straight solid for Start End {0} @ {1:0.###}°.",
-                    _startEndId,
-                    _angularOffsetDegrees);
+            : (IsCurrentTargetSolidCoreOrigin && !CanUnbend)
+                ? "Outer-skin YBC is ready! Enter Wall t (mm) (or Rod 0) in Card 2 and click Apply to unbend this ID = 0 part."
+                : (IsAssemblyMode && (!SelectedAssemblyItem?.IsHollowTube ?? true) && !_forceOverrideSolidIndices.Contains(_selectedAssemblySolidIndex ?? -1) && !(SelectedAssemblyItem?.HasAssumedWall ?? false))
+                    ? "Select a recognized hollow tube in the Assembly Explorer (or right-click 'Force Inspect as Tube') to unbend."
+                    : string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Click '▶ Unbend & Verify AP203' to generate the +Z straight solid for Start End {0} @ {1:0.###}°.",
+                        _startEndId,
+                        _angularOffsetDegrees);
+
+        public bool IsCurrentTargetSolidCoreOrigin => IsAssemblyMode
+            ? (SelectedAssemblyItem?.IsSolidCoreOrigin == true)
+            : (_isSinglePartSolidCoreOrigin || (_assemblyManifest?.Items != null && _assemblyManifest.Items.Length == 1 && _assemblyManifest.Items[0].IsSolidCoreOrigin));
+
+        public int SolidCoreItemCount
+        {
+            get
+            {
+                if (IsAssemblyMode && _assemblyManifest?.Items != null)
+                {
+                    int c = 0;
+                    for (int i = 0; i < _assemblyManifest.Items.Length; i++)
+                        if (_assemblyManifest.Items[i] != null && _assemblyManifest.Items[i].IsSolidCoreOrigin)
+                            c++;
+                    return c;
+                }
+                return IsCurrentTargetSolidCoreOrigin ? 1 : 0;
+            }
+        }
+
+        public int UnassignedSolidCoreWarningCount
+        {
+            get
+            {
+                if (IsAssemblyMode && _assemblyManifest?.Items != null)
+                {
+                    int c = 0;
+                    for (int i = 0; i < _assemblyManifest.Items.Length; i++)
+                        if (_assemblyManifest.Items[i] != null && _assemblyManifest.Items[i].IsSolidCoreOrigin && !_assemblyManifest.Items[i].HasAssumedWall && !_assumedWallOverrides.ContainsKey(_assemblyManifest.Items[i].SolidIndex))
+                            c++;
+                    return c;
+                }
+                return (IsCurrentTargetSolidCoreOrigin && !_singlePartAssumedWallMm.HasValue) ? 1 : 0;
+            }
+        }
+
+        public bool ShowSolidCoreWallPanel => HasInputLoaded && (IsCurrentTargetSolidCoreOrigin || SolidCoreItemCount > 0);
+
+        public string AssumedWallText
+        {
+            get => _assumedWallText;
+            set
+            {
+                var next = value ?? string.Empty;
+                if (_assumedWallText == next) return;
+                _assumedWallText = next;
+                OnPropertyChanged();
+            }
+        }
+
+        public bool CanApplyWallToSelected => !_isBusy && HasInputLoaded && IsCurrentTargetSolidCoreOrigin;
+        public bool CanApplyWallToAllWarnings => !_isBusy && IsAssemblyMode && SolidCoreItemCount > 0;
+        public bool CanResetAssumedWalls => !_isBusy && HasInputLoaded && (_assumedWallOverrides.Count > 0 || _singlePartAssumedWallMm.HasValue);
+        public string ApplyAllSolidCoreButtonText => string.Format(CultureInfo.InvariantCulture, "Apply All ID=0 ({0})", SolidCoreItemCount);
+
+        public string SolidCoreWallStatusText
+        {
+            get
+            {
+                if (IsCurrentTargetSolidCoreOrigin)
+                {
+                    double? eff = GetCurrentEffectiveAssumedWall(EffectiveJobSolidIndex);
+                    if (eff.HasValue)
+                    {
+                        return eff.Value > 0.0
+                            ? string.Format(CultureInfo.InvariantCulture, "Active ID=0 part: Assumed Wall t = {0:0.###} mm (Ready to Unbend)", eff.Value)
+                            : "Active ID=0 part: Solid Rod Mode (t = 0 mm, ID = 0)";
+                    }
+                    return "Selected CAD part has ID = 0 — assign Wall t (mm) or Rod 0 to enable Unbend & BOM.";
+                }
+                int total = SolidCoreItemCount;
+                int unassigned = UnassignedSolidCoreWarningCount;
+                return unassigned > 0
+                    ? string.Format(CultureInfo.InvariantCulture, "{0} solid-core (ID=0) part(s) detected ({1} awaiting Wall t).", total, unassigned)
+                    : string.Format(CultureInfo.InvariantCulture, "All {0} solid-core (ID=0) part(s) promoted into Tube BOM.", total);
+            }
+        }
 
         public bool CanPreviewDatum =>
             !_isBusy &&
             !string.IsNullOrWhiteSpace(_inputPath) &&
             File.Exists(_inputPath) &&
-            (!IsAssemblyMode || (SelectedAssemblyItem != null && (SelectedAssemblyItem.IsHollowTube || _forceOverrideSolidIndices.Contains(SelectedAssemblyItem.SolidIndex))));
+            (!IsAssemblyMode || (SelectedAssemblyItem != null && (
+                SelectedAssemblyItem.IsHollowTube ||
+                SelectedAssemblyItem.IsSolidCoreOrigin ||
+                _forceOverrideSolidIndices.Contains(SelectedAssemblyItem.SolidIndex))));
 
-        public bool CanUnbend => CanPreviewDatum;
+        public bool CanUnbend =>
+            CanPreviewDatum &&
+            (IsAssemblyMode
+                ? (SelectedAssemblyItem != null && (
+                    SelectedAssemblyItem.IsHollowTube ||
+                    SelectedAssemblyItem.HasAssumedWall ||
+                    _assumedWallOverrides.ContainsKey(SelectedAssemblyItem.SolidIndex) ||
+                    _forceOverrideSolidIndices.Contains(SelectedAssemblyItem.SolidIndex)))
+                : (!IsCurrentTargetSolidCoreOrigin || _singlePartAssumedWallMm.HasValue));
         public bool CanCancel => _isBusy;
         public bool CanExportStep =>
             !_isBusy &&
@@ -944,6 +1059,11 @@ namespace Tube.Wpf
                 _singleSolidAssemblyIndex = null;
                 _lastYbcAssemblySolidIndex = null;
                 _forceOverrideSolidIndices.Clear();
+                _assumedWallOverrides.Clear();
+                _singlePartAssumedWallMm = null;
+                _isSinglePartSolidCoreOrigin = false;
+                _batchStraightBySolid.Clear();
+                _batchStraightByBomGroup.Clear();
                 _latestBatchResults = null;
                 _latestBatchSummaryCsvPath = null;
                 BatchProgressText = string.Empty;
@@ -1011,7 +1131,9 @@ namespace Tube.Wpf
                 return;
 
             bool hasAlignedPreviewForTarget = _sourcePreview != null && _sourcePreviewAssemblySolidIndex == solidIndex && _ybcAlignedWithCurrentInputs;
-            if (!forceTubeOverride && _selectedAssemblySolidIndex == solidIndex && (hasAlignedPreviewForTarget || !_assemblyManifest.Items[solidIndex].IsHollowTube))
+            var targetDto = _assemblyManifest.Items[solidIndex];
+            bool targetSupportsPreview = targetDto.IsHollowTube || targetDto.IsSolidCoreOrigin;
+            if (!forceTubeOverride && _selectedAssemblySolidIndex == solidIndex && (hasAlignedPreviewForTarget || !targetSupportsPreview))
                 return;
 
             if (forceTubeOverride)
@@ -1037,7 +1159,7 @@ namespace Tube.Wpf
             InvalidateAlignedExport(invalidateYbc: true);
 
             var item = SelectedAssemblyItem;
-            bool shouldInspectAsTube = item != null && (item.IsHollowTube || _forceOverrideSolidIndices.Contains(solidIndex));
+            bool shouldInspectAsTube = item != null && (item.IsHollowTube || item.IsSolidCoreOrigin || _forceOverrideSolidIndices.Contains(solidIndex));
             if (!shouldInspectAsTube)
             {
                 int skipGen = Interlocked.Increment(ref _runGeneration);
@@ -1084,6 +1206,196 @@ namespace Tube.Wpf
         }
 
         public Task ForceInspectAsTubeAsync(int solidIndex) => SelectAssemblySolidAsync(solidIndex, forceTubeOverride: true);
+
+        public async Task ApplyAssumedWallToSelectedAsync(double? explicitWallMm = null)
+        {
+            if (explicitWallMm.HasValue)
+                AssumedWallText = explicitWallMm.Value.ToString("0.###", CultureInfo.InvariantCulture);
+
+            if (!TryParseAssumedWallInput(out double wallMm, out string parseError))
+            {
+                ErrorMessage = parseError;
+                return;
+            }
+
+            if (IsAssemblyMode)
+            {
+                var item = SelectedAssemblyItem;
+                if (item == null || !item.IsSolidCoreOrigin)
+                {
+                    ErrorMessage = "Select a solid-core (ID = 0) part first, or click 'Apply All ID=0'.";
+                    return;
+                }
+                if (!ValidateWallForOuterDiameter(wallMm, item.OuterDiameterMm ?? 0.0, item.CleanPartName, out string rangeErr))
+                {
+                    ErrorMessage = rangeErr;
+                    return;
+                }
+                _assumedWallOverrides[item.SolidIndex] = wallMm;
+                RemoveCachedBatchEntriesForSolid(item.SolidIndex);
+            }
+            else
+            {
+                if (!IsCurrentTargetSolidCoreOrigin)
+                {
+                    ErrorMessage = "Current single-part STEP already has an analytical CAD inner bore.";
+                    return;
+                }
+                if (!ValidateWallForOuterDiameter(wallMm, _lastOuterDiameterMm, Path.GetFileNameWithoutExtension(_inputPath), out string rangeErr))
+                {
+                    ErrorMessage = rangeErr;
+                    return;
+                }
+                _singlePartAssumedWallMm = wallMm;
+            }
+
+            ErrorMessage = string.Empty;
+            _straightPreview = null;
+            InvalidateAlignedExport(invalidateYbc: false);
+            NotifySolidCoreProperties();
+            await ExecuteJobCoreAsync("PreviewDatum");
+        }
+
+        public async Task ApplyAssumedWallToAllWarningsAsync(double? explicitWallMm = null)
+        {
+            if (!IsAssemblyMode || _assemblyManifest?.Items == null)
+                return;
+
+            if (explicitWallMm.HasValue)
+                AssumedWallText = explicitWallMm.Value.ToString("0.###", CultureInfo.InvariantCulture);
+
+            if (!TryParseAssumedWallInput(out double wallMm, out string parseError))
+            {
+                ErrorMessage = parseError;
+                return;
+            }
+
+            var solidCoreItems = _assemblyManifest.Items.Where(x => x != null && x.IsSolidCoreOrigin).ToArray();
+            if (solidCoreItems.Length == 0)
+            {
+                ErrorMessage = "No solid-core (ID = 0) tubular parts exist in this assembly.";
+                return;
+            }
+
+            for (int i = 0; i < solidCoreItems.Length; i++)
+            {
+                var it = solidCoreItems[i];
+                if (!ValidateWallForOuterDiameter(wallMm, it.OuterDiameterMm ?? 0.0, it.CleanPartName, out string rangeErr))
+                {
+                    ErrorMessage = rangeErr;
+                    return;
+                }
+            }
+
+            for (int i = 0; i < solidCoreItems.Length; i++)
+            {
+                _assumedWallOverrides[solidCoreItems[i].SolidIndex] = wallMm;
+                RemoveCachedBatchEntriesForSolid(solidCoreItems[i].SolidIndex);
+            }
+
+            if (!_selectedAssemblySolidIndex.HasValue)
+                SetSelectedAssemblySolidCore(solidCoreItems[0].SolidIndex);
+
+            ErrorMessage = string.Empty;
+            _straightPreview = null;
+            InvalidateAlignedExport(invalidateYbc: false);
+            NotifySolidCoreProperties();
+            await ExecuteJobCoreAsync("PreviewDatum");
+        }
+
+        public Task SetSolidRodModeToSelectedAsync() => ApplyAssumedWallToSelectedAsync(0.0);
+
+        public async Task ResetAssumedWallOverridesAsync()
+        {
+            if (_assumedWallOverrides.Count == 0 && !_singlePartAssumedWallMm.HasValue)
+                return;
+
+            var prevOverridden = _assumedWallOverrides.Keys.ToArray();
+            _assumedWallOverrides.Clear();
+            _singlePartAssumedWallMm = null;
+            for (int i = 0; i < prevOverridden.Length; i++)
+                RemoveCachedBatchEntriesForSolid(prevOverridden[i]);
+
+            ErrorMessage = string.Empty;
+            _straightPreview = null;
+            InvalidateAlignedExport(invalidateYbc: false);
+            NotifySolidCoreProperties();
+            await ExecuteJobCoreAsync(IsAssemblyMode && !_selectedAssemblySolidIndex.HasValue ? "InspectAssembly" : "PreviewDatum");
+        }
+
+        private bool TryParseAssumedWallInput(out double wallMm, out string error)
+        {
+            wallMm = 0.0;
+            error = string.Empty;
+            string normalized = (_assumedWallText ?? string.Empty).Trim().Replace(',', '.');
+            if (!double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed) ||
+                double.IsNaN(parsed) || double.IsInfinity(parsed) || parsed < 0.0)
+            {
+                error = "Enter a valid non-negative wall thickness t in mm (e.g. 2.0, or 0 for Solid Rod).";
+                return false;
+            }
+            wallMm = parsed;
+            return true;
+        }
+
+        private static bool ValidateWallForOuterDiameter(double wallMm, double odMm, string partName, out string error)
+        {
+            error = string.Empty;
+            if (wallMm <= 0.0 || odMm <= 1e-6)
+                return true;
+            double ratio = wallMm / odMm;
+            if (ratio < 0.005 || ratio > 0.45)
+            {
+                error = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Wall t = {0:0.###} mm on '{1}' (OD {2:0.##} mm) gives t/OD = {3:0.000}, outside safe range [0.005, 0.45].",
+                    wallMm,
+                    string.IsNullOrWhiteSpace(partName) ? "part" : partName,
+                    odMm,
+                    ratio);
+                return false;
+            }
+            return true;
+        }
+
+        private double? GetCurrentEffectiveAssumedWall(int? solidIndex)
+        {
+            if (IsAssemblyMode)
+            {
+                if (!solidIndex.HasValue)
+                    return null;
+                if (_assumedWallOverrides.TryGetValue(solidIndex.Value, out double w))
+                    return w;
+                var items = _assemblyManifest?.Items;
+                if (items != null && solidIndex.Value >= 0 && solidIndex.Value < items.Length && items[solidIndex.Value]?.HasAssumedWall == true)
+                    return items[solidIndex.Value].AssumedWallThicknessMm;
+                return null;
+            }
+            return _singlePartAssumedWallMm;
+        }
+
+        private static bool NullableWallMatches(double? a, double? b)
+        {
+            if (a.HasValue != b.HasValue) return false;
+            return !a.HasValue || Math.Abs(a.Value - b.Value) <= 1e-6;
+        }
+
+        private void RemoveCachedBatchEntriesForSolid(int solidIndex)
+        {
+            if (_batchStraightBySolid.TryGetValue(solidIndex, out var existing))
+            {
+                _batchStraightBySolid.Remove(solidIndex);
+                if (!string.IsNullOrEmpty(existing.BomGroupId))
+                    _batchStraightByBomGroup.Remove(existing.BomGroupId);
+            }
+            var items = _assemblyManifest?.Items;
+            if (items != null && solidIndex >= 0 && solidIndex < items.Length)
+            {
+                string bomId = items[solidIndex]?.BomGroupId;
+                if (!string.IsNullOrEmpty(bomId))
+                    _batchStraightByBomGroup.Remove(bomId);
+            }
+        }
 
         public Task RefreshDatumPreviewAsync() => ExecuteJobCoreAsync("PreviewDatum");
 
@@ -1151,13 +1463,15 @@ namespace Tube.Wpf
                 throw new InvalidOperationException("Refusing to overwrite the staged straight STEP output file.");
 
             var currentSourceHash = ComputeSha256(sourceFull);
+            var currentAssumedWall = GetCurrentEffectiveAssumedWall(EffectiveJobSolidIndex);
             if (!string.Equals(currentSourceHash, _latestPackage.InputSha256, StringComparison.OrdinalIgnoreCase) ||
                 _latestPackage.AssemblySolidIndex != EffectiveJobSolidIndex ||
+                !NullableWallMatches(_latestPackage.AssumedWallThicknessMm, currentAssumedWall) ||
                 _latestPackage.StartEndId != _startEndId ||
                 Math.Abs(_latestPackage.AngularOffsetDegrees - _angularOffsetDegrees) > 1e-9)
             {
                 InvalidateAlignedExport(invalidateYbc: true);
-                throw new InvalidOperationException("Source file, selected assembly tube, or datum changed since this result was generated.");
+                throw new InvalidOperationException("Source file, selected assembly tube, assumed wall t, or datum changed since this result was generated.");
             }
 
             var actualWorkerOutSha = ComputeSha256(_latestPackage.OutputStepPath);
@@ -1224,7 +1538,9 @@ namespace Tube.Wpf
                     _lastDevelopedLengthMm,
                     sourceFull,
                     _startEndId,
-                    _angularOffsetDegrees);
+                    _angularOffsetDegrees,
+                    isSolidCoreOrigin: IsCurrentTargetSolidCoreOrigin,
+                    assumedWallThicknessMm: GetCurrentEffectiveAssumedWall(EffectiveJobSolidIndex));
 
             var destDir = Path.GetDirectoryName(destFull);
             if (!string.IsNullOrEmpty(destDir))
@@ -1267,6 +1583,16 @@ namespace Tube.Wpf
             int[] capturedForceOverrideIndices = _forceOverrideSolidIndices.Count > 0
                 ? _forceOverrideSolidIndices.OrderBy(x => x).ToArray()
                 : null;
+            AssumedWallOverrideDto[] capturedAssumedWallOverrides = _assumedWallOverrides.Count > 0
+                ? _assumedWallOverrides
+                    .OrderBy(kv => kv.Key)
+                    .Select(kv => new AssumedWallOverrideDto { SolidIndex = kv.Key, WallThicknessMm = kv.Value })
+                    .ToArray()
+                : null;
+            double? capturedSinglePartWall = IsAssemblyMode ? null : _singlePartAssumedWallMm;
+            double? capturedEffectiveWall = IsAssemblyMode
+                ? GetCurrentEffectiveAssumedWall(capturedSolidIndex)
+                : _singlePartAssumedWallMm;
             bool capturedForceOverride =
                 (capturedSolidIndex.HasValue && _forceOverrideSolidIndices.Contains(capturedSolidIndex.Value)) ||
                 (mode == "BatchUnbendAssembly" && explicitBatchIndices != null && explicitBatchIndices.Length > 0 && explicitBatchIndices.All(idx => _forceOverrideSolidIndices.Contains(idx)));
@@ -1326,7 +1652,9 @@ namespace Tube.Wpf
                         AssemblySolidIndex = capturedSolidIndex,
                         BatchSolidIndices = explicitBatchIndices,
                         ForceTubeOverride = capturedForceOverride,
-                        ForceOverrideSolidIndices = capturedForceOverrideIndices
+                        ForceOverrideSolidIndices = capturedForceOverrideIndices,
+                        AssumedWallOverrides = capturedAssumedWallOverrides,
+                        SinglePartAssumedWallMm = capturedSinglePartWall
                     };
 
                     client = await EnsureClientAsync(_disposeCts.Token);
@@ -1401,7 +1729,7 @@ namespace Tube.Wpf
                 var result = await client.GetResultAsync(submitted.JobId, _disposeCts.Token);
                 if (generation != Volatile.Read(ref _runGeneration)) return;
 
-                ApplyCompletedResult(client, result, capturedInputPath, inputSha, capturedSolidIndex, capturedStartEnd, capturedOffset, mode);
+                ApplyCompletedResult(client, result, capturedInputPath, inputSha, capturedSolidIndex, capturedEffectiveWall, capturedStartEnd, capturedOffset, mode);
             }
             catch (OperationCanceledException)
             {
@@ -1456,6 +1784,7 @@ namespace Tube.Wpf
             string expectedPath,
             string expectedSha,
             int? expectedSolidIndex,
+            double? expectedAssumedWall,
             string expectedStartEnd,
             double expectedOffset,
             string mode)
@@ -1518,6 +1847,9 @@ namespace Tube.Wpf
             {
                 _latestBatchResults = result.BatchResults ?? Array.Empty<BatchUnbendItemResultDto>();
                 _latestBatchSummaryCsvPath = result.BatchSummaryCsvPath;
+                PopulateBatchStraightPreviewCache(client, result, expectedPath, expectedSha, expectedStartEnd, expectedOffset);
+                bool appliedActiveBatchPreview = TryApplyCachedBatchToCurrentSelection(expectedPath, expectedSha);
+
                 int okCount = _latestBatchResults.Count(r => r.Succeeded);
                 int totalCount = _latestBatchResults.Length;
                 BatchProgressText = string.Format(
@@ -1535,8 +1867,16 @@ namespace Tube.Wpf
                 OnPropertyChanged(nameof(LatestBatchResults));
                 OnPropertyChanged(nameof(LatestBatchSummaryCsvPath));
                 NotifyAssemblyProperties();
+                NotifySolidCoreProperties();
                 NotifyViewportAlignmentProperties();
+                if (appliedActiveBatchPreview || !string.IsNullOrEmpty(result.AssemblyContextPreviewPath))
+                    PreviewChanged?.Invoke(this, EventArgs.Empty);
                 return;
+            }
+
+            if (!IsAssemblyMode && result.Limitations != null && result.Limitations.Contains("SolidCoreCadInput_MissingInnerBore"))
+            {
+                _isSinglePartSolidCoreOrigin = true;
             }
 
             int? effectiveExpectedSolid = mode == "InspectAssembly" ? EffectiveJobSolidIndex : expectedSolidIndex;
@@ -1673,12 +2013,37 @@ namespace Tube.Wpf
                 _lastDevelopedLengthMm = result.Datum.DevelopedLengthMm;
                 double wallMm = Math.Max(0.0, 0.5 * (result.Datum.OuterDiameterMm - result.Datum.InnerDiameterMm));
 
-                TubeOdIdSummaryText = string.Format(
-                    CultureInfo.InvariantCulture,
-                    "OD {0:0.00} / ID {1:0.00} mm",
-                    result.Datum.OuterDiameterMm,
-                    result.Datum.InnerDiameterMm);
-                TubeWallSummaryText = string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00} mm", wallMm);
+                double? activeEffWall = GetCurrentEffectiveAssumedWall(effectiveExpectedSolid);
+                bool isUnassignedSolidCore = IsCurrentTargetSolidCoreOrigin && !activeEffWall.HasValue && result.Datum.InnerDiameterMm <= 1e-9;
+
+                if (isUnassignedSolidCore)
+                {
+                    TubeOdIdSummaryText = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "OD {0:0.00} mm / ⚠ ID = 0",
+                        result.Datum.OuterDiameterMm);
+                    TubeWallSummaryText = "Assign Wall t in Card 2";
+                }
+                else if (IsCurrentTargetSolidCoreOrigin && activeEffWall.HasValue)
+                {
+                    TubeOdIdSummaryText = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "OD {0:0.00} / ID {1:0.00} mm",
+                        result.Datum.OuterDiameterMm,
+                        result.Datum.InnerDiameterMm);
+                    TubeWallSummaryText = activeEffWall.Value > 0.0
+                        ? string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00}* mm", activeEffWall.Value)
+                        : "Solid Rod (t = 0)";
+                }
+                else
+                {
+                    TubeOdIdSummaryText = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "OD {0:0.00} / ID {1:0.00} mm",
+                        result.Datum.OuterDiameterMm,
+                        result.Datum.InnerDiameterMm);
+                    TubeWallSummaryText = string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00} mm", wallMm);
+                }
 
                 bool hasCutNotes = YbcRows.Any(r => r.Notes.IndexOf("Cut", StringComparison.OrdinalIgnoreCase) >= 0);
                 TubeCutBadgeText = hasCutNotes ? "Laser Cuts" : "Uncut Ref";
@@ -1725,13 +2090,21 @@ namespace Tube.Wpf
 
             if (mode == "UnbendExport" && result.StepExportCompleted && !string.IsNullOrEmpty(result.OutputStepPath))
             {
+                bool isAssumedSolidCore = IsCurrentTargetSolidCoreOrigin || expectedAssumedWall.HasValue ||
+                    string.Equals(result.CertificationStatus, "AssumedWallSolidCore_Unverified", StringComparison.Ordinal) ||
+                    string.Equals(result.CertificationStatus, "SolidRodUnbend_Unverified", StringComparison.Ordinal);
+
                 ComposedBoundText = result.ComposedErrorUpperBoundMm.HasValue
                     ? result.ComposedErrorUpperBoundMm.Value.ToString("0.000000", CultureInfo.InvariantCulture) + " mm (≤ 0.05 mm)"
-                    : "Partial (Homotopy Skipped)";
+                    : (isAssumedSolidCore ? "N/A (Assumed Solid-Core Bore)" : "Partial (Homotopy Skipped)");
 
                 CertificationBadgeText = result.ComposedErrorUpperBoundMm.HasValue
                     ? "ANALYTICAL BUDGET ≤ 0.05 mm (UNVERIFIED PARSER)"
-                    : "FAST MODE EXPORT (HOMOTOPY SKIPPED)";
+                    : (string.Equals(result.CertificationStatus, "SolidRodUnbend_Unverified", StringComparison.Ordinal)
+                        ? "SOLID ROD UNBEND (ID = 0, UNVERIFIED PARSER)"
+                        : (isAssumedSolidCore
+                            ? string.Format(CultureInfo.InvariantCulture, "ASSUMED WALL t = {0:0.###} mm SOLID-CORE UNBEND", expectedAssumedWall ?? 0.0)
+                            : "FAST MODE EXPORT (HOMOTOPY SKIPPED)"));
 
                 _latestPackage = new JobPreparationPackage
                 {
@@ -1745,6 +2118,8 @@ namespace Tube.Wpf
                     AngularOffsetDegrees = expectedOffset,
                     OuterDiameterMm = result.Datum?.OuterDiameterMm ?? 0,
                     InnerDiameterMm = result.Datum?.InnerDiameterMm ?? 0,
+                    IsSolidCoreOrigin = IsCurrentTargetSolidCoreOrigin,
+                    AssumedWallThicknessMm = expectedAssumedWall,
                     DevelopedLengthMm = result.Datum?.DevelopedLengthMm ?? 0,
                     CertificationStatus = result.CertificationStatus,
                     ComposedErrorUpperBoundMm = result.ComposedErrorUpperBoundMm,
@@ -1766,19 +2141,254 @@ namespace Tube.Wpf
                 OnPropertyChanged(nameof(LatestPackage));
                 OutputReady?.Invoke(this, _latestPackage);
             }
+            else if (TryResolveAlignedBatchCacheEntry(expectedPath, expectedSha, effectiveExpectedSolid, expectedStartEnd, expectedOffset, resolvedYbcDtos, out var cachedBatch))
+            {
+                ApplyCachedBatchEntryToActiveState(cachedBatch, effectiveExpectedSolid, resolvedYbcDtos);
+            }
             else
             {
                 _exportAlignedWithCurrentInputs = false;
-                CertificationBadgeText = "DATUM & YBC PREVIEW READY (AWAITING UNBEND)";
-                ComposedBoundText = "Run Unbend to evaluate";
-                SetActiveViewSpaceCore("Source", raisePreviewChanged: false);
-                CurrentStateText = "Awaiting Unbend";
-                StatusMessage = "Carrier, CutEnvelope & YBC Table resolved. Click '▶ Unbend & Verify AP203' to generate +Z solid.";
+                double? effWall = GetCurrentEffectiveAssumedWall(effectiveExpectedSolid);
+                if (IsCurrentTargetSolidCoreOrigin && !effWall.HasValue)
+                {
+                    CertificationBadgeText = "⚠ SOLID-CORE WARNING (ID = 0) — YBC READY, ASSIGN WALL t TO UNBEND";
+                    ComposedBoundText = "Assign Wall t to unbend";
+                    SetActiveViewSpaceCore("Source", raisePreviewChanged: false);
+                    CurrentStateText = "CAD Warning (YBC Ready)";
+                    StatusMessage = "Outer-skin YBC resolved! Enter Wall t (mm) in Card 2 and click Apply to unbend this ID = 0 part.";
+                }
+                else
+                {
+                    CertificationBadgeText = "DATUM & YBC PREVIEW READY (AWAITING UNBEND)";
+                    ComposedBoundText = "Run Unbend to evaluate";
+                    SetActiveViewSpaceCore("Source", raisePreviewChanged: false);
+                    CurrentStateText = "Awaiting Unbend";
+                    StatusMessage = "Carrier, CutEnvelope & YBC Table resolved. Click '▶ Unbend & Verify AP203' to generate +Z solid.";
+                }
             }
 
             NotifyAssemblyProperties();
+            NotifySolidCoreProperties();
             NotifyViewportAlignmentProperties();
             PreviewChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void PopulateBatchStraightPreviewCache(
+            ITubeJobClient client,
+            JobResult batchResult,
+            string expectedPath,
+            string expectedSha,
+            string expectedStartEnd,
+            double expectedOffset)
+        {
+            _batchStraightBySolid.Clear();
+            _batchStraightByBomGroup.Clear();
+            if (batchResult?.BatchResults == null || client == null)
+                return;
+
+            for (int i = 0; i < batchResult.BatchResults.Length; i++)
+            {
+                var item = batchResult.BatchResults[i];
+                if (item == null || !item.Succeeded || string.IsNullOrEmpty(item.StraightPreviewPath) || string.IsNullOrEmpty(item.StraightPreviewSha256))
+                    continue;
+
+                PreviewArtifact loadedStraight;
+                try
+                {
+                    loadedStraight = PreviewArtifactLoader.LoadVerified(
+                        item.StraightPreviewPath,
+                        client.SessionDirectory,
+                        batchResult.JobId,
+                        expectedSha,
+                        item.StraightPreviewSha256);
+                }
+                catch
+                {
+                    continue;
+                }
+
+                var cached = new CachedBatchStraightItem
+                {
+                    JobId = batchResult.JobId,
+                    InputPath = expectedPath,
+                    InputSha256 = expectedSha,
+                    RepresentativeSolidIndex = item.SolidIndex,
+                    BomGroupId = item.BomGroupId,
+                    StartEndId = expectedStartEnd,
+                    AngularOffsetDegrees = expectedOffset,
+                    IsSolidCoreOrigin = item.IsSolidCoreOrigin,
+                    AssumedWallThicknessMm = item.HasAssumedWall ? item.AssumedWallThicknessMm : null,
+                    BatchDto = item,
+                    StraightPreview = loadedStraight
+                };
+
+                _batchStraightBySolid[item.SolidIndex] = cached;
+                if (!string.IsNullOrEmpty(item.BomGroupId))
+                    _batchStraightByBomGroup[item.BomGroupId] = cached;
+            }
+        }
+
+        private bool TryApplyCachedBatchToCurrentSelection(string expectedPath, string expectedSha)
+        {
+            int? activeSolid = EffectiveJobSolidIndex;
+            if (!activeSolid.HasValue)
+                return false;
+
+            var activeYbc = YbcRows.Select(r => r.ToDto()).ToArray();
+            if (!TryResolveAlignedBatchCacheEntry(expectedPath, expectedSha, activeSolid, _startEndId, _angularOffsetDegrees, activeYbc, out var cached))
+                return false;
+
+            var ybcToUse = activeYbc.Length > 0 ? activeYbc : (cached.BatchDto.YbcRows ?? Array.Empty<YbcRowDto>());
+            ApplyCachedBatchEntryToActiveState(cached, activeSolid, ybcToUse);
+            return true;
+        }
+
+        private bool TryResolveAlignedBatchCacheEntry(
+            string expectedPath,
+            string expectedSha,
+            int? targetSolidIndex,
+            string targetStartEnd,
+            double targetOffsetDeg,
+            YbcRowDto[] targetYbcRows,
+            out CachedBatchStraightItem cached)
+        {
+            cached = null;
+            if (!IsAssemblyMode || !targetSolidIndex.HasValue)
+                return false;
+
+            CachedBatchStraightItem candidate = null;
+            if (!_batchStraightBySolid.TryGetValue(targetSolidIndex.Value, out candidate))
+            {
+                var items = _assemblyManifest?.Items;
+                if (items != null && targetSolidIndex.Value >= 0 && targetSolidIndex.Value < items.Length)
+                {
+                    string bomId = items[targetSolidIndex.Value]?.BomGroupId;
+                    if (!string.IsNullOrEmpty(bomId))
+                        _batchStraightByBomGroup.TryGetValue(bomId, out candidate);
+                }
+            }
+
+            if (candidate == null || candidate.StraightPreview == null || candidate.BatchDto == null)
+                return false;
+
+            if (!string.Equals(candidate.InputPath, expectedPath, StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(candidate.InputSha256, expectedSha, StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(candidate.StartEndId, targetStartEnd, StringComparison.Ordinal) ||
+                Math.Abs(candidate.AngularOffsetDegrees - targetOffsetDeg) > 1e-9)
+            {
+                return false;
+            }
+
+            double? currentEffWall = GetCurrentEffectiveAssumedWall(targetSolidIndex);
+            if (!NullableWallMatches(candidate.AssumedWallThicknessMm, currentEffWall))
+                return false;
+
+            if (candidate.RepresentativeSolidIndex != targetSolidIndex.Value &&
+                targetYbcRows != null && targetYbcRows.Length > 0 &&
+                candidate.BatchDto.YbcRows != null && candidate.BatchDto.YbcRows.Length > 0)
+            {
+                if (!AreYbcSchedulesCompatible(targetYbcRows, candidate.BatchDto.YbcRows))
+                    return false;
+            }
+
+            cached = candidate;
+            return true;
+        }
+
+        private static bool AreYbcSchedulesCompatible(YbcRowDto[] a, YbcRowDto[] b)
+        {
+            if (a.Length != b.Length)
+                return false;
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (Math.Abs(a[i].Y - b[i].Y) > 0.25 || Math.Abs(a[i].B - b[i].B) > 0.25)
+                    return false;
+            }
+            return true;
+        }
+
+        private void ApplyCachedBatchEntryToActiveState(
+            CachedBatchStraightItem cached,
+            int? effectiveSolidIndex,
+            YbcRowDto[] ybcDtos)
+        {
+            var dto = cached.BatchDto;
+            _straightPreview = cached.StraightPreview;
+
+            lock (_collectionSync)
+            {
+                if (dto.ErrorBudgetStages != null && dto.ErrorBudgetStages.Length > 0)
+                {
+                    BudgetStages.Clear();
+                    for (int i = 0; i < dto.ErrorBudgetStages.Length; i++)
+                    {
+                        var s = dto.ErrorBudgetStages[i];
+                        BudgetStages.Add(new BudgetStageItem
+                        {
+                            StageName = string.Format(CultureInfo.InvariantCulture, "{0}. {1}", i + 1, s.StageId),
+                            BoundText = s.UpperBoundMm.HasValue
+                                ? s.UpperBoundMm.Value.ToString("0.000000", CultureInfo.InvariantCulture) + " mm"
+                                : "N/A (Fast Mode)",
+                            StatusText = s.Status ?? "Unverified",
+                            Note = s.Note ?? string.Empty
+                        });
+                    }
+                }
+            }
+
+            if (dto.TotalEvaluatedFaceCount > 0)
+            {
+                double pct = 100.0 * dto.AdoptedFaceCount / dto.TotalEvaluatedFaceCount;
+                FaceCoverageText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0}/{1} faces ({2:0.0}%)",
+                    dto.AdoptedFaceCount,
+                    dto.TotalEvaluatedFaceCount,
+                    pct);
+            }
+
+            bool isAssumedSolidCore = cached.IsSolidCoreOrigin || cached.AssumedWallThicknessMm.HasValue;
+            ComposedBoundText = dto.ComposedErrorUpperBoundMm.HasValue
+                ? dto.ComposedErrorUpperBoundMm.Value.ToString("0.000000", CultureInfo.InvariantCulture) + " mm (≤ 0.05 mm)"
+                : (isAssumedSolidCore ? "N/A (Assumed Solid-Core Bore)" : "Partial (Homotopy Skipped)");
+
+            CertificationBadgeText = dto.ComposedErrorUpperBoundMm.HasValue
+                ? "BATCH VERIFIED ≤ 0.05 mm (CACHED +Z PREVIEW)"
+                : (isAssumedSolidCore
+                    ? string.Format(CultureInfo.InvariantCulture, "BATCH ASSUMED WALL t = {0:0.###} mm (CACHED +Z PREVIEW)", cached.AssumedWallThicknessMm ?? 0.0)
+                    : "BATCH FAST EXPORT (CACHED +Z PREVIEW)");
+
+            if (dto.Limitations != null && dto.Limitations.Length > 0)
+                LimitationsText = string.Join(" • ", dto.Limitations);
+
+            bool stepExists = !string.IsNullOrEmpty(dto.OutputStepPath) && File.Exists(dto.OutputStepPath);
+            _latestPackage = new JobPreparationPackage
+            {
+                JobId = cached.JobId,
+                InputPath = cached.InputPath,
+                InputSha256 = cached.InputSha256,
+                AssemblySolidIndex = effectiveSolidIndex,
+                OutputStepPath = dto.OutputStepPath,
+                OutputStepSha256 = dto.OutputStepSha256,
+                StartEndId = cached.StartEndId,
+                AngularOffsetDegrees = cached.AngularOffsetDegrees,
+                OuterDiameterMm = dto.OuterDiameterMm,
+                InnerDiameterMm = dto.InnerDiameterMm,
+                IsSolidCoreOrigin = cached.IsSolidCoreOrigin,
+                AssumedWallThicknessMm = cached.AssumedWallThicknessMm,
+                DevelopedLengthMm = dto.DevelopedLengthMm,
+                CertificationStatus = dto.CertificationStatus,
+                ComposedErrorUpperBoundMm = dto.ComposedErrorUpperBoundMm,
+                AdoptedFaceCount = dto.AdoptedFaceCount,
+                TotalEvaluatedFaceCount = dto.TotalEvaluatedFaceCount,
+                YbcRows = ybcDtos,
+                ReportPath = dto.ReportPath,
+                Limitations = dto.Limitations
+            };
+            _exportAlignedWithCurrentInputs = stepExists;
+            SetActiveViewSpaceCore("Straight", raisePreviewChanged: false);
+            CurrentStateText = "Batch Cached";
+            OnPropertyChanged(nameof(LatestPackage));
         }
 
         private void ApplyAssemblyManifest(AssemblyManifestDto manifest, int? preferredSelectedIndex)
@@ -1829,7 +2439,7 @@ namespace Tube.Wpf
                     : (manifest.WarningCount > 0 ? AssemblyExplorerFilterMode.WarningsOnly : AssemblyExplorerFilterMode.NonTubesOnly);
             }
             else if (chosen.HasValue &&
-                     _forceOverrideSolidIndices.Contains(chosen.Value) &&
+                     (_forceOverrideSolidIndices.Contains(chosen.Value) || _assumedWallOverrides.ContainsKey(chosen.Value)) &&
                      chosen.Value >= 0 &&
                      chosen.Value < manifest.Items.Length &&
                      manifest.Items[chosen.Value].IsHollowTube &&
@@ -1839,6 +2449,14 @@ namespace Tube.Wpf
                 _assemblyFilterMode = (promotedItem.IsBomRepresentative || string.IsNullOrEmpty(promotedItem.BomGroupId))
                     ? AssemblyExplorerFilterMode.BomUnique
                     : AssemblyExplorerFilterMode.AllHollowTubes;
+            }
+            else if (chosen.HasValue &&
+                     chosen.Value >= 0 &&
+                     chosen.Value < manifest.Items.Length &&
+                     manifest.Items[chosen.Value].IsWarning &&
+                     (_assemblyFilterMode == AssemblyExplorerFilterMode.BomUnique || _assemblyFilterMode == AssemblyExplorerFilterMode.AllHollowTubes))
+            {
+                _assemblyFilterMode = AssemblyExplorerFilterMode.WarningsOnly;
             }
 
             SetSelectedAssemblySolidCore(chosen);
@@ -1858,6 +2476,7 @@ namespace Tube.Wpf
             OnPropertyChanged(nameof(SelectedAssemblyItem));
             OnPropertyChanged(nameof(CanPreviewDatum));
             OnPropertyChanged(nameof(CanUnbend));
+            NotifySolidCoreProperties();
         }
 
         private void RebuildFilteredAssemblyItems()
@@ -2105,6 +2724,20 @@ namespace Tube.Wpf
             OnPropertyChanged(nameof(BatchButtonText));
             OnPropertyChanged(nameof(CanPreviewDatum));
             OnPropertyChanged(nameof(CanUnbend));
+            NotifySolidCoreProperties();
+        }
+
+        private void NotifySolidCoreProperties()
+        {
+            OnPropertyChanged(nameof(IsCurrentTargetSolidCoreOrigin));
+            OnPropertyChanged(nameof(SolidCoreItemCount));
+            OnPropertyChanged(nameof(UnassignedSolidCoreWarningCount));
+            OnPropertyChanged(nameof(ShowSolidCoreWallPanel));
+            OnPropertyChanged(nameof(CanApplyWallToSelected));
+            OnPropertyChanged(nameof(CanApplyWallToAllWarnings));
+            OnPropertyChanged(nameof(CanResetAssumedWalls));
+            OnPropertyChanged(nameof(ApplyAllSolidCoreButtonText));
+            OnPropertyChanged(nameof(SolidCoreWallStatusText));
         }
 
         private static YbcRowDto[] ResolveYbcDtos(JobResult result)

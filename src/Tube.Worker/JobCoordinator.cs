@@ -167,12 +167,24 @@ namespace Tube.Worker
             {
                 var singleResult = PreviewDatum(job);
                 int arcCount = singleResult.CarrierSegments != null ? singleResult.CarrierSegments.Count(s => s.Kind == "Arc") : 0;
-                string cat = arcCount > 0 ? TubeCategories.BentTube : TubeCategories.StraightTube;
                 double od = singleResult.Datum?.OuterDiameterMm ?? 0.0;
                 double id = singleResult.Datum?.InnerDiameterMm ?? 0.0;
-                double wall = Math.Max(0.0, 0.5 * (od - id));
                 double devLen = singleResult.Datum?.DevelopedLengthMm ?? 0.0;
                 string partName = profile.SolidNodes.Count > 0 ? profile.SolidNodes[0].CleanPartName : Path.GetFileNameWithoutExtension(job.Request.InputPath);
+
+                bool isSolidCoreSingle = singleResult.Limitations != null &&
+                    singleResult.Limitations.Contains("SolidCoreCadInput_MissingInnerBore");
+                bool hasSingleAssumedWall = isSolidCoreSingle && job.Request.SinglePartAssumedWallMm.HasValue;
+                double? singleAssumedWall = hasSingleAssumedWall ? job.Request.SinglePartAssumedWallMm : null;
+
+                string cat = (isSolidCoreSingle && !hasSingleAssumedWall)
+                    ? TubeCategories.SolidCoreTubeWarning
+                    : (arcCount > 0 ? TubeCategories.BentTube : TubeCategories.StraightTube);
+                bool isHollowOrPromoted = !isSolidCoreSingle || hasSingleAssumedWall;
+                double? itemWall = isHollowOrPromoted
+                    ? (hasSingleAssumedWall ? singleAssumedWall.Value : Math.Max(0.0, 0.5 * (od - id)))
+                    : (double?)null;
+                double? itemId = isHollowOrPromoted ? id : (double?)null;
 
                 singleResult.AssemblyManifest = new AssemblyManifestDto
                 {
@@ -181,12 +193,12 @@ namespace Tube.Worker
                     SourceLengthUnitToMm = profile.LengthUnitToMm,
                     IsHierarchicalAssembly = false,
                     TotalSolidCount = 1,
-                    BentTubeCount = arcCount > 0 ? 1 : 0,
-                    StraightTubeCount = arcCount == 0 ? 1 : 0,
-                    HollowTubeCount = 1,
-                    WarningCount = 0,
+                    BentTubeCount = isHollowOrPromoted && arcCount > 0 ? 1 : 0,
+                    StraightTubeCount = isHollowOrPromoted && arcCount == 0 ? 1 : 0,
+                    HollowTubeCount = isHollowOrPromoted ? 1 : 0,
+                    WarningCount = isHollowOrPromoted ? 0 : 1,
                     NonTubeCount = 0,
-                    BomGroupCount = 1,
+                    BomGroupCount = isHollowOrPromoted ? 1 : 0,
                     DefaultSelectedSolidIndex = null,
                     Items = new[]
                     {
@@ -198,35 +210,46 @@ namespace Tube.Worker
                             AssemblyPath = partName,
                             CleanPartName = partName,
                             Category = cat,
+                            IsSolidCoreOrigin = isSolidCoreSingle,
+                            HasAssumedWall = hasSingleAssumedWall,
+                            AssumedWallThicknessMm = singleAssumedWall,
                             FaceCount = singleResult.Inspection?.FaceCount ?? 0,
                             OuterDiameterMm = od,
-                            InnerDiameterMm = id,
-                            WallThicknessMm = wall,
+                            InnerDiameterMm = itemId,
+                            WallThicknessMm = itemWall,
                             BendCount = arcCount,
                             DevelopedLengthMm = devLen,
                             VolumeMm3 = singleResult.Inspection?.VolumeMm3 ?? 0.0,
-                            BomGroupId = "BOM-01",
-                            BomQuantity = 1,
-                            IsBomRepresentative = true
+                            BomGroupId = isHollowOrPromoted ? "BOM-01" : null,
+                            BomQuantity = isHollowOrPromoted ? 1 : 0,
+                            IsBomRepresentative = isHollowOrPromoted,
+                            Note = isSolidCoreSingle && !hasSingleAssumedWall
+                                ? "Solid-core swept bar/tube (ID = 0) — assign Wall t (mm) or Solid Rod (t = 0) to unbend"
+                                : null
                         }
                     },
-                    BomGroups = new[]
-                    {
-                        new AssemblyBomGroupDto
+                    BomGroups = isHollowOrPromoted
+                        ? new[]
                         {
-                            BomGroupId = "BOM-01",
-                            RepresentativeSolidIndex = 0,
-                            CleanPartName = partName,
-                            Category = cat,
-                            Quantity = 1,
-                            OuterDiameterMm = od,
-                            InnerDiameterMm = id,
-                            WallThicknessMm = wall,
-                            BendCount = arcCount,
-                            DevelopedLengthMm = devLen,
-                            MemberSolidIndices = new[] { 0 }
+                            new AssemblyBomGroupDto
+                            {
+                                BomGroupId = "BOM-01",
+                                RepresentativeSolidIndex = 0,
+                                CleanPartName = partName,
+                                Category = cat,
+                                Quantity = 1,
+                                OuterDiameterMm = od,
+                                InnerDiameterMm = id,
+                                WallThicknessMm = itemWall ?? 0.0,
+                                IsSolidCoreOrigin = isSolidCoreSingle,
+                                HasAssumedWall = hasSingleAssumedWall,
+                                AssumedWallThicknessMm = singleAssumedWall,
+                                BendCount = arcCount,
+                                DevelopedLengthMm = devLen,
+                                MemberSolidIndices = new[] { 0 }
+                            }
                         }
-                    }
+                        : Array.Empty<AssemblyBomGroupDto>()
                 };
                 return singleResult;
             }
@@ -235,6 +258,13 @@ namespace Tube.Worker
                 job.Request.InputPath,
                 job.Request.InputSha256,
                 state => SetState(job, state),
+                job.Cancellation.Token);
+
+            StepRoundTripVerifier.EnsureAssumedWallOverridesApplied(
+                job.Request.InputPath,
+                job.Request.InputSha256,
+                job.Request.AssumedWallOverrides,
+                assemblyCache,
                 job.Cancellation.Token);
 
             if (job.Request.ForceOverrideSolidIndices != null && job.Request.ForceOverrideSolidIndices.Length > 0)
@@ -269,13 +299,17 @@ namespace Tube.Worker
 
             int? targetSolid = job.Request.AssemblySolidIndex
                 ?? asmEntry.Manifest.DefaultSelectedSolidIndex
+                ?? asmEntry.Manifest.Items.FirstOrDefault(x => x != null && x.IsSolidCoreOrigin)?.SolidIndex
                 ?? (asmEntry.Manifest.TotalSolidCount == 1 ? 0 : (int?)null);
             bool forceTarget = job.Request.ForceTubeOverride ||
                 (targetSolid.HasValue && job.Request.ForceOverrideSolidIndices != null && Array.IndexOf(job.Request.ForceOverrideSolidIndices, targetSolid.Value) >= 0);
             if (targetSolid.HasValue &&
                 targetSolid.Value >= 0 &&
                 targetSolid.Value < asmEntry.Manifest.Items.Length &&
-                (asmEntry.Manifest.TotalSolidCount == 1 || asmEntry.Manifest.Items[targetSolid.Value].IsHollowTube || forceTarget))
+                (asmEntry.Manifest.TotalSolidCount == 1 ||
+                 asmEntry.Manifest.Items[targetSolid.Value].IsHollowTube ||
+                 asmEntry.Manifest.Items[targetSolid.Value].IsSolidCoreOrigin ||
+                 forceTarget))
             {
                 var preview = StepRoundTripVerifier.PreviewDatum(
                     job.Request.InputPath,
@@ -288,7 +322,9 @@ namespace Tube.Worker
                     sessionCache,
                     assemblyCache,
                     targetSolid.Value,
-                    forceTarget);
+                    forceTarget,
+                    allowSolidCoreOuterSkin: asmEntry.Manifest.Items[targetSolid.Value].IsSolidCoreOrigin,
+                    assumedWallThicknessMm: ResolveTargetAssumedWall(job.Request, targetSolid.Value));
 
                 job.Cancellation.Token.ThrowIfCancellationRequested();
                 VerifyHash(job);
@@ -335,21 +371,52 @@ namespace Tube.Worker
             };
         }
 
+        private static double? ResolveTargetAssumedWall(JobRequest request, int? solidIndex)
+        {
+            if (request == null)
+                return null;
+            if (!solidIndex.HasValue)
+                return request.SinglePartAssumedWallMm;
+            if (request.AssumedWallOverrides != null)
+            {
+                for (int i = request.AssumedWallOverrides.Length - 1; i >= 0; i--)
+                {
+                    var ov = request.AssumedWallOverrides[i];
+                    if (ov != null && ov.SolidIndex == solidIndex.Value)
+                        return ov.WallThicknessMm;
+                }
+            }
+            return null;
+        }
+
         private JobResult PreviewDatum(Job job)
         {
             bool effectiveForce = job.Request.ForceTubeOverride ||
                 (job.Request.AssemblySolidIndex.HasValue && job.Request.ForceOverrideSolidIndices != null && Array.IndexOf(job.Request.ForceOverrideSolidIndices, job.Request.AssemblySolidIndex.Value) >= 0);
 
-            if (job.Request.AssemblySolidIndex.HasValue && job.Request.ForceOverrideSolidIndices != null && job.Request.ForceOverrideSolidIndices.Length > 0)
+            if (job.Request.AssemblySolidIndex.HasValue)
             {
-                StepRoundTripVerifier.EnsureForcedOverridesPromoted(
+                StepRoundTripVerifier.EnsureAssumedWallOverridesApplied(
                     job.Request.InputPath,
                     job.Request.InputSha256,
-                    job.Request.ForceOverrideSolidIndices,
-                    sessionCache,
+                    job.Request.AssumedWallOverrides,
                     assemblyCache,
                     job.Cancellation.Token);
+
+                if (job.Request.ForceOverrideSolidIndices != null && job.Request.ForceOverrideSolidIndices.Length > 0)
+                {
+                    StepRoundTripVerifier.EnsureForcedOverridesPromoted(
+                        job.Request.InputPath,
+                        job.Request.InputSha256,
+                        job.Request.ForceOverrideSolidIndices,
+                        sessionCache,
+                        assemblyCache,
+                        job.Cancellation.Token);
+                }
             }
+
+            bool allowSingleOuterSkin = !job.Request.AssemblySolidIndex.HasValue &&
+                (job.Request.ProcessingMode == "InspectAssembly" || job.Request.SinglePartAssumedWallMm.HasValue);
 
             var preview = StepRoundTripVerifier.PreviewDatum(
                 job.Request.InputPath,
@@ -362,7 +429,9 @@ namespace Tube.Worker
                 sessionCache,
                 job.Request.AssemblySolidIndex.HasValue ? assemblyCache : null,
                 job.Request.AssemblySolidIndex,
-                effectiveForce);
+                effectiveForce,
+                allowSolidCoreOuterSkin: allowSingleOuterSkin,
+                assumedWallThicknessMm: ResolveTargetAssumedWall(job.Request, job.Request.AssemblySolidIndex));
 
             job.Cancellation.Token.ThrowIfCancellationRequested();
             VerifyHash(job);
@@ -377,7 +446,7 @@ namespace Tube.Worker
             {
                 var updatedAsmEntry = assemblyCache.GetOrInspect(job.Request.InputPath, job.Request.InputSha256, null, job.Cancellation.Token);
                 updatedManifest = updatedAsmEntry.Manifest;
-                if (effectiveForce && updatedManifest.TotalSolidCount > 1 && updatedAsmEntry.BaseContextMesh == null)
+                if (updatedManifest.TotalSolidCount > 1 && updatedAsmEntry.BaseContextMesh == null)
                 {
                     var refreshedContext = PreviewMesher.BuildAssemblyContextPreview(
                         updatedAsmEntry,
@@ -422,6 +491,13 @@ namespace Tube.Worker
             if (job.Request.AssemblySolidIndex.HasValue)
             {
                 var asmEntry = assemblyCache.GetOrInspect(job.Request.InputPath, job.Request.InputSha256, state => SetState(job, state), job.Cancellation.Token);
+                StepRoundTripVerifier.EnsureAssumedWallOverridesApplied(
+                    job.Request.InputPath,
+                    job.Request.InputSha256,
+                    job.Request.AssumedWallOverrides,
+                    assemblyCache,
+                    job.Cancellation.Token);
+
                 int sIdx = job.Request.AssemblySolidIndex.Value;
                 int[] toPromote = job.Request.ForceOverrideSolidIndices;
                 if (effectiveForce)
@@ -463,7 +539,8 @@ namespace Tube.Worker
                 assemblyCache: job.Request.AssemblySolidIndex.HasValue ? assemblyCache : null,
                 assemblySolidIndex: job.Request.AssemblySolidIndex,
                 forceTubeOverride: effectiveForce,
-                customOutputStem: customStem);
+                customOutputStem: customStem,
+                assumedWallThicknessMm: ResolveTargetAssumedWall(job.Request, job.Request.AssemblySolidIndex));
 
             TrackPublishedFile(job, execution.OutputStepPath);
 
@@ -493,7 +570,7 @@ namespace Tube.Worker
                 {
                     var updatedAsmEntry = assemblyCache.GetOrInspect(job.Request.InputPath, job.Request.InputSha256, null, job.Cancellation.Token);
                     updatedManifest = updatedAsmEntry.Manifest;
-                    if (effectiveForce && updatedManifest.TotalSolidCount > 1 && updatedAsmEntry.BaseContextMesh == null)
+                    if (updatedManifest.TotalSolidCount > 1 && updatedAsmEntry.BaseContextMesh == null)
                     {
                         var refreshedContext = PreviewMesher.BuildAssemblyContextPreview(
                             updatedAsmEntry,
@@ -557,6 +634,13 @@ namespace Tube.Worker
                 state => SetState(job, state),
                 job.Cancellation.Token);
 
+            StepRoundTripVerifier.EnsureAssumedWallOverridesApplied(
+                job.Request.InputPath,
+                job.Request.InputSha256,
+                job.Request.AssumedWallOverrides,
+                assemblyCache,
+                job.Cancellation.Token);
+
             var forceSet = new HashSet<int>(job.Request.ForceOverrideSolidIndices ?? Array.Empty<int>());
             if (forceSet.Count > 0)
             {
@@ -587,11 +671,27 @@ namespace Tube.Worker
             }
 
             Directory.CreateDirectory(job.Request.OutputDirectory);
+            job.Artifacts = new JobArtifacts(directory, job.Id);
             var batchItems = new List<BatchUnbendItemResultDto>(targets.Length);
             var usedStems = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             try
             {
+                string refreshedContextPath = null;
+                string refreshedContextSha = null;
+                if (mf.TotalSolidCount > 1 && asmEntry.BaseContextMesh == null)
+                {
+                    var refreshedContext = PreviewMesher.BuildAssemblyContextPreview(
+                        asmEntry,
+                        job.Id,
+                        job.Request.InputSha256,
+                        job.Cancellation.Token);
+                    refreshedContextPath = job.Artifacts.WriteRawJson(
+                        "preview-assembly-context.json",
+                        PreviewArtifactLoader.Serialize(refreshedContext),
+                        out refreshedContextSha);
+                }
+
                 SetState(job, JobState.Processing);
                 for (int k = 0; k < targets.Length; k++)
                 {
@@ -613,6 +713,8 @@ namespace Tube.Worker
                     UpdateBatchProgress(job, k, targets.Length, itemMeta.CleanPartName);
 
                     bool itemForceOverride = job.Request.ForceTubeOverride || forceSet.Contains(solidIdx);
+                    double? itemAssumedWall = ResolveTargetAssumedWall(job.Request, solidIdx)
+                        ?? (itemMeta.HasAssumedWall ? itemMeta.AssumedWallThicknessMm : null);
                     try
                     {
                         var exec = StepRoundTripVerifier.Execute(
@@ -630,10 +732,21 @@ namespace Tube.Worker
                             assemblyCache: assemblyCache,
                             assemblySolidIndex: solidIdx,
                             forceTubeOverride: itemForceOverride,
-                            customOutputStem: uniqueStem);
+                            customOutputStem: uniqueStem,
+                            assumedWallThicknessMm: itemAssumedWall);
 
                         TrackPublishedFile(job, exec.OutputStepPath);
                         job.Cancellation.Token.ThrowIfCancellationRequested();
+
+                        string straightPreviewPath = null;
+                        string straightPreviewSha = null;
+                        if (exec.StraightPreview != null)
+                        {
+                            straightPreviewPath = job.Artifacts.WriteRawJson(
+                                "preview-straight-batch-" + solidIdx.ToString(CultureInfo.InvariantCulture) + ".json",
+                                PreviewArtifactLoader.Serialize(exec.StraightPreview),
+                                out straightPreviewSha);
+                        }
 
                         string outPrefix = Path.Combine(
                             Path.GetDirectoryName(exec.OutputStepPath) ?? job.Request.OutputDirectory,
@@ -648,7 +761,9 @@ namespace Tube.Worker
                             exec.Datum?.DevelopedLengthMm ?? 0.0,
                             job.Request.InputPath,
                             job.Request.StartEndId,
-                            job.Request.AngularOffsetDegrees);
+                            job.Request.AngularOffsetDegrees,
+                            isSolidCoreOrigin: itemMeta.IsSolidCoreOrigin,
+                            assumedWallThicknessMm: itemAssumedWall);
                         WriteAtomicUtf8(jsonPath, calJson);
                         TrackPublishedFile(job, jsonPath);
 
@@ -666,12 +781,22 @@ namespace Tube.Worker
                             Succeeded = true,
                             OuterDiameterMm = exec.Datum?.OuterDiameterMm ?? (itemMeta.OuterDiameterMm ?? 0.0),
                             InnerDiameterMm = exec.Datum?.InnerDiameterMm ?? (itemMeta.InnerDiameterMm ?? 0.0),
+                            IsSolidCoreOrigin = itemMeta.IsSolidCoreOrigin,
+                            HasAssumedWall = itemMeta.HasAssumedWall || itemAssumedWall.HasValue,
+                            AssumedWallThicknessMm = itemAssumedWall,
                             BendCount = itemMeta.BendCount,
                             DevelopedLengthMm = exec.Datum?.DevelopedLengthMm ?? (itemMeta.DevelopedLengthMm ?? 0.0),
                             OutputStepPath = exec.OutputStepPath,
                             OutputStepSha256 = exec.OutputStepSha256,
                             CalYbcJsonPath = jsonPath,
                             YbcCsvPath = csvPath,
+                            StraightPreviewPath = straightPreviewPath,
+                            StraightPreviewSha256 = straightPreviewSha,
+                            Datum = exec.Datum,
+                            CarrierSegments = exec.CarrierSegments,
+                            YbcRows = exec.YbcRows,
+                            ErrorBudgetStages = exec.ErrorBudgetStages,
+                            Limitations = exec.Limitations,
                             CertificationStatus = exec.CertificationStatus,
                             ComposedErrorUpperBoundMm = exec.ComposedErrorUpperBoundMm,
                             AdoptedFaceCount = exec.AdoptedFaceCount,
@@ -695,6 +820,9 @@ namespace Tube.Worker
                             Succeeded = false,
                             OuterDiameterMm = itemMeta.OuterDiameterMm ?? 0.0,
                             InnerDiameterMm = itemMeta.InnerDiameterMm ?? 0.0,
+                            IsSolidCoreOrigin = itemMeta.IsSolidCoreOrigin,
+                            HasAssumedWall = itemMeta.HasAssumedWall || itemAssumedWall.HasValue,
+                            AssumedWallThicknessMm = itemAssumedWall,
                             BendCount = itemMeta.BendCount,
                             DevelopedLengthMm = itemMeta.DevelopedLengthMm ?? 0.0,
                             ErrorMessage = code + ": " + itemError.Message
@@ -718,7 +846,6 @@ namespace Tube.Worker
                 WriteAtomicUtf8(summaryCsvPath, YbcExportFormatter.FormatAssemblyCutListCsv(batchItems));
                 TrackPublishedFile(job, summaryCsvPath);
 
-                job.Artifacts = new JobArtifacts(directory, job.Id);
                 job.Artifacts.WriteJson("batch-summary.json", new
                 {
                     SucceededCount = succeededCount,
@@ -746,6 +873,8 @@ namespace Tube.Worker
                     TotalEvaluatedFaceCount = batchItems.Where(x => x.Succeeded).Sum(x => x.TotalEvaluatedFaceCount),
                     OutputStepPath = firstSuccess.OutputStepPath,
                     OutputStepSha256 = firstSuccess.OutputStepSha256,
+                    AssemblyContextPreviewPath = refreshedContextPath,
+                    AssemblyContextPreviewSha256 = refreshedContextSha,
                     AssemblyManifest = mf,
                     BatchResults = batchItems.ToArray(),
                     BatchSummaryCsvPath = summaryCsvPath,

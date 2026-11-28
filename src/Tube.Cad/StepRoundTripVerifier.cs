@@ -82,7 +82,9 @@ namespace Tube.Cad
             CadInputSessionCache sessionCache,
             AssemblySessionCache assemblyCache,
             int? assemblySolidIndex,
-            bool forceTubeOverride = false)
+            bool forceTubeOverride = false,
+            bool allowSolidCoreOuterSkin = false,
+            double? assumedWallThicknessMm = null)
         {
             var fullInputPath = Path.GetFullPath(inputPath);
             VerifySourceHash(fullInputPath, expectedInputSha256);
@@ -99,15 +101,20 @@ namespace Tube.Cad
                     throw new CadException("InvalidAssemblySolidIndex", "Selected solid index " + sIdx + " is out of range.");
 
                 var itemMeta = asmEntry.Manifest.Items[sIdx];
-                if (itemMeta.Category == TubeCategories.SolidCoreTubeWarning)
-                    throw new CadException("SolidCoreTubeUnsupported", "Solid-core rod '" + itemMeta.CleanPartName + "' has no inner bore (ID = 0); wall thickness t cannot be invented.");
-                if (!itemMeta.IsHollowTube)
+                if (forceTubeOverride)
                 {
-                    if (!forceTubeOverride)
-                        throw new CadException("NonTubeSelected", "Solid '" + itemMeta.CleanPartName + "' is classified as " + itemMeta.Category + ". Right-click and choose 'Force Inspect as Tube' only for thick-walled hollow tubes.");
-                    asmEntry.PromoteForcedSolidAndRebuildBom(sIdx, cancellation);
+                    if (itemMeta.Category == TubeCategories.SolidCoreTubeWarning)
+                        throw new CadException("SolidCoreTubeUnsupported", "Solid-core rod '" + itemMeta.CleanPartName + "' has no inner bore (ID = 0); wall thickness t cannot be invented.");
+                    if (!itemMeta.IsHollowTube)
+                        asmEntry.PromoteForcedSolidAndRebuildBom(sIdx, cancellation);
+                    itemMeta = asmEntry.Manifest.Items[sIdx];
+                }
+                else if (!itemMeta.IsHollowTube && !itemMeta.IsSolidCoreOrigin)
+                {
+                    throw new CadException("NonTubeSelected", "Solid '" + itemMeta.CleanPartName + "' is classified as " + itemMeta.Category + ". Right-click and choose 'Force Inspect as Tube' only for thick-walled hollow tubes.");
                 }
 
+                bool allowSolidCore = itemMeta.IsSolidCoreOrigin;
                 var entry = sessionCache.GetOrImportAssemblySolid(
                     fullInputPath,
                     expectedInputSha256,
@@ -115,7 +122,8 @@ namespace Tube.Cad
                     assemblyCache,
                     requireAuditedReference: false,
                     onState,
-                    cancellation);
+                    cancellation,
+                    allowSolidCoreOuterSkin: allowSolidCore);
                 cancellation.ThrowIfCancellationRequested();
                 onState?.Invoke(JobState.Recognizing);
 
@@ -127,26 +135,49 @@ namespace Tube.Cad
                     angularOffsetRad);
                 cancellation.ThrowIfCancellationRequested();
 
+                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees);
+                double? effectiveWall = assumedWallThicknessMm ?? (itemMeta.HasAssumedWall ? itemMeta.AssumedWallThicknessMm : null);
+                if ((entry.Chain.InnerDiameterMm <= 0.0 || itemMeta.IsSolidCoreOrigin) && effectiveWall.HasValue)
+                {
+                    ValidateAssumedWallThickness(effectiveWall.Value, datumDto.OuterDiameterMm);
+                    datumDto.InnerDiameterMm = effectiveWall.Value > 0.0
+                        ? Math.Max(0.0, datumDto.OuterDiameterMm - 2.0 * effectiveWall.Value)
+                        : 0.0;
+                }
+
                 var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
                 var sourcePreview = PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, datum);
                 VerifySourceHash(fullInputPath, expectedInputSha256);
+
+                var limits = new List<string>(entry.BaseLimitations);
+                if (entry.Chain.InnerDiameterMm <= 0.0 || itemMeta.IsSolidCoreOrigin)
+                    limits.Add("SolidCoreCadInput_MissingInnerBore");
+                limits.Add("PreviewDatumOnly_NoUnbendOrStepExport");
+                limits.Add("PreviewMeshIsDisplayApproximationOnly");
 
                 return new DatumPreviewExecution
                 {
                     Schema = entry.Profile.Schema,
                     SourceLengthUnitToMm = entry.Profile.LengthUnitToMm,
                     ProcessingFacts = entry.ProcessingFacts,
-                    Datum = BuildDatumSummary(datum, angularOffsetDegrees),
+                    Datum = datumDto,
                     CarrierSegments = BuildCarrierSummaries(datum),
                     YbcRows = YbcAnalyzer.BuildRowDtos(datum, entry.Policy),
                     SourcePreview = sourcePreview,
-                    Limitations = entry.BaseLimitations.Concat(new[] { "PreviewDatumOnly_NoUnbendOrStepExport", "PreviewMeshIsDisplayApproximationOnly" }).ToArray()
+                    Limitations = limits.ToArray()
                 };
             }
 
+            bool allowSingleSolidCore = allowSolidCoreOuterSkin || assumedWallThicknessMm.HasValue;
             if (sessionCache != null)
             {
-                var entry = sessionCache.GetOrImport(fullInputPath, expectedInputSha256, requireAuditedReference: false, onState, cancellation);
+                var entry = sessionCache.GetOrImport(
+                    fullInputPath,
+                    expectedInputSha256,
+                    requireAuditedReference: false,
+                    onState,
+                    cancellation,
+                    allowSolidCoreOuterSkin: allowSingleSolidCore);
                 cancellation.ThrowIfCancellationRequested();
                 onState?.Invoke(JobState.Recognizing);
 
@@ -158,20 +189,35 @@ namespace Tube.Cad
                     angularOffsetRad);
                 cancellation.ThrowIfCancellationRequested();
 
+                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees);
+                if (entry.Chain.InnerDiameterMm <= 0.0 && assumedWallThicknessMm.HasValue)
+                {
+                    ValidateAssumedWallThickness(assumedWallThicknessMm.Value, datumDto.OuterDiameterMm);
+                    datumDto.InnerDiameterMm = assumedWallThicknessMm.Value > 0.0
+                        ? Math.Max(0.0, datumDto.OuterDiameterMm - 2.0 * assumedWallThicknessMm.Value)
+                        : 0.0;
+                }
+
                 var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
                 var sourcePreview = PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, datum);
                 VerifySourceHash(fullInputPath, expectedInputSha256);
+
+                var limits = new List<string>(entry.BaseLimitations);
+                if (entry.Chain.InnerDiameterMm <= 0.0)
+                    limits.Add("SolidCoreCadInput_MissingInnerBore");
+                limits.Add("PreviewDatumOnly_NoUnbendOrStepExport");
+                limits.Add("PreviewMeshIsDisplayApproximationOnly");
 
                 return new DatumPreviewExecution
                 {
                     Schema = entry.Profile.Schema,
                     SourceLengthUnitToMm = entry.Profile.LengthUnitToMm,
                     ProcessingFacts = entry.ProcessingFacts,
-                    Datum = BuildDatumSummary(datum, angularOffsetDegrees),
+                    Datum = datumDto,
                     CarrierSegments = BuildCarrierSummaries(datum),
                     YbcRows = YbcAnalyzer.BuildRowDtos(datum, entry.Policy),
                     SourcePreview = sourcePreview,
-                    Limitations = entry.BaseLimitations.Concat(new[] { "PreviewDatumOnly_NoUnbendOrStepExport", "PreviewMeshIsDisplayApproximationOnly" }).ToArray()
+                    Limitations = limits.ToArray()
                 };
             }
 
@@ -182,7 +228,7 @@ namespace Tube.Cad
                 VerifySourceHash(fullInputPath, expectedInputSha256);
                 onState?.Invoke(JobState.Recognizing);
 
-                var (policy, chain, topology) = ResolvePolicyAndCarrier(imported.Shape, imported.Facts, cancellation);
+                var (policy, chain, topology) = ResolvePolicyAndCarrierOrOuterSkin(imported.Shape, imported.Facts, allowSingleSolidCore, cancellation);
                 var scope = ScopeValidator.ValidateCore(imported.Shape, policy, chain, topology);
                 var terminals = DatumResolver.ResolveTerminals(imported.Shape, scope, policy);
                 var datum = DatumResolver.ResolveFromTerminals(
@@ -193,18 +239,32 @@ namespace Tube.Cad
                     angularOffsetRad);
                 cancellation.ThrowIfCancellationRequested();
 
+                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees);
+                if (chain.InnerDiameterMm <= 0.0 && assumedWallThicknessMm.HasValue)
+                {
+                    ValidateAssumedWallThickness(assumedWallThicknessMm.Value, datumDto.OuterDiameterMm);
+                    datumDto.InnerDiameterMm = assumedWallThicknessMm.Value > 0.0
+                        ? Math.Max(0.0, datumDto.OuterDiameterMm - 2.0 * assumedWallThicknessMm.Value)
+                        : 0.0;
+                }
+
                 var sourcePreview = PreviewMesher.BuildSourcePreview(imported.Shape, jobId, expectedInputSha256, datum);
                 VerifySourceHash(fullInputPath, expectedInputSha256);
+                var limits = new List<string>(imported.Limitations);
+                if (chain.InnerDiameterMm <= 0.0)
+                    limits.Add("SolidCoreCadInput_MissingInnerBore");
+                limits.Add("PreviewDatumOnly_NoUnbendOrStepExport");
+                limits.Add("PreviewMeshIsDisplayApproximationOnly");
                 return new DatumPreviewExecution
                 {
                     Schema = imported.Profile.Schema,
                     SourceLengthUnitToMm = imported.Profile.LengthUnitToMm,
                     ProcessingFacts = imported.Facts,
-                    Datum = BuildDatumSummary(datum, angularOffsetDegrees),
+                    Datum = datumDto,
                     CarrierSegments = BuildCarrierSummaries(datum),
                     YbcRows = YbcAnalyzer.BuildRowDtos(datum, policy),
                     SourcePreview = sourcePreview,
-                    Limitations = imported.Limitations.Concat(new[] { "PreviewDatumOnly_NoUnbendOrStepExport", "PreviewMeshIsDisplayApproximationOnly" }).ToArray()
+                    Limitations = limits.ToArray()
                 };
             }
         }
@@ -278,7 +338,8 @@ namespace Tube.Cad
             AssemblySessionCache assemblyCache,
             int? assemblySolidIndex,
             bool forceTubeOverride = false,
-            string customOutputStem = null)
+            string customOutputStem = null,
+            double? assumedWallThicknessMm = null)
         {
             if (string.IsNullOrWhiteSpace(outputDirectory) || !Path.IsPathFullyQualified(outputDirectory) || outputDirectory.StartsWith("\\\\", StringComparison.Ordinal))
                 throw new CadException("InvalidOutputDirectory", "Output directory must be an absolute local directory.");
@@ -303,9 +364,11 @@ namespace Tube.Cad
                     throw new CadException("InvalidAssemblySolidIndex", "Selected solid index " + sIdx + " is out of range.");
 
                 var itemMeta = asmEntry.Manifest.Items[sIdx];
-                if (itemMeta.Category == TubeCategories.SolidCoreTubeWarning)
+                double? effectiveAssumedWall = assumedWallThicknessMm ?? (itemMeta.HasAssumedWall ? itemMeta.AssumedWallThicknessMm : null);
+                if (itemMeta.IsSolidCoreOrigin && !effectiveAssumedWall.HasValue)
                     throw new CadException("SolidCoreTubeUnsupported", "Solid-core rod '" + itemMeta.CleanPartName + "' has no inner bore (ID = 0); wall thickness t cannot be invented.");
-                if (!itemMeta.IsHollowTube)
+
+                if (!itemMeta.IsHollowTube && !itemMeta.IsSolidCoreOrigin)
                 {
                     if (!forceTubeOverride)
                         throw new CadException("NonTubeSelected", "Solid '" + itemMeta.CleanPartName + "' is classified as " + itemMeta.Category + ".");
@@ -317,9 +380,10 @@ namespace Tube.Cad
                     expectedInputSha256,
                     sIdx,
                     assemblyCache,
-                    requireAuditedReference: auditClosedReferences,
+                    requireAuditedReference: !itemMeta.IsSolidCoreOrigin && auditClosedReferences,
                     onState,
-                    cancellation);
+                    cancellation,
+                    allowSolidCoreOuterSkin: itemMeta.IsSolidCoreOrigin);
                 cancellation.ThrowIfCancellationRequested();
                 VerifySourceHash(fullInputPath, expectedInputSha256);
 
@@ -335,35 +399,67 @@ namespace Tube.Cad
                     ? customOutputStem
                     : (asmEntry.Manifest.TotalSolidCount > 1 ? itemMeta.CleanPartName : null);
 
-                using (var leased = entry.CheckoutIndependentCopy(auditClosedReferences))
+                using (var leased = entry.CheckoutIndependentCopy(!itemMeta.IsSolidCoreOrigin && auditClosedReferences))
                 {
-                    var exec = ExecuteCore(
-                        fullInputPath,
-                        expectedInputSha256,
-                        fullOutputDir,
-                        jobId,
-                        startEndId,
-                        angularOffsetDegrees,
-                        angularOffsetRad,
-                        auditClosedReferences,
-                        leased.ShapeCopy,
-                        leased.ReferenceVerification,
-                        entry.Profile,
-                        entry.SourceFacts,
-                        entry.ProcessingFacts,
-                        entry.BaseLimitations,
-                        entry.Policy,
-                        datum,
-                        skipSourcePreview
-                            ? (Func<DatumResult, PreviewArtifact>)null
-                            : d =>
-                            {
-                                var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
-                                return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
-                            },
-                        stemToUse,
-                        onState,
-                        cancellation);
+                    StepRoundTripExecution exec;
+                    if (entry.Chain.InnerDiameterMm <= 0.0 || itemMeta.IsSolidCoreOrigin)
+                    {
+                        exec = SolidCoreUnbender.Execute(
+                            fullInputPath,
+                            expectedInputSha256,
+                            fullOutputDir,
+                            jobId,
+                            startEndId,
+                            angularOffsetDegrees,
+                            leased.ShapeCopy,
+                            entry.Profile,
+                            entry.SourceFacts,
+                            entry.ProcessingFacts,
+                            entry.BaseLimitations,
+                            entry.Policy,
+                            datum,
+                            skipSourcePreview
+                                ? (Func<DatumResult, PreviewArtifact>)null
+                                : d =>
+                                {
+                                    var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
+                                    return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
+                                },
+                            stemToUse,
+                            effectiveAssumedWall,
+                            onState,
+                            cancellation);
+                    }
+                    else
+                    {
+                        exec = ExecuteCore(
+                            fullInputPath,
+                            expectedInputSha256,
+                            fullOutputDir,
+                            jobId,
+                            startEndId,
+                            angularOffsetDegrees,
+                            angularOffsetRad,
+                            auditClosedReferences,
+                            leased.ShapeCopy,
+                            leased.ReferenceVerification,
+                            entry.Profile,
+                            entry.SourceFacts,
+                            entry.ProcessingFacts,
+                            entry.BaseLimitations,
+                            entry.Policy,
+                            datum,
+                            skipSourcePreview
+                                ? (Func<DatumResult, PreviewArtifact>)null
+                                : d =>
+                                {
+                                    var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
+                                    return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
+                                },
+                            stemToUse,
+                            onState,
+                            cancellation);
+                    }
 
                     entry.VerifyMasterIntact();
                     return exec;
@@ -372,7 +468,13 @@ namespace Tube.Cad
 
             if (sessionCache != null)
             {
-                var entry = sessionCache.GetOrImport(fullInputPath, expectedInputSha256, requireAuditedReference: auditClosedReferences, onState, cancellation);
+                var entry = sessionCache.GetOrImport(
+                    fullInputPath,
+                    expectedInputSha256,
+                    requireAuditedReference: !assumedWallThicknessMm.HasValue && auditClosedReferences,
+                    onState,
+                    cancellation,
+                    allowSolidCoreOuterSkin: true);
                 cancellation.ThrowIfCancellationRequested();
                 VerifySourceHash(fullInputPath, expectedInputSha256);
 
@@ -384,35 +486,68 @@ namespace Tube.Cad
                     startEndId,
                     angularOffsetRad);
 
-                using (var leased = entry.CheckoutIndependentCopy(auditClosedReferences))
+                bool isSingleSolidCore = entry.Chain.InnerDiameterMm <= 0.0;
+                using (var leased = entry.CheckoutIndependentCopy(!isSingleSolidCore && auditClosedReferences))
                 {
-                    var exec = ExecuteCore(
-                        fullInputPath,
-                        expectedInputSha256,
-                        fullOutputDir,
-                        jobId,
-                        startEndId,
-                        angularOffsetDegrees,
-                        angularOffsetRad,
-                        auditClosedReferences,
-                        leased.ShapeCopy,
-                        leased.ReferenceVerification,
-                        entry.Profile,
-                        entry.SourceFacts,
-                        entry.ProcessingFacts,
-                        entry.BaseLimitations,
-                        entry.Policy,
-                        datum,
-                        skipSourcePreview
-                            ? (Func<DatumResult, PreviewArtifact>)null
-                            : d =>
-                            {
-                                var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
-                                return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
-                            },
-                        customOutputStem,
-                        onState,
-                        cancellation);
+                    StepRoundTripExecution exec;
+                    if (isSingleSolidCore)
+                    {
+                        exec = SolidCoreUnbender.Execute(
+                            fullInputPath,
+                            expectedInputSha256,
+                            fullOutputDir,
+                            jobId,
+                            startEndId,
+                            angularOffsetDegrees,
+                            leased.ShapeCopy,
+                            entry.Profile,
+                            entry.SourceFacts,
+                            entry.ProcessingFacts,
+                            entry.BaseLimitations,
+                            entry.Policy,
+                            datum,
+                            skipSourcePreview
+                                ? (Func<DatumResult, PreviewArtifact>)null
+                                : d =>
+                                {
+                                    var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
+                                    return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
+                                },
+                            customOutputStem,
+                            assumedWallThicknessMm,
+                            onState,
+                            cancellation);
+                    }
+                    else
+                    {
+                        exec = ExecuteCore(
+                            fullInputPath,
+                            expectedInputSha256,
+                            fullOutputDir,
+                            jobId,
+                            startEndId,
+                            angularOffsetDegrees,
+                            angularOffsetRad,
+                            auditClosedReferences,
+                            leased.ShapeCopy,
+                            leased.ReferenceVerification,
+                            entry.Profile,
+                            entry.SourceFacts,
+                            entry.ProcessingFacts,
+                            entry.BaseLimitations,
+                            entry.Policy,
+                            datum,
+                            skipSourcePreview
+                                ? (Func<DatumResult, PreviewArtifact>)null
+                                : d =>
+                                {
+                                    var baseMesh = sessionCache.GetOrBuildSourceMesh(entry);
+                                    return PreviewMesher.MaterializeSourcePreview(baseMesh, jobId, expectedInputSha256, d);
+                                },
+                            customOutputStem,
+                            onState,
+                            cancellation);
+                    }
 
                     entry.VerifyMasterIntact();
                     return exec;
@@ -420,13 +555,13 @@ namespace Tube.Cad
             }
 
             onState?.Invoke(JobState.Importing);
-            using (var imported = StepGateway.ImportForProcessing(fullInputPath, auditClosedReferences: auditClosedReferences, cancellation: cancellation))
+            using (var imported = StepGateway.ImportForProcessing(fullInputPath, auditClosedReferences: !assumedWallThicknessMm.HasValue && auditClosedReferences, cancellation: cancellation))
             {
                 cancellation.ThrowIfCancellationRequested();
                 VerifySourceHash(fullInputPath, expectedInputSha256);
 
                 onState?.Invoke(JobState.Recognizing);
-                var (policy, chain, topology) = ResolvePolicyAndCarrier(imported.Shape, imported.Facts, cancellation);
+                var (policy, chain, topology) = ResolvePolicyAndCarrierOrOuterSkin(imported.Shape, imported.Facts, assumedWallThicknessMm.HasValue, cancellation);
                 var scope = ScopeValidator.ValidateCore(imported.Shape, policy, chain, topology);
                 var terminals = DatumResolver.ResolveTerminals(imported.Shape, scope, policy);
                 var datum = DatumResolver.ResolveFromTerminals(
@@ -435,6 +570,31 @@ namespace Tube.Cad
                     expectedInputSha256,
                     startEndId,
                     angularOffsetRad);
+
+                if (chain.InnerDiameterMm <= 0.0)
+                {
+                    return SolidCoreUnbender.Execute(
+                        fullInputPath,
+                        expectedInputSha256,
+                        fullOutputDir,
+                        jobId,
+                        startEndId,
+                        angularOffsetDegrees,
+                        imported.Shape,
+                        imported.Profile,
+                        imported.SourceFacts,
+                        imported.Facts,
+                        imported.Limitations,
+                        policy,
+                        datum,
+                        skipSourcePreview
+                            ? (Func<DatumResult, PreviewArtifact>)null
+                            : d => PreviewMesher.BuildSourcePreview(imported.Shape, jobId, expectedInputSha256, d),
+                        customOutputStem,
+                        assumedWallThicknessMm,
+                        onState,
+                        cancellation);
+                }
 
                 return ExecuteCore(
                     fullInputPath,
@@ -636,7 +796,8 @@ namespace Tube.Cad
         internal static (NumericalPolicy Policy, CarrierChain Chain, SurfaceTopologySnapshot Topology) ResolvePolicyAndCarrier(
             Macad.Occt.TopoDS_Shape shape,
             SolidFacts f,
-            CancellationToken cancellation)
+            CancellationToken cancellation,
+            bool allowSolidCoreOuterSkin = false)
         {
             var magnitude = new[] { f.MinX, f.MinY, f.MinZ, f.MaxX, f.MaxY, f.MaxZ }.Max(x => Math.Abs(x));
             var preextracted = CarrierObservationReader.Preextract(shape, f);
@@ -682,7 +843,11 @@ namespace Tube.Cad
                 acceptedCandidateDiameter = diameter;
             }
             if (accepted == null)
+            {
+                if (allowSolidCoreOuterSkin)
+                    return SolidCoreCarrierRecognizer.ResolvePolicyAndOuterCarrier(shape, preextracted, f, cancellation);
                 throw new CadException("UnsupportedPolicyDiscovery", "No analytic OD candidate admits a self-consistent carrier policy. " + last?.Message);
+            }
             if (accepted.NominalOdMm != acceptedCandidateDiameter)
                 acceptedChain = CarrierRecognizer.RecognizeCore(preextracted, accepted);
             return (accepted, acceptedChain, preextracted.Topology);
@@ -801,6 +966,51 @@ namespace Tube.Cad
             var cleanChars = rawStem.Trim().Select(ch => invalid.Contains(ch) || ch == '/' || ch == '\\' ? '_' : ch).ToArray();
             string stem = new string(cleanChars).Trim(' ', '.');
             return string.IsNullOrWhiteSpace(stem) ? "tube" : stem;
+        }
+
+        public static bool EnsureAssumedWallOverridesApplied(
+            string inputPath,
+            string expectedInputSha256,
+            IReadOnlyList<AssumedWallOverrideDto> assumedWallOverrides,
+            AssemblySessionCache assemblyCache,
+            CancellationToken cancellation = default)
+        {
+            if (assemblyCache == null)
+                return false;
+
+            var fullInputPath = Path.GetFullPath(inputPath);
+            var asmEntry = assemblyCache.GetOrInspect(fullInputPath, expectedInputSha256, null, cancellation);
+            return asmEntry.SyncAssumedWallOverridesAndRebuildBom(
+                assumedWallOverrides ?? Array.Empty<AssumedWallOverrideDto>(),
+                cancellation);
+        }
+
+        private static (NumericalPolicy Policy, CarrierChain Chain, SurfaceTopologySnapshot Topology) ResolvePolicyAndCarrierOrOuterSkin(
+            Macad.Occt.TopoDS_Shape shape,
+            SolidFacts facts,
+            bool allowSolidCoreOuterSkin,
+            CancellationToken cancellation)
+            => ResolvePolicyAndCarrier(shape, facts, cancellation, allowSolidCoreOuterSkin);
+
+        private static void ValidateAssumedWallThickness(double wallMm, double odMm)
+        {
+            if (!double.IsFinite(wallMm) || wallMm < 0.0)
+                throw new CadException("InvalidAssumedWallThickness", "Assumed wall thickness t must be finite and non-negative.");
+            if (wallMm > 0.0)
+            {
+                double ratio = odMm > 1e-9 ? wallMm / odMm : 0.0;
+                if (ratio < 0.005 || ratio > 0.45)
+                {
+                    throw new CadException(
+                        "InvalidAssumedWallThickness",
+                        string.Format(
+                            CultureInfo.InvariantCulture,
+                            "Assumed wall thickness t = {0:0.###} mm on OD {1:0.###} mm gives t/OD = {2:0.000}, outside safe range [0.005, 0.45].",
+                            wallMm,
+                            odMm,
+                            ratio));
+                }
+            }
         }
 
         public static void EnsureForcedOverridesPromoted(
