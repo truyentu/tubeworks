@@ -19,6 +19,15 @@ namespace Tube.Wpf
             public string LabelText;
         }
 
+        private sealed class RackSlotRuntime
+        {
+            public int RepresentativeSolidIndex;
+            public string HeaderText;
+            public PreviewArtifact Artifact;
+            public double ShiftX;
+            public double SlotCenterX;
+        }
+
         private struct TriKey : IEquatable<TriKey>
         {
             public readonly int V0;
@@ -48,8 +57,10 @@ namespace Tube.Wpf
 
         private readonly Model3DGroup _sceneGroup = new Model3DGroup();
         private readonly Model3DGroup _contentGroup = new Model3DGroup();
+        private readonly Model3DGroup _rackGroup = new Model3DGroup();
         private readonly Model3DGroup _overlayGroup = new Model3DGroup();
         private readonly Model3DGroup _ghostGroup = new Model3DGroup();
+        private readonly TranslateTransform3D _activeContentTransform = new TranslateTransform3D(0.0, 0.0, 0.0);
         private readonly Dictionary<Model3D, string> _markerModels = new Dictionary<Model3D, string>();
         private readonly List<BendLabelDescriptor> _bendLabels = new List<BendLabelDescriptor>();
         private readonly List<BendLabelDescriptor> _feedLabels = new List<BendLabelDescriptor>();
@@ -91,6 +102,20 @@ namespace Tube.Wpf
         private int _ghostSelectableTubeTriangleCount;
         private int _ghostNonTubeTriangleCount;
 
+        private bool _isRackMode;
+        private string _rackSignature;
+        private readonly List<RackSlotRuntime> _rackSlots = new List<RackSlotRuntime>();
+        private int _activeRackSlotIndex = -1;
+        private double _activeContentOffsetX;
+        private GeometryModel3D _rackNeighborsModel;
+        private GeometryModel3D _rackBaselineModel;
+        private Dictionary<TriKey, int> _rackTubeOwnerLookup;
+        private PreviewVec3 _rackBoundsMin;
+        private PreviewVec3 _rackBoundsMax;
+        private double _rackHeaderLeadMm = 20.0;
+        private int _rackNeighborTriangleCount;
+        private int _visibleRackHeaderCount;
+
         private GeometryModel3D _pivotIndicatorModel;
         private TranslateTransform3D _pivotTransform;
         private double _sceneScaleMm = 200.0;
@@ -120,6 +145,16 @@ namespace Tube.Wpf
         public int GhostGroupSceneIndex => _sceneGroup.Children.IndexOf(_ghostGroup);
         public int GhostSelectableTubeTriangleCount => _ghostSelectableTubeTriangleCount;
         public int GhostNonTubeTriangleCount => _ghostNonTubeTriangleCount;
+        public bool IsRackMode => _isRackMode;
+        public int RackSlotCount => _rackSlots.Count;
+        public int ActiveRackSlotIndex => _activeRackSlotIndex;
+        public double ActiveContentOffsetX => _activeContentOffsetX;
+        public int RackNeighborTriangleCount => _rackNeighborTriangleCount;
+        public int VisibleRackHeaderCount => _visibleRackHeaderCount;
+        public string GetRackHeaderText(int slotIndex) =>
+            slotIndex >= 0 && slotIndex < _rackSlots.Count ? _rackSlots[slotIndex].HeaderText : null;
+        public double GetRackSlotCenterX(int slotIndex) =>
+            slotIndex >= 0 && slotIndex < _rackSlots.Count ? _rackSlots[slotIndex].SlotCenterX : 0.0;
         public ViewportNavigationMode ActiveDragMode => _activeDragMode;
 
         public bool ShowGhostContext
@@ -171,10 +206,12 @@ namespace Tube.Wpf
 
             // SOLIDWORKS 3-point studio lighting calibrated for Satin Steel Blue-Silver on Light Sky
             // Crucial render order for WPF MILCore DX9: opaque _contentGroup & _overlayGroup FIRST, translucent _ghostGroup LAST!
+            _contentGroup.Transform = _activeContentTransform;
             _sceneGroup.Children.Add(new AmbientLight(Color.FromRgb(108, 122, 142)));
             _sceneGroup.Children.Add(new DirectionalLight(Color.FromRgb(242, 246, 252), new Vector3D(-0.55, -0.45, -0.70)));
             _sceneGroup.Children.Add(new DirectionalLight(Color.FromRgb(148, 172, 202), new Vector3D(0.65, 0.50, 0.45)));
             _sceneGroup.Children.Add(_contentGroup);
+            _sceneGroup.Children.Add(_rackGroup);
             _sceneGroup.Children.Add(_overlayGroup);
             _sceneGroup.Children.Add(_ghostGroup);
 
@@ -253,10 +290,29 @@ namespace Tube.Wpf
 
         public void Clear()
         {
+            ClearStraightRackCore();
             ClearTubeContent();
             _pendingLayoutAutoFit = false;
             _userModifiedCamera = false;
             ClearAssemblyContext();
+        }
+
+        private void ClearStraightRackCore()
+        {
+            _isRackMode = false;
+            _rackSignature = null;
+            _rackSlots.Clear();
+            _activeRackSlotIndex = -1;
+            _activeContentOffsetX = 0.0;
+            _activeContentTransform.OffsetX = 0.0;
+            _rackNeighborsModel = null;
+            _rackBaselineModel = null;
+            _rackTubeOwnerLookup = null;
+            _rackBoundsMin = null;
+            _rackBoundsMax = null;
+            _rackNeighborTriangleCount = 0;
+            _visibleRackHeaderCount = 0;
+            _rackGroup.Children.Clear();
         }
 
         public void ClearAssemblyContext()
@@ -360,7 +416,11 @@ namespace Tube.Wpf
             }
             artifact.Validate();
 
-            bool sameArtifact = ReferenceEquals(_currentArtifact, artifact);
+            bool wasRackMode = _isRackMode;
+            if (wasRackMode)
+                ClearStraightRackCore();
+
+            bool sameArtifact = !wasRackMode && ReferenceEquals(_currentArtifact, artifact);
             _currentArtifact = artifact;
             _showWireframeOverlay = showWireframeOverlay;
 
@@ -384,15 +444,265 @@ namespace Tube.Wpf
             }
         }
 
+        public void PresentStraightRack(
+            IReadOnlyList<StraightRackItem> rackItems,
+            int? activeRepresentativeSolidIndex,
+            bool showWireframeOverlay = false)
+        {
+            if (rackItems == null || rackItems.Count == 0)
+            {
+                Clear();
+                return;
+            }
+
+            var validItems = new List<StraightRackItem>(rackItems.Count);
+            for (int i = 0; i < rackItems.Count; i++)
+            {
+                var it = rackItems[i];
+                if (it?.Artifact == null) continue;
+                it.Artifact.Validate();
+                validItems.Add(it);
+            }
+
+            if (validItems.Count == 0)
+            {
+                Clear();
+                return;
+            }
+
+            var sigBuilder = new System.Text.StringBuilder(validItems.Count * 32);
+            for (int i = 0; i < validItems.Count; i++)
+            {
+                if (i > 0) sigBuilder.Append('|');
+                sigBuilder.Append(validItems[i].RepresentativeSolidIndex.ToString(CultureInfo.InvariantCulture))
+                          .Append(':')
+                          .Append(validItems[i].Artifact.JobId ?? string.Empty)
+                          .Append(':')
+                          .Append(validItems[i].HeaderText ?? string.Empty);
+            }
+            string nextSignature = sigBuilder.ToString();
+            bool rackIdentityChanged = !_isRackMode || !string.Equals(_rackSignature, nextSignature, StringComparison.Ordinal);
+
+            _isRackMode = true;
+            _rackSignature = nextSignature;
+            _showWireframeOverlay = showWireframeOverlay;
+
+            // Compute collision-free +X slot positions centered around X = 0
+            int n = validItems.Count;
+            var widths = new double[n];
+            var localCenterX = new double[n];
+            var rawSlotCenterX = new double[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                var bMin = validItems[i].Artifact.BoundsMin;
+                var bMax = validItems[i].Artifact.BoundsMax;
+                widths[i] = Math.Max(12.0, bMax.X - bMin.X);
+                localCenterX[i] = 0.5 * (bMin.X + bMax.X);
+            }
+
+            rawSlotCenterX[0] = 0.0;
+            for (int i = 1; i < n; i++)
+            {
+                double gap = Math.Max(36.0, 0.85 * Math.Max(widths[i - 1], widths[i]));
+                rawSlotCenterX[i] = rawSlotCenterX[i - 1] + 0.5 * widths[i - 1] + gap + 0.5 * widths[i];
+            }
+
+            double totalMinEdge = rawSlotCenterX[0] - 0.5 * widths[0];
+            double totalMaxEdge = rawSlotCenterX[n - 1] + 0.5 * widths[n - 1];
+            double rackMidX = n > 1 ? 0.5 * (totalMinEdge + totalMaxEdge) : 0.0;
+
+            _rackSlots.Clear();
+            int resolvedActiveSlot = -1;
+            double unionMinX = double.PositiveInfinity, unionMinY = double.PositiveInfinity, unionMinZ = double.PositiveInfinity;
+            double unionMaxX = double.NegativeInfinity, unionMaxY = double.NegativeInfinity, unionMaxZ = double.NegativeInfinity;
+
+            for (int i = 0; i < n; i++)
+            {
+                double slotCenter = n > 1 ? (rawSlotCenterX[i] - rackMidX) : localCenterX[0];
+                double shiftX = n > 1 ? (slotCenter - localCenterX[i]) : 0.0;
+                var art = validItems[i].Artifact;
+
+                _rackSlots.Add(new RackSlotRuntime
+                {
+                    RepresentativeSolidIndex = validItems[i].RepresentativeSolidIndex,
+                    HeaderText = !string.IsNullOrWhiteSpace(validItems[i].HeaderText)
+                        ? validItems[i].HeaderText
+                        : validItems[i].CleanPartName ?? ("Solid #" + (validItems[i].RepresentativeSolidIndex + 1).ToString(CultureInfo.InvariantCulture)),
+                    Artifact = art,
+                    ShiftX = shiftX,
+                    SlotCenterX = slotCenter
+                });
+
+                if (activeRepresentativeSolidIndex.HasValue && validItems[i].RepresentativeSolidIndex == activeRepresentativeSolidIndex.Value)
+                    resolvedActiveSlot = i;
+
+                unionMinX = Math.Min(unionMinX, art.BoundsMin.X + shiftX);
+                unionMaxX = Math.Max(unionMaxX, art.BoundsMax.X + shiftX);
+                unionMinY = Math.Min(unionMinY, art.BoundsMin.Y);
+                unionMaxY = Math.Max(unionMaxY, art.BoundsMax.Y);
+                unionMinZ = Math.Min(unionMinZ, art.BoundsMin.Z);
+                unionMaxZ = Math.Max(unionMaxZ, art.BoundsMax.Z);
+            }
+
+            double maxSpanZ = Math.Max(60.0, unionMaxZ - Math.Min(0.0, unionMinZ));
+            _rackHeaderLeadMm = Math.Max(18.0, Math.Min(65.0, maxSpanZ * 0.045));
+            _rackBoundsMin = new PreviewVec3 { X = unionMinX, Y = unionMinY, Z = Math.Min(unionMinZ, -_rackHeaderLeadMm * 1.35) };
+            _rackBoundsMax = new PreviewVec3 { X = unionMaxX, Y = unionMaxY, Z = unionMaxZ };
+            _activeRackSlotIndex = resolvedActiveSlot;
+
+            if (resolvedActiveSlot >= 0)
+            {
+                var activeSlot = _rackSlots[resolvedActiveSlot];
+                bool sameActiveArtifact = ReferenceEquals(_currentArtifact, activeSlot.Artifact);
+                _currentArtifact = activeSlot.Artifact;
+                _activeContentOffsetX = activeSlot.ShiftX;
+                _activeContentTransform.OffsetX = _activeContentOffsetX;
+
+                if (!sameActiveArtifact || _triangleSegmentOwners == null || _preparedPositions == null)
+                {
+                    PrepareSegmentedMesh(activeSlot.Artifact, out _preparedPositions, out _preparedNormals, out _preparedTriangles, out _triangleSegmentOwners, out _triangleOwnerLookup);
+                    BuildBendLabelDescriptors(activeSlot.Artifact);
+                }
+                RebuildSceneContent();
+            }
+            else
+            {
+                _currentArtifact = null;
+                _preparedPositions = null;
+                _preparedNormals = null;
+                _preparedTriangles = null;
+                _triangleSegmentOwners = null;
+                _triangleOwnerLookup = null;
+                _baseTubeModel = null;
+                _feedTubeModel = null;
+                _bendTubeModel = null;
+                _highlightedFeedTriangleCount = 0;
+                _highlightedBendTriangleCount = 0;
+                _bendLabels.Clear();
+                _feedLabels.Clear();
+                _contentGroup.Children.Clear();
+                _markerModels.Clear();
+                _activeContentOffsetX = 0.0;
+                _activeContentTransform.OffsetX = 0.0;
+            }
+
+            RebuildRackNeighborsGroup(unionMinX, unionMaxX);
+
+            if (rackIdentityChanged)
+            {
+                _userModifiedCamera = false;
+                _pendingLayoutAutoFit = _container.ActualWidth <= 1.0 || _container.ActualHeight <= 1.0;
+                FitToBoundsCore(_rackBoundsMin, _rackBoundsMax);
+            }
+            else
+            {
+                UpdateOverlayLabels();
+            }
+        }
+
+        private void RebuildRackNeighborsGroup(double unionMinX, double unionMaxX)
+        {
+            _rackGroup.Children.Clear();
+            _rackNeighborsModel = null;
+            _rackBaselineModel = null;
+            _rackTubeOwnerLookup = null;
+            _rackNeighborTriangleCount = 0;
+
+            if (!_isRackMode || _rackSlots.Count == 0)
+                return;
+
+            var mergedPos = new Point3DCollection();
+            var mergedNorm = new Vector3DCollection();
+            var mergedTris = new Int32Collection();
+            var ownerLookup = new Dictionary<TriKey, int>();
+
+            for (int s = 0; s < _rackSlots.Count; s++)
+            {
+                if (s == _activeRackSlotIndex)
+                    continue;
+
+                var slot = _rackSlots[s];
+                var art = slot.Artifact;
+                if (art?.Positions == null || art.Normals == null || art.TriangleIndices == null)
+                    continue;
+
+                int baseVert = mergedPos.Count;
+                int vc = art.Positions.Length / 3;
+                double sx = slot.ShiftX;
+                for (int v = 0; v < vc; v++)
+                {
+                    mergedPos.Add(new Point3D(art.Positions[v * 3] + sx, art.Positions[v * 3 + 1], art.Positions[v * 3 + 2]));
+                    mergedNorm.Add(new Vector3D(art.Normals[v * 3], art.Normals[v * 3 + 1], art.Normals[v * 3 + 2]));
+                }
+
+                int tc = art.TriangleIndices.Length / 3;
+                for (int t = 0; t < tc; t++)
+                {
+                    int i0 = baseVert + art.TriangleIndices[t * 3];
+                    int i1 = baseVert + art.TriangleIndices[t * 3 + 1];
+                    int i2 = baseVert + art.TriangleIndices[t * 3 + 2];
+                    mergedTris.Add(i0);
+                    mergedTris.Add(i1);
+                    mergedTris.Add(i2);
+                    ownerLookup[new TriKey(i0, i1, i2)] = slot.RepresentativeSolidIndex;
+                    _rackNeighborTriangleCount++;
+                }
+            }
+
+            if (mergedTris.Count > 0)
+            {
+                mergedPos.Freeze();
+                mergedNorm.Freeze();
+                mergedTris.Freeze();
+                var mesh = new MeshGeometry3D
+                {
+                    Positions = mergedPos,
+                    Normals = mergedNorm,
+                    TriangleIndices = mergedTris
+                };
+                var frontMat = new MaterialGroup();
+                frontMat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(188, 204, 220)))); // #BCCCDC muted slate-steel
+                frontMat.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(241, 245, 249)), 36.0));
+                var backMat = new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(82, 102, 122))); // #52667A
+                _rackNeighborsModel = new GeometryModel3D(mesh, frontMat) { BackMaterial = backMat };
+                _rackGroup.Children.Add(_rackNeighborsModel);
+                _rackTubeOwnerLookup = ownerLookup;
+
+                if (_showWireframeOverlay)
+                {
+                    var wireTris = new int[mergedTris.Count];
+                    mergedTris.CopyTo(wireTris, 0);
+                    var wire = BuildWireframeModel(mergedPos, wireTris, Math.Max(0.08, _sceneScaleMm * 0.00065));
+                    if (wire != null)
+                        _rackGroup.Children.Add(wire);
+                }
+            }
+
+            if (_rackSlots.Count >= 2 && unionMaxX > unionMinX)
+            {
+                double rackSpan = Math.Sqrt((unionMaxX - unionMinX) * (unionMaxX - unionMinX) + (_rackBoundsMax.Z - _rackBoundsMin.Z) * (_rackBoundsMax.Z - _rackBoundsMin.Z));
+                _sceneScaleMm = Math.Max(_sceneScaleMm, rackSpan);
+                double railRadius = Math.Max(0.45, rackSpan * 0.0010);
+                _rackBaselineModel = BuildRodModel(
+                    new Point3D(unionMinX - 10.0, 0.0, 0.0),
+                    new Point3D(unionMaxX + 10.0, 0.0, 0.0),
+                    railRadius,
+                    Color.FromRgb(148, 163, 184)); // Z = 0 datum alignment baseline
+                _rackGroup.Children.Add(_rackBaselineModel);
+            }
+        }
+
         public void SetWireframeOverlay(bool showWireframeOverlay)
         {
             if (_showWireframeOverlay == showWireframeOverlay) return;
             _showWireframeOverlay = showWireframeOverlay;
             if (_currentArtifact != null)
-            {
                 RebuildSceneContent();
+            if (_isRackMode && _rackBoundsMin != null && _rackBoundsMax != null)
+                RebuildRackNeighborsGroup(_rackBoundsMin.X, _rackBoundsMax.X);
+            if (_currentArtifact != null || _isRackMode)
                 UpdateOverlayLabels();
-            }
         }
 
         public void SetHighlightedSegments(int lineSegmentIndex, int arcSegmentIndex) =>
@@ -447,13 +757,22 @@ namespace Tube.Wpf
 
         private void OnContainerSizeChanged(object sender, SizeChangedEventArgs e)
         {
-            var fitSource = _currentArtifact ?? _assemblyContextArtifact;
-            if (_pendingLayoutAutoFit && !_userModifiedCamera && fitSource != null &&
+            if (_pendingLayoutAutoFit && !_userModifiedCamera &&
                 _container.ActualWidth > 1.0 && _container.ActualHeight > 1.0)
             {
-                _pendingLayoutAutoFit = false;
-                FitToBoundsCore(fitSource.BoundsMin, fitSource.BoundsMax);
-                return;
+                if (_isRackMode && _rackBoundsMin != null && _rackBoundsMax != null)
+                {
+                    _pendingLayoutAutoFit = false;
+                    FitToBoundsCore(_rackBoundsMin, _rackBoundsMax);
+                    return;
+                }
+                var fitSource = _currentArtifact ?? _assemblyContextArtifact;
+                if (fitSource != null)
+                {
+                    _pendingLayoutAutoFit = false;
+                    FitToBoundsCore(fitSource.BoundsMin, fitSource.BoundsMax);
+                    return;
+                }
             }
             UpdateOverlayLabels();
         }
@@ -462,6 +781,11 @@ namespace Tube.Wpf
         {
             _userModifiedCamera = true;
             _pendingLayoutAutoFit = false;
+            if (_isRackMode && _rackBoundsMin != null && _rackBoundsMax != null)
+            {
+                FitToBoundsCore(_rackBoundsMin, _rackBoundsMax);
+                return;
+            }
             _cameraController.ZoomToFit(ViewportWidth, ViewportHeight);
             _cameraController.ApplyTo(_camera);
             UpdateOverlayLabels();
@@ -519,6 +843,13 @@ namespace Tube.Wpf
         public int ResolveGhostTubeForTriangleVertices(int v0, int v1, int v2)
         {
             if (_ghostTubeOwnerLookup != null && _ghostTubeOwnerLookup.TryGetValue(new TriKey(v0, v1, v2), out int solidIdx))
+                return solidIdx;
+            return -1;
+        }
+
+        public int ResolveRackTubeForTriangleVertices(int v0, int v1, int v2)
+        {
+            if (_rackTubeOwnerLookup != null && _rackTubeOwnerLookup.TryGetValue(new TriKey(v0, v1, v2), out int solidIdx))
                 return solidIdx;
             return -1;
         }
@@ -848,21 +1179,73 @@ namespace Tube.Wpf
             _labelCanvas.Children.Clear();
             _visibleBendLabelCount = 0;
             _visibleFeedLabelCount = 0;
+            _visibleRackHeaderCount = 0;
             _activeFeedLabelRenderedText = null;
-            if (!_showBendLabels || _currentArtifact == null)
-                return;
 
             double w = ViewportWidth;
             double h = ViewportHeight;
 
+            if (_isRackMode && _rackSlots.Count > 0)
+            {
+                for (int i = 0; i < _rackSlots.Count; i++)
+                {
+                    var slot = _rackSlots[i];
+                    var anchor = new Point3D(slot.SlotCenterX, 0.0, -_rackHeaderLeadMm);
+                    double depth = Vector3D.DotProduct(anchor - _cameraController.Position, _cameraController.Forward);
+                    if (depth <= 0.1)
+                        continue;
+
+                    var screenPt = _cameraController.ProjectToScreen(anchor, w, h);
+                    if (double.IsNaN(screenPt.X) || double.IsNaN(screenPt.Y))
+                        continue;
+
+                    bool isActiveSlot = i == _activeRackSlotIndex;
+                    var rackPill = new Border
+                    {
+                        Background = isActiveSlot
+                            ? new SolidColorBrush(Color.FromRgb(2, 132, 199))     // #0284C7 active BOM header
+                            : new SolidColorBrush(Color.FromArgb(236, 255, 255, 255)),
+                        BorderBrush = isActiveSlot
+                            ? new SolidColorBrush(Color.FromRgb(3, 105, 161))     // #0369A1
+                            : new SolidColorBrush(Color.FromRgb(148, 163, 184)),  // #94A3B8
+                        BorderThickness = new Thickness(1),
+                        CornerRadius = new CornerRadius(3),
+                        Padding = new Thickness(5.5, 1.5, 5.5, 1.5),
+                        MaxWidth = 195.0,
+                        IsHitTestVisible = false,
+                        Child = new TextBlock
+                        {
+                            Text = slot.HeaderText,
+                            FontSize = 10.0,
+                            FontWeight = isActiveSlot ? FontWeights.Bold : FontWeights.SemiBold,
+                            TextTrimming = TextTrimming.CharacterEllipsis,
+                            Foreground = isActiveSlot
+                                ? Brushes.White
+                                : new SolidColorBrush(Color.FromRgb(30, 41, 59))
+                        }
+                    };
+
+                    rackPill.Measure(new Size(195.0, double.PositiveInfinity));
+                    double pw = rackPill.DesiredSize.Width > 1.0 ? rackPill.DesiredSize.Width : 80.0;
+                    Canvas.SetLeft(rackPill, screenPt.X - pw * 0.5);
+                    Canvas.SetTop(rackPill, screenPt.Y - 12.0);
+                    _labelCanvas.Children.Add(rackPill);
+                    _visibleRackHeaderCount++;
+                }
+            }
+
+            if (!_showBendLabels || _currentArtifact == null)
+                return;
+
             for (int i = 0; i < _bendLabels.Count; i++)
             {
                 var desc = _bendLabels[i];
-                double depth = Vector3D.DotProduct(desc.WorldMidpoint - _cameraController.Position, _cameraController.Forward);
+                var worldMid = new Point3D(desc.WorldMidpoint.X + _activeContentOffsetX, desc.WorldMidpoint.Y, desc.WorldMidpoint.Z);
+                double depth = Vector3D.DotProduct(worldMid - _cameraController.Position, _cameraController.Forward);
                 if (depth <= 0.1)
                     continue;
 
-                var screenPt = _cameraController.ProjectToScreen(desc.WorldMidpoint, w, h);
+                var screenPt = _cameraController.ProjectToScreen(worldMid, w, h);
                 if (double.IsNaN(screenPt.X) || double.IsNaN(screenPt.Y))
                     continue;
 
@@ -907,11 +1290,12 @@ namespace Tube.Wpf
                     if (desc.SegmentIndex != _highlightedLineSegmentIndex)
                         continue;
 
-                    double depth = Vector3D.DotProduct(desc.WorldMidpoint - _cameraController.Position, _cameraController.Forward);
+                    var worldMid = new Point3D(desc.WorldMidpoint.X + _activeContentOffsetX, desc.WorldMidpoint.Y, desc.WorldMidpoint.Z);
+                    double depth = Vector3D.DotProduct(worldMid - _cameraController.Position, _cameraController.Forward);
                     if (depth <= 0.1)
                         break;
 
-                    var screenPt = _cameraController.ProjectToScreen(desc.WorldMidpoint, w, h);
+                    var screenPt = _cameraController.ProjectToScreen(worldMid, w, h);
                     if (double.IsNaN(screenPt.X) || double.IsNaN(screenPt.Y))
                         break;
 
@@ -1664,8 +2048,10 @@ namespace Tube.Wpf
                     if (result is RayMeshGeometry3DHitTestResult rayHit && rayHit.ModelHit != null)
                     {
                         var model = rayHit.ModelHit;
-                        // LMB passes 100% through _ghostNonTubeContextModel (body panels, tyres, brackets, bearings) & _pivotIndicatorModel!
-                        if (ReferenceEquals(model, _ghostNonTubeContextModel) || ReferenceEquals(model, _pivotIndicatorModel))
+                        // LMB passes 100% through _ghostNonTubeContextModel, _pivotIndicatorModel & _rackBaselineModel!
+                        if (ReferenceEquals(model, _ghostNonTubeContextModel) ||
+                            ReferenceEquals(model, _pivotIndicatorModel) ||
+                            ReferenceEquals(model, _rackBaselineModel))
                             return HitTestResultBehavior.Continue;
 
                         double dist = rayHit.DistanceToRayOrigin;
@@ -1709,6 +2095,18 @@ namespace Tube.Wpf
                             if (dist < bestGhostTubeDist)
                             {
                                 int sIdx = ResolveGhostTubeForTriangleVertices(rayHit.VertexIndex1, rayHit.VertexIndex2, rayHit.VertexIndex3);
+                                if (sIdx >= 0)
+                                {
+                                    bestGhostTubeDist = dist;
+                                    bestGhostTube = sIdx;
+                                }
+                            }
+                        }
+                        else if (ReferenceEquals(model, _rackNeighborsModel))
+                        {
+                            if (dist < bestGhostTubeDist)
+                            {
+                                int sIdx = ResolveRackTubeForTriangleVertices(rayHit.VertexIndex1, rayHit.VertexIndex2, rayHit.VertexIndex3);
                                 if (sIdx >= 0)
                                 {
                                     bestGhostTubeDist = dist;

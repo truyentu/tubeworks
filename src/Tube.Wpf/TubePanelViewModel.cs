@@ -99,6 +99,7 @@ namespace Tube.Wpf
         private string _assumedWallText = "2.0";
         private readonly Dictionary<int, CachedBatchStraightItem> _batchStraightBySolid = new Dictionary<int, CachedBatchStraightItem>();
         private readonly Dictionary<string, CachedBatchStraightItem> _batchStraightByBomGroup = new Dictionary<string, CachedBatchStraightItem>(StringComparer.OrdinalIgnoreCase);
+        private StraightViewportDisplayMode _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
         private AssemblyExplorerFilterMode _assemblyFilterMode = AssemblyExplorerFilterMode.BomUnique;
         private string _assemblySearchText = string.Empty;
         private BatchTargetScopeMode _batchTargetScope = BatchTargetScopeMode.AllBomHollowTubes;
@@ -827,7 +828,137 @@ namespace Tube.Wpf
             ? (IsAssemblyMode ? string.Format(CultureInfo.InvariantCulture, "✓ {0} Solids", _assemblyManifest.TotalSolidCount) : "✓ Loaded")
             : (_isBusy && !string.IsNullOrWhiteSpace(_inputPath) ? "Loading..." : "No File");
         public bool HasAlignedStraightPreview => _exportAlignedWithCurrentInputs && _straightPreview != null;
-        public bool ShowStraightEmptyOverlay => !HasAlignedStraightPreview;
+        public StraightViewportDisplayMode StraightDisplayMode
+        {
+            get => _straightDisplayMode;
+            set
+            {
+                if (_straightDisplayMode == value) return;
+                _straightDisplayMode = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsStraightSingleMode));
+                OnPropertyChanged(nameof(IsStraightRackMode));
+                OnPropertyChanged(nameof(IsActiveStraightRackView));
+                OnPropertyChanged(nameof(StraightViewportHeaderText));
+                OnPropertyChanged(nameof(ShowStraightEmptyOverlay));
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public bool IsStraightSingleMode
+        {
+            get => _straightDisplayMode == StraightViewportDisplayMode.SingleTube;
+            set { if (value) StraightDisplayMode = StraightViewportDisplayMode.SingleTube; }
+        }
+
+        public bool IsStraightRackMode
+        {
+            get => _straightDisplayMode == StraightViewportDisplayMode.BomRack;
+            set { if (value) StraightDisplayMode = StraightViewportDisplayMode.BomRack; }
+        }
+
+        public IReadOnlyList<StraightRackItem> GetAlignedStraightRackItems()
+        {
+            if (!IsAssemblyMode || _batchStraightBySolid.Count == 0 || string.IsNullOrWhiteSpace(_inputPath))
+                return Array.Empty<StraightRackItem>();
+
+            string fullInput = Path.GetFullPath(_inputPath);
+            string knownSha = _sourcePreviewInputSha256 ?? _lastYbcInputSha256;
+            var aligned = new List<CachedBatchStraightItem>(_batchStraightBySolid.Count);
+
+            foreach (var entry in _batchStraightBySolid.Values)
+            {
+                if (entry?.StraightPreview == null || entry.BatchDto == null)
+                    continue;
+                if (!string.Equals(entry.InputPath, fullInput, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (!string.IsNullOrEmpty(knownSha) && !string.Equals(entry.InputSha256, knownSha, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (!string.Equals(entry.StartEndId, _startEndId, StringComparison.Ordinal))
+                    continue;
+                if (Math.Abs(entry.AngularOffsetDegrees - _angularOffsetDegrees) > 1e-9)
+                    continue;
+
+                double? curWall = GetCurrentEffectiveAssumedWall(entry.RepresentativeSolidIndex);
+                if (!NullableWallMatches(entry.AssumedWallThicknessMm, curWall))
+                    continue;
+
+                aligned.Add(entry);
+            }
+
+            if (aligned.Count == 0)
+                return Array.Empty<StraightRackItem>();
+
+            aligned.Sort((a, b) =>
+            {
+                bool aHasBom = !string.IsNullOrEmpty(a.BomGroupId);
+                bool bHasBom = !string.IsNullOrEmpty(b.BomGroupId);
+                if (aHasBom != bHasBom) return aHasBom ? -1 : 1;
+                if (aHasBom)
+                {
+                    int aNum = ParseBomGroupNumber(a.BomGroupId);
+                    int bNum = ParseBomGroupNumber(b.BomGroupId);
+                    if (aNum != bNum) return aNum.CompareTo(bNum);
+                    int cmp = StringComparer.OrdinalIgnoreCase.Compare(a.BomGroupId, b.BomGroupId);
+                    if (cmp != 0) return cmp;
+                }
+                return a.RepresentativeSolidIndex.CompareTo(b.RepresentativeSolidIndex);
+            });
+
+            var rack = new StraightRackItem[aligned.Count];
+            for (int i = 0; i < aligned.Count; i++)
+            {
+                var c = aligned[i];
+                int qty = Math.Max(1, c.BatchDto.Quantity);
+                string clean = !string.IsNullOrWhiteSpace(c.BatchDto.CleanPartName)
+                    ? c.BatchDto.CleanPartName
+                    : ("Solid_" + (c.RepresentativeSolidIndex + 1).ToString(CultureInfo.InvariantCulture));
+                string header = !string.IsNullOrEmpty(c.BomGroupId)
+                    ? string.Format(CultureInfo.InvariantCulture, "{0} • {1} (×{2})", c.BomGroupId, clean, qty)
+                    : string.Format(CultureInfo.InvariantCulture, "[#{0}] {1} (×{2})", c.RepresentativeSolidIndex + 1, clean, qty);
+
+                rack[i] = new StraightRackItem
+                {
+                    RepresentativeSolidIndex = c.RepresentativeSolidIndex,
+                    BomGroupId = c.BomGroupId,
+                    CleanPartName = clean,
+                    Quantity = qty,
+                    HeaderText = header,
+                    Artifact = c.StraightPreview
+                };
+            }
+            return rack;
+        }
+
+        public int AlignedRackItemCount => GetAlignedStraightRackItems().Count;
+        public bool HasBatchRackAvailable => IsAssemblyMode && AlignedRackItemCount > 0;
+        public bool IsActiveStraightRackView => HasBatchRackAvailable && _straightDisplayMode == StraightViewportDisplayMode.BomRack;
+        public string StraightRackButtonText => string.Format(CultureInfo.InvariantCulture, "Rack ({0})", AlignedRackItemCount);
+        public string StraightViewportHeaderText => IsActiveStraightRackView
+            ? string.Format(CultureInfo.InvariantCulture, "UNBENT BOM RACK (+Z • {0} GROUPS)", AlignedRackItemCount)
+            : "UNBENT STRAIGHT TUBE (+Z OUTPUT)";
+
+        public int? ActiveRackRepresentativeSolidIndex
+        {
+            get
+            {
+                if (!_selectedAssemblySolidIndex.HasValue || !HasAlignedStraightPreview)
+                    return null;
+                int sel = _selectedAssemblySolidIndex.Value;
+                if (_batchStraightBySolid.ContainsKey(sel))
+                    return sel;
+                var items = _assemblyManifest?.Items;
+                if (items != null && sel >= 0 && sel < items.Length)
+                {
+                    string bomId = items[sel]?.BomGroupId;
+                    if (!string.IsNullOrEmpty(bomId) && _batchStraightByBomGroup.TryGetValue(bomId, out var grp))
+                        return grp.RepresentativeSolidIndex;
+                }
+                return null;
+            }
+        }
+
+        public bool ShowStraightEmptyOverlay => !HasAlignedStraightPreview && !IsActiveStraightRackView;
         public string StraightEmptyOverlayTitle => "Unbent Straight Tube (+Z) Not Yet Generated";
         public string StraightEmptyOverlayDetail => string.IsNullOrWhiteSpace(_inputPath)
             ? "Select an AP203 / AP214 / AP242 STEP file on the left, then click '▶ Unbend & Verify AP203'."
@@ -1064,6 +1195,7 @@ namespace Tube.Wpf
                 _isSinglePartSolidCoreOrigin = false;
                 _batchStraightBySolid.Clear();
                 _batchStraightByBomGroup.Clear();
+                _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
                 _latestBatchResults = null;
                 _latestBatchSummaryCsvPath = null;
                 BatchProgressText = string.Empty;
@@ -1849,6 +1981,8 @@ namespace Tube.Wpf
                 _latestBatchSummaryCsvPath = result.BatchSummaryCsvPath;
                 PopulateBatchStraightPreviewCache(client, result, expectedPath, expectedSha, expectedStartEnd, expectedOffset);
                 bool appliedActiveBatchPreview = TryApplyCachedBatchToCurrentSelection(expectedPath, expectedSha);
+                if (AlignedRackItemCount > 0)
+                    _straightDisplayMode = StraightViewportDisplayMode.BomRack;
 
                 int okCount = _latestBatchResults.Count(r => r.Succeeded);
                 int totalCount = _latestBatchResults.Length;
@@ -1869,7 +2003,7 @@ namespace Tube.Wpf
                 NotifyAssemblyProperties();
                 NotifySolidCoreProperties();
                 NotifyViewportAlignmentProperties();
-                if (appliedActiveBatchPreview || !string.IsNullOrEmpty(result.AssemblyContextPreviewPath))
+                if (appliedActiveBatchPreview || AlignedRackItemCount > 0 || !string.IsNullOrEmpty(result.AssemblyContextPreviewPath))
                     PreviewChanged?.Invoke(this, EventArgs.Empty);
                 return;
             }
@@ -2130,6 +2264,7 @@ namespace Tube.Wpf
                     Limitations = result.Limitations
                 };
                 _exportAlignedWithCurrentInputs = true;
+                _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
                 SetActiveViewSpaceCore("Straight", raisePreviewChanged: false);
                 CurrentStateText = "Export Ready";
                 StatusMessage = string.Format(
@@ -2935,6 +3070,15 @@ namespace Tube.Wpf
             OnPropertyChanged(nameof(StraightPreview));
             OnPropertyChanged(nameof(ActivePreview));
             OnPropertyChanged(nameof(HasAlignedStraightPreview));
+            OnPropertyChanged(nameof(AlignedRackItemCount));
+            OnPropertyChanged(nameof(HasBatchRackAvailable));
+            OnPropertyChanged(nameof(StraightDisplayMode));
+            OnPropertyChanged(nameof(IsStraightSingleMode));
+            OnPropertyChanged(nameof(IsStraightRackMode));
+            OnPropertyChanged(nameof(IsActiveStraightRackView));
+            OnPropertyChanged(nameof(StraightRackButtonText));
+            OnPropertyChanged(nameof(StraightViewportHeaderText));
+            OnPropertyChanged(nameof(ActiveRackRepresentativeSolidIndex));
             OnPropertyChanged(nameof(ShowRightHighlightBadge));
             OnPropertyChanged(nameof(ShowStraightEmptyOverlay));
             OnPropertyChanged(nameof(StraightEmptyOverlayDetail));

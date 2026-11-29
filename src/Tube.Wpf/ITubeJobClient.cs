@@ -82,6 +82,22 @@ namespace Tube.Wpf
         }
     }
 
+    public enum StraightViewportDisplayMode
+    {
+        SingleTube = 0,
+        BomRack = 1
+    }
+
+    public sealed class StraightRackItem
+    {
+        public int RepresentativeSolidIndex { get; set; }
+        public string BomGroupId { get; set; }
+        public string CleanPartName { get; set; }
+        public int Quantity { get; set; }
+        public string HeaderText { get; set; }
+        public PreviewArtifact Artifact { get; set; }
+    }
+
     public sealed class JobPreparationPackage
     {
         public string JobId { get; set; }

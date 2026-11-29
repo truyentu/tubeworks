@@ -1508,6 +1508,133 @@ namespace Tube.ClientChecks
                         "Changing AngularOffsetDegrees to 90° invalidates 0°-aligned batch straight preview");
                 }
             }));
+
+            cases.Add("Wpf.ParallelStraightBomRackViewPickingCameraStabilityAndModeToggle", () => RunSta(() =>
+            {
+                var tempDir = NewTempDir(root, "wpf-p23-rack");
+                var asmStep = Path.Combine(tempDir, "p23_rack_assembly.step");
+                File.WriteAllText(asmStep, "ISO-10303-21;\n/* P23 RACK ASSEMBLY */\nEND-ISO-10303-21;\n", new UTF8Encoding(false));
+                var asmFake = new AssemblyFakeSessionFactory(Path.Combine(tempDir, "asm-sess"));
+
+                using (var vm = new TubePanelViewModel(asmFake, Path.Combine(tempDir, "asm-out"), pollIntervalMs: 8))
+                {
+                    var panel = new TubePanel();
+                    panel.AttachViewModel(vm);
+                    panel.Measure(new System.Windows.Size(1440, 860));
+                    panel.Arrange(new System.Windows.Rect(0, 0, 1440, 860));
+                    panel.UpdateLayout();
+
+                    vm.SelectInputAsync(asmStep, autoPreview: true).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    var rackTogglePill = panel.FindName("StraightRackTogglePill") as System.Windows.FrameworkElement;
+                    Check.True(!vm.HasBatchRackAvailable && rackTogglePill != null && rackTogglePill.Visibility == System.Windows.Visibility.Collapsed,
+                        "Rack toggle HUD pill is Collapsed before Batch Unbend runs");
+
+                    // Promote ID=0 SolidBumper [3] with Wall t = 2.0 mm -> 3 BOM groups:
+                    // BOM-01 (SideRail_L [0], Qty=2), BOM-02 (SolidBumper [3], Qty=1), BOM-03 (CrossStrut [2], Qty=1)
+                    vm.ApplyAssumedWallToAllWarningsAsync(2.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    var batchDir = Path.Combine(tempDir, "rack-batch-out");
+                    vm.RunBatchUnbendAsync(batchDir).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    // 1. Auto-activation of Parallel BOM Rack right after Batch Unbend!
+                    Check.True(vm.HasBatchRackAvailable && vm.IsStraightRackMode && vm.IsActiveStraightRackView,
+                        "Batch Unbend automatically activates Parallel BOM Rack mode in Right Viewport");
+                    Check.Equal("Rack (3)", vm.StraightRackButtonText, "Rack button reports 3 BOM groups");
+                    Check.True(rackTogglePill.Visibility == System.Windows.Visibility.Visible, "Rack toggle HUD pill is Visible after Batch Unbend");
+                    Check.True(panel.StraightPresenter.IsRackMode && panel.StraightPresenter.RackSlotCount == 3,
+                        "StraightPresenter renders 3 parallel BOM slots");
+                    Check.Equal(2, panel.StraightPresenter.RackNeighborTriangleCount,
+                        "2 non-active BOM tubes merged into 1-draw-call _rackNeighborsModel (active slot [0] rendered in _contentGroup)");
+                    Check.Equal(0, panel.StraightPresenter.ActiveRackSlotIndex,
+                        "Initial active SideRail_L [0] (BOM-01) occupies slot 0");
+
+                    // Verify numeric BOM order & collision-free +X spacing + floating BOM header pills
+                    Check.True(panel.StraightPresenter.GetRackHeaderText(0).StartsWith("BOM-01 • SideRail_L (×2)", StringComparison.Ordinal),
+                        "Slot 0 header shows BOM-01 • SideRail_L (×2)");
+                    Check.True(panel.StraightPresenter.GetRackHeaderText(1).StartsWith("BOM-02 • SolidBumper (×1)", StringComparison.Ordinal),
+                        "Slot 1 header shows BOM-02 • SolidBumper (×1)");
+                    Check.True(panel.StraightPresenter.GetRackHeaderText(2).StartsWith("BOM-03 • CrossStrut (×1)", StringComparison.Ordinal),
+                        "Slot 2 header shows BOM-03 • CrossStrut (×1)");
+                    double x0 = panel.StraightPresenter.GetRackSlotCenterX(0);
+                    double x1 = panel.StraightPresenter.GetRackSlotCenterX(1);
+                    double x2 = panel.StraightPresenter.GetRackSlotCenterX(2);
+                    Check.True(x0 < x1 - 50.0 && x1 < x2 - 50.0,
+                        $"Rack slots spaced cleanly along +X without overlap (x0={x0:F1}, x1={x1:F1}, x2={x2:F1})");
+                    Check.Equal(3, panel.StraightPresenter.VisibleRackHeaderCount, "All 3 floating BOM rack header pills projected on Canvas");
+
+                    // 2. Direct LMB raycast click on neighbor tube BOM-02 (slot 1, SolidBumper SolidIndex 3) in Right Viewport!
+                    var camBeforePick = panel.StraightPresenter.Camera.Position;
+                    var lookBeforePick = panel.StraightPresenter.Camera.LookDirection;
+
+                    double vpW = panel.StraightPresenter.View.ActualWidth > 1.0 ? panel.StraightPresenter.View.ActualWidth : 640.0;
+                    double vpH = panel.StraightPresenter.View.ActualHeight > 1.0 ? panel.StraightPresenter.View.ActualHeight : 480.0;
+
+                    // Triangle for slot 1 (SolidIndex 3) has vertices (-13+x1, 0, 0), (13+x1, 0, 0), (0+x1, 13, 130) -> centroid (x1, 4.33, 43.33)
+                    var ptSlot1 = panel.StraightPresenter.CameraController.ProjectToScreen(new Point3D(x1, 4.3, 43.3), vpW, vpH);
+                    Check.True(panel.StraightPresenter.TestLmbRaycast(ptSlot1, out string hitMarker, out int hitSeg, out int hitRackSolid) && hitRackSolid == 3,
+                        "LMB raycast in Right Viewport hit neighbor tube BOM-02 (SolidIndex 3) on Parallel Rack");
+
+                    // Trigger selection through StraightPresenter -> updates ViewModel, Left Viewport, Explorer & YBC WITHOUT jumping Right Camera!
+                    panel.StraightPresenter.TriggerAssemblyTubeSelection(hitRackSolid);
+                    panel.Dispatcher.Invoke(new Action(() => { }), System.Windows.Threading.DispatcherPriority.Background);
+                    panel.UpdateLayout();
+
+                    Check.Equal(3, vm.SelectedAssemblySolidIndex.GetValueOrDefault(-1), "Clicking BOM-02 on Right Rack selected SolidIndex 3 across workstation");
+                    Check.Equal(1, panel.StraightPresenter.ActiveRackSlotIndex, "Active rack slot moved to slot 1 (BOM-02)");
+                    Check.Near(x1, panel.StraightPresenter.ActiveContentOffsetX, 1e-6, "_contentGroup shifted to slot 1 X coordinate");
+                    Check.Near(camBeforePick.X, panel.StraightPresenter.Camera.Position.X, 1e-9, "Zero-jump camera: Right Camera Position.X preserved on rack selection change");
+                    Check.Near(camBeforePick.Y, panel.StraightPresenter.Camera.Position.Y, 1e-9, "Zero-jump camera: Right Camera Position.Y preserved on rack selection change");
+                    Check.Near(camBeforePick.Z, panel.StraightPresenter.Camera.Position.Z, 1e-9, "Zero-jump camera: Right Camera Position.Z preserved on rack selection change");
+                    Check.Near(lookBeforePick.X, panel.StraightPresenter.Camera.LookDirection.X, 1e-9, "Zero-jump camera: Right Camera LookDirection preserved");
+
+                    // Selecting twin member [1] (SideRail_R of BOM-01) from Explorer highlights BOM-01 slot 0 on the rack with zero camera jump!
+                    vm.SelectAssemblySolidAsync(1).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.Equal(0, panel.StraightPresenter.ActiveRackSlotIndex, "Selecting BOM-01 twin member [1] highlights BOM-01 slot 0 on rack");
+                    Check.Near(x0, panel.StraightPresenter.ActiveContentOffsetX, 1e-6, "_contentGroup shifted to slot 0 X coordinate");
+                    Check.Near(camBeforePick.X, panel.StraightPresenter.Camera.Position.X, 1e-9, "Twin member selection also preserves Right Camera pose");
+
+                    // Verify 3D segment raycast & Feed Y highlight + floating Y1 pill on the X-shifted active rack slot!
+                    var ptActiveSlot0 = panel.StraightPresenter.CameraController.ProjectToScreen(new Point3D(x0, 4.3, 33.3), vpW, vpH);
+                    Check.True(panel.StraightPresenter.TestLmbRaycast(ptActiveSlot0, out _, out int activeRackSeg, out _) && activeRackSeg == 0,
+                        "LMB raycast on X-shifted active rack tube hits Feed Y segment 0 through TranslateTransform3D");
+                    vm.ToggleYbcHighlight(vm.YbcRows[0], YbcHighlightScope.FeedOnly);
+                    panel.UpdateLayout();
+                    Check.True(panel.StraightPresenter.HighlightedFeedTriangleCount > 0 && panel.StraightPresenter.VisibleFeedLabelCount == 1,
+                        "Feed Y highlight and floating Y1 pill render cleanly on X-shifted active rack slot");
+
+                    // 3. Toggle HUD 'Single' <-> 'Rack (3)'
+                    vm.IsStraightSingleMode = true;
+                    panel.UpdateLayout();
+                    Check.True(!panel.StraightPresenter.IsRackMode && panel.StraightPresenter.RackNeighborTriangleCount == 0,
+                        "Switching to Single mode clears neighbor rack tubes");
+                    Check.Near(0.0, panel.StraightPresenter.ActiveContentOffsetX, 1e-9, "Single mode resets ActiveContentOffsetX to 0");
+
+                    vm.IsStraightRackMode = true;
+                    panel.UpdateLayout();
+                    Check.True(panel.StraightPresenter.IsRackMode && panel.StraightPresenter.RackSlotCount == 3 && panel.StraightPresenter.RackNeighborTriangleCount == 2,
+                        "Switching back to Rack (3) restores all 3 parallel BOM tubes instantaneously");
+
+                    // 4. Running single-tube Unbend switches cleanly to SingleTube mode
+                    vm.RunUnbendAsync().GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.IsStraightSingleMode && !panel.StraightPresenter.IsRackMode,
+                        "Single-tube RunUnbendAsync switches right viewport cleanly to Single mode");
+
+                    // 5. Datum change invalidates stale 0° rack
+                    vm.IsStraightRackMode = true;
+                    panel.UpdateLayout();
+                    Check.True(panel.StraightPresenter.IsRackMode, "Precondition: Rack active at 0°");
+                    vm.AngularOffsetDegrees = 45.0;
+                    panel.UpdateLayout();
+                    Check.True(!vm.HasBatchRackAvailable && !panel.StraightPresenter.IsRackMode && panel.StraightPresenter.CurrentArtifact == null,
+                        "Changing AngularOffsetDegrees to 45° invalidates 0°-aligned Parallel BOM Rack");
+                }
+            }));
         }
 
         private static System.Windows.Controls.DataGridCell FindDataGridCell(System.Windows.Controls.DataGridRow row, int displayIndex)
@@ -2351,7 +2478,11 @@ namespace Tube.ClientChecks
                             Normals = new double[] { 0, 1, 0, 0, 1, 0, 0, 1, 0 },
                             TriangleIndices = new int[] { 0, 1, 2 },
                             BoundsMin = new PreviewVec3 { X = -13, Y = -13, Z = 0 },
-                            BoundsMax = new PreviewVec3 { X = 13, Y = 13, Z = 100.0 + idx * 10.0 }
+                            BoundsMax = new PreviewVec3 { X = 13, Y = 13, Z = 100.0 + idx * 10.0 },
+                            Centerline = new[]
+                            {
+                                new PreviewPolyline { Kind = "CenterlineLine", SegmentIndex = 0, Points = new double[] { 0, 0, 0, 0, 0, 100.0 + idx * 10.0 } }
+                            }
                         };
                         var strBatchPath = Path.Combine(jobDir, "preview-straight-batch-" + idx + ".json");
                         File.WriteAllText(strBatchPath, PreviewArtifactLoader.Serialize(strBatchArtifact), new UTF8Encoding(false));

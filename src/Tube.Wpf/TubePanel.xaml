@@ -507,7 +507,7 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Floating Top HUD Header + Quick Views (Quick Views docked right first so buttons never clip on narrow splitters) -->
+                    <!-- Floating Top HUD Header + Rack Mode Toggle + Quick Views -->
                     <DockPanel VerticalAlignment="Top" Margin="9,8,9,0">
                         <Border DockPanel.Dock="Right" Style="{StaticResource SwHudPillBorderStyle}" Padding="4,2" Margin="6,0,0,0">
                             <StackPanel Orientation="Horizontal">
@@ -517,10 +517,24 @@
                                 <Button Content="Right" Tag="Right" Click="OnStraightStandardViewClick" Style="{StaticResource SwHudViewButtonStyle}" ToolTip="Right / Side View (Ctrl+4)" />
                             </StackPanel>
                         </Border>
+                        <Border x:Name="StraightRackTogglePill" DockPanel.Dock="Right"
+                                Style="{StaticResource SwHudPillBorderStyle}" Padding="3,2" Margin="6,0,0,0"
+                                Visibility="{Binding HasBatchRackAvailable, Converter={StaticResource BoolToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="StraightSingleModeRadio" GroupName="StraightViewModeGroup"
+                                             Content="Single" IsChecked="{Binding IsStraightSingleMode}"
+                                             Style="{StaticResource SwFilterTabRadioStyle}" Padding="7,2" Margin="0,0,3,0"
+                                             ToolTip="Show only the active selected +Z straight tube" />
+                                <RadioButton x:Name="StraightRackModeRadio" GroupName="StraightViewModeGroup"
+                                             Content="{Binding StraightRackButtonText}" IsChecked="{Binding IsStraightRackMode}"
+                                             Style="{StaticResource SwFilterTabRadioStyle}" Padding="7,2"
+                                             ToolTip="Show all batch-unbent BOM tubes side-by-side along +Z (Parallel Rack View)" />
+                            </StackPanel>
+                        </Border>
                         <Border HorizontalAlignment="Left" Style="{StaticResource SwHudPillBorderStyle}" Padding="8,4">
                             <DockPanel VerticalAlignment="Center">
                                 <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Fill="#15803D" VerticalAlignment="Center" Margin="0,0,6,0" />
-                                <TextBlock Text="UNBENT STRAIGHT TUBE (+Z OUTPUT)" FontSize="11" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding StraightViewportHeaderText}" FontSize="11" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </DockPanel>
                         </Border>
                     </DockPanel>

@@ -34,6 +34,7 @@ namespace Tube.Wpf
             _sourcePresenter.SegmentSelected += OnPresenterSegmentSelected;
             _straightPresenter.SegmentSelected += OnPresenterSegmentSelected;
             _sourcePresenter.AssemblyTubeSelected += OnPresenterAssemblyTubeSelected;
+            _straightPresenter.AssemblyTubeSelected += OnPresenterAssemblyTubeSelected;
             PreviewKeyDown += OnPanelPreviewKeyDown;
             Loaded += OnPanelLoaded;
         }
@@ -71,7 +72,7 @@ namespace Tube.Wpf
                 _sourcePresenter.ZoomToFit();
             else if (_sourcePresenter.CurrentAssemblyContextArtifact != null)
                 _sourcePresenter.FitAssemblyBounds();
-            if (_straightPresenter.CurrentArtifact != null)
+            if (_straightPresenter.IsRackMode || _straightPresenter.CurrentArtifact != null)
                 _straightPresenter.ZoomToFit();
         }
 
@@ -138,10 +139,22 @@ namespace Tube.Wpf
                 _sourcePresenter.ClearAssemblyContext();
             }
 
-            if (_viewModel.HasAlignedStraightPreview && _viewModel.StraightPreview != null)
+            if (_viewModel.IsActiveStraightRackView)
+            {
+                _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+                _straightPresenter.PresentStraightRack(
+                    _viewModel.GetAlignedStraightRackItems(),
+                    _viewModel.ActiveRackRepresentativeSolidIndex,
+                    wire);
+            }
+            else if (_viewModel.HasAlignedStraightPreview && _viewModel.StraightPreview != null)
+            {
                 _straightPresenter.Present(_viewModel.StraightPreview, wire);
+            }
             else
+            {
                 _straightPresenter.Clear();
+            }
         }
 
         private void SyncOverlayStateOnly()
@@ -187,19 +200,31 @@ namespace Tube.Wpf
                 _sourcePresenter.ClearAssemblyContext();
             }
 
-            var expectedStraight = _viewModel.HasAlignedStraightPreview ? _viewModel.StraightPreview : null;
-            if (!ReferenceEquals(_straightPresenter.CurrentArtifact, expectedStraight))
-            {
-                _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
-                if (expectedStraight != null)
-                    _straightPresenter.Present(expectedStraight, wire);
-                else
-                    _straightPresenter.Clear();
-            }
-            else
+            if (_viewModel.IsActiveStraightRackView)
             {
                 _straightPresenter.SetWireframeOverlay(wire);
                 _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+                _straightPresenter.PresentStraightRack(
+                    _viewModel.GetAlignedStraightRackItems(),
+                    _viewModel.ActiveRackRepresentativeSolidIndex,
+                    wire);
+            }
+            else
+            {
+                var expectedStraight = _viewModel.HasAlignedStraightPreview ? _viewModel.StraightPreview : null;
+                if (_straightPresenter.IsRackMode || !ReferenceEquals(_straightPresenter.CurrentArtifact, expectedStraight))
+                {
+                    _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+                    if (expectedStraight != null)
+                        _straightPresenter.Present(expectedStraight, wire);
+                    else
+                        _straightPresenter.Clear();
+                }
+                else
+                {
+                    _straightPresenter.SetWireframeOverlay(wire);
+                    _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+                }
             }
         }
 
