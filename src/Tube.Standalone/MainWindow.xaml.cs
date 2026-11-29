@@ -48,14 +48,22 @@ namespace Tube.Standalone
         {
             var sample = TubeHostEnvironment.TryFindWorkspaceSample("3dtube_cut.STEP");
             if (sample != null)
+            {
                 await _viewModel.SelectInputAsync(sample, autoPreview: true);
+                if (!_viewModel.IsAssemblyMode && _viewModel.CanUnbend)
+                    await _viewModel.ConvertAllAndCacheAsync();
+            }
         }
 
         private async void OnLoadOriSampleClick(object sender, RoutedEventArgs e)
         {
             var sample = TubeHostEnvironment.TryFindWorkspaceSample("3dtube_ori.STEP");
             if (sample != null)
+            {
                 await _viewModel.SelectInputAsync(sample, autoPreview: true);
+                if (!_viewModel.IsAssemblyMode && _viewModel.CanUnbend)
+                    await _viewModel.ConvertAllAndCacheAsync();
+            }
         }
 
         public void Dispose()

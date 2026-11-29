@@ -86,6 +86,21 @@ namespace Tube.Wpf
             public PreviewArtifact StraightPreview;
         }
 
+        private sealed class CachedSourcePreviewEntry
+        {
+            public string InputPath;
+            public string InputSha256;
+            public int? SolidIndex;
+            public string StartEndId;
+            public double AngularOffsetDegrees;
+            public double? AssumedWallThicknessMm;
+            public PreviewArtifact SourcePreview;
+        }
+
+        private readonly string _sessionStagingDirectory;
+        private readonly List<CachedSourcePreviewEntry> _sessionSourcePreviews = new List<CachedSourcePreviewEntry>();
+        private readonly List<CachedBatchStraightItem> _sessionConvertedHistory = new List<CachedBatchStraightItem>();
+
         private PreviewArtifact _sourcePreview;
         private PreviewArtifact _straightPreview;
         private PreviewArtifact _assemblyContextPreview;
@@ -137,6 +152,10 @@ namespace Tube.Wpf
             _outputDirectory = string.IsNullOrWhiteSpace(defaultOutputDirectory)
                 ? Path.Combine(Path.GetTempPath(), "TubeWorks", "output")
                 : Path.GetFullPath(defaultOutputDirectory);
+            _sessionStagingDirectory = Path.Combine(
+                Path.GetTempPath(),
+                "TubeWorks",
+                "session-cache-" + Guid.NewGuid().ToString("N").Substring(0, 12));
             _pollIntervalMs = Math.Max(2, pollIntervalMs);
 
             BindingOperations.EnableCollectionSynchronization(CarrierSegments, _collectionSync);
@@ -733,6 +752,9 @@ namespace Tube.Wpf
                 OnPropertyChanged(nameof(CanCancel));
                 OnPropertyChanged(nameof(CanExportStep));
                 OnPropertyChanged(nameof(CanExportYbc));
+                OnPropertyChanged(nameof(CanConvertAllAndCache));
+                OnPropertyChanged(nameof(CanResetSessionCache));
+                OnPropertyChanged(nameof(CanExportAssemblyPackage));
                 OnPropertyChanged(nameof(LoadedBadgeText));
             }
         }
@@ -931,6 +953,48 @@ namespace Tube.Wpf
         }
 
         public int AlignedRackItemCount => GetAlignedStraightRackItems().Count;
+        public int CachedBomGroupCount => IsAssemblyMode ? AlignedRackItemCount : (HasAlignedStraightPreview ? 1 : 0);
+        public int TotalConvertibleGroupCount
+        {
+            get
+            {
+                if (!HasInputLoaded) return 0;
+                if (!IsAssemblyMode) return 1;
+                int bomCount = _assemblyManifest?.BomGroupCount ?? 0;
+                int unassignedId0 = UnassignedSolidCoreWarningCount;
+                return Math.Max(bomCount + unassignedId0, ResolveBatchTargetIndices().Length);
+            }
+        }
+        public bool HasSessionCachedItems => CachedBomGroupCount > 0 || _sessionConvertedHistory.Count > 0;
+        public bool CanConvertAllAndCache => !_isBusy && HasInputLoaded && (!IsAssemblyMode || TotalConvertibleGroupCount > 0);
+        public bool CanResetSessionCache => !_isBusy && HasSessionCachedItems;
+        public bool CanExportAssemblyPackage => !_isBusy && IsAssemblyMode && TotalConvertibleGroupCount > 0;
+        public string SessionCacheBadgeText => IsAssemblyMode
+            ? string.Format(CultureInfo.InvariantCulture, "Session Cache: {0}/{1}", CachedBomGroupCount, TotalConvertibleGroupCount)
+            : (HasAlignedStraightPreview ? "Session Cache: Ready" : "Session Cache: 0/1");
+        public string ConvertAllButtonText
+        {
+            get
+            {
+                if (!IsAssemblyMode)
+                    return HasAlignedStraightPreview ? "✓ Converted (+Z Cached)" : "⚡ Convert & Cache (+Z)";
+                int cached = CachedBomGroupCount;
+                int total = TotalConvertibleGroupCount;
+                if (total > 0 && cached >= total && UnassignedSolidCoreWarningCount == 0)
+                    return string.Format(CultureInfo.InvariantCulture, "✓ All {0} BOM Cached", total);
+                return total > 0
+                    ? string.Format(CultureInfo.InvariantCulture, "⚡ Convert All & Cache ({0})", total)
+                    : "⚡ Convert All & Cache";
+            }
+        }
+        public string CompactQualityBadgeText => HasError
+            ? "⚠ Check Diagnostics"
+            : (HasAlignedStraightPreview || IsActiveStraightRackView
+                ? (!string.IsNullOrWhiteSpace(FaceCoverageText) && FaceCoverageText != "—"
+                    ? "✓ Verified • " + FaceCoverageText
+                    : "✓ +Z Ready")
+                : (HasInputLoaded ? "Ready to Convert" : "Idle"));
+        public bool ShowYbcDrawer => (HasAlignedStraightPreview && YbcRows.Count > 0) || IsActiveStraightRackView;
         public bool HasBatchRackAvailable => IsAssemblyMode && AlignedRackItemCount > 0;
         public bool IsActiveStraightRackView => HasBatchRackAvailable && _straightDisplayMode == StraightViewportDisplayMode.BomRack;
         public string StraightRackButtonText => string.Format(CultureInfo.InvariantCulture, "Rack ({0})", AlignedRackItemCount);
@@ -1193,6 +1257,8 @@ namespace Tube.Wpf
                 _assumedWallOverrides.Clear();
                 _singlePartAssumedWallMm = null;
                 _isSinglePartSolidCoreOrigin = false;
+                _sessionSourcePreviews.Clear();
+                _sessionConvertedHistory.Clear();
                 _batchStraightBySolid.Clear();
                 _batchStraightByBomGroup.Clear();
                 _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
@@ -1338,6 +1404,455 @@ namespace Tube.Wpf
         }
 
         public Task ForceInspectAsTubeAsync(int solidIndex) => SelectAssemblySolidAsync(solidIndex, forceTubeOverride: true);
+
+        public async Task SelectAndAutoConvertSolidAsync(int solidIndex)
+        {
+            if (_assemblyManifest == null || _assemblyManifest.Items == null || solidIndex < 0 || solidIndex >= _assemblyManifest.Items.Length)
+                return;
+
+            var targetDto = _assemblyManifest.Items[solidIndex];
+            bool canAutoConvert = targetDto != null &&
+                (targetDto.IsHollowTube || targetDto.IsSolidCoreOrigin || _forceOverrideSolidIndices.Contains(solidIndex));
+            if (!canAutoConvert)
+            {
+                await SelectAssemblySolidAsync(solidIndex);
+                return;
+            }
+
+            bool keepRackMode = IsStraightRackMode;
+
+            // Seamlessly assign default Wall t when clicking an unassigned solid-core (ID = 0) rod/tube
+            if (targetDto.IsSolidCoreOrigin && !targetDto.HasAssumedWall && !_assumedWallOverrides.ContainsKey(solidIndex))
+            {
+                double defaultWall = ResolveSafeDefaultWallForSolidCore(targetDto.OuterDiameterMm ?? 0.0);
+                _assumedWallOverrides[solidIndex] = defaultWall;
+            }
+
+            string fullPath = Path.GetFullPath(_inputPath);
+            string knownSha = _sourcePreviewInputSha256 ?? _lastYbcInputSha256 ?? ComputeSha256(fullPath);
+            double? effWall = GetCurrentEffectiveAssumedWall(solidIndex);
+
+            // Fast 0-worker-submit in-session RAM cache hit when both SourcePreview and +Z Converted entry exist!
+            if (TryFindSessionSourcePreview(fullPath, knownSha, solidIndex, _startEndId, _angularOffsetDegrees, effWall, out var cachedSrc) &&
+                TryFindSessionConvertedEntry(fullPath, knownSha, solidIndex, _startEndId, _angularOffsetDegrees, effWall, out var cachedConv))
+            {
+                Interlocked.Increment(ref _runGeneration);
+                CancelCurrentPollOnly();
+
+                SetSelectedAssemblySolidCore(solidIndex);
+                SelectedYbcRow = null;
+                ErrorMessage = string.Empty;
+
+                _sourcePreview = cachedSrc.SourcePreview;
+                _sourcePreviewInputSha256 = knownSha;
+                _sourcePreviewAssemblySolidIndex = solidIndex;
+                _sourcePreviewStartEndId = _startEndId;
+                _sourcePreviewOffsetDegrees = _angularOffsetDegrees;
+
+                RebuildActiveDatumBatchCacheFromSessionHistory(fullPath, knownSha, _startEndId, _angularOffsetDegrees);
+                ApplyCachedBatchEntryToActiveState(cachedConv, solidIndex, cachedConv.BatchDto?.YbcRows);
+                _straightDisplayMode = (keepRackMode && HasBatchRackAvailable)
+                    ? StraightViewportDisplayMode.BomRack
+                    : StraightViewportDisplayMode.SingleTube;
+
+                StatusMessage = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Session Cache hit: {0} (Start End {1} @ {2:0.###}°)",
+                    targetDto.CleanPartName ?? ("Solid #" + (solidIndex + 1).ToString(CultureInfo.InvariantCulture)),
+                    _startEndId,
+                    _angularOffsetDegrees);
+
+                SyncAssemblyItemCacheFlags();
+                NotifyAssemblyProperties();
+                NotifySolidCoreProperties();
+                NotifyViewportAlignmentProperties();
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            SetSelectedAssemblySolidCore(solidIndex);
+            SelectedYbcRow = null;
+            ErrorMessage = string.Empty;
+            RebuildActiveDatumBatchCacheFromSessionHistory(fullPath, knownSha, _startEndId, _angularOffsetDegrees);
+
+            // If this solid is a BOM twin whose BOM group's +Z straight tube is ALREADY cached, only fetch its 3D SourcePreview via PreviewDatum!
+            if (TryFindSessionConvertedEntry(fullPath, knownSha, solidIndex, _startEndId, _angularOffsetDegrees, effWall, out _))
+            {
+                await ExecuteJobCoreAsync("PreviewDatum", customOutputDirectoryOverride: _sessionStagingDirectory, preserveRackMode: keepRackMode);
+                return;
+            }
+
+            await ExecuteJobCoreAsync("UnbendExport", customOutputDirectoryOverride: _sessionStagingDirectory, preserveRackMode: keepRackMode);
+        }
+
+        public async Task SetDatumAndAutoConvertAsync(string startEndId, double angularOffsetDegrees)
+        {
+            string normEnd = startEndId == "B" ? "B" : "A";
+            if (double.IsNaN(angularOffsetDegrees) || double.IsInfinity(angularOffsetDegrees))
+                angularOffsetDegrees = _angularOffsetDegrees;
+
+            bool endChanged = !string.Equals(_startEndId, normEnd, StringComparison.Ordinal);
+            bool offsetChanged = Math.Abs(_angularOffsetDegrees - angularOffsetDegrees) > 1e-12;
+            if (!endChanged && !offsetChanged && (HasAlignedStraightPreview || IsActiveStraightRackView))
+                return;
+
+            bool keepRack = IsStraightRackMode;
+            bool wasConverted = ShowYbcDrawer || HasAlignedStraightPreview || IsActiveStraightRackView;
+
+            _startEndId = normEnd;
+            _angularOffsetDegrees = angularOffsetDegrees;
+            _angularOffsetText = angularOffsetDegrees.ToString("0.###", CultureInfo.InvariantCulture);
+            SelectedYbcRow = null;
+
+            OnPropertyChanged(nameof(StartEndId));
+            OnPropertyChanged(nameof(IsStartEndA));
+            OnPropertyChanged(nameof(IsStartEndB));
+            OnPropertyChanged(nameof(AngularOffsetDegrees));
+            OnPropertyChanged(nameof(AngularOffsetText));
+
+            if (!HasInputLoaded || string.IsNullOrWhiteSpace(_inputPath) || !File.Exists(_inputPath))
+            {
+                InvalidateAlignedExport(invalidateYbc: endChanged);
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            string fullPath = Path.GetFullPath(_inputPath);
+            string knownSha = _sourcePreviewInputSha256 ?? _lastYbcInputSha256 ?? ComputeSha256(fullPath);
+            RebuildActiveDatumBatchCacheFromSessionHistory(fullPath, knownSha, _startEndId, _angularOffsetDegrees);
+
+            if (IsAssemblyMode)
+            {
+                if (_selectedAssemblySolidIndex.HasValue)
+                {
+                    await SelectAndAutoConvertSolidAsync(_selectedAssemblySolidIndex.Value);
+                    if (keepRack && HasBatchRackAvailable)
+                        StraightDisplayMode = StraightViewportDisplayMode.BomRack;
+                }
+                else
+                {
+                    InvalidateAlignedExport(invalidateYbc: endChanged);
+                    SyncAssemblyItemCacheFlags();
+                    NotifyViewportAlignmentProperties();
+                    PreviewChanged?.Invoke(this, EventArgs.Empty);
+                }
+                return;
+            }
+
+            // Single-part STEP mode
+            double? singleWall = _singlePartAssumedWallMm;
+            if (TryFindSessionSourcePreview(fullPath, knownSha, _singleSolidAssemblyIndex, _startEndId, _angularOffsetDegrees, singleWall, out var singleSrc) &&
+                TryFindSessionConvertedEntry(fullPath, knownSha, -1, _startEndId, _angularOffsetDegrees, singleWall, out var singleConv))
+            {
+                _sourcePreview = singleSrc.SourcePreview;
+                _sourcePreviewInputSha256 = knownSha;
+                _sourcePreviewAssemblySolidIndex = _singleSolidAssemblyIndex;
+                _sourcePreviewStartEndId = _startEndId;
+                _sourcePreviewOffsetDegrees = _angularOffsetDegrees;
+                ApplyCachedBatchEntryToActiveState(singleConv, _singleSolidAssemblyIndex, singleConv.BatchDto?.YbcRows);
+                NotifyViewportAlignmentProperties();
+                PreviewChanged?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            if (wasConverted && (CanUnbend || IsCurrentTargetSolidCoreOrigin))
+            {
+                if (IsCurrentTargetSolidCoreOrigin && !_singlePartAssumedWallMm.HasValue)
+                    _singlePartAssumedWallMm = ResolveSafeDefaultWallForSolidCore(_lastOuterDiameterMm);
+                await ExecuteJobCoreAsync("UnbendExport", customOutputDirectoryOverride: _sessionStagingDirectory);
+            }
+            else
+            {
+                InvalidateAlignedExport(invalidateYbc: endChanged);
+                await RefreshDatumPreviewAsync();
+            }
+        }
+
+        public void DeselectAssemblySelection()
+        {
+            if (!IsAssemblyMode)
+                return;
+
+            Interlocked.Increment(ref _runGeneration);
+            CancelCurrentPollOnly();
+
+            SetSelectedAssemblySolidCore(null);
+            SelectedYbcRow = null;
+            _sourcePreview = null;
+            _sourcePreviewAssemblySolidIndex = null;
+            _straightPreview = null;
+            _exportAlignedWithCurrentInputs = false;
+            _ybcAlignedWithCurrentInputs = false;
+            _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
+            lock (_collectionSync)
+            {
+                CarrierSegments.Clear();
+                YbcRows.Clear();
+            }
+            CurrentStateText = "Assembly Overview";
+            StatusMessage = "Full assembly overview — click any BOM item or 3D tube to convert & inspect YBC.";
+            NotifyAssemblyProperties();
+            NotifyViewportAlignmentProperties();
+            PreviewChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void ResetSessionCache()
+        {
+            _sessionSourcePreviews.Clear();
+            _sessionConvertedHistory.Clear();
+            _batchStraightBySolid.Clear();
+            _batchStraightByBomGroup.Clear();
+            _straightPreview = null;
+            _exportAlignedWithCurrentInputs = false;
+            _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
+            BatchProgressText = string.Empty;
+            SyncAssemblyItemCacheFlags();
+            if (!_isBusy && HasInputLoaded)
+                StatusMessage = "Session cache cleared — click any part to convert on-demand or click '⚡ Convert All & Cache'.";
+            NotifyAssemblyProperties();
+            NotifyViewportAlignmentProperties();
+            PreviewChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public async Task ConvertAllAndCacheAsync()
+        {
+            if (_isBusy || string.IsNullOrWhiteSpace(_inputPath) || !File.Exists(_inputPath))
+                return;
+
+            if (!IsAssemblyMode)
+            {
+                if (IsCurrentTargetSolidCoreOrigin && !_singlePartAssumedWallMm.HasValue)
+                    _singlePartAssumedWallMm = ResolveSafeDefaultWallForSolidCore(_lastOuterDiameterMm);
+                await ExecuteJobCoreAsync("UnbendExport", customOutputDirectoryOverride: _sessionStagingDirectory);
+                return;
+            }
+
+            // Seamlessly promote any unassigned ID=0 solid-core bars with default Wall t so all tubes/rods convert in one click!
+            if (_assemblyManifest?.Items != null)
+            {
+                for (int i = 0; i < _assemblyManifest.Items.Length; i++)
+                {
+                    var it = _assemblyManifest.Items[i];
+                    if (it != null && it.IsSolidCoreOrigin && !it.HasAssumedWall && !_assumedWallOverrides.ContainsKey(it.SolidIndex))
+                    {
+                        _assumedWallOverrides[it.SolidIndex] = ResolveSafeDefaultWallForSolidCore(it.OuterDiameterMm ?? 0.0);
+                    }
+                }
+            }
+
+            if (!_selectedAssemblySolidIndex.HasValue && _assemblyManifest?.Items != null)
+            {
+                var firstTube = _assemblyManifest.Items.FirstOrDefault(x => x != null && (x.IsHollowTube || x.IsSolidCoreOrigin));
+                if (firstTube != null)
+                    SetSelectedAssemblySolidCore(firstTube.SolidIndex);
+            }
+
+            // Pass null explicit indices when AllBomHollowTubes is active so JobCoordinator promotes ID=0 bars & deduplicates SE(3) BOM groups first!
+            int[] explicitTargets = _batchTargetScope == BatchTargetScopeMode.BentBomTubesOnly
+                ? ResolveBatchTargetIndices()
+                : null;
+
+            await ExecuteJobCoreAsync(
+                "BatchUnbendAssembly",
+                explicitBatchIndices: explicitTargets,
+                customOutputDirectoryOverride: _sessionStagingDirectory);
+        }
+
+        public async Task<string> ExportAssemblyPackageAsync(string destinationFolder)
+        {
+            if (string.IsNullOrWhiteSpace(destinationFolder))
+                throw new ArgumentException("Destination folder is required.", nameof(destinationFolder));
+            if (!IsAssemblyMode || _assemblyManifest == null)
+                throw new InvalidOperationException("Assembly package export is only available for multi-body STEP assemblies.");
+
+            string destFull = Path.GetFullPath(destinationFolder);
+            string sourceFull = Path.GetFullPath(_inputPath);
+
+            // Auto-apply default wall to any unassigned ID=0 bars if user clicks Export directly
+            bool hadUnassignedId0 = false;
+            if (_assemblyManifest.Items != null)
+            {
+                for (int i = 0; i < _assemblyManifest.Items.Length; i++)
+                {
+                    var it = _assemblyManifest.Items[i];
+                    if (it != null && it.IsSolidCoreOrigin && !it.HasAssumedWall && !_assumedWallOverrides.ContainsKey(it.SolidIndex))
+                    {
+                        _assumedWallOverrides[it.SolidIndex] = ResolveSafeDefaultWallForSolidCore(it.OuterDiameterMm ?? 0.0);
+                        hadUnassignedId0 = true;
+                    }
+                }
+            }
+
+            var targets = ResolveBatchTargetIndices();
+            string knownSha = _sourcePreviewInputSha256 ?? _lastYbcInputSha256 ?? ComputeSha256(sourceFull);
+
+            // Fast zero-worker-submit path when all target BOM groups are already cached & verified in session!
+            if (!hadUnassignedId0 && targets.Length > 0)
+            {
+                var readyEntries = new List<CachedBatchStraightItem>(targets.Length);
+                bool allCachedAndVerified = true;
+                for (int i = 0; i < targets.Length; i++)
+                {
+                    int tIdx = targets[i];
+                    double? effWall = GetCurrentEffectiveAssumedWall(tIdx);
+                    if (!TryFindSessionConvertedEntry(sourceFull, knownSha, tIdx, _startEndId, _angularOffsetDegrees, effWall, out var entry) ||
+                        entry?.BatchDto == null ||
+                        string.IsNullOrEmpty(entry.BatchDto.OutputStepPath) ||
+                        !File.Exists(entry.BatchDto.OutputStepPath) ||
+                        !string.Equals(ComputeSha256(entry.BatchDto.OutputStepPath), entry.BatchDto.OutputStepSha256, StringComparison.OrdinalIgnoreCase))
+                    {
+                        allCachedAndVerified = false;
+                        break;
+                    }
+                    readyEntries.Add(entry);
+                }
+
+                if (allCachedAndVerified)
+                {
+                    Directory.CreateDirectory(destFull);
+                    OutputDirectory = destFull;
+                    var exportedResults = new List<BatchUnbendItemResultDto>(readyEntries.Count);
+                    var usedStems = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                    readyEntries.Sort((a, b) =>
+                    {
+                        int aNum = ParseBomGroupNumber(a.BomGroupId);
+                        int bNum = ParseBomGroupNumber(b.BomGroupId);
+                        if (aNum != bNum) return aNum.CompareTo(bNum);
+                        return a.RepresentativeSolidIndex.CompareTo(b.RepresentativeSolidIndex);
+                    });
+
+                    for (int i = 0; i < readyEntries.Count; i++)
+                    {
+                        var entry = readyEntries[i];
+                        var srcDto = entry.BatchDto;
+                        int qty = Math.Max(1, srcDto.Quantity);
+                        string rawPart = string.IsNullOrWhiteSpace(srcDto.CleanPartName) ? ("Solid_" + (entry.RepresentativeSolidIndex + 1)) : srcDto.CleanPartName;
+                        char[] invalid = Path.GetInvalidFileNameChars();
+                        var safeArr = rawPart.Trim().ToCharArray();
+                        for (int c = 0; c < safeArr.Length; c++)
+                        {
+                            if (Array.IndexOf(invalid, safeArr[c]) >= 0 || safeArr[c] == '/' || safeArr[c] == '\\')
+                                safeArr[c] = '_';
+                        }
+                        string safeName = new string(safeArr).Trim(' ', '.');
+                        if (string.IsNullOrEmpty(safeName)) safeName = "tube";
+
+                        string baseStem = string.Format(
+                            CultureInfo.InvariantCulture,
+                            "{0}_Qty{1}_straight_{2}_deg{3:0.###}",
+                            safeName,
+                            qty,
+                            entry.StartEndId,
+                            entry.AngularOffsetDegrees);
+                        string stem = baseStem;
+                        int suffix = 2;
+                        while (!usedStems.Add(stem))
+                        {
+                            stem = baseStem + "_" + suffix.ToString(CultureInfo.InvariantCulture);
+                            suffix++;
+                        }
+
+                        string destStep = Path.Combine(destFull, stem + ".step");
+                        if (string.Equals(destStep, sourceFull, StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException("Refusing to overwrite source STEP file.");
+                        if (!string.Equals(destStep, Path.GetFullPath(srcDto.OutputStepPath), StringComparison.OrdinalIgnoreCase))
+                        {
+                            File.Copy(srcDto.OutputStepPath, destStep, overwrite: true);
+                            if (!string.Equals(ComputeSha256(destStep), srcDto.OutputStepSha256, StringComparison.OrdinalIgnoreCase))
+                                throw new InvalidOperationException("Copied STEP SHA-256 verification failed for " + stem);
+                        }
+
+                        var ybcRows = srcDto.YbcRows ?? Array.Empty<YbcRowDto>();
+                        string destJson = Path.Combine(destFull, stem + ".CalYBC.json");
+                        string destCsv = Path.Combine(destFull, stem + ".csv");
+                        File.WriteAllText(
+                            destJson,
+                            YbcExportFormatter.FormatCalYbcJson(
+                                ybcRows,
+                                srcDto.OuterDiameterMm,
+                                srcDto.InnerDiameterMm,
+                                srcDto.DevelopedLengthMm,
+                                sourceFull,
+                                entry.StartEndId,
+                                entry.AngularOffsetDegrees,
+                                isSolidCoreOrigin: entry.IsSolidCoreOrigin,
+                                assumedWallThicknessMm: entry.AssumedWallThicknessMm),
+                            new UTF8Encoding(false));
+                        File.WriteAllText(destCsv, YbcExportFormatter.FormatCsv(ybcRows), new UTF8Encoding(false));
+
+                        exportedResults.Add(new BatchUnbendItemResultDto
+                        {
+                            SolidIndex = srcDto.SolidIndex,
+                            BomGroupId = srcDto.BomGroupId,
+                            Quantity = qty,
+                            CleanPartName = srcDto.CleanPartName,
+                            Category = srcDto.Category,
+                            Succeeded = true,
+                            OuterDiameterMm = srcDto.OuterDiameterMm,
+                            InnerDiameterMm = srcDto.InnerDiameterMm,
+                            IsSolidCoreOrigin = srcDto.IsSolidCoreOrigin,
+                            HasAssumedWall = srcDto.HasAssumedWall,
+                            AssumedWallThicknessMm = srcDto.AssumedWallThicknessMm,
+                            BendCount = srcDto.BendCount,
+                            DevelopedLengthMm = srcDto.DevelopedLengthMm,
+                            CertificationStatus = srcDto.CertificationStatus,
+                            ComposedErrorUpperBoundMm = srcDto.ComposedErrorUpperBoundMm,
+                            AdoptedFaceCount = srcDto.AdoptedFaceCount,
+                            TotalEvaluatedFaceCount = srcDto.TotalEvaluatedFaceCount,
+                            OutputStepPath = destStep,
+                            OutputStepSha256 = srcDto.OutputStepSha256,
+                            CalYbcJsonPath = destJson,
+                            YbcCsvPath = destCsv,
+                            StraightPreviewPath = srcDto.StraightPreviewPath,
+                            StraightPreviewSha256 = srcDto.StraightPreviewSha256,
+                            ReportPath = srcDto.ReportPath,
+                            Datum = srcDto.Datum,
+                            CarrierSegments = srcDto.CarrierSegments,
+                            YbcRows = srcDto.YbcRows,
+                            ErrorBudgetStages = srcDto.ErrorBudgetStages,
+                            Limitations = srcDto.Limitations
+                        });
+                    }
+
+                    string summaryCsvPath = Path.Combine(destFull, "Assembly_CutList_BOM.csv");
+                    File.WriteAllText(summaryCsvPath, YbcExportFormatter.FormatAssemblyCutListCsv(exportedResults), new UTF8Encoding(false));
+
+                    _latestBatchResults = exportedResults.ToArray();
+                    _latestBatchSummaryCsvPath = summaryCsvPath;
+                    BatchProgressText = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "✓ Exported {0}/{0} cached BOM group(s) + Cut-List CSV",
+                        exportedResults.Count);
+                    StatusMessage = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Exported {0} cached BOM group(s) directly to {1}",
+                        exportedResults.Count,
+                        Path.GetFileName(summaryCsvPath));
+                    OnPropertyChanged(nameof(LatestBatchResults));
+                    OnPropertyChanged(nameof(LatestBatchSummaryCsvPath));
+                    return summaryCsvPath;
+                }
+            }
+
+            OutputDirectory = destFull;
+            int[] batchTargets = _batchTargetScope == BatchTargetScopeMode.BentBomTubesOnly
+                ? ResolveBatchTargetIndices()
+                : null;
+            await ExecuteJobCoreAsync("BatchUnbendAssembly", explicitBatchIndices: batchTargets, customOutputDirectoryOverride: destFull);
+            return _latestBatchSummaryCsvPath;
+        }
+
+        private double ResolveSafeDefaultWallForSolidCore(double odMm)
+        {
+            if (!TryParseAssumedWallInput(out double wallMm, out _))
+                wallMm = 2.0;
+            if (wallMm <= 0.0 || odMm <= 1e-6)
+                return Math.Max(0.0, wallMm);
+            if (ValidateWallForOuterDiameter(wallMm, odMm, null, out _))
+                return wallMm;
+            return Math.Round(Math.Max(0.2, 0.10 * odMm), 2);
+        }
 
         public async Task ApplyAssumedWallToSelectedAsync(double? explicitWallMm = null)
         {
@@ -1514,19 +2029,30 @@ namespace Tube.Wpf
 
         private void RemoveCachedBatchEntriesForSolid(int solidIndex)
         {
+            string removedBomId = null;
             if (_batchStraightBySolid.TryGetValue(solidIndex, out var existing))
             {
                 _batchStraightBySolid.Remove(solidIndex);
-                if (!string.IsNullOrEmpty(existing.BomGroupId))
-                    _batchStraightByBomGroup.Remove(existing.BomGroupId);
+                removedBomId = existing.BomGroupId;
+                if (!string.IsNullOrEmpty(removedBomId))
+                    _batchStraightByBomGroup.Remove(removedBomId);
             }
             var items = _assemblyManifest?.Items;
             if (items != null && solidIndex >= 0 && solidIndex < items.Length)
             {
                 string bomId = items[solidIndex]?.BomGroupId;
                 if (!string.IsNullOrEmpty(bomId))
+                {
+                    removedBomId = removedBomId ?? bomId;
                     _batchStraightByBomGroup.Remove(bomId);
+                }
             }
+
+            _sessionSourcePreviews.RemoveAll(s => s != null && s.SolidIndex == solidIndex);
+            _sessionConvertedHistory.RemoveAll(c =>
+                c != null && (c.RepresentativeSolidIndex == solidIndex ||
+                (!string.IsNullOrEmpty(removedBomId) && string.Equals(c.BomGroupId, removedBomId, StringComparison.OrdinalIgnoreCase))));
+            SyncAssemblyItemCacheFlags();
         }
 
         public Task RefreshDatumPreviewAsync() => ExecuteJobCoreAsync("PreviewDatum");
@@ -1696,7 +2222,11 @@ namespace Tube.Wpf
             }
         }
 
-        private async Task ExecuteJobCoreAsync(string mode, int[] explicitBatchIndices = null)
+        private async Task ExecuteJobCoreAsync(
+            string mode,
+            int[] explicitBatchIndices = null,
+            string customOutputDirectoryOverride = null,
+            bool preserveRackMode = false)
         {
             if (string.IsNullOrWhiteSpace(_inputPath) || !File.Exists(_inputPath))
             {
@@ -1708,7 +2238,9 @@ namespace Tube.Wpf
             var capturedStartEnd = _startEndId;
             var capturedOffset = _angularOffsetDegrees;
             var capturedAudit = _auditClosedReferences;
-            var capturedOutDir = Path.GetFullPath(_outputDirectory);
+            var capturedOutDir = Path.GetFullPath(!string.IsNullOrWhiteSpace(customOutputDirectoryOverride) ? customOutputDirectoryOverride : _outputDirectory);
+            bool isSessionCacheOnly = !string.IsNullOrWhiteSpace(customOutputDirectoryOverride) &&
+                string.Equals(capturedOutDir, Path.GetFullPath(_sessionStagingDirectory), StringComparison.OrdinalIgnoreCase);
             int? capturedSolidIndex = (mode == "InspectAssembly" || mode == "BatchUnbendAssembly")
                 ? (int?)null
                 : EffectiveJobSolidIndex;
@@ -1861,7 +2393,18 @@ namespace Tube.Wpf
                 var result = await client.GetResultAsync(submitted.JobId, _disposeCts.Token);
                 if (generation != Volatile.Read(ref _runGeneration)) return;
 
-                ApplyCompletedResult(client, result, capturedInputPath, inputSha, capturedSolidIndex, capturedEffectiveWall, capturedStartEnd, capturedOffset, mode);
+                ApplyCompletedResult(
+                    client,
+                    result,
+                    capturedInputPath,
+                    inputSha,
+                    capturedSolidIndex,
+                    capturedEffectiveWall,
+                    capturedStartEnd,
+                    capturedOffset,
+                    mode,
+                    isSessionCacheOnly,
+                    preserveRackMode);
             }
             catch (OperationCanceledException)
             {
@@ -1919,7 +2462,9 @@ namespace Tube.Wpf
             double? expectedAssumedWall,
             string expectedStartEnd,
             double expectedOffset,
-            string mode)
+            string mode,
+            bool isSessionCacheOnly = false,
+            bool preserveRackMode = false)
         {
             if (result.State == JobState.Cancelled)
             {
@@ -1978,26 +2523,34 @@ namespace Tube.Wpf
             if (mode == "BatchUnbendAssembly")
             {
                 _latestBatchResults = result.BatchResults ?? Array.Empty<BatchUnbendItemResultDto>();
-                _latestBatchSummaryCsvPath = result.BatchSummaryCsvPath;
+                if (!isSessionCacheOnly)
+                    _latestBatchSummaryCsvPath = result.BatchSummaryCsvPath;
                 PopulateBatchStraightPreviewCache(client, result, expectedPath, expectedSha, expectedStartEnd, expectedOffset);
+                if (!_selectedAssemblySolidIndex.HasValue && AlignedRackItemCount > 0)
+                {
+                    var rackItems = GetAlignedStraightRackItems();
+                    if (rackItems.Count > 0)
+                        SetSelectedAssemblySolidCore(rackItems[0].RepresentativeSolidIndex);
+                }
                 bool appliedActiveBatchPreview = TryApplyCachedBatchToCurrentSelection(expectedPath, expectedSha);
                 if (AlignedRackItemCount > 0)
                     _straightDisplayMode = StraightViewportDisplayMode.BomRack;
 
                 int okCount = _latestBatchResults.Count(r => r.Succeeded);
                 int totalCount = _latestBatchResults.Length;
-                BatchProgressText = string.Format(
-                    CultureInfo.InvariantCulture,
-                    "✓ Batch exported {0}/{1} BOM tube(s) + Cut-List CSV",
-                    okCount,
-                    totalCount);
-                CurrentStateText = "Batch Exported";
-                StatusMessage = string.Format(
-                    CultureInfo.InvariantCulture,
-                    "Batch Unbend exported {0}/{1} unique tube(s) to {2}",
-                    okCount,
-                    totalCount,
-                    !string.IsNullOrEmpty(_latestBatchSummaryCsvPath) ? Path.GetFileName(_latestBatchSummaryCsvPath) : _outputDirectory);
+                BatchProgressText = isSessionCacheOnly
+                    ? string.Format(CultureInfo.InvariantCulture, "✓ Cached {0}/{1} BOM group(s) in session", okCount, totalCount)
+                    : string.Format(CultureInfo.InvariantCulture, "✓ Batch exported {0}/{1} BOM tube(s) + Cut-List CSV", okCount, totalCount);
+                CurrentStateText = isSessionCacheOnly ? "Session Cached" : "Batch Exported";
+                StatusMessage = isSessionCacheOnly
+                    ? string.Format(CultureInfo.InvariantCulture, "Converted & cached {0}/{1} unique BOM group(s) in session.", okCount, totalCount)
+                    : string.Format(
+                        CultureInfo.InvariantCulture,
+                        "Batch Unbend exported {0}/{1} unique tube(s) to {2}",
+                        okCount,
+                        totalCount,
+                        !string.IsNullOrEmpty(_latestBatchSummaryCsvPath) ? Path.GetFileName(_latestBatchSummaryCsvPath) : _outputDirectory);
+                SyncAssemblyItemCacheFlags();
                 OnPropertyChanged(nameof(LatestBatchResults));
                 OnPropertyChanged(nameof(LatestBatchSummaryCsvPath));
                 NotifyAssemblyProperties();
@@ -2076,6 +2629,18 @@ namespace Tube.Wpf
                 _sourcePreviewAssemblySolidIndex = effectiveExpectedSolid;
                 _sourcePreviewStartEndId = expectedStartEnd;
                 _sourcePreviewOffsetDegrees = expectedOffset;
+            }
+
+            if (_sourcePreview != null)
+            {
+                UpsertSessionSourcePreview(
+                    expectedPath,
+                    expectedSha,
+                    effectiveExpectedSolid,
+                    expectedStartEnd,
+                    expectedOffset,
+                    GetCurrentEffectiveAssumedWall(effectiveExpectedSolid),
+                    _sourcePreview);
             }
 
             if (mode == "UnbendExport" && !string.IsNullOrEmpty(result.StraightPreviewPath))
@@ -2264,7 +2829,21 @@ namespace Tube.Wpf
                     Limitations = result.Limitations
                 };
                 _exportAlignedWithCurrentInputs = true;
-                _straightDisplayMode = StraightViewportDisplayMode.SingleTube;
+                if (_straightPreview != null)
+                {
+                    RecordSingleUnbendInSessionCache(
+                        result,
+                        expectedPath,
+                        expectedSha,
+                        effectiveExpectedSolid,
+                        expectedAssumedWall,
+                        expectedStartEnd,
+                        expectedOffset,
+                        resolvedYbcDtos);
+                }
+                _straightDisplayMode = (preserveRackMode && HasBatchRackAvailable)
+                    ? StraightViewportDisplayMode.BomRack
+                    : StraightViewportDisplayMode.SingleTube;
                 SetActiveViewSpaceCore("Straight", raisePreviewChanged: false);
                 CurrentStateText = "Export Ready";
                 StatusMessage = string.Format(
@@ -2273,12 +2852,14 @@ namespace Tube.Wpf
                     expectedStartEnd,
                     expectedOffset,
                     Path.GetFileName(result.OutputStepPath));
+                SyncAssemblyItemCacheFlags();
                 OnPropertyChanged(nameof(LatestPackage));
                 OutputReady?.Invoke(this, _latestPackage);
             }
             else if (TryResolveAlignedBatchCacheEntry(expectedPath, expectedSha, effectiveExpectedSolid, expectedStartEnd, expectedOffset, resolvedYbcDtos, out var cachedBatch))
             {
                 ApplyCachedBatchEntryToActiveState(cachedBatch, effectiveExpectedSolid, resolvedYbcDtos);
+                SyncAssemblyItemCacheFlags();
             }
             else
             {
@@ -2360,7 +2941,9 @@ namespace Tube.Wpf
                 _batchStraightBySolid[item.SolidIndex] = cached;
                 if (!string.IsNullOrEmpty(item.BomGroupId))
                     _batchStraightByBomGroup[item.BomGroupId] = cached;
+                UpsertSessionConvertedItem(cached);
             }
+            SyncAssemblyItemCacheFlags();
         }
 
         private bool TryApplyCachedBatchToCurrentSelection(string expectedPath, string expectedSha)
@@ -2449,9 +3032,28 @@ namespace Tube.Wpf
         {
             var dto = cached.BatchDto;
             _straightPreview = cached.StraightPreview;
+            var effectiveYbc = (ybcDtos != null && ybcDtos.Length > 0)
+                ? ybcDtos
+                : (dto.YbcRows ?? Array.Empty<YbcRowDto>());
 
             lock (_collectionSync)
             {
+                if (dto.CarrierSegments != null && dto.CarrierSegments.Length > 0 && CarrierSegments.Count == 0)
+                {
+                    for (int i = 0; i < dto.CarrierSegments.Length; i++)
+                        CarrierSegments.Add(dto.CarrierSegments[i]);
+                }
+
+                if (effectiveYbc.Length > 0 &&
+                    (YbcRows.Count != effectiveYbc.Length ||
+                     _lastYbcAssemblySolidIndex != effectiveSolidIndex ||
+                     !string.Equals(_lastYbcStartEndId, cached.StartEndId, StringComparison.Ordinal)))
+                {
+                    YbcRows.Clear();
+                    for (int i = 0; i < effectiveYbc.Length; i++)
+                        YbcRows.Add(new YbcRowViewItem(effectiveYbc[i]));
+                }
+
                 if (dto.ErrorBudgetStages != null && dto.ErrorBudgetStages.Length > 0)
                 {
                     BudgetStages.Clear();
@@ -2469,6 +3071,39 @@ namespace Tube.Wpf
                         });
                     }
                 }
+            }
+
+            if (effectiveYbc.Length > 0)
+            {
+                _lastOuterDiameterMm = dto.OuterDiameterMm;
+                _lastInnerDiameterMm = dto.InnerDiameterMm;
+                _lastDevelopedLengthMm = dto.DevelopedLengthMm;
+                _lastYbcInputSha256 = cached.InputSha256;
+                _lastYbcAssemblySolidIndex = effectiveSolidIndex;
+                _lastYbcStartEndId = cached.StartEndId;
+                _ybcAlignedWithCurrentInputs = true;
+
+                int bendCount = YbcRows.Count(r => !r.IsTerminalStraight);
+                double wallMm = Math.Max(0.0, 0.5 * (dto.OuterDiameterMm - dto.InnerDiameterMm));
+                TubeOdIdSummaryText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "OD {0:0.00} / ID {1:0.00} mm",
+                    dto.OuterDiameterMm,
+                    dto.InnerDiameterMm);
+                TubeWallSummaryText = cached.AssumedWallThicknessMm.HasValue
+                    ? (cached.AssumedWallThicknessMm.Value > 0.0
+                        ? string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00}* mm", cached.AssumedWallThicknessMm.Value)
+                        : "Solid Rod (t = 0)")
+                    : string.Format(CultureInfo.InvariantCulture, "Wall {0:0.00} mm", wallMm);
+                YbcSummaryText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Start End: {0} @ {1:0.###}°  |  OD {2:0.##} / ID {3:0.##} mm  |  Bends: {4}  |  Total Developed Length (Lsum): {5:0.00} mm",
+                    cached.StartEndId,
+                    cached.AngularOffsetDegrees,
+                    dto.OuterDiameterMm,
+                    dto.InnerDiameterMm,
+                    bendCount,
+                    dto.DevelopedLengthMm);
             }
 
             if (dto.TotalEvaluatedFaceCount > 0)
@@ -3062,8 +3697,321 @@ namespace Tube.Wpf
             return rounded.ToString(format, CultureInfo.InvariantCulture);
         }
 
+        private void UpsertSessionSourcePreview(
+            string inputPath,
+            string inputSha,
+            int? solidIndex,
+            string startEndId,
+            double offsetDeg,
+            double? assumedWallMm,
+            PreviewArtifact sourcePreview)
+        {
+            if (sourcePreview == null || string.IsNullOrEmpty(inputPath) || string.IsNullOrEmpty(inputSha))
+                return;
+
+            for (int i = 0; i < _sessionSourcePreviews.Count; i++)
+            {
+                var cur = _sessionSourcePreviews[i];
+                if (cur != null &&
+                    string.Equals(cur.InputPath, inputPath, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(cur.InputSha256, inputSha, StringComparison.OrdinalIgnoreCase) &&
+                    cur.SolidIndex == solidIndex &&
+                    string.Equals(cur.StartEndId, startEndId, StringComparison.Ordinal) &&
+                    Math.Abs(cur.AngularOffsetDegrees - offsetDeg) <= 1e-9 &&
+                    NullableWallMatches(cur.AssumedWallThicknessMm, assumedWallMm))
+                {
+                    cur.SourcePreview = sourcePreview;
+                    return;
+                }
+            }
+
+            _sessionSourcePreviews.Add(new CachedSourcePreviewEntry
+            {
+                InputPath = inputPath,
+                InputSha256 = inputSha,
+                SolidIndex = solidIndex,
+                StartEndId = startEndId,
+                AngularOffsetDegrees = offsetDeg,
+                AssumedWallThicknessMm = assumedWallMm,
+                SourcePreview = sourcePreview
+            });
+        }
+
+        private bool TryFindSessionSourcePreview(
+            string inputPath,
+            string inputSha,
+            int? solidIndex,
+            string startEndId,
+            double offsetDeg,
+            double? assumedWallMm,
+            out CachedSourcePreviewEntry entry)
+        {
+            for (int i = 0; i < _sessionSourcePreviews.Count; i++)
+            {
+                var cur = _sessionSourcePreviews[i];
+                if (cur?.SourcePreview != null &&
+                    string.Equals(cur.InputPath, inputPath, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(cur.InputSha256, inputSha, StringComparison.OrdinalIgnoreCase) &&
+                    cur.SolidIndex == solidIndex &&
+                    string.Equals(cur.StartEndId, startEndId, StringComparison.Ordinal) &&
+                    Math.Abs(cur.AngularOffsetDegrees - offsetDeg) <= 1e-9 &&
+                    NullableWallMatches(cur.AssumedWallThicknessMm, assumedWallMm))
+                {
+                    entry = cur;
+                    return true;
+                }
+            }
+            entry = null;
+            return false;
+        }
+
+        private void UpsertSessionConvertedItem(CachedBatchStraightItem entry)
+        {
+            if (entry?.StraightPreview == null || entry.BatchDto == null)
+                return;
+
+            for (int i = 0; i < _sessionConvertedHistory.Count; i++)
+            {
+                var cur = _sessionConvertedHistory[i];
+                if (cur != null &&
+                    string.Equals(cur.InputPath, entry.InputPath, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(cur.InputSha256, entry.InputSha256, StringComparison.OrdinalIgnoreCase) &&
+                    cur.RepresentativeSolidIndex == entry.RepresentativeSolidIndex &&
+                    string.Equals(cur.StartEndId, entry.StartEndId, StringComparison.Ordinal) &&
+                    Math.Abs(cur.AngularOffsetDegrees - entry.AngularOffsetDegrees) <= 1e-9 &&
+                    NullableWallMatches(cur.AssumedWallThicknessMm, entry.AssumedWallThicknessMm))
+                {
+                    _sessionConvertedHistory[i] = entry;
+                    return;
+                }
+            }
+
+            _sessionConvertedHistory.Add(entry);
+        }
+
+        private bool TryFindSessionConvertedEntry(
+            string inputPath,
+            string inputSha,
+            int solidIndex,
+            string startEndId,
+            double offsetDeg,
+            double? assumedWallMm,
+            out CachedBatchStraightItem found)
+        {
+            string targetBomId = null;
+            var items = _assemblyManifest?.Items;
+            if (items != null && solidIndex >= 0 && solidIndex < items.Length)
+                targetBomId = items[solidIndex]?.BomGroupId;
+
+            CachedBatchStraightItem bomFallback = null;
+            for (int i = 0; i < _sessionConvertedHistory.Count; i++)
+            {
+                var cur = _sessionConvertedHistory[i];
+                if (cur?.StraightPreview == null || cur.BatchDto == null)
+                    continue;
+                if (!string.Equals(cur.InputPath, inputPath, StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals(cur.InputSha256, inputSha, StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals(cur.StartEndId, startEndId, StringComparison.Ordinal) ||
+                    Math.Abs(cur.AngularOffsetDegrees - offsetDeg) > 1e-9 ||
+                    !NullableWallMatches(cur.AssumedWallThicknessMm, assumedWallMm))
+                {
+                    continue;
+                }
+
+                if (cur.RepresentativeSolidIndex == solidIndex)
+                {
+                    found = cur;
+                    return true;
+                }
+
+                if (bomFallback == null &&
+                    !string.IsNullOrEmpty(targetBomId) &&
+                    string.Equals(cur.BomGroupId, targetBomId, StringComparison.OrdinalIgnoreCase))
+                {
+                    bomFallback = cur;
+                }
+            }
+
+            found = bomFallback;
+            return found != null;
+        }
+
+        private void RebuildActiveDatumBatchCacheFromSessionHistory(
+            string inputPath,
+            string inputSha,
+            string startEndId,
+            double offsetDeg)
+        {
+            _batchStraightBySolid.Clear();
+            _batchStraightByBomGroup.Clear();
+            if (!IsAssemblyMode)
+                return;
+
+            for (int i = 0; i < _sessionConvertedHistory.Count; i++)
+            {
+                var cur = _sessionConvertedHistory[i];
+                if (cur?.StraightPreview == null || cur.BatchDto == null || cur.RepresentativeSolidIndex < 0)
+                    continue;
+                if (!string.Equals(cur.InputPath, inputPath, StringComparison.OrdinalIgnoreCase) ||
+                    (!string.IsNullOrEmpty(inputSha) && !string.Equals(cur.InputSha256, inputSha, StringComparison.OrdinalIgnoreCase)) ||
+                    !string.Equals(cur.StartEndId, startEndId, StringComparison.Ordinal) ||
+                    Math.Abs(cur.AngularOffsetDegrees - offsetDeg) > 1e-9)
+                {
+                    continue;
+                }
+
+                double? effWall = GetCurrentEffectiveAssumedWall(cur.RepresentativeSolidIndex);
+                if (!NullableWallMatches(cur.AssumedWallThicknessMm, effWall))
+                    continue;
+
+                _batchStraightBySolid[cur.RepresentativeSolidIndex] = cur;
+                if (!string.IsNullOrEmpty(cur.BomGroupId))
+                {
+                    var items = _assemblyManifest?.Items;
+                    bool isRep = items != null &&
+                        cur.RepresentativeSolidIndex < items.Length &&
+                        items[cur.RepresentativeSolidIndex]?.IsBomRepresentative == true;
+                    if (isRep || !_batchStraightByBomGroup.ContainsKey(cur.BomGroupId))
+                        _batchStraightByBomGroup[cur.BomGroupId] = cur;
+                }
+            }
+        }
+
+        private void RecordSingleUnbendInSessionCache(
+            JobResult result,
+            string expectedPath,
+            string expectedSha,
+            int? effectiveExpectedSolid,
+            double? expectedAssumedWall,
+            string expectedStartEnd,
+            double expectedOffset,
+            YbcRowDto[] resolvedYbcDtos)
+        {
+            if (_straightPreview == null || result == null)
+                return;
+
+            int repIdx = IsAssemblyMode ? (effectiveExpectedSolid ?? -1) : -1;
+            string bomGroupId = null;
+            string cleanPartName = Path.GetFileNameWithoutExtension(expectedPath);
+            string category = (resolvedYbcDtos != null && resolvedYbcDtos.Any(r => !r.IsTerminalStraight)) ? "BentTube" : "StraightTube";
+            int qty = 1;
+            int bendCount = resolvedYbcDtos != null ? resolvedYbcDtos.Count(r => !r.IsTerminalStraight) : 0;
+
+            var items = _assemblyManifest?.Items;
+            int canonicalRepIdx = repIdx;
+            if (IsAssemblyMode && items != null && repIdx >= 0 && repIdx < items.Length && items[repIdx] != null)
+            {
+                var itemMeta = items[repIdx];
+                bomGroupId = itemMeta.BomGroupId;
+                if (!string.IsNullOrWhiteSpace(itemMeta.CleanPartName))
+                    cleanPartName = itemMeta.CleanPartName;
+                if (!string.IsNullOrWhiteSpace(itemMeta.Category))
+                    category = itemMeta.Category;
+                qty = Math.Max(1, itemMeta.BomQuantity);
+                if (_assemblyManifest.BomGroups != null && !string.IsNullOrEmpty(bomGroupId))
+                {
+                    var g = _assemblyManifest.BomGroups.FirstOrDefault(x => x != null && string.Equals(x.BomGroupId, bomGroupId, StringComparison.OrdinalIgnoreCase));
+                    if (g != null)
+                        canonicalRepIdx = g.RepresentativeSolidIndex;
+                }
+            }
+
+            var dto = new BatchUnbendItemResultDto
+            {
+                SolidIndex = canonicalRepIdx,
+                BomGroupId = bomGroupId,
+                Quantity = qty,
+                CleanPartName = cleanPartName,
+                Category = category,
+                Succeeded = true,
+                OuterDiameterMm = result.Datum?.OuterDiameterMm ?? _lastOuterDiameterMm,
+                InnerDiameterMm = result.Datum?.InnerDiameterMm ?? _lastInnerDiameterMm,
+                IsSolidCoreOrigin = IsCurrentTargetSolidCoreOrigin,
+                HasAssumedWall = expectedAssumedWall.HasValue,
+                AssumedWallThicknessMm = expectedAssumedWall,
+                BendCount = bendCount,
+                DevelopedLengthMm = result.Datum?.DevelopedLengthMm ?? _lastDevelopedLengthMm,
+                CertificationStatus = result.CertificationStatus,
+                ComposedErrorUpperBoundMm = result.ComposedErrorUpperBoundMm,
+                AdoptedFaceCount = result.AdoptedFaceCount,
+                TotalEvaluatedFaceCount = result.TotalEvaluatedFaceCount,
+                OutputStepPath = result.OutputStepPath,
+                OutputStepSha256 = result.OutputStepSha256,
+                ReportPath = result.ReportPath,
+                Datum = result.Datum,
+                CarrierSegments = result.CarrierSegments,
+                YbcRows = resolvedYbcDtos,
+                ErrorBudgetStages = result.ErrorBudgetStages,
+                Limitations = result.Limitations
+            };
+
+            var cached = new CachedBatchStraightItem
+            {
+                JobId = result.JobId,
+                InputPath = expectedPath,
+                InputSha256 = expectedSha,
+                RepresentativeSolidIndex = canonicalRepIdx,
+                BomGroupId = bomGroupId,
+                StartEndId = expectedStartEnd,
+                AngularOffsetDegrees = expectedOffset,
+                IsSolidCoreOrigin = IsCurrentTargetSolidCoreOrigin,
+                AssumedWallThicknessMm = expectedAssumedWall,
+                BatchDto = dto,
+                StraightPreview = _straightPreview
+            };
+
+            UpsertSessionConvertedItem(cached);
+            if (IsAssemblyMode && canonicalRepIdx >= 0)
+            {
+                _batchStraightBySolid[canonicalRepIdx] = cached;
+                if (repIdx >= 0 && repIdx != canonicalRepIdx)
+                    _batchStraightBySolid[repIdx] = cached;
+                if (!string.IsNullOrEmpty(bomGroupId))
+                    _batchStraightByBomGroup[bomGroupId] = cached;
+            }
+        }
+
+        private void SyncAssemblyItemCacheFlags()
+        {
+            if (!IsAssemblyMode)
+                return;
+
+            string fullInput = string.IsNullOrWhiteSpace(_inputPath) ? string.Empty : Path.GetFullPath(_inputPath);
+            string knownSha = _sourcePreviewInputSha256 ?? _lastYbcInputSha256;
+
+            lock (_collectionSync)
+            {
+                for (int i = 0; i < AllAssemblyItems.Count; i++)
+                {
+                    var item = AllAssemblyItems[i];
+                    bool isCached = false;
+                    if (!string.IsNullOrEmpty(fullInput))
+                    {
+                        CachedBatchStraightItem cand = null;
+                        if (!_batchStraightBySolid.TryGetValue(item.SolidIndex, out cand) &&
+                            !string.IsNullOrEmpty(item.BomGroupId))
+                        {
+                            _batchStraightByBomGroup.TryGetValue(item.BomGroupId, out cand);
+                        }
+
+                        if (cand?.StraightPreview != null &&
+                            string.Equals(cand.InputPath, fullInput, StringComparison.OrdinalIgnoreCase) &&
+                            (string.IsNullOrEmpty(knownSha) || string.Equals(cand.InputSha256, knownSha, StringComparison.OrdinalIgnoreCase)) &&
+                            string.Equals(cand.StartEndId, _startEndId, StringComparison.Ordinal) &&
+                            Math.Abs(cand.AngularOffsetDegrees - _angularOffsetDegrees) <= 1e-9 &&
+                            NullableWallMatches(cand.AssumedWallThicknessMm, GetCurrentEffectiveAssumedWall(item.SolidIndex)))
+                        {
+                            isCached = true;
+                        }
+                    }
+                    item.IsCachedInSession = isCached;
+                }
+            }
+        }
+
         private void NotifyViewportAlignmentProperties()
         {
+            SyncAssemblyItemCacheFlags();
             OnPropertyChanged(nameof(HasInputLoaded));
             OnPropertyChanged(nameof(LoadedBadgeText));
             OnPropertyChanged(nameof(SourcePreview));
@@ -3071,6 +4019,16 @@ namespace Tube.Wpf
             OnPropertyChanged(nameof(ActivePreview));
             OnPropertyChanged(nameof(HasAlignedStraightPreview));
             OnPropertyChanged(nameof(AlignedRackItemCount));
+            OnPropertyChanged(nameof(CachedBomGroupCount));
+            OnPropertyChanged(nameof(TotalConvertibleGroupCount));
+            OnPropertyChanged(nameof(HasSessionCachedItems));
+            OnPropertyChanged(nameof(CanConvertAllAndCache));
+            OnPropertyChanged(nameof(CanResetSessionCache));
+            OnPropertyChanged(nameof(CanExportAssemblyPackage));
+            OnPropertyChanged(nameof(SessionCacheBadgeText));
+            OnPropertyChanged(nameof(ConvertAllButtonText));
+            OnPropertyChanged(nameof(CompactQualityBadgeText));
+            OnPropertyChanged(nameof(ShowYbcDrawer));
             OnPropertyChanged(nameof(HasBatchRackAvailable));
             OnPropertyChanged(nameof(StraightDisplayMode));
             OnPropertyChanged(nameof(IsStraightSingleMode));

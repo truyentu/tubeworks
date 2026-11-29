@@ -34,9 +34,14 @@ namespace Tube.Wpf
         private static readonly Brush WarnBadgeFgBrush = Freeze(new SolidColorBrush(Color.FromRgb(180, 83, 9)));    // #B45309
         private static readonly Brush MutedBadgeBgBrush = Freeze(new SolidColorBrush(Color.FromRgb(241, 245, 249))); // #F1F5F9
         private static readonly Brush MutedBadgeFgBrush = Freeze(new SolidColorBrush(Color.FromRgb(100, 116, 139))); // #64748B
+        private static readonly Brush CachedFillBrush = Freeze(new SolidColorBrush(Color.FromRgb(16, 185, 129)));     // #10B981
+        private static readonly Brush CachedStrokeBrush = Freeze(new SolidColorBrush(Color.FromRgb(5, 150, 105)));    // #059669
+        private static readonly Brush UncachedFillBrush = Brushes.Transparent;
+        private static readonly Brush UncachedStrokeBrush = Freeze(new SolidColorBrush(Color.FromRgb(148, 163, 184)));// #94A3B8
 
         private AssemblySolidItemDto _dto;
         private bool _isSelected;
+        private bool _isCachedInSession;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -84,6 +89,26 @@ namespace Tube.Wpf
                 OnPropertyChanged();
             }
         }
+
+        public bool IsCachedInSession
+        {
+            get => _isCachedInSession;
+            internal set
+            {
+                if (_isCachedInSession == value) return;
+                _isCachedInSession = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CacheStatusFillBrush));
+                OnPropertyChanged(nameof(CacheStatusStrokeBrush));
+                OnPropertyChanged(nameof(CacheStatusTooltip));
+            }
+        }
+
+        public Brush CacheStatusFillBrush => _isCachedInSession ? CachedFillBrush : UncachedFillBrush;
+        public Brush CacheStatusStrokeBrush => _isCachedInSession ? CachedStrokeBrush : UncachedStrokeBrush;
+        public string CacheStatusTooltip => _isCachedInSession
+            ? "Converted & cached in current session (instant 0 ms view)"
+            : ((IsHollowTube || IsSolidCoreOrigin) ? "Not yet converted — click to auto-convert & cache" : "Non-tube mechanical context");
 
         public string DisplayTitle => !string.IsNullOrEmpty(BomGroupId) && IsBomRepresentative
             ? string.Format(CultureInfo.InvariantCulture, "{0}  •  {1}", BomGroupId, CleanPartName)

@@ -1,4 +1,4 @@
-# Hướng dẫn Tích hợp Module `Tube.Wpf` vào Máy Controller (.NET Framework 4.8.1)
+# Hướng dẫn Tích hợp Module `Tube.Wpf` vào Máy Controller (.NET Framework 4.8.1 — `v1.4-p24`)
 
 Tài liệu này mô tả hợp đồng tích hợp thư viện giao diện dùng chung `Tube.Wpf` và bộ SDK `Tube.Client` vào phần mềm điều khiển máy uốn ống / cắt laser dùng **C# WPF .NET Framework 4.8.1** (hỗ trợ cả tiến trình host `x86` và `x64`).
 
@@ -6,10 +6,10 @@ Tài liệu này mô tả hợp đồng tích hợp thư viện giao diện dùn
 
 ```text
 Controller WPF Host (.NET Framework 4.8.1 — x86 hoặc x64)
-  ├─ Tube.Wpf.dll          (Pure managed WPF UserControl + Viewport3D)
-  ├─ Tube.Client.dll       (Named Pipes client + Worker lifecycle)
-  ├─ Tube.Transport.dll    (DataContract JSON + PreviewArtifactLoader)
-  └─ Tube.Contracts.dll    (Versioned DTOs, không chứa kiểu OCCT/native)
+  ├─ Tube.Wpf.dll          (Pure managed WPF UserControl + Dual Viewport3D + In-Session Cache)
+  ├─ Tube.Client.dll       (Named Pipes client + Worker lifecycle & auto-rollover)
+  ├─ Tube.Transport.dll    (DataContract JSON + 64 MiB PreviewArtifactLoader)
+  └─ Tube.Contracts.dll    (Versioned DTOs, 0 kiểu OCCT/native)
           │
           ▼  Local Named Pipes (CurrentUserOnly, framing <= 4 MiB)
 Tube.Worker.exe (.NET 10.0-windows — win-x64 cố định)
@@ -18,7 +18,9 @@ Tube.Worker.exe (.NET 10.0-windows — win-x64 cố định)
 ```
 
 - **Tuyệt đối không nạp `Macad.Occt.dll` hay các thư viện `TK*.dll` vào tiến trình HMI `net481`.**
-- Toàn bộ hiển thị 3D trên `Tube.Wpf` dùng 2 khung `System.Windows.Controls.Viewport3D` song song (`SourcePresenter` ống cong gốc & `StraightPresenter` ống duỗi thẳng `+Z`) thuần managed trên giao diện **SOLIDWORKS Light Theme**, nạp dữ liệu qua tệp `PreviewArtifact` JSON đã kiểm tra SHA-256 và đồng bộ highlight trực tiếp với bảng `YBC BENDING TABLE` (`JobResult.YbcRows`).
+- Toàn bộ hiển thị 3D trên `Tube.Wpf` dùng 2 khung `System.Windows.Controls.Viewport3D` song song (`SourcePresenter` cụm khung/ống cong gốc & `StraightPresenter` ống duỗi thẳng `+Z` hoặc giá song song `BOM Rack`) thuần managed trên giao diện **SOLIDWORKS Light Theme**:
+  - Hỗ trợ cả tệp **STEP đơn (`AP203`)** lẫn **cụm lắp ghép / multi-body SOLIDWORKS (`AP203 / AP203e2 / AP214 / AP242`)** với danh sách gom nhóm `BOM ×Qty` thuận tay phải (`SE(3)`, `det(R) = +1`).
+  - Click vào bất kỳ dòng BOM hoặc ống/thanh đặc `ID = 0` trên 3D sẽ tự động duỗi thẳng & lưu vào bộ nhớ đệm trong phiên (`SelectAndAutoConvertSolidAsync`, truy xuất lại tức thì `0 ms`), giữ nguyên tuyệt đối góc nhìn camera của cụm lắp ghép ở Viewport trái (`0` jump), đồng bộ highlight các ống trùng nhau (`SE(3)` BOM twin) và từng bước `Feed Y` / `Bend B` trên bảng `YBC BENDING TABLE`.
 
 ## 2. Cấu trúc Thư mục Triển khai (Deployment Layout)
 
@@ -49,12 +51,14 @@ using Tube.Client;
 using Tube.Wpf;
 
 // 1. Cấu hình đường dẫn worker thuộc phiên của host
+// Khuyến nghị truyền --max-jobs 512 cho máy trạm chạy cụm lắp ghép nhiều chi tiết
 var workerOptions = new WorkerOptions
 {
     WorkerPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "worker", "Tube.Worker.exe"),
     DotnetRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dotnet"),
     SessionDirectory = Path.Combine(Path.GetTempPath(), "ControllerTubeSessions"),
-    RequestTimeoutMs = 30000
+    AdditionalArguments = new[] { "--max-jobs", "512" },
+    RequestTimeoutMs = 120000
 };
 
 var sessionFactory = new TubeClientSessionFactory(workerOptions);
@@ -62,7 +66,7 @@ var viewModel = new TubePanelViewModel(
     sessionFactory,
     defaultOutputDirectory: @"C:\ControllerJobs\PreparedStep");
 
-// 2. Đăng ký nhận gói chuẩn bị hình học khi người dùng chạy Unbend & Verify thành công
+// 2. Đăng ký nhận gói chuẩn bị hình học khi ống hiện hành được duỗi thẳng & kiểm tra SHA-256
 viewModel.OutputReady += (sender, package) =>
 {
     // Host kiểm tra SHA-256 trước khi đưa vào hàng đợi CAM/toolpath của máy.
@@ -74,18 +78,23 @@ viewModel.OutputReady += (sender, package) =>
 // 3. Gắn vào UserControl TubePanel trên giao diện XAML
 myTubePanel.AttachViewModel(viewModel);
 
-// Tùy chọn: Xuất bảng lập trình uốn ống YBC (tương thích G60BMT / readstep CalYBC.json hoặc .csv)
-// Khả dụng ngay sau PreviewDatum hoặc UnbendExport khi viewModel.CanExportYbc == true:
-// viewModel.ExportYbcTo(@"C:\ControllerJobs\PreparedYbc\CalYBC.json");
+// Tùy chọn API lập trình trên TubePanelViewModel:
+// - Chuyển đổi & lưu cache toàn bộ nhóm BOM trong phiên hiện tại (không mở hộp thoại lưu file):
+//   await viewModel.ConvertAllAndCacheAsync();
+// - Xuất trọn gói cụm BOM ra thư mục đích (copy tức thì 0 worker job nếu đã cache trong phiên):
+//   string cutListCsv = await viewModel.ExportAssemblyPackageAsync(@"C:\ControllerJobs\BatchExport");
+// - Xuất riêng file STEP thẳng hoặc bảng YBC (.CalYBC.json / .csv) của chi tiết đang chọn:
+//   viewModel.ExportVerifiedStepTo(@"C:\ControllerJobs\Part01_straight.step");
+//   viewModel.ExportYbcTo(@"C:\ControllerJobs\Part01.CalYBC.json");
 
 // 4. Khi đóng màn hình hoặc tắt phần mềm controller:
-// Giải phóng session để đóng ống Named Pipe và dừng tiến trình Tube.Worker.exe thuộc phiên này.
+// Giải phóng session để xóa thư mục staging tạm của phiên, đóng Named Pipe và dừng Tube.Worker.exe.
 viewModel.Dispose();
 ```
 
 ## 4. Ràng buộc An toàn Công nghiệp (Safety & Data Integrity Boundaries)
 
-1. **Chỉ chuẩn bị hình học (Job Preparation Only):** Module chỉ tạo file solid thẳng **STEP AP203 classic (mm)** kèm báo cáo sai số; tuyệt đối không can thiệp vòng lặp PLC/CNC, motion hay nguồn cắt laser.
-2. **Tự động vô hiệu hóa kết quả cũ (Datum Correlation):** Khi người dùng đổi file đầu vào, đảo đầu `A ↔ B` hoặc sửa góc xoay `AngularOffsetDegrees`, `CanExportStep` lập tức chuyển về `false` cho đến khi chạy lại `Unbend` với thông số mới.
-3. **Không ghi đè file gốc:** Cả `StepRoundTripVerifier` trong worker lẫn `ExportVerifiedStepTo` trên `TubePanelViewModel` đều kiểm tra đường dẫn và từ chối ghi đè lên file STEP nguồn.
-4. **Nhãn chứng nhận minh bạch:** Trạng thái hiện tại giữ `JobState.Unverified` (`CertificationStatus = "AnalyticalBudgetWithinTarget_ConditionalStepTransfer"` khi bật kiểm toán homotopy đầy đủ `<= 0.05 mm`, hoặc `"FastMode_HomotopyAuditSkipped_Unverified"` ở chế độ nhanh), phản ánh trung thực phạm vi chứng minh sai số hiện hành.
+1. **Chỉ chuẩn bị hình học (Job Preparation Only):** Module chỉ tạo file solid thẳng **STEP AP203 classic (`mm`)**, bảng uốn `YBC` và danh mục cắt phôi `Assembly_CutList_BOM.csv`; tuyệt đối không can thiệp vòng lặp PLC/CNC, motion hay nguồn cắt laser.
+2. **Đồng bộ khóa 5 thành phần (5-Tuple Alignment):** Kết quả xuất luôn gắn chặt với bộ 5 khóa `(InputSha256, SolidIndex, AssumedWallThicknessMm, StartEndId, AngularOffsetDegrees)`; mọi thay đổi về chiều dày `Wall t`, đầu kẹp `A ↔ B` hoặc góc xoay đều tự động chuyển sang bản ghi tương ứng hoặc yêu cầu tính lại, không bao giờ xuất nhầm file cũ.
+3. **Không ghi đè file gốc & cách ly cache theo phiên:** Bộ nhớ đệm auto-convert chỉ tồn tại trong phiên làm việc (`Dispose()` hoặc `ResetSessionCache()` tự dọn sạch); các hàm `ExportVerifiedStepTo`, `ExportYbcTo`, `ExportAssemblyPackageAsync` đều kiểm tra chống ghi đè lên file STEP đầu vào.
+4. **Nhãn chứng nhận minh bạch:** Giữ `JobState.Unverified` (`CertificationStatus = "AnalyticalBudgetWithinTarget_ConditionalStepTransfer"` khi kiểm toán homotopy đầy đủ `<= 0.05 mm`, `"FastMode_HomotopyAuditSkipped_Unverified"` ở chế độ nhanh, hoặc `"AssumedWallSolidCore_Unverified"` / `"SolidRodUnbend_Unverified"` đối với chi tiết CAD đặc `ID = 0` được gán chiều dày).

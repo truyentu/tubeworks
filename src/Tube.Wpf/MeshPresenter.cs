@@ -23,9 +23,11 @@ namespace Tube.Wpf
         {
             public int RepresentativeSolidIndex;
             public string HeaderText;
+            public string ShortTagText;
             public PreviewArtifact Artifact;
             public double ShiftX;
             public double SlotCenterX;
+            public double RenderedCanvasTop = double.NaN;
         }
 
         private struct TriKey : IEquatable<TriKey>
@@ -91,14 +93,18 @@ namespace Tube.Wpf
         private string _activeFeedLabelRenderedText;
 
         private PreviewArtifact _assemblyContextArtifact;
+        private string _framedAssemblyInputSha256;
         private AssemblyManifestDto _assemblyManifest;
         private Point3DCollection _contextPositions;
         private Vector3DCollection _contextNormals;
+        private GeometryModel3D _ghostBomTwinModel;
         private GeometryModel3D _ghostSelectableTubesModel;
+        private GeometryModel3D _ghostSolidCoreRodsModel;
         private GeometryModel3D _ghostNonTubeContextModel;
         private Dictionary<TriKey, int> _ghostTubeOwnerLookup;
         private int? _activeAssemblySolidIndex;
         private bool _showGhostContext = true;
+        private int _ghostBomTwinTriangleCount;
         private int _ghostSelectableTubeTriangleCount;
         private int _ghostNonTubeTriangleCount;
 
@@ -143,6 +149,7 @@ namespace Tube.Wpf
         public int ContentGroupSceneIndex => _sceneGroup.Children.IndexOf(_contentGroup);
         public int OverlayGroupSceneIndex => _sceneGroup.Children.IndexOf(_overlayGroup);
         public int GhostGroupSceneIndex => _sceneGroup.Children.IndexOf(_ghostGroup);
+        public int GhostBomTwinTriangleCount => _ghostBomTwinTriangleCount;
         public int GhostSelectableTubeTriangleCount => _ghostSelectableTubeTriangleCount;
         public int GhostNonTubeTriangleCount => _ghostNonTubeTriangleCount;
         public bool IsRackMode => _isRackMode;
@@ -153,6 +160,8 @@ namespace Tube.Wpf
         public int VisibleRackHeaderCount => _visibleRackHeaderCount;
         public string GetRackHeaderText(int slotIndex) =>
             slotIndex >= 0 && slotIndex < _rackSlots.Count ? _rackSlots[slotIndex].HeaderText : null;
+        public double GetRackHeaderCanvasTop(int slotIndex) =>
+            slotIndex >= 0 && slotIndex < _rackSlots.Count ? _rackSlots[slotIndex].RenderedCanvasTop : double.NaN;
         public double GetRackSlotCenterX(int slotIndex) =>
             slotIndex >= 0 && slotIndex < _rackSlots.Count ? _rackSlots[slotIndex].SlotCenterX : 0.0;
         public ViewportNavigationMode ActiveDragMode => _activeDragMode;
@@ -318,16 +327,57 @@ namespace Tube.Wpf
         public void ClearAssemblyContext()
         {
             _assemblyContextArtifact = null;
+            _framedAssemblyInputSha256 = null;
             _assemblyManifest = null;
             _contextPositions = null;
             _contextNormals = null;
+            _ghostBomTwinModel = null;
             _ghostSelectableTubesModel = null;
+            _ghostSolidCoreRodsModel = null;
             _ghostNonTubeContextModel = null;
             _ghostTubeOwnerLookup = null;
             _activeAssemblySolidIndex = null;
+            _ghostBomTwinTriangleCount = 0;
             _ghostSelectableTubeTriangleCount = 0;
             _ghostNonTubeTriangleCount = 0;
             _ghostGroup.Children.Clear();
+        }
+
+        private bool TryGetAssemblyEnvelopeBounds(out PreviewVec3 min, out PreviewVec3 max)
+        {
+            var ctx = _assemblyContextArtifact;
+            var cur = _currentArtifact;
+            if (ctx == null && cur == null)
+            {
+                min = null;
+                max = null;
+                return false;
+            }
+            if (ctx == null || ctx.BoundsMin == null || ctx.BoundsMax == null)
+            {
+                min = cur?.BoundsMin;
+                max = cur?.BoundsMax;
+                return min != null && max != null;
+            }
+            if (cur == null || cur.BoundsMin == null || cur.BoundsMax == null)
+            {
+                min = ctx.BoundsMin;
+                max = ctx.BoundsMax;
+                return true;
+            }
+            min = new PreviewVec3
+            {
+                X = Math.Min(ctx.BoundsMin.X, cur.BoundsMin.X),
+                Y = Math.Min(ctx.BoundsMin.Y, cur.BoundsMin.Y),
+                Z = Math.Min(ctx.BoundsMin.Z, cur.BoundsMin.Z)
+            };
+            max = new PreviewVec3
+            {
+                X = Math.Max(ctx.BoundsMax.X, cur.BoundsMax.X),
+                Y = Math.Max(ctx.BoundsMax.Y, cur.BoundsMax.Y),
+                Z = Math.Max(ctx.BoundsMax.Z, cur.BoundsMax.Z)
+            };
+            return true;
         }
 
         public void PresentAssemblyContext(
@@ -344,7 +394,10 @@ namespace Tube.Wpf
             contextArtifact.Validate();
 
             bool sameContext = ReferenceEquals(_assemblyContextArtifact, contextArtifact);
+            bool isNewAssemblyFile = string.IsNullOrEmpty(_framedAssemblyInputSha256) ||
+                                     !string.Equals(_framedAssemblyInputSha256, contextArtifact.InputSha256, StringComparison.OrdinalIgnoreCase);
             _assemblyContextArtifact = contextArtifact;
+            _framedAssemblyInputSha256 = contextArtifact.InputSha256;
             _assemblyManifest = manifest;
             _activeAssemblySolidIndex = activeSolidIndex;
             _showGhostContext = showGhostContext;
@@ -367,47 +420,30 @@ namespace Tube.Wpf
 
             RebuildGhostContextGroup();
 
-            // When assembly has 0 active tubes (e.g. only Warnings/NonTube), auto-fit camera to full Ghost assembly bounds
-            if (_currentArtifact == null && !sameContext)
+            // Auto-fit to the full Assembly Envelope ONLY once when a new STEP assembly file is loaded;
+            // clicking parts or promoting ID=0 rods (which refreshes contextArtifact for the same InputSha256) preserves camera!
+            if (isNewAssemblyFile)
             {
                 _userModifiedCamera = false;
                 _pendingLayoutAutoFit = _container.ActualWidth <= 1.0 || _container.ActualHeight <= 1.0;
-                FitToBoundsCore(contextArtifact.BoundsMin, contextArtifact.BoundsMax);
+                if (TryGetAssemblyEnvelopeBounds(out var envMin, out var envMax))
+                    FitToBoundsCore(envMin, envMax);
+            }
+            else
+            {
+                UpdateOverlayLabels();
             }
         }
 
         public void FitAssemblyBounds()
         {
-            var ctx = _assemblyContextArtifact;
-            var cur = _currentArtifact;
-            if (ctx == null && cur == null) return;
-            if (ctx == null)
-            {
-                FitToBounds(cur.BoundsMin, cur.BoundsMax);
+            if (!TryGetAssemblyEnvelopeBounds(out var unionMin, out var unionMax))
                 return;
-            }
-            if (cur == null)
-            {
-                FitToBounds(ctx.BoundsMin, ctx.BoundsMax);
-                return;
-            }
-            var unionMin = new PreviewVec3
-            {
-                X = Math.Min(ctx.BoundsMin.X, cur.BoundsMin.X),
-                Y = Math.Min(ctx.BoundsMin.Y, cur.BoundsMin.Y),
-                Z = Math.Min(ctx.BoundsMin.Z, cur.BoundsMin.Z)
-            };
-            var unionMax = new PreviewVec3
-            {
-                X = Math.Max(ctx.BoundsMax.X, cur.BoundsMax.X),
-                Y = Math.Max(ctx.BoundsMax.Y, cur.BoundsMax.Y),
-                Z = Math.Max(ctx.BoundsMax.Z, cur.BoundsMax.Z)
-            };
             _userModifiedCamera = true;
             FitToBounds(unionMin, unionMax);
         }
 
-        public void Present(PreviewArtifact artifact, bool showWireframeOverlay = false)
+        public void Present(PreviewArtifact artifact, bool showWireframeOverlay = false, bool preserveCamera = false)
         {
             if (artifact == null)
             {
@@ -432,7 +468,7 @@ namespace Tube.Wpf
 
             RebuildSceneContent();
 
-            if (!sameArtifact)
+            if (!sameArtifact && !preserveCamera && _assemblyContextArtifact == null)
             {
                 _userModifiedCamera = false;
                 _pendingLayoutAutoFit = _container.ActualWidth <= 1.0 || _container.ActualHeight <= 1.0;
@@ -522,6 +558,13 @@ namespace Tube.Wpf
                 double slotCenter = n > 1 ? (rawSlotCenterX[i] - rackMidX) : localCenterX[0];
                 double shiftX = n > 1 ? (slotCenter - localCenterX[i]) : 0.0;
                 var art = validItems[i].Artifact;
+                int qty = Math.Max(1, validItems[i].Quantity);
+                string bomCode = !string.IsNullOrWhiteSpace(validItems[i].BomGroupId)
+                    ? validItems[i].BomGroupId.Replace("BOM-", "#")
+                    : ("#" + (validItems[i].RepresentativeSolidIndex + 1).ToString(CultureInfo.InvariantCulture));
+                string shortTag = qty > 1
+                    ? string.Format(CultureInfo.InvariantCulture, "{0} ×{1}", bomCode, qty)
+                    : bomCode;
 
                 _rackSlots.Add(new RackSlotRuntime
                 {
@@ -529,6 +572,7 @@ namespace Tube.Wpf
                     HeaderText = !string.IsNullOrWhiteSpace(validItems[i].HeaderText)
                         ? validItems[i].HeaderText
                         : validItems[i].CleanPartName ?? ("Solid #" + (validItems[i].RepresentativeSolidIndex + 1).ToString(CultureInfo.InvariantCulture)),
+                    ShortTagText = shortTag,
                     Artifact = art,
                     ShiftX = shiftX,
                     SlotCenterX = slotCenter
@@ -766,6 +810,12 @@ namespace Tube.Wpf
                     FitToBoundsCore(_rackBoundsMin, _rackBoundsMax);
                     return;
                 }
+                if (_assemblyContextArtifact != null && TryGetAssemblyEnvelopeBounds(out var envMin, out var envMax))
+                {
+                    _pendingLayoutAutoFit = false;
+                    FitToBoundsCore(envMin, envMax);
+                    return;
+                }
                 var fitSource = _currentArtifact ?? _assemblyContextArtifact;
                 if (fitSource != null)
                 {
@@ -785,6 +835,10 @@ namespace Tube.Wpf
             {
                 FitToBoundsCore(_rackBoundsMin, _rackBoundsMax);
                 return;
+            }
+            if (_assemblyContextArtifact != null && TryGetAssemblyEnvelopeBounds(out var envMin, out var envMax))
+            {
+                _cameraController.SetBounds(ToPoint(envMin), ToPoint(envMax));
             }
             _cameraController.ZoomToFit(ViewportWidth, ViewportHeight);
             _cameraController.ApplyTo(_camera);
@@ -1187,9 +1241,11 @@ namespace Tube.Wpf
 
             if (_isRackMode && _rackSlots.Count > 0)
             {
+                bool denseRack = _rackSlots.Count >= 5;
                 for (int i = 0; i < _rackSlots.Count; i++)
                 {
                     var slot = _rackSlots[i];
+                    slot.RenderedCanvasTop = double.NaN;
                     var anchor = new Point3D(slot.SlotCenterX, 0.0, -_rackHeaderLeadMm);
                     double depth = Vector3D.DotProduct(anchor - _cameraController.Position, _cameraController.Forward);
                     if (depth <= 0.1)
@@ -1200,22 +1256,29 @@ namespace Tube.Wpf
                         continue;
 
                     bool isActiveSlot = i == _activeRackSlotIndex;
+                    string displayLabel = (denseRack && !isActiveSlot && !string.IsNullOrWhiteSpace(slot.ShortTagText))
+                        ? slot.ShortTagText
+                        : slot.HeaderText;
+
                     var rackPill = new Border
                     {
                         Background = isActiveSlot
                             ? new SolidColorBrush(Color.FromRgb(2, 132, 199))     // #0284C7 active BOM header
-                            : new SolidColorBrush(Color.FromArgb(236, 255, 255, 255)),
+                            : new SolidColorBrush(Color.FromArgb(238, 255, 255, 255)),
                         BorderBrush = isActiveSlot
                             ? new SolidColorBrush(Color.FromRgb(3, 105, 161))     // #0369A1
                             : new SolidColorBrush(Color.FromRgb(148, 163, 184)),  // #94A3B8
                         BorderThickness = new Thickness(1),
                         CornerRadius = new CornerRadius(3),
-                        Padding = new Thickness(5.5, 1.5, 5.5, 1.5),
+                        Padding = denseRack && !isActiveSlot
+                            ? new Thickness(4.5, 1.0, 4.5, 1.0)
+                            : new Thickness(5.5, 1.5, 5.5, 1.5),
                         MaxWidth = 195.0,
+                        ToolTip = slot.HeaderText,
                         IsHitTestVisible = false,
                         Child = new TextBlock
                         {
-                            Text = slot.HeaderText,
+                            Text = displayLabel,
                             FontSize = 10.0,
                             FontWeight = isActiveSlot ? FontWeights.Bold : FontWeights.SemiBold,
                             TextTrimming = TextTrimming.CharacterEllipsis,
@@ -1226,9 +1289,16 @@ namespace Tube.Wpf
                     };
 
                     rackPill.Measure(new Size(195.0, double.PositiveInfinity));
-                    double pw = rackPill.DesiredSize.Width > 1.0 ? rackPill.DesiredSize.Width : 80.0;
+                    double pw = rackPill.DesiredSize.Width > 1.0 ? rackPill.DesiredSize.Width : 64.0;
+                    double topY = !denseRack
+                        ? (screenPt.Y - 12.0)
+                        : (isActiveSlot
+                            ? (screenPt.Y + 26.0)
+                            : ((i % 2 == 0) ? (screenPt.Y - 12.0) : (screenPt.Y + 6.0)));
+
+                    slot.RenderedCanvasTop = topY;
                     Canvas.SetLeft(rackPill, screenPt.X - pw * 0.5);
-                    Canvas.SetTop(rackPill, screenPt.Y - 12.0);
+                    Canvas.SetTop(rackPill, topY);
                     _labelCanvas.Children.Add(rackPill);
                     _visibleRackHeaderCount++;
                 }
@@ -1935,9 +2005,12 @@ namespace Tube.Wpf
         private void RebuildGhostContextGroup()
         {
             _ghostGroup.Children.Clear();
+            _ghostBomTwinModel = null;
             _ghostSelectableTubesModel = null;
+            _ghostSolidCoreRodsModel = null;
             _ghostNonTubeContextModel = null;
             _ghostTubeOwnerLookup = null;
+            _ghostBomTwinTriangleCount = 0;
             _ghostSelectableTubeTriangleCount = 0;
             _ghostNonTubeTriangleCount = 0;
 
@@ -1952,8 +2025,14 @@ namespace Tube.Wpf
 
             var items = _assemblyManifest?.Items;
             int activeIdx = _activeAssemblySolidIndex ?? -999;
+            bool isOverviewMode = !_activeAssemblySolidIndex.HasValue;
+            string activeBomGroupId = (activeIdx >= 0 && items != null && activeIdx < items.Length && items[activeIdx] != null)
+                ? items[activeIdx].BomGroupId
+                : null;
 
+            var bomTwinTris = new Int32Collection();
             var selectableTubeTris = new Int32Collection();
+            var solidCoreRodTris = new Int32Collection();
             var nonTubeGhostTris = new Int32Collection();
             var tubeLookup = new Dictionary<TriKey, int>();
 
@@ -1967,14 +2046,35 @@ namespace Tube.Wpf
                 int i1 = tris[t * 3 + 1];
                 int i2 = tris[t * 3 + 2];
 
-                bool isSelectableTube = owner >= 0 && items != null && owner < items.Length && items[owner] != null && items[owner].IsHollowTube;
+                var ownerDto = (owner >= 0 && items != null && owner < items.Length) ? items[owner] : null;
+                bool isSelectableTube = ownerDto != null && ownerDto.IsHollowTube;
                 if (isSelectableTube)
                 {
-                    selectableTubeTris.Add(i0);
-                    selectableTubeTris.Add(i1);
-                    selectableTubeTris.Add(i2);
+                    bool isBomTwin = !string.IsNullOrEmpty(activeBomGroupId) &&
+                                     string.Equals(ownerDto.BomGroupId, activeBomGroupId, StringComparison.OrdinalIgnoreCase);
+                    if (isBomTwin)
+                    {
+                        bomTwinTris.Add(i0);
+                        bomTwinTris.Add(i1);
+                        bomTwinTris.Add(i2);
+                        _ghostBomTwinTriangleCount++;
+                    }
+                    else
+                    {
+                        selectableTubeTris.Add(i0);
+                        selectableTubeTris.Add(i1);
+                        selectableTubeTris.Add(i2);
+                    }
                     tubeLookup[new TriKey(i0, i1, i2)] = owner;
                     _ghostSelectableTubeTriangleCount++;
+                }
+                else if (ownerDto != null && ownerDto.IsSolidCoreOrigin)
+                {
+                    solidCoreRodTris.Add(i0);
+                    solidCoreRodTris.Add(i1);
+                    solidCoreRodTris.Add(i2);
+                    tubeLookup[new TriKey(i0, i1, i2)] = owner;
+                    _ghostNonTubeTriangleCount++;
                 }
                 else
                 {
@@ -1983,6 +2083,22 @@ namespace Tube.Wpf
                     nonTubeGhostTris.Add(i2);
                     _ghostNonTubeTriangleCount++;
                 }
+            }
+
+            if (bomTwinTris.Count > 0)
+            {
+                var twinMesh = new MeshGeometry3D
+                {
+                    Positions = _contextPositions,
+                    Normals = _contextNormals,
+                    TriangleIndices = bomTwinTris
+                };
+                var twinMat = new MaterialGroup();
+                twinMat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(205, 56, 189, 248)))); // #38BDF8 Cobalt-Sky twin glow
+                twinMat.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(62, 2, 132, 199))));
+                twinMat.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(224, 242, 254)), 44.0));
+                _ghostBomTwinModel = new GeometryModel3D(twinMesh, twinMat) { BackMaterial = null };
+                _ghostGroup.Children.Add(_ghostBomTwinModel);
             }
 
             if (selectableTubeTris.Count > 0)
@@ -1994,13 +2110,39 @@ namespace Tube.Wpf
                     TriangleIndices = selectableTubeTris
                 };
                 var mat = new MaterialGroup();
-                mat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(105, 86, 142, 204))));
-                mat.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(26, 44, 106, 178))));
+                if (isOverviewMode)
+                {
+                    mat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(228, 120, 166, 216))));
+                    mat.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(241, 245, 249)), 42.0));
+                }
+                else
+                {
+                    mat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(88, 86, 142, 204))));
+                    mat.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(22, 44, 106, 178))));
+                }
                 // BackMaterial = null cuts MILCore DX9 translucent overdraw in half and improves interior visibility
                 _ghostSelectableTubesModel = new GeometryModel3D(tubeMesh, mat) { BackMaterial = null };
                 _ghostGroup.Children.Add(_ghostSelectableTubesModel);
-                _ghostTubeOwnerLookup = tubeLookup;
             }
+
+            if (solidCoreRodTris.Count > 0)
+            {
+                var rodMesh = new MeshGeometry3D
+                {
+                    Positions = _contextPositions,
+                    Normals = _contextNormals,
+                    TriangleIndices = solidCoreRodTris
+                };
+                var rodMat = new MaterialGroup();
+                byte rodAlpha = isOverviewMode ? (byte)205 : (byte)112;
+                rodMat.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromArgb(rodAlpha, 118, 148, 182))));
+                rodMat.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromArgb(24, 71, 85, 105))));
+                _ghostSolidCoreRodsModel = new GeometryModel3D(rodMesh, rodMat) { BackMaterial = null };
+                _ghostGroup.Children.Add(_ghostSolidCoreRodsModel);
+            }
+
+            if (tubeLookup.Count > 0)
+                _ghostTubeOwnerLookup = tubeLookup;
 
             if (nonTubeGhostTris.Count > 0)
             {
@@ -2090,7 +2232,9 @@ namespace Tube.Wpf
                                 hitActiveTube = true;
                             }
                         }
-                        else if (ReferenceEquals(model, _ghostSelectableTubesModel))
+                        else if (ReferenceEquals(model, _ghostSelectableTubesModel) ||
+                                 ReferenceEquals(model, _ghostBomTwinModel) ||
+                                 ReferenceEquals(model, _ghostSolidCoreRodsModel))
                         {
                             if (dist < bestGhostTubeDist)
                             {

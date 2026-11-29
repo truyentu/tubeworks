@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
@@ -68,10 +69,8 @@ namespace Tube.Wpf
 
         public void FitBothViewports()
         {
-            if (_sourcePresenter.CurrentArtifact != null)
+            if (_sourcePresenter.CurrentAssemblyContextArtifact != null || _sourcePresenter.CurrentArtifact != null)
                 _sourcePresenter.ZoomToFit();
-            else if (_sourcePresenter.CurrentAssemblyContextArtifact != null)
-                _sourcePresenter.FitAssemblyBounds();
             if (_straightPresenter.IsRackMode || _straightPresenter.CurrentArtifact != null)
                 _straightPresenter.ZoomToFit();
         }
@@ -119,13 +118,6 @@ namespace Tube.Wpf
             _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
             _straightPresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
 
-            if (_viewModel.SourcePreview != null)
-                _sourcePresenter.Present(_viewModel.SourcePreview, wire);
-            else if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
-                _sourcePresenter.ClearTubeContent();
-            else
-                _sourcePresenter.Clear();
-
             if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
             {
                 _sourcePresenter.PresentAssemblyContext(
@@ -138,6 +130,13 @@ namespace Tube.Wpf
             {
                 _sourcePresenter.ClearAssemblyContext();
             }
+
+            if (_viewModel.SourcePreview != null)
+                _sourcePresenter.Present(_viewModel.SourcePreview, wire, preserveCamera: _viewModel.IsAssemblyMode);
+            else if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
+                _sourcePresenter.ClearTubeContent();
+            else
+                _sourcePresenter.Clear();
 
             if (_viewModel.IsActiveStraightRackView)
             {
@@ -171,22 +170,6 @@ namespace Tube.Wpf
             int hiArc = _viewModel.EffectiveHighlightedArcSegmentIndex;
             string feedLabel = _viewModel.ActiveFeedLabelText;
 
-            if (!ReferenceEquals(_sourcePresenter.CurrentArtifact, _viewModel.SourcePreview))
-            {
-                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
-                if (_viewModel.SourcePreview != null)
-                    _sourcePresenter.Present(_viewModel.SourcePreview, wire);
-                else if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
-                    _sourcePresenter.ClearTubeContent();
-                else
-                    _sourcePresenter.Clear();
-            }
-            else
-            {
-                _sourcePresenter.SetWireframeOverlay(wire);
-                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
-            }
-
             if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
             {
                 _sourcePresenter.PresentAssemblyContext(
@@ -198,6 +181,22 @@ namespace Tube.Wpf
             else
             {
                 _sourcePresenter.ClearAssemblyContext();
+            }
+
+            if (!ReferenceEquals(_sourcePresenter.CurrentArtifact, _viewModel.SourcePreview))
+            {
+                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
+                if (_viewModel.SourcePreview != null)
+                    _sourcePresenter.Present(_viewModel.SourcePreview, wire, preserveCamera: _viewModel.IsAssemblyMode);
+                else if (_viewModel.IsAssemblyMode && _viewModel.AssemblyContextPreview != null)
+                    _sourcePresenter.ClearTubeContent();
+                else
+                    _sourcePresenter.Clear();
+            }
+            else
+            {
+                _sourcePresenter.SetWireframeOverlay(wire);
+                _sourcePresenter.SetHighlightedSegments(hiLine, hiArc, feedLabel);
             }
 
             if (_viewModel.IsActiveStraightRackView)
@@ -237,28 +236,50 @@ namespace Tube.Wpf
                 Title = "Select Bent Tube or STEP Assembly (AP203 / AP214 / AP242)"
             };
             if (dialog.ShowDialog() == true)
+            {
                 await _viewModel.SelectInputAsync(dialog.FileName, autoPreview: true);
+                if (!_viewModel.IsAssemblyMode && (_viewModel.CanUnbend || _viewModel.IsCurrentTargetSolidCoreOrigin))
+                    await _viewModel.ConvertAllAndCacheAsync();
+            }
         }
 
-        private void OnSwapEndClick(object sender, RoutedEventArgs e)
+        private async void OnConvertAllClick(object sender, RoutedEventArgs e)
         {
-            _viewModel?.ToggleStartEnd();
+            if (_viewModel != null)
+                await _viewModel.ConvertAllAndCacheAsync();
         }
 
-        private void OnPresetOffsetClick(object sender, RoutedEventArgs e)
+        private void OnResetSessionCacheClick(object sender, RoutedEventArgs e)
+        {
+            _viewModel?.ResetSessionCache();
+        }
+
+        private void OnShowFullFrameClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel == null) return;
+            _viewModel.DeselectAssemblySelection();
+        }
+
+        private async void OnYbcEndAClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel != null)
+                await _viewModel.SetDatumAndAutoConvertAsync("A", _viewModel.AngularOffsetDegrees);
+        }
+
+        private async void OnYbcEndBClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel != null)
+                await _viewModel.SetDatumAndAutoConvertAsync("B", _viewModel.AngularOffsetDegrees);
+        }
+
+        private async void OnYbcPresetOffsetClick(object sender, RoutedEventArgs e)
         {
             if (_viewModel == null) return;
             if (sender is Button btn && btn.Tag != null &&
                 double.TryParse(btn.Tag.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var deg))
             {
-                _viewModel.AngularOffsetDegrees = deg;
+                await _viewModel.SetDatumAndAutoConvertAsync(_viewModel.StartEndId, deg);
             }
-        }
-
-        private async void OnPreviewDatumClick(object sender, RoutedEventArgs e)
-        {
-            if (_viewModel != null)
-                await _viewModel.RefreshDatumPreviewAsync();
         }
 
         private void OnPresetWallClick(object sender, RoutedEventArgs e)
@@ -272,8 +293,12 @@ namespace Tube.Wpf
 
         private async void OnApplyWallSelectedClick(object sender, RoutedEventArgs e)
         {
-            if (_viewModel != null)
-                await _viewModel.ApplyAssumedWallToSelectedAsync();
+            if (_viewModel == null) return;
+            await _viewModel.ApplyAssumedWallToSelectedAsync();
+            if (!_viewModel.HasError && _viewModel.IsAssemblyMode && _viewModel.SelectedAssemblySolidIndex.HasValue)
+                await _viewModel.SelectAndAutoConvertSolidAsync(_viewModel.SelectedAssemblySolidIndex.Value);
+            else if (!_viewModel.HasError && !_viewModel.IsAssemblyMode && _viewModel.CanUnbend)
+                await _viewModel.ConvertAllAndCacheAsync();
         }
 
         private async void OnApplyWallAllClick(object sender, RoutedEventArgs e)
@@ -288,16 +313,34 @@ namespace Tube.Wpf
                 await _viewModel.ResetAssumedWallOverridesAsync();
         }
 
-        private async void OnRunUnbendClick(object sender, RoutedEventArgs e)
-        {
-            if (_viewModel != null)
-                await _viewModel.RunUnbendAsync();
-        }
-
         private async void OnCancelClick(object sender, RoutedEventArgs e)
         {
             if (_viewModel != null)
                 await _viewModel.CancelActiveJobAsync();
+        }
+
+        private async void OnExportPackageClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel == null || !_viewModel.CanExportAssemblyPackage) return;
+            var dialog = new SaveFileDialog
+            {
+                Filter = "Assembly Cut-List BOM CSV (*.csv)|*.csv|All Files (*.*)|*.*",
+                Title = "Select Output Folder for Manufacturing Package (.step + .CalYBC.json + .csv)",
+                InitialDirectory = Directory.Exists(_viewModel.OutputDirectory) ? _viewModel.OutputDirectory : null,
+                FileName = "Assembly_CutList_BOM.csv"
+            };
+            if (dialog.ShowDialog() == true)
+            {
+                string targetFolder = Path.GetDirectoryName(dialog.FileName);
+                try
+                {
+                    await _viewModel.ExportAssemblyPackageAsync(targetFolder);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Package Export Blocked", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
         }
 
         private void OnSaveStepClick(object sender, RoutedEventArgs e)
@@ -496,7 +539,32 @@ namespace Tube.Wpf
                 return;
             if (AssemblyItemsListBox.SelectedItem is AssemblyItemViewItem item)
             {
-                await _viewModel.SelectAssemblySolidAsync(item.SolidIndex);
+                await _viewModel.SelectAndAutoConvertSolidAsync(item.SolidIndex);
+            }
+        }
+
+        private async void OnAssemblyListBoxPreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (_syncingAssemblySelection || _viewModel == null)
+                return;
+
+            var dep = e.OriginalSource as DependencyObject;
+            ListBoxItem clickedItem = null;
+            while (dep != null && !ReferenceEquals(dep, AssemblyItemsListBox))
+            {
+                if (dep is ScrollBar || dep is Thumb || dep is RepeatButton)
+                    return;
+                if (clickedItem == null && dep is ListBoxItem lbi)
+                    clickedItem = lbi;
+                dep = (dep is Visual || dep is System.Windows.Media.Media3D.Visual3D)
+                    ? VisualTreeHelper.GetParent(dep)
+                    : LogicalTreeHelper.GetParent(dep);
+            }
+
+            if (clickedItem?.DataContext is AssemblyItemViewItem item &&
+                (!item.IsCachedInSession || !_viewModel.ShowYbcDrawer || _viewModel.SelectedAssemblySolidIndex != item.SolidIndex))
+            {
+                await _viewModel.SelectAndAutoConvertSolidAsync(item.SolidIndex);
             }
         }
 
@@ -512,28 +580,11 @@ namespace Tube.Wpf
             }
         }
 
-        private async void OnBatchUnbendClick(object sender, RoutedEventArgs e)
-        {
-            if (_viewModel == null || !_viewModel.CanRunBatchUnbend) return;
-            var dialog = new SaveFileDialog
-            {
-                Filter = "Assembly Cut-List BOM CSV (*.csv)|*.csv|All Files (*.*)|*.*",
-                Title = "Select Output Folder for Batch Unbend (.step + .CalYBC.json + .csv)",
-                InitialDirectory = Directory.Exists(_viewModel.OutputDirectory) ? _viewModel.OutputDirectory : null,
-                FileName = "Assembly_CutList_BOM.csv"
-            };
-            if (dialog.ShowDialog() == true)
-            {
-                string targetFolder = Path.GetDirectoryName(dialog.FileName);
-                await _viewModel.RunBatchUnbendAsync(targetFolder);
-            }
-        }
-
         private async void OnPresenterAssemblyTubeSelected(object sender, int solidIndex)
         {
             if (_viewModel != null && _viewModel.IsAssemblyMode && solidIndex >= 0)
             {
-                await _viewModel.SelectAssemblySolidAsync(solidIndex);
+                await _viewModel.SelectAndAutoConvertSolidAsync(solidIndex);
                 if (_viewModel.SelectedAssemblyItem != null && _viewModel.FilteredAssemblyItems.Contains(_viewModel.SelectedAssemblyItem))
                     AssemblyItemsListBox.ScrollIntoView(_viewModel.SelectedAssemblyItem);
             }
@@ -564,9 +615,13 @@ namespace Tube.Wpf
             _straightPresenter.ReverseWheelZoom = rev;
         }
 
-        private void OnPresenterStartEndSelected(object sender, string endId)
+        private async void OnPresenterStartEndSelected(object sender, string endId)
         {
-            if (_viewModel != null && (endId == "A" || endId == "B"))
+            if (_viewModel == null || (endId != "A" && endId != "B"))
+                return;
+            if (_viewModel.ShowYbcDrawer)
+                await _viewModel.SetDatumAndAutoConvertAsync(endId, _viewModel.AngularOffsetDegrees);
+            else
                 _viewModel.StartEndId = endId;
         }
 

@@ -1635,6 +1635,220 @@ namespace Tube.ClientChecks
                         "Changing AngularOffsetDegrees to 45° invalidates 0°-aligned Parallel BOM Rack");
                 }
             }));
+
+            cases.Add("Wpf.StreamlinedHmiOnDemandConvertSessionCacheTwinHighlightAndProgressiveYbc", () => RunSta(() =>
+            {
+                var tempDir = NewTempDir(root, "wpf-p24-hmi");
+                var asmStep = Path.Combine(tempDir, "p24_hmi_assembly.step");
+                File.WriteAllText(asmStep, "ISO-10303-21;\n/* P24 HMI ASSEMBLY */\nEND-ISO-10303-21;\n", new UTF8Encoding(false));
+                var userOutDir = Path.Combine(tempDir, "user-export-folder");
+                var asmFake = new AssemblyFakeSessionFactory(Path.Combine(tempDir, "asm-sess"));
+
+                using (var vm = new TubePanelViewModel(asmFake, userOutDir, pollIntervalMs: 8))
+                {
+                    var panel = new TubePanel();
+                    panel.AttachViewModel(vm);
+                    panel.Measure(new System.Windows.Size(1440, 860));
+                    panel.Arrange(new System.Windows.Rect(0, 0, 1440, 860));
+                    panel.UpdateLayout();
+
+                    vm.SelectInputAsync(asmStep, autoPreview: true).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    // 1. Progressive-disclosure YBC drawer starts Collapsed before any tube is converted!
+                    var ybcDrawer = panel.FindName("YbcBottomDrawer") as System.Windows.FrameworkElement;
+                    Check.True(!vm.ShowYbcDrawer && ybcDrawer != null && ybcDrawer.Visibility == System.Windows.Visibility.Collapsed,
+                        "YBC bottom drawer stays Collapsed on initial load before conversion");
+                    Check.Equal(0, vm.CachedBomGroupCount, "In-session cache starts empty (0 cached BOM groups)");
+
+                    // 2. Left 3D Viewport highlights SE(3) BOM twin [1] (SideRail_R) when BOM-01 [0] is selected, AND allows LMB click on ID=0 rod [3]!
+                    Check.Equal(1, panel.SourcePresenter.GhostBomTwinTriangleCount,
+                        "BOM-01 twin member [1] rendered in highlighted _ghostBomTwinModel while [0] is active");
+                    panel.SourcePresenter.SetStandardView(StandardViewKind.Top);
+                    panel.UpdateLayout();
+                    double srcW = panel.SourcePresenter.View.ActualWidth > 1.0 ? panel.SourcePresenter.View.ActualWidth : 640.0;
+                    double srcH = panel.SourcePresenter.View.ActualHeight > 1.0 ? panel.SourcePresenter.View.ActualHeight : 480.0;
+                    var ptId0Rod = panel.SourcePresenter.CameraController.ProjectToScreen(new Point3D(63.0, 3.0, 0.0), srcW, srcH);
+                    Check.True(panel.SourcePresenter.TestLmbRaycast(ptId0Rod, out _, out _, out int hitId0Solid) && hitId0Solid == 3,
+                        "Unassigned ID=0 solid-core rod [3] is directly LMB-clickable in Left 3D Viewport");
+                    var ptNonTube = panel.SourcePresenter.CameraController.ProjectToScreen(new Point3D(83.0, 3.0, 0.0), srcW, srcH);
+                    Check.True(!panel.SourcePresenter.TestLmbRaycast(ptNonTube, out _, out _, out _),
+                        "NonTube mechanical context [4] still passes LMB raycast 100% through");
+
+                    // 3. On-Demand Click-to-Convert on BOM-01 [0]: stages into session cache WITHOUT touching userOutDir, opens YBC drawer!
+                    vm.SelectAndAutoConvertSolidAsync(0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.HasAlignedStraightPreview && vm.ShowYbcDrawer && ybcDrawer.Visibility == System.Windows.Visibility.Visible,
+                        "Clicking BOM-01 auto-converts +Z straight preview and slides open YBC bottom drawer");
+                    Check.Equal(1, vm.CachedBomGroupCount, "CachedBomGroupCount incremented to 1 after converting BOM-01");
+                    Check.True(vm.FilteredAssemblyItems[0].IsCachedInSession, "BOM-01 item marked IsCachedInSession == true");
+                    Check.True(!Directory.Exists(userOutDir) || Directory.GetFiles(userOutDir).Length == 0,
+                        "On-demand session convert does NOT pollute user export directory before explicit Export");
+
+                    // 4. Seamless On-Demand Click-to-Convert on unassigned ID=0 rod [3] (auto-applies default t = 2.0 mm)!
+                    vm.SelectAndAutoConvertSolidAsync(3).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.SelectedAssemblyItem != null && vm.SelectedAssemblyItem.IsHollowTube && vm.SelectedAssemblyItem.HasAssumedWall,
+                        "Clicking unassigned ID=0 rod [3] seamlessly promoted it with default Wall t = 2.0 mm");
+                    Check.True(vm.HasAlignedStraightPreview && vm.ShowYbcDrawer,
+                        "Promoted ID=0 rod [3] auto-converted straight +Z preview and kept YBC drawer open");
+                    Check.Equal(2, vm.CachedBomGroupCount, "CachedBomGroupCount incremented to 2");
+
+                    // 5. Clicking BOM-01 [0] again -> 100% 0-worker-submit RAM session cache hit!
+                    int submitsBeforeCacheHit = asmFake.TotalSubmitCount;
+                    vm.SelectAndAutoConvertSolidAsync(0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.Equal(submitsBeforeCacheHit, asmFake.TotalSubmitCount,
+                        "Re-selecting cached BOM-01 [0] served SourcePreview + StraightPreview + YBC in 0 worker submissions!");
+                    Check.True(vm.HasAlignedStraightPreview && vm.ShowYbcDrawer && vm.SelectedAssemblySolidIndex == 0,
+                        "Cached BOM-01 [0] restored aligned +Z preview and YBC drawer immediately");
+
+                    // 6. Inline YBC header datum switch ('End B') auto-converts at End B, and switching back to 'End A' hits session cache!
+                    vm.SetDatumAndAutoConvertAsync("B", 0.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.True(vm.StartEndId == "B" && vm.HasAlignedStraightPreview && vm.ShowYbcDrawer,
+                        "SetDatumAndAutoConvertAsync('B', 0) seamlessly updated +Z preview & YBC drawer for End B");
+                    int submitsBeforeEndACacheHit = asmFake.TotalSubmitCount;
+                    vm.SetDatumAndAutoConvertAsync("A", 0.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.Equal(submitsBeforeEndACacheHit, asmFake.TotalSubmitCount,
+                        "Switching datum back to End A hit session cache with 0 worker submissions!");
+
+                    // 7. DeselectAssemblySelection ('View Full Frame') hides YBC drawer and clears active tube focus
+                    vm.DeselectAssemblySelection();
+                    panel.UpdateLayout();
+                    Check.True(!vm.SelectedAssemblySolidIndex.HasValue && !vm.ShowYbcDrawer && ybcDrawer.Visibility == System.Windows.Visibility.Collapsed,
+                        "DeselectAssemblySelection collapses YBC drawer and returns Left Viewport to full-frame overview");
+
+                    // 8. ResetSessionCache + ResetAssumedWallOverridesAsync -> ConvertAllAndCacheAsync promotes ID=0 & caches all 3 BOM groups in one shot!
+                    vm.ResetSessionCache();
+                    vm.ResetAssumedWallOverridesAsync().GetAwaiter().GetResult();
+                    Check.Equal(0, vm.CachedBomGroupCount, "ResetSessionCache cleared session cache");
+                    Check.Equal(1, vm.AssemblyManifest.WarningCount, "Precondition: [3] is back to unassigned ID=0 warning");
+
+                    vm.ConvertAllAndCacheAsync().GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    Check.Equal(0, vm.AssemblyManifest.WarningCount, "ConvertAllAndCacheAsync auto-applied default Wall t to unassigned ID=0 rod");
+                    Check.Equal(3, vm.CachedBomGroupCount, "ConvertAllAndCacheAsync cached all 3/3 BOM groups in session");
+                    Check.True(vm.IsStraightRackMode && panel.StraightPresenter.IsRackMode && panel.StraightPresenter.RackSlotCount == 3,
+                        "ConvertAllAndCacheAsync automatically opens 3-group Parallel +Z BOM Rack");
+                    Check.True(vm.ShowYbcDrawer && ybcDrawer.Visibility == System.Windows.Visibility.Visible,
+                        "ConvertAllAndCacheAsync opens YBC drawer");
+                    Check.True(!Directory.Exists(userOutDir) || Directory.GetFiles(userOutDir).Length == 0,
+                        "ConvertAllAndCacheAsync staged into session cache without writing to userOutDir");
+
+                    // 9. Instant ExportAssemblyPackageAsync copies verified cached session deliverables with ZERO extra worker jobs!
+                    int submitsBeforeExport = asmFake.TotalSubmitCount;
+                    string summaryCsv = vm.ExportAssemblyPackageAsync(userOutDir).GetAwaiter().GetResult();
+                    Check.Equal(submitsBeforeExport, asmFake.TotalSubmitCount,
+                        "ExportAssemblyPackageAsync exported all 3 cached BOM groups in 0 worker submissions!");
+                    Check.True(!string.IsNullOrEmpty(summaryCsv) && File.Exists(summaryCsv), "Assembly_CutList_BOM.csv exported to userOutDir");
+                    Check.True(Directory.GetFiles(userOutDir, "*.step").Length == 3, "All 3 straight STEP files exported to userOutDir");
+
+                    // 10. Staggered compact rack tags for >= 5 BOM groups prevent horizontal text collision in Front view!
+                    var denseRack = new List<StraightRackItem>();
+                    for (int s = 0; s < 6; s++)
+                    {
+                        denseRack.Add(new StraightRackItem
+                        {
+                            RepresentativeSolidIndex = s,
+                            BomGroupId = "BOM-0" + (s + 1),
+                            CleanPartName = "LongPartName_" + (s + 1),
+                            Quantity = (s % 2) + 1,
+                            HeaderText = string.Format("BOM-0{0} • LongPartName_{0} (×{1})", s + 1, (s % 2) + 1),
+                            Artifact = SamplePreview(Guid.NewGuid().ToString("N"), new string('a', 64), "Straight")
+                        });
+                    }
+                    panel.StraightPresenter.PresentStraightRack(denseRack, activeRepresentativeSolidIndex: 2);
+                    panel.StraightPresenter.SetStandardView(StandardViewKind.Front);
+                    panel.UpdateLayout();
+                    Check.Equal(6, panel.StraightPresenter.VisibleRackHeaderCount, "All 6 rack header pills rendered");
+                    double ySlot0 = panel.StraightPresenter.GetRackHeaderCanvasTop(0);
+                    double ySlot1 = panel.StraightPresenter.GetRackHeaderCanvasTop(1);
+                    Check.True(Math.Abs(ySlot0 - ySlot1) >= 12.0,
+                        $"Dense rack (>=5 slots) staggers adjacent header pills vertically (y0={ySlot0:F1}, y1={ySlot1:F1})");
+                }
+            }));
+
+            cases.Add("Wpf.SourceAssemblyCameraPreservedAcrossPartClicksPromotionsAndFullFrame", () => RunSta(() =>
+            {
+                var tempDir = NewTempDir(root, "wpf-p24-camlock");
+                var asmStep = Path.Combine(tempDir, "p24_camlock_assembly.step");
+                File.WriteAllText(asmStep, "ISO-10303-21;\n/* CAMLOCK ASSEMBLY */\nEND-ISO-10303-21;\n", new UTF8Encoding(false));
+                var asmFake = new AssemblyFakeSessionFactory(Path.Combine(tempDir, "asm-sess"));
+
+                using (var vm = new TubePanelViewModel(asmFake, Path.Combine(tempDir, "out"), pollIntervalMs: 8))
+                {
+                    var panel = new TubePanel();
+                    panel.AttachViewModel(vm);
+                    panel.Measure(new System.Windows.Size(1440, 860));
+                    panel.Arrange(new System.Windows.Rect(0, 0, 1440, 860));
+                    panel.UpdateLayout();
+
+                    vm.SelectInputAsync(asmStep, autoPreview: true).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+
+                    // 1. Initial load of an Assembly MUST frame the full Assembly envelope (center X ~ 45), NOT zoom into single tube [0] (center X = 5)!
+                    Check.True(panel.SourcePresenter.CameraController.Target.X > 30.0,
+                        $"Initial assembly load frames full assembly bounds (Target.X={panel.SourcePresenter.CameraController.Target.X:F2}, expected ~45)");
+
+                    // 2. User actively sets a custom camera orbit & zoom in Left Viewport
+                    panel.SourcePresenter.SetOrbitDegrees(42.0, -19.0);
+                    panel.UpdateLayout();
+                    var lockedPos = panel.SourcePresenter.Camera.Position;
+                    var lockedLook = panel.SourcePresenter.Camera.LookDirection;
+                    var lockedUp = panel.SourcePresenter.Camera.UpDirection;
+                    double lockedViewportHeight = panel.SourcePresenter.View.ActualHeight;
+
+                    void AssertLeftCameraUnchanged(string stepName)
+                    {
+                        Check.Near(lockedPos.X, panel.SourcePresenter.Camera.Position.X, 1e-9, stepName + ": Camera.Position.X preserved");
+                        Check.Near(lockedPos.Y, panel.SourcePresenter.Camera.Position.Y, 1e-9, stepName + ": Camera.Position.Y preserved");
+                        Check.Near(lockedPos.Z, panel.SourcePresenter.Camera.Position.Z, 1e-9, stepName + ": Camera.Position.Z preserved");
+                        Check.Near(lockedLook.X, panel.SourcePresenter.Camera.LookDirection.X, 1e-9, stepName + ": Camera.LookDirection.X preserved");
+                        Check.Near(lockedLook.Y, panel.SourcePresenter.Camera.LookDirection.Y, 1e-9, stepName + ": Camera.LookDirection.Y preserved");
+                        Check.Near(lockedLook.Z, panel.SourcePresenter.Camera.LookDirection.Z, 1e-9, stepName + ": Camera.LookDirection.Z preserved");
+                        Check.Near(lockedUp.X, panel.SourcePresenter.Camera.UpDirection.X, 1e-9, stepName + ": Camera.UpDirection.X preserved");
+                        Check.Near(lockedViewportHeight, panel.SourcePresenter.View.ActualHeight, 1e-6, stepName + ": Viewport pixel height unchanged (zero layout jump)");
+                    }
+
+                    // Full Frame overview -> Click Tube [0] (opens YBC!) -> Click ID=0 Rod [3] (rebuilds context mesh!) -> Click Tube [2] -> 3D pick Twin [1] -> Datum B@90 -> Convert All
+                    vm.DeselectAssemblySelection();
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("DeselectAssemblySelection (Full Frame)");
+
+                    vm.SelectAndAutoConvertSolidAsync(0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("First click-to-convert on Tube [0] (YBC appears)");
+
+                    vm.SelectAndAutoConvertSolidAsync(3).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("Click unassigned ID=0 Rod [3] (context mesh refreshed)");
+
+                    vm.SelectAndAutoConvertSolidAsync(2).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("Switch to Straight Tube [2]");
+
+                    panel.SourcePresenter.TriggerAssemblyTubeSelection(1);
+                    panel.Dispatcher.Invoke(new Action(() => { }), System.Windows.Threading.DispatcherPriority.Background);
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("3D click on Twin Tube [1]");
+
+                    vm.SetDatumAndAutoConvertAsync("B", 90.0).GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("Switch datum to End B @ 90°");
+
+                    vm.ConvertAllAndCacheAsync().GetAwaiter().GetResult();
+                    panel.UpdateLayout();
+                    AssertLeftCameraUnchanged("ConvertAllAndCacheAsync");
+
+                    // 3. Explicit user camera command (SetStandardView Front) MUST still move camera as requested!
+                    panel.SourcePresenter.SetStandardView(StandardViewKind.Front);
+                    panel.UpdateLayout();
+                    Check.True(Math.Abs(panel.SourcePresenter.Camera.LookDirection.X - lockedLook.X) > 0.1,
+                        "Explicit user camera command (Front view) updates camera normally");
+                }
+            }));
         }
 
         private static System.Windows.Controls.DataGridCell FindDataGridCell(System.Windows.Controls.DataGridRow row, int displayIndex)
@@ -2104,7 +2318,9 @@ namespace Tube.ClientChecks
             private AssemblyManifestDto _manifest;
             private readonly bool _outOfOrderBom;
             private bool _failNextWithSessionLimit;
+            public int TotalSubmitCount { get; private set; }
             public int UnbendExportSubmitCount { get; private set; }
+            public int BatchUnbendSubmitCount { get; private set; }
             public string SessionDirectory { get; }
             public int WorkerProcessId => 0;
             public WorkerCapabilities Capabilities { get; } = new WorkerCapabilities
@@ -2356,6 +2572,9 @@ namespace Tube.ClientChecks
             public Task<JobStatus> SubmitAsync(JobRequest request, CancellationToken cancellation = default)
             {
                 request.Validate();
+                TotalSubmitCount++;
+                if (request.ProcessingMode == "BatchUnbendAssembly")
+                    BatchUnbendSubmitCount++;
                 if (_failNextWithSessionLimit)
                 {
                     _failNextWithSessionLimit = false;
@@ -2440,7 +2659,11 @@ namespace Tube.ClientChecks
 
                 if (request.ProcessingMode == "BatchUnbendAssembly")
                 {
-                    var targets = request.BatchSolidIndices ?? new[] { 0, 2 };
+                    var targets = (request.BatchSolidIndices != null && request.BatchSolidIndices.Length > 0)
+                        ? request.BatchSolidIndices
+                        : (_manifest.BomGroups != null
+                            ? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(_manifest.BomGroups, g => g.RepresentativeSolidIndex))
+                            : new[] { 0, 2 });
                     var batchItems = new List<BatchUnbendItemResultDto>();
                     foreach (int idx in targets)
                     {
