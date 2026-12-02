@@ -233,6 +233,59 @@ namespace Tube.Checks
                 catch (ArgumentOutOfRangeException) { rejectedNaN = true; }
                 Check.True(rejectedNaN, "FormatCalYbcJson rejects non-finite NaN values");
             }));
+
+            cases.Add("Datum.InitialBendRollLinearAndZeroAlignAndCutFeatureDetection", () => ScopeChecks.Run(() =>
+            {
+                static double Wrap180(double deg)
+                {
+                    double w = ((deg + 180.0) % 360.0 + 360.0) % 360.0 - 180.0;
+                    if (Math.Abs(w + 180.0) <= 1e-12) return 180.0;
+                    return Math.Abs(w) <= 1e-12 ? 0.0 : w;
+                }
+
+                var cutPath = Path.Combine(Program.Root, "docs", "3dtube_cut.STEP");
+                var cutSha = Sha256File(cutPath);
+                var oriPath = Path.Combine(Program.Root, "docs", "3dtube_ori.STEP");
+                var oriSha = Sha256File(oriPath);
+                var outDir = Path.Combine(Program.Artifacts, "ybc-c0-align");
+                Directory.CreateDirectory(outDir);
+
+                var oriPrev = StepRoundTripVerifier.PreviewDatum(oriPath, oriSha, Guid.NewGuid().ToString("N"), "A", 0.0);
+                Check.True(!oriPrev.Datum.HasLaserCutFeatures, "3dtube_ori.STEP has no laser cut features");
+
+                foreach (var startEnd in new[] { "A", "B" })
+                {
+                    var p0 = StepRoundTripVerifier.PreviewDatum(cutPath, cutSha, Guid.NewGuid().ToString("N"), startEnd, 0.0);
+                    Check.True(p0.Datum.HasLaserCutFeatures, "3dtube_cut.STEP reports HasLaserCutFeatures == true (" + startEnd + ")");
+                    double baseDeltaC0 = p0.Datum.InitialBendRollDegrees;
+                    Check.True(baseDeltaC0 > -180.0 && baseDeltaC0 <= 180.0, "InitialBendRollDegrees in (-180, 180]");
+
+                    foreach (double theta in new[] { 37.5, -112.25, 180.0 })
+                    {
+                        var pTheta = StepRoundTripVerifier.PreviewDatum(cutPath, cutSha, Guid.NewGuid().ToString("N"), startEnd, theta);
+                        double expected = Wrap180(baseDeltaC0 - theta);
+                        double diff = Wrap180(pTheta.Datum.InitialBendRollDegrees - expected);
+                        Check.Near(0.0, diff, 1e-9, "InitialBendRollDegrees varies linearly 1:1 with AngularOffsetDegrees (" + startEnd + ", theta=" + theta + ")");
+                    }
+
+                    var pSample = StepRoundTripVerifier.PreviewDatum(cutPath, cutSha, Guid.NewGuid().ToString("N"), startEnd, 37.5);
+                    double alignedOffset = Wrap180(37.5 + pSample.Datum.InitialBendRollDegrees);
+                    var pAligned = StepRoundTripVerifier.PreviewDatum(cutPath, cutSha, Guid.NewGuid().ToString("N"), startEnd, alignedOffset);
+                    Check.Near(0.0, pAligned.Datum.InitialBendRollDegrees, 1e-6, "One-tap C0 alignment drives |DeltaC0'| < 1e-6 deg on PreviewDatum (" + startEnd + ")");
+
+                    var execAligned = StepRoundTripVerifier.Execute(cutPath, cutSha, outDir, Guid.NewGuid().ToString("N"), startEnd, alignedOffset, false);
+                    Check.Near(0.0, execAligned.Datum.InitialBendRollDegrees, 1e-6, "One-tap C0 alignment drives |DeltaC0'| < 1e-6 deg on UnbendExport (" + startEnd + ")");
+                    Check.True(execAligned.Datum.HasLaserCutFeatures, "UnbendExport preserves HasLaserCutFeatures (" + startEnd + ")");
+                }
+
+                // Pure straight tube (0 bends) => DeltaC0 == 0.0
+                var straightSegs = new[]
+                {
+                    new YbcInputSegment(0, CarrierSegmentKind.Line, Vec3.Zero, new Vec3(0, 0, 200), Vec3.ZAxis, Vec3.ZAxis, null, null, null, null, "Plain Straight")
+                };
+                var straightSched = YbcCalculator.ComputeFromSegments(straightSegs, 34.0, 32.0, Policy);
+                Check.Near(0.0, YbcAnalyzer.ComputeInitialBendRollDegrees(null, straightSched), 1e-12, "Straight tube (0 bends) has InitialBendRollDegrees == 0");
+            }));
         }
 
         private readonly struct YbcSpecRow

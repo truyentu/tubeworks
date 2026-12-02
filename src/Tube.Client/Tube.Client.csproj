@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFrameworks>net481;net10.0-windows</TargetFrameworks></PropertyGroup>
+  <PropertyGroup>
+    <_TwSdkMajorMinor Condition="'$(NETCoreSdkVersion)' != ''">$([System.Text.RegularExpressions.Regex]::Match('$(NETCoreSdkVersion)', '^\d+\.\d+').Value)</_TwSdkMajorMinor>
+    <_TwCanBuildNet10 Condition="'$(_TwSdkMajorMinor)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(_TwSdkMajorMinor)', '10.0'))">true</_TwCanBuildNet10>
+    <TargetFrameworks Condition="'$(_TwCanBuildNet10)' == 'true'">net481;net10.0-windows</TargetFrameworks>
+    <TargetFrameworks Condition="'$(_TwCanBuildNet10)' != 'true'">net481</TargetFrameworks>
+  </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Tube.Contracts/Tube.Contracts.csproj" /><ProjectReference Include="../Tube.Transport/Tube.Transport.csproj" /></ItemGroup>
 </Project>

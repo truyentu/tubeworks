@@ -135,7 +135,8 @@ namespace Tube.Cad
                     angularOffsetRad);
                 cancellation.ThrowIfCancellationRequested();
 
-                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees);
+                var ybcSchedule = YbcAnalyzer.BuildSchedule(datum, entry.Policy);
+                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees, ybcSchedule);
                 double? effectiveWall = assumedWallThicknessMm ?? (itemMeta.HasAssumedWall ? itemMeta.AssumedWallThicknessMm : null);
                 if ((entry.Chain.InnerDiameterMm <= 0.0 || itemMeta.IsSolidCoreOrigin) && effectiveWall.HasValue)
                 {
@@ -162,7 +163,7 @@ namespace Tube.Cad
                     ProcessingFacts = entry.ProcessingFacts,
                     Datum = datumDto,
                     CarrierSegments = BuildCarrierSummaries(datum),
-                    YbcRows = YbcAnalyzer.BuildRowDtos(datum, entry.Policy),
+                    YbcRows = YbcAnalyzer.ToDtos(ybcSchedule),
                     SourcePreview = sourcePreview,
                     Limitations = limits.ToArray()
                 };
@@ -189,7 +190,8 @@ namespace Tube.Cad
                     angularOffsetRad);
                 cancellation.ThrowIfCancellationRequested();
 
-                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees);
+                var ybcSchedule = YbcAnalyzer.BuildSchedule(datum, entry.Policy);
+                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees, ybcSchedule);
                 if (entry.Chain.InnerDiameterMm <= 0.0 && assumedWallThicknessMm.HasValue)
                 {
                     ValidateAssumedWallThickness(assumedWallThicknessMm.Value, datumDto.OuterDiameterMm);
@@ -215,7 +217,7 @@ namespace Tube.Cad
                     ProcessingFacts = entry.ProcessingFacts,
                     Datum = datumDto,
                     CarrierSegments = BuildCarrierSummaries(datum),
-                    YbcRows = YbcAnalyzer.BuildRowDtos(datum, entry.Policy),
+                    YbcRows = YbcAnalyzer.ToDtos(ybcSchedule),
                     SourcePreview = sourcePreview,
                     Limitations = limits.ToArray()
                 };
@@ -239,7 +241,8 @@ namespace Tube.Cad
                     angularOffsetRad);
                 cancellation.ThrowIfCancellationRequested();
 
-                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees);
+                var ybcSchedule = YbcAnalyzer.BuildSchedule(datum, policy);
+                var datumDto = BuildDatumSummary(datum, angularOffsetDegrees, ybcSchedule);
                 if (chain.InnerDiameterMm <= 0.0 && assumedWallThicknessMm.HasValue)
                 {
                     ValidateAssumedWallThickness(assumedWallThicknessMm.Value, datumDto.OuterDiameterMm);
@@ -262,7 +265,7 @@ namespace Tube.Cad
                     ProcessingFacts = imported.Facts,
                     Datum = datumDto,
                     CarrierSegments = BuildCarrierSummaries(datum),
-                    YbcRows = YbcAnalyzer.BuildRowDtos(datum, policy),
+                    YbcRows = YbcAnalyzer.ToDtos(ybcSchedule),
                     SourcePreview = sourcePreview,
                     Limitations = limits.ToArray()
                 };
@@ -752,6 +755,7 @@ namespace Tube.Cad
                             if (composedRow == null || !composedRow.UpperBoundMm.HasValue)
                                 extraLimits.Add("NormalizationHomotopyAuditSkippedInFastMode");
 
+                            var ybcSchedule = YbcAnalyzer.BuildSchedule(pieces.Datum, policy);
                             return new StepRoundTripExecution
                             {
                                 StepExportCompleted = true,
@@ -767,9 +771,9 @@ namespace Tube.Cad
                                 ProcessingFacts = processingFacts,
                                 JoinedFacts = joined.VerifiedFacts ?? SolidInspector.Inspect(joined.Shape),
                                 ReimportedFacts = reimportedFacts,
-                                Datum = BuildDatumSummary(pieces.Datum, angularOffsetDegrees),
+                                Datum = BuildDatumSummary(pieces.Datum, angularOffsetDegrees, ybcSchedule),
                                 CarrierSegments = BuildCarrierSummaries(pieces.Datum),
-                                YbcRows = YbcAnalyzer.BuildRowDtos(pieces.Datum, policy),
+                                YbcRows = YbcAnalyzer.ToDtos(ybcSchedule),
                                 ErrorBudgetStages = stageDtos,
                                 SourcePreview = sourcePreview,
                                 StraightPreview = straightPreview,
@@ -920,10 +924,12 @@ namespace Tube.Cad
             return (BoundInterval.Exact(entityTol) + BoundInterval.Exact(envelopeDelta)).Hi;
         }
 
-        private static DatumSummaryDto BuildDatumSummary(DatumResult datum, double angularOffsetDegrees) => new DatumSummaryDto
+        private static DatumSummaryDto BuildDatumSummary(DatumResult datum, double angularOffsetDegrees, YbcSchedule schedule) => new DatumSummaryDto
         {
             StartEndId = datum.StartEndId,
             AngularOffsetDegrees = angularOffsetDegrees,
+            InitialBendRollDegrees = YbcAnalyzer.ComputeInitialBendRollDegrees(datum, schedule),
+            HasLaserCutFeatures = YbcAnalyzer.DetectHasLaserCutFeatures(datum),
             OuterDiameterMm = datum.Scope.Chain.OuterDiameterMm,
             InnerDiameterMm = datum.Scope.Chain.InnerDiameterMm,
             DevelopedLengthMm = datum.TotalLengthMm,

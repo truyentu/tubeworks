@@ -194,10 +194,16 @@ namespace Tube.Cad
                     extraLimits.Add("StepParserEntityTransferConditionalOnAp203Preflight");
                     extraLimits.Add("PreviewMeshIsDisplayApproximationOnly");
 
+                    var carrierSummaries = BuildCarrierSummaries(datum);
+                    var ybcSchedule = YbcAnalyzer.BuildSchedule(datum, policy);
+                    var ybcDtos = YbcAnalyzer.ToDtos(ybcSchedule);
+
                     var datumSummary = new DatumSummaryDto
                     {
                         StartEndId = datum.StartEndId,
                         AngularOffsetDegrees = angularOffsetDegrees,
+                        InitialBendRollDegrees = YbcAnalyzer.ComputeInitialBendRollDegrees(datum, ybcSchedule),
+                        HasLaserCutFeatures = YbcAnalyzer.DetectHasLaserCutFeatures(datum),
                         OuterDiameterMm = odMm,
                         InnerDiameterMm = effectiveInnerDiameterMm,
                         DevelopedLengthMm = datum.TotalLengthMm,
@@ -208,10 +214,6 @@ namespace Tube.Cad
                         EndBY = datum.EndB.Marker.Y,
                         EndBZ = datum.EndB.Marker.Z
                     };
-
-                    var carrierSummaries = BuildCarrierSummaries(datum);
-                    var ybcSchedule = YbcAnalyzer.BuildSchedule(datum, policy);
-                    var ybcDtos = YbcAnalyzer.ToDtos(ybcSchedule);
 
                     return new StepRoundTripExecution
                     {

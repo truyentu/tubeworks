@@ -102,6 +102,8 @@ namespace Tube.Contracts
     {
         [DataMember] public string StartEndId { get; set; }
         [DataMember] public double AngularOffsetDegrees { get; set; }
+        [DataMember] public double InitialBendRollDegrees { get; set; }
+        [DataMember] public bool HasLaserCutFeatures { get; set; }
         [DataMember] public double OuterDiameterMm { get; set; }
         [DataMember] public double InnerDiameterMm { get; set; }
         [DataMember] public double DevelopedLengthMm { get; set; }

@@ -89,6 +89,71 @@ namespace Tube.Cad
             return ToDtos(schedule);
         }
 
+        /// <summary>
+        /// Signed azimuth ΔC0 (deg in (-180, 180]) of bend #1's right-handed axis u0 in the selected
+        /// straight-tube start datum cross-section frame (R0, S0, T0): atan2(u0·S0, u0·R0).
+        /// Returns 0.0 for straight-only tubes (BendCount == 0).
+        /// </summary>
+        public static double ComputeInitialBendRollDegrees(DatumResult datum, YbcSchedule schedule)
+        {
+            if (datum == null || schedule == null || schedule.BendCount <= 0 || datum.Segments.Count == 0)
+                return 0.0;
+
+            var startFrame = datum.Segments[0].StartFrame;
+            var u0 = schedule.InitialBendAxis;
+            double rDot = u0.Dot(startFrame.R);
+            double sDot = u0.Dot(startFrame.S);
+            double deg = Math.Atan2(sDot, rDot) * 180.0 / Math.PI;
+            if (Math.Abs(deg) <= 1e-12) return 0.0;
+            if (Math.Abs(deg + 180.0) <= 1e-12) return 180.0;
+            return deg;
+        }
+
+        /// <summary>
+        /// Returns true if the recognized tube carries non-planar end cuts (fishmouth/saddle/spline),
+        /// multiple end cut facets, or any through-wall cut/hole/slot payload on internal straight spans.
+        /// </summary>
+        public static bool DetectHasLaserCutFeatures(DatumResult datum)
+        {
+            if (datum == null || datum.Segments.Count == 0)
+                return false;
+
+            var chain = datum.Scope.Chain;
+            int totalSegments = datum.Segments.Count;
+            for (int pos = 0; pos < totalSegments; pos++)
+            {
+                var dseg = datum.Segments[pos];
+                if (dseg.Kind != CarrierSegmentKind.Line)
+                    continue;
+
+                var cseg = chain.Segments[dseg.SourceSegmentIndex];
+                var portion = datum.Scope.LinePortions.FirstOrDefault(lp => lp.SourceSegmentIndex == dseg.SourceSegmentIndex);
+                if (portion == null)
+                    continue;
+
+                var skinFaces = new HashSet<int>(cseg.InnerFaceIndices.Concat(cseg.OuterFaceIndices));
+                var payloadFaces = portion.FaceIndices.Where(f => !skinFaces.Contains(f)).ToArray();
+                bool hasNonPlanarCut = payloadFaces.Any(f => !string.Equals(chain.SourcePatches[f].NativeType, "Plane", StringComparison.Ordinal));
+
+                if (totalSegments == 1)
+                {
+                    if (payloadFaces.Length > 2 || hasNonPlanarCut)
+                        return true;
+                }
+                else if (pos == 0 || pos == totalSegments - 1)
+                {
+                    if (!chain.IsClosedLoopSplit && (payloadFaces.Length > 1 || hasNonPlanarCut))
+                        return true;
+                }
+                else if (payloadFaces.Length > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public static YbcRowDto[] ToDtos(YbcSchedule schedule)
         {
             if (schedule == null) throw new ArgumentNullException(nameof(schedule));
